@@ -13,7 +13,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="description" content="Мирославочка — тёплый и удобный дневник сна, кормления, подгузников и маленьких событий малыша.">
 <title>Мирославочка — дневник малыша</title>
-<style>
+<style id="unified-design-system-head">
+/* Consolidated 2.3.7. Original cascade order preserved; superseded dark-theme rules removed. */
+/* Original layer 1 base */
+
 :root{
   --bg:#f7f3ef;--paper:#fffdfa;--paper2:#fbf8f4;--ink:#38343d;--muted:#948d96;--line:#eee8e2;
   --lilac:#a998c9;--lilac2:#eee8f7;--pink:#e9a6b1;--pink2:#fae9ec;--mint:#91b9a9;--mint2:#e8f2ed;
@@ -42,9 +45,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-tap-high
 
 .insight-card{margin-top:13px;padding:15px 16px;border:1px solid #e8dfeb;border-radius:20px;background:linear-gradient(120deg,#fffdfa,#f4eff8);box-shadow:0 6px 20px rgba(83,65,68,.04)}.insight-head{display:flex;justify-content:space-between;gap:8px;font-size:11px}.insight-head span,.insight-foot{font-size:9px;color:#958b95}.insight-main{font-size:12px;margin-top:9px}.insight-main strong{font-size:16px;color:#806e9c}.insight-foot{margin-top:5px;line-height:1.5}.week-bars{height:115px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;margin-top:12px}.week-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}.week-bar-wrap{height:72px;width:100%;display:flex;align-items:end;background:#f5f0f7;border-radius:8px 8px 4px 4px;overflow:hidden}.week-bar-wrap i{display:block;width:100%;background:linear-gradient(180deg,#c4b4dd,#9e8bbf);border-radius:7px 7px 2px 2px}.week-col b{font-size:10px}.week-col small{font-size:9px;color:#9b929b}.week-caption{font-size:9px;color:#9b929b;margin-top:8px}.week-totals{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:10px;color:#8f8690}.week-totals b{color:#554b5a}
 
-</style>
 
-<style id="premium-ui">
+/* Original layer 2 id="premium-ui" */
+
 :root{
  --bg:#f4f2ef;--paper:#ffffff;--paper2:#faf8f6;--ink:#28252d;--muted:#827d86;--line:#e9e5e1;
  --lilac:#79658f;--lilac2:#f0ebf5;--pink:#dfa0aa;--pink2:#faedf0;--mint:#83ad9d;--mint2:#e8f1ed;
@@ -109,10 +112,9 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,ui-rounded,-apple-s
 @media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{padding:27px 28px}.quick{min-height:142px}.sheet{border-radius:28px;margin:20px;max-height:88dvh}.modal-backdrop{align-items:center;padding:20px}}
 @media(max-width:380px){.app{padding-left:13px;padding-right:13px}.clock{font-size:43px}.quick{min-height:122px;padding:14px}.quick b{font-size:14px}.quick small{font-size:10px}.stat{padding:12px 9px}.stat-value{font-size:20px}.stat-foot{font-size:9px}.today-date-chip{font-size:10px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
 
+/* Original layer 3 id="neomorphism-accessible" */
 
-<style id="neomorphism-accessible">
 :root{
  --bg:#e9edf2;--paper:#e9edf2;--paper2:#e5e9ef;--ink:#252d38;--muted:#596575;--line:#d5dce5;
  --lilac:#69527f;--lilac2:#e5deed;--pink:#a84e65;--pink2:#f0dfe4;--mint:#356b59;--mint2:#dce9e2;
@@ -180,9 +182,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .nav-btn{font-size:11px!important}.quick b{font-size:15px!important}.quick small{line-height:1.35}.view-sub{font-size:13px!important}.settings-desc,.inline-help{line-height:1.55}
 @media(max-width:380px){.stat-top,.stat-foot{font-size:11px!important}.quick small{font-size:11px!important}.event-detail{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.quick,.icon-btn,.nav-btn,.pill-btn,.action-btn{transition:none!important}}
-</style>
 
-<style id="ux-1-7">
+/* Original layer 4 id="ux-1-7" */
+
 :root{
   --bg:#e9edf2;--paper:#f0f3f7;--paper2:#e5eaf0;--ink:#202a36;--muted:#4e5c6c;--line:#cbd4df;
   --lilac:#624879;--lilac2:#e8e0f0;--pink:#97445b;--pink2:#f1dfe5;--mint:#316b58;--mint2:#dcebe3;
@@ -264,116 +266,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sheet .field textarea{scroll-margin-block:22px;}
 .sheet .field input,.sheet .field select{scroll-margin-block:18px;}
 @media(max-width:599px){.modal-backdrop{align-items:flex-end!important}.sheet{width:100%!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}}
-</style>
 
-<style id="working-dark-theme">
-/* Calm dark mode: low-glare charcoal surfaces with readable contrast. */
-html.dark-theme,html.dark-theme body{background:#171c24!important;color:#edf1f7!important;color-scheme:dark!important}
-html.dark-theme body{background:radial-gradient(circle at 8% 2%,rgba(107,79,132,.12),transparent 25rem),radial-gradient(circle at 95% 17%,rgba(56,91,112,.12),transparent 24rem),#171c24!important}
-html.dark-theme .topbar,html.dark-theme .app{color:#edf1f7!important}
-html.dark-theme .brand h1,html.dark-theme .view-title,html.dark-theme .section-title,html.dark-theme .month-name,html.dark-theme .day-label,html.dark-theme .event-title,html.dark-theme .active-label,html.dark-theme .settings-title,html.dark-theme .insight-head,html.dark-theme .insight-main,html.dark-theme .sheet-title,html.dark-theme .stat-value,html.dark-theme .quick b,html.dark-theme .note-action b{color:#f0f3f8!important}
-html.dark-theme .eyebrow,html.dark-theme .hero-date,html.dark-theme .hero-sub,html.dark-theme .profile-age,html.dark-theme .view-sub,html.dark-theme .section-note,html.dark-theme .stat-top,html.dark-theme .stat-foot,html.dark-theme .event-detail,html.dark-theme .event-time,html.dark-theme .active-time,html.dark-theme .settings-desc,html.dark-theme .inline-help,html.dark-theme .small-print,html.dark-theme .quick small,html.dark-theme .note-action small,html.dark-theme .weekday,html.dark-theme .insight-foot,html.dark-theme .insight-head>span{color:#b6c0ce!important}
-html.dark-theme .hero{background:linear-gradient(116deg,#34303f 0%,#2c3040 58%,#263a36 100%)!important;box-shadow:0 12px 30px rgba(0,0,0,.24)!important}
-html.dark-theme .brand-mark,html.dark-theme .icon-btn,html.dark-theme .top-actions .icon-btn{background:#252d39!important;border:1px solid #3c4858!important;color:#e5ebf4!important;box-shadow:4px 4px 10px rgba(0,0,0,.28),-3px -3px 8px rgba(75,88,106,.12)!important}
-html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,html.dark-theme .empty,html.dark-theme .profile-info,html.dark-theme .disclosure,html.dark-theme .note-action{background:#222a35!important;border:1px solid #394554!important;color:#e8edf5!important;box-shadow:5px 5px 12px rgba(0,0,0,.24),-3px -3px 8px rgba(75,88,106,.1)!important}
-html.dark-theme .quick{border-color:#465365!important;box-shadow:5px 5px 12px rgba(0,0,0,.25),-3px -3px 8px rgba(75,88,106,.1)!important}
-html.dark-theme .quick.feed{background:#3a3047!important;border-left-color:#b99bd9!important}html.dark-theme .quick.sleep{background:#293b4c!important;border-left-color:#83b2d7!important}html.dark-theme .quick.diaper{background:#294239!important;border-left-color:#85c3a5!important}html.dark-theme .quick.gas{background:#49402b!important;border-left-color:#d6b66e!important}
-html.dark-theme .quick .qicon,html.dark-theme .note-action-icon,html.dark-theme .active-orb,html.dark-theme .event-icon{background:#303a48!important;color:#f0f3f8!important;box-shadow:inset 2px 2px 5px rgba(0,0,0,.22)!important}
-html.dark-theme .bottom-nav{background:rgba(27,33,43,.97)!important;border-top:1px solid #3a4655!important;box-shadow:0 -8px 22px rgba(0,0,0,.3)!important}
-html.dark-theme .nav-btn{color:#b7c1ce!important}html.dark-theme .nav-btn.active{background:#3a3047!important;color:#eadcf8!important;box-shadow:inset 2px 2px 6px rgba(0,0,0,.22)!important}
-html.dark-theme .day-cell{color:#e0e6ef!important}html.dark-theme .day-cell.muted{color:#778495!important}html.dark-theme .day-cell.today{outline-color:#c2a5df!important}html.dark-theme .day-cell.selected,html.dark-theme .filter.active{background:#75558f!important;color:#fff!important;box-shadow:0 3px 9px rgba(0,0,0,.25)!important}
-html.dark-theme .cal-arrow,html.dark-theme .pill-btn,html.dark-theme .filter,html.dark-theme .action-btn,html.dark-theme .quick-choice,html.dark-theme .close-btn{background:#2b3441!important;border:1px solid #465365!important;color:#e2e8f0!important}
-html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea{background:#1b222c!important;color:#f0f3f8!important;border:1px solid #465365!important;box-shadow:inset 2px 2px 6px rgba(0,0,0,.28)!important}
-html.dark-theme .field input::placeholder,html.dark-theme .field textarea::placeholder{color:#9ba8b8!important}
-html.dark-theme .save-btn,html.dark-theme .action-btn.primary{background:#75558f!important;color:#fff!important}
-html.dark-theme .action-btn.danger,html.dark-theme .stop-btn{background:#482d38!important;color:#ffc4d0!important}
-html.dark-theme .sheet{background:#202834!important;color:#edf1f7!important;box-shadow:0 -12px 32px rgba(0,0,0,.45)!important}
-html.dark-theme .modal-backdrop{background:rgba(0,0,0,.64)!important}html.dark-theme .empty{border-color:#526071!important}
-html.dark-theme .theme-toggle .theme-sun{display:none!important}html.dark-theme .theme-toggle .theme-moon{display:block!important}html:not(.dark-theme) .theme-toggle .theme-moon{display:none!important}
-
-</style>
-
-<style id="dark-theme-contrast-fix">
-/* Dark theme refinement: neutral surfaces, readable text, no white neumorphic glow. */
-html.dark-theme, html.dark-theme body { background:#111720!important; color:#edf2f8!important; color-scheme:dark!important; }
-html.dark-theme body { background:#111720!important; }
-html.dark-theme .app, html.dark-theme main, html.dark-theme .view { color:#edf2f8!important; }
-html.dark-theme .view-title, html.dark-theme .section-title, html.dark-theme .brand h1,
-html.dark-theme .month-name, html.dark-theme .day-label, html.dark-theme .event-title,
-html.dark-theme .settings-title, html.dark-theme .sheet-title, html.dark-theme .stat-value,
-html.dark-theme .quick b, html.dark-theme .note-action b, html.dark-theme .insight-main,
-html.dark-theme .active-label { color:#f4f6fa!important; }
-html.dark-theme .eyebrow, html.dark-theme .hero-date, html.dark-theme .hero-sub,
-html.dark-theme .profile-age, html.dark-theme .view-sub, html.dark-theme .section-note,
-html.dark-theme .stat-top, html.dark-theme .stat-foot, html.dark-theme .event-detail,
-html.dark-theme .event-time, html.dark-theme .active-time, html.dark-theme .settings-desc,
-html.dark-theme .inline-help, html.dark-theme .small-print, html.dark-theme .quick small,
-html.dark-theme .note-action small, html.dark-theme .weekday, html.dark-theme .insight-foot,
-html.dark-theme .insight-head, html.dark-theme .swipe-cue, html.dark-theme .field label,
-html.dark-theme .week-caption, html.dark-theme .week-col small, html.dark-theme .empty {
-  color:#c1cad6!important;
-}
-html.dark-theme .timer, html.dark-theme .time, html.dark-theme .event-time,
-html.dark-theme .active-time, html.dark-theme time, html.dark-theme .clock,
-html.dark-theme .stat-value { color:#f1f5fb!important; text-shadow:none!important; }
-html.dark-theme .hero { background:#202a38!important; box-shadow:0 8px 22px rgba(0,0,0,.24)!important; }
-html.dark-theme .stat, html.dark-theme .active-card, html.dark-theme .event-row,
-html.dark-theme .calendar-card, html.dark-theme .settings-card, html.dark-theme .insight-card,
-html.dark-theme .empty, html.dark-theme .profile-info, html.dark-theme .disclosure,
-html.dark-theme .note-action, html.dark-theme .quick, html.dark-theme .sheet,
-html.dark-theme .modal, html.dark-theme .profile-card {
-  background:#1d2733!important; color:#edf2f8!important;
-  border:1px solid #354354!important;
-  box-shadow:0 5px 14px rgba(0,0,0,.22)!important;
-}
-html.dark-theme .quick.feed {background:#30283b!important;border-left-color:#b99bd9!important}
-html.dark-theme .quick.sleep {background:#223345!important;border-left-color:#83b2d7!important}
-html.dark-theme .quick.diaper {background:#20372f!important;border-left-color:#85c3a5!important}
-html.dark-theme .quick.gas {background:#393222!important;border-left-color:#d6b66e!important}
-html.dark-theme .quick .qicon, html.dark-theme .note-action-icon,
-html.dark-theme .active-orb, html.dark-theme .event-icon {
-  background:#293747!important;color:#eef3f9!important;box-shadow:none!important;
-}
-/* Calendar: dark cells, dark arrows and subdued event markers. */
-html.dark-theme .calendar-card {background:#1b2531!important;border-color:#354354!important;box-shadow:0 5px 16px rgba(0,0,0,.25)!important}
-html.dark-theme .calendar-grid .day-cell,
-html.dark-theme .day-cell:not(.selected) {
-  background:#263241!important; color:#edf2f8!important; border:1px solid #354456!important;
-  box-shadow:none!important; text-shadow:none!important;
-}
-html.dark-theme .day-cell.muted {background:#202a36!important;color:#8492a3!important;border-color:#2d3948!important}
-html.dark-theme .day-cell.today {outline:2px solid #a88bc4!important;outline-offset:-2px!important}
-html.dark-theme .day-cell.selected {background:#694b82!important;color:#fff!important;border:1px solid #a88bc4!important;box-shadow:0 3px 8px rgba(0,0,0,.28)!important}
-html.dark-theme .dots .dot {box-shadow:none!important;opacity:.95}
-html.dark-theme .cal-arrow, html.dark-theme .pill-btn, html.dark-theme .filter,
-html.dark-theme .action-btn, html.dark-theme .quick-choice, html.dark-theme .close-btn {
-  background:#293747!important;border:1px solid #45566a!important;color:#edf2f8!important;box-shadow:none!important;
-}
-html.dark-theme .filter.active, html.dark-theme .action-btn.primary,
-html.dark-theme .save-btn {background:#694b82!important;color:#fff!important;border-color:#9c80b7!important;box-shadow:none!important}
-/* Bottom navigation: no pale buttons or halo. */
-html.dark-theme .bottom-nav {background:rgba(17,23,32,.98)!important;border-top:1px solid #354354!important;box-shadow:0 -5px 16px rgba(0,0,0,.28)!important}
-html.dark-theme .nav-tabs {background:transparent!important}
-html.dark-theme .nav-btn, html.dark-theme .nav-btn:not(.active) {
-  background:#202b38!important;color:#c5cfdb!important;border:1px solid #354354!important;
-  box-shadow:none!important;text-shadow:none!important;
-}
-html.dark-theme .nav-btn.active {background:#49365c!important;color:#fff!important;border:1px solid #8e70a8!important;box-shadow:none!important}
-html.dark-theme .field input, html.dark-theme .field select, html.dark-theme .field textarea,
-html.dark-theme input, html.dark-theme select, html.dark-theme textarea {
-  background:#151e29!important;color:#f1f5fa!important;border:1px solid #46576a!important;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.25)!important;
-}
-html.dark-theme input::placeholder, html.dark-theme textarea::placeholder {color:#9eabba!important}
-html.dark-theme .sheet {background:#1b2531!important;color:#edf2f8!important;box-shadow:0 -8px 24px rgba(0,0,0,.42)!important}
-html.dark-theme .modal-backdrop {background:rgba(0,0,0,.72)!important}
-html.dark-theme button, html.dark-theme a {text-shadow:none!important}
-html.dark-theme .quick, html.dark-theme .day-cell, html.dark-theme .nav-btn,
-html.dark-theme .icon-btn, html.dark-theme .cal-arrow {filter:none!important}
-</style>
+/* Original layer 5 id="working-dark-theme" */
+html:not(.dark-theme) .theme-toggle .theme-moon{display:none!important}
 
 
-<style id="redesign-2-0">
+/* Original layer 6 id="dark-theme-contrast-fix" */
+
+
+/* Original layer 7 id="redesign-2-0" */
+
 /* Мирославочка 2.0 — calmer hierarchy, compact dashboard */
 :root{--shadow:0 5px 18px rgba(49,62,78,.055);--radius:21px}
 body{background:#edf1f5!important;color:#26313d}
@@ -423,10 +325,9 @@ html{ -webkit-text-size-adjust:100%; }
  .quick-grid.v2 .quick{grid-template-columns:33px minmax(0,1fr) 10px;gap:6px;padding:10px}
  .quick-grid.v2 .qicon{width:32px;height:32px}
 }
-</style>
 
+/* Original layer 8 id="premium-neumorphism-2-1" */
 
-<style id="premium-neumorphism-2-1">
 /* PREMIUM NEUMORPHISM SYSTEM — shared tokens and explicit light/dark contrast */
 :root{
  --nm-bg:#e9edf2;--nm-surface:#edf1f6;--nm-raised:#f3f6fa;--nm-inset:#e4e9ef;
@@ -485,63 +386,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .empty{color:var(--nm-muted)!important}
 .text-link{color:#60447d!important}
 .small-print{opacity:1!important}
-
-/* Dark mode is a separate calibrated palette, not an inverted light theme. */
-html.dark-theme{
- --nm-bg:#171d27;--nm-surface:#202a38;--nm-raised:#253142;--nm-inset:#18222f;
- --nm-ink:#f3f6fb;--nm-muted:#c0cad7;--nm-soft:#aab7c6;--nm-line:#405064;
- --nm-hi:rgba(105,123,145,.18);--nm-lo:rgba(0,0,0,.42);
- --nm-accent:#b99bd9;--nm-accent-ink:#17121e;
- --nm-shadow:7px 7px 16px rgba(0,0,0,.38),-5px -5px 13px rgba(78,94,116,.15);
- --nm-shadow-sm:4px 4px 9px rgba(0,0,0,.34),-3px -3px 8px rgba(78,94,116,.13);
- --nm-inset-shadow:inset 3px 3px 7px rgba(0,0,0,.36),inset -3px -3px 7px rgba(85,103,127,.13);
- color-scheme:dark;
-}
-html.dark-theme,html.dark-theme body{background:var(--nm-bg)!important;color:var(--nm-ink)!important}
-html.dark-theme body{background:radial-gradient(ellipse at 12% 0%,rgba(113,85,143,.16),transparent 42%),var(--nm-bg)!important}
-html.dark-theme .topbar,html.dark-theme .bottom-nav{background:rgba(26,34,46,.94)!important;border-color:#3b4a5e!important}
-html.dark-theme .brand h1,html.dark-theme .view-title,html.dark-theme .section-title,html.dark-theme .month-name,html.dark-theme .day-label,html.dark-theme .event-title,html.dark-theme .settings-title,html.dark-theme .sheet-title,html.dark-theme .stat-value,html.dark-theme .quick b,html.dark-theme .note-action b,html.dark-theme .insight-main,html.dark-theme .active-label,html.dark-theme .day-intro h2,html.dark-theme .compact-section-head h3,html.dark-theme .timer,html.dark-theme .time,html.dark-theme time{color:#f3f6fb!important}
-html.dark-theme .eyebrow,html.dark-theme .hero-date,html.dark-theme .hero-sub,html.dark-theme .profile-age,html.dark-theme .view-sub,html.dark-theme .section-note,html.dark-theme .stat-top,html.dark-theme .stat-foot,html.dark-theme .event-detail,html.dark-theme .event-time,html.dark-theme .active-time,html.dark-theme .settings-desc,html.dark-theme .inline-help,html.dark-theme .small-print,html.dark-theme .quick small,html.dark-theme .note-action small,html.dark-theme .weekday,html.dark-theme .insight-foot,html.dark-theme .insight-head,html.dark-theme .swipe-cue,html.dark-theme .field label,html.dark-theme .week-caption,html.dark-theme .week-col small,html.dark-theme .day-age,html.dark-theme .day-kicker,html.dark-theme .compact-section-head p,html.dark-theme .empty{color:#c0cad7!important}
-html.dark-theme .hero,html.dark-theme .day-intro{background:linear-gradient(145deg,#263344,#202a38)!important}
-html.dark-theme .hero,html.dark-theme .day-intro,html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,html.dark-theme .empty,html.dark-theme .profile-info,html.dark-theme .disclosure,html.dark-theme .note-action,html.dark-theme .quick,html.dark-theme .profile-card,html.dark-theme .sheet,html.dark-theme .modal{
- background-color:var(--nm-surface)!important;color:var(--nm-ink)!important;border:1px solid #405064!important;box-shadow:var(--nm-shadow)!important
-}
-html.dark-theme .quick.feed{background:linear-gradient(145deg,#3b3049,#30283d)!important}
-html.dark-theme .quick.sleep{background:linear-gradient(145deg,#2c4054,#243548)!important}
-html.dark-theme .quick.diaper{background:linear-gradient(145deg,#2b453b,#23392f)!important}
-html.dark-theme .quick.gas{background:linear-gradient(145deg,#4b412c,#393222)!important}
-html.dark-theme .quick.note{background:linear-gradient(145deg,#493541,#382a35)!important}
-html.dark-theme .quick .qicon,html.dark-theme .note-action-icon,html.dark-theme .active-orb,html.dark-theme .event-icon,html.dark-theme .day-flower{
- background:#202b39!important;color:#f3f6fb!important;box-shadow:var(--nm-inset-shadow)!important;border:1px solid #405064!important
-}
-html.dark-theme .icon-btn,html.dark-theme .top-actions .icon-btn,html.dark-theme .brand-mark,html.dark-theme .nav-btn,html.dark-theme .cal-arrow,html.dark-theme .pill-btn,html.dark-theme .filter,html.dark-theme .action-btn,html.dark-theme .quick-choice,html.dark-theme .close-btn,html.dark-theme .secondary-actions button{
- background:var(--nm-surface)!important;color:#edf2f8!important;border:1px solid #46576c!important;box-shadow:var(--nm-shadow-sm)!important
-}
-html.dark-theme .nav-btn.active,html.dark-theme .filter.active,html.dark-theme .action-btn.primary,html.dark-theme .save-btn{
- background:linear-gradient(145deg,#75558f,#604579)!important;color:#fff!important;border:1px solid #a68bc0!important;box-shadow:inset 1px 1px 2px rgba(255,255,255,.16),4px 4px 9px rgba(0,0,0,.25)!important
-}
-html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea,html.dark-theme input,html.dark-theme select,html.dark-theme textarea{
- background:#18222f!important;color:#f3f6fb!important;border:1px solid #52647a!important;box-shadow:var(--nm-inset-shadow)!important
-}
-html.dark-theme input::placeholder,html.dark-theme textarea::placeholder{color:#b0bdcc!important;opacity:1}
-html.dark-theme .bottom-nav{box-shadow:0 -5px 16px rgba(0,0,0,.32)!important}
-html.dark-theme .day-cell:not(.selected){background:#202a38!important;color:#edf2f8!important;border:1px solid #405064!important;box-shadow:var(--nm-shadow-sm)!important}
-html.dark-theme .day-cell.muted{background:#1b2532!important;color:#aab7c6!important}
-html.dark-theme .day-cell.selected{background:#70518b!important;color:#fff!important;border-color:#b69bd1!important}
-html.dark-theme .text-link{color:#d2b9ec!important}
-html.dark-theme .empty{color:#c0cad7!important}
-html.dark-theme button:focus-visible,html.dark-theme a:focus-visible,html.dark-theme input:focus-visible,html.dark-theme select:focus-visible,html.dark-theme textarea:focus-visible{outline-color:#d0b1ee!important}
-html.dark-theme .quick:active,html.dark-theme .nav-btn:active,html.dark-theme .icon-btn:active,html.dark-theme .pill-btn:active,html.dark-theme .action-btn:active,html.dark-theme .cal-arrow:active,html.dark-theme .secondary-actions button:active{box-shadow:var(--nm-inset-shadow)!important}
 @media(prefers-reduced-motion:no-preference){
  .quick,.nav-btn,.icon-btn,.pill-btn,.action-btn,.cal-arrow,.secondary-actions button{transition:box-shadow .16s ease,transform .16s ease,background-color .16s ease}
 }
 @media(prefers-reduced-motion:reduce){
  .quick,.nav-btn,.icon-btn,.pill-btn,.action-btn,.cal-arrow,.secondary-actions button{transition:none!important}
 }
-</style>
 
+/* Original layer 9 id="mobile-layout-2-2-1" */
 
-<style id="mobile-layout-2-2-1">
 /* 2.2.1 — mobile-first layout: navigation is attached to the viewport bottom. */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 .app{width:100%;max-width:760px;margin:0 auto;padding-left:16px!important;padding-right:16px!important;padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
@@ -573,11 +426,9 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 @media(min-width:600px){
  .bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(100%,760px)!important}
 }
-html.dark-theme .bottom-nav{background:rgba(23,30,41,.98)!important;border-color:#405064!important;box-shadow:0 -7px 24px rgba(0,0,0,.4)!important}
-</style>
 
+/* Original layer 10 id="miroslavochka-final-mobile-neumorphism-2-2-2" */
 
-<style id="miroslavochka-final-mobile-neumorphism-2-2-2">
 /* 2.2.2: one authoritative layout + coherent neumorphic surfaces */
 :root{
  --nm-bg:#e9edf2;--nm-surface:#edf1f6;--nm-raised:#f3f6fa;--nm-inset:#e2e8ef;
@@ -620,19 +471,8 @@ body{margin:0!important}
  .bottom-nav{padding-left:8px!important;padding-right:8px!important}
  .nav-tabs{gap:5px!important}.nav-btn{min-height:50px!important;font-size:10px!important}
 }
-html.dark-theme{
- --nm-bg:#171e29;--nm-surface:#202b39;--nm-raised:#263344;--nm-inset:#182330;
- --nm-ink:#f3f6fb;--nm-muted:#c0cad7;--nm-line:#405064;
- --nm-shadow:7px 7px 16px rgba(0,0,0,.4),-5px -5px 13px rgba(90,108,132,.16);
- --nm-shadow-sm:4px 4px 9px rgba(0,0,0,.36),-3px -3px 8px rgba(90,108,132,.14);
- --nm-inset-shadow:inset 3px 3px 7px rgba(0,0,0,.38),inset -3px -3px 7px rgba(90,108,132,.15)
-}
-html.dark-theme,html.dark-theme body{background:var(--nm-bg)!important;color:var(--nm-ink)!important}
-html.dark-theme .bottom-nav{background:rgba(26,35,48,.98)!important;border-color:var(--nm-line)!important;box-shadow:0 -7px 22px rgba(0,0,0,.42)!important}
-html.dark-theme .nav-btn,html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,html.dark-theme .empty,html.dark-theme .profile-info,html.dark-theme .disclosure,html.dark-theme .note-action,html.dark-theme .profile-card,html.dark-theme .sheet,html.dark-theme .modal{background:var(--nm-surface)!important;color:var(--nm-ink)!important;border-color:var(--nm-line)!important;box-shadow:var(--nm-shadow)!important}
-html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea,html.dark-theme .sheet input,html.dark-theme .sheet select,html.dark-theme .sheet textarea{background:var(--nm-inset)!important;color:var(--nm-ink)!important;border-color:#52647a!important;box-shadow:var(--nm-inset-shadow)!important}
-html.dark-theme .nav-btn.active{background:linear-gradient(145deg,#75558f,#604579)!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.quick,.nav-btn,.icon-btn,.pill-btn,.action-btn{transition:none!important}}
+
 </style>
 
 </head>
@@ -670,7 +510,7 @@ html.dark-theme .nav-btn.active{background:linear-gradient(145deg,#75558f,#60457
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.6';
+const APP_VERSION='2.3.7';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -810,7 +650,10 @@ function exportBackup(){const blob=new Blob([JSON.stringify({...state,exportedAt
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
 function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!validSnapshot(x))throw new Error('Файл не похож на резервную копию.');const merge=confirm(`В файле найдено записей: ${x.events.length}.\n\nОК — объединить с текущими (без дублей по ID).\nОтмена — заменить текущую историю данными из файла.`);if(merge){const map=new Map(state.events.map(e=>[e.id,e]));x.events.forEach(e=>map.set(e.id,e));state.events=[...map.values()].sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));state.profile={...state.profile,...x.profile};}else{exportBackup();state={...defaults(),...x,profile:{...defaults().profile,...x.profile},active:{...defaults().active,...x.active}};}persist(true);render();notify('Данные восстановлены');}catch(e){alert('Не удалось восстановить копию: '+e.message);}};reader.readAsText(file);}
 function exportCSV(){const cols=['Дата и время','Тип','Событие','Детали','Заметка'];const rows=state.events.slice().sort((a,b)=>new Date(a.startAt)-new Date(b.startAt)).map(e=>[new Date(e.startAt).toLocaleString('ru-RU'),TYPES[e.type]?.label||e.type,eventTitle(e),eventDetail(e),e.note||e.text||'']);const csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`miroslavochka-journal-${dateKey(now())}.csv`);notify('Журнал CSV скачан');}
-function printReport(){const rows=state.events.slice().sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));const w=window.open('','_blank');if(!w){notify('Разрешите всплывающее окно для печати');return;}w.document.write(`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Дневник Мирославочки</title><style>body{font:14px Arial,sans-serif;color:#333;padding:24px}h1{font-size:22px}p{color:#777}.row{padding:9px 0;border-bottom:1px solid #ddd}.time{font-weight:bold;margin-right:12px}.note{color:#777;font-size:12px;margin-top:4px}@media print{body{padding:0}}
+function printReport(){const rows=state.events.slice().sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));const w=window.open('','_blank');if(!w){notify('Разрешите всплывающее окно для печати');return;}w.document.write(`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Дневник Мирославочки</title><style id="unified-design-system-runtime">
+/* Consolidated 2.3.7. Original cascade order preserved; superseded dark-theme rules removed. */
+/* Original layer 11 base */
+body{font:14px Arial,sans-serif;color:#333;padding:24px}h1{font-size:22px}p{color:#777}.row{padding:9px 0;border-bottom:1px solid #ddd}.time{font-weight:bold;margin-right:12px}.note{color:#777;font-size:12px;margin-top:4px}@media print{body{padding:0}}
 .insight-card{margin-top:13px;padding:15px 16px;border:1px solid #e8dfeb;border-radius:20px;background:linear-gradient(120deg,#fffdfa,#f4eff8);box-shadow:0 6px 20px rgba(83,65,68,.04)}.insight-head{display:flex;justify-content:space-between;gap:8px;font-size:11px}.insight-head span,.insight-foot{font-size:9px;color:#958b95}.insight-main{font-size:12px;margin-top:9px}.insight-main strong{font-size:16px;color:#806e9c}.insight-foot{margin-top:5px;line-height:1.5}.week-bars{height:115px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;margin-top:12px}.week-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}.week-bar-wrap{height:72px;width:100%;display:flex;align-items:end;background:#f5f0f7;border-radius:8px 8px 4px 4px;overflow:hidden}.week-bar-wrap i{display:block;width:100%;background:linear-gradient(180deg,#c4b4dd,#9e8bbf);border-radius:7px 7px 2px 2px}.week-col b{font-size:10px}.week-col small{font-size:9px;color:#9b929b}.week-caption{font-size:9px;color:#9b929b;margin-top:8px}.week-totals{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:10px;color:#8f8690}.week-totals b{color:#554b5a}
 /* Version 1.5 — clearer swipe navigation and tactile page transitions */
 .app{padding-bottom:calc(126px + env(safe-area-inset-bottom))}
@@ -831,104 +674,9 @@ function printReport(){const rows=state.events.slice().sort((a,b)=>new Date(a.st
 @media(max-width:360px){.swipe-cue{font-size:9px;gap:5px}.nav-tabs{gap:3px}.nav-btn{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.swipe-cue-arrow{animation:none}#mainView.slide-next,#mainView.slide-prev{animation:none}}
 
-</style><h1>Дневник ${esc(state.profile.name||'малышки')}</h1><p>Сформировано: ${new Date().toLocaleString('ru-RU')} · Всего записей: ${rows.length}</p>${rows.map(e=>`<div class="row"><span class="time">${fmtDate(e.startAt)} ${fmtTime(e.startAt)}</span><b>${esc(eventTitle(e))}</b><div class="note">${esc(eventDetail(e))}</div></div>`).join('')}<script>window.onload=()=>window.print()<\/script></html>`);w.document.close();}
-function clearData(){if(!confirm('Точно удалить ВСЮ историю и настройки? Сначала скачайте резервную копию, если данные могут понадобиться.'))return;if(!confirm('Последнее подтверждение: очистить данные Мирославочки на этом устройстве?'))return;state=defaults();persist(true);render();notify('Локальные данные очищены');}
-// Yandex.Disk: one shared JSON dump in one folder.
-const YD_CFG_KEY='miroslavochka_yadisk_config_v1';
-let ydBusy=false,ydTimer=null,ydPushTimer=null,ydLastSync=0,ydApplying=false;
-const YD_DELETED_KEY='miroslavochka_yadisk_deleted_v1';
-function ydDeleted(){try{return JSON.parse(localStorage.getItem(YD_DELETED_KEY)||'[]')}catch(e){return []}}
-function ydRememberDelete(id){const a=ydDeleted();if(!a.some(x=>x.id===id)){a.push({id,deletedAt:Date.now()});localStorage.setItem(YD_DELETED_KEY,JSON.stringify(a));}}
-function ydForgetDelete(id){try{localStorage.setItem(YD_DELETED_KEY,JSON.stringify(ydDeleted().filter(x=>(typeof x==='string'?x:x.id)!==id)));}catch(e){console.warn('Could not clear deletion marker',e);}}
-function ydConfig(){try{return JSON.parse(localStorage.getItem(YD_CFG_KEY)||'null')}catch(e){return null}}
-function ydSaveConfig(c){localStorage.setItem(YD_CFG_KEY,JSON.stringify(c));}
-function ydPath(folder){const clean=String(folder||'Мирославочка').replace(/^\/+|\/+$/g,'');return 'disk:/'+clean+'/baby-data.json';}
-async function ydApi(url,token,opts={}){const res=await fetch(url,{...opts,headers:{...(opts.headers||{}),Authorization:'OAuth '+token}});if(!res.ok){let msg='HTTP '+res.status;try{const j=await res.json();msg=j.message||j.description||msg}catch(e){}throw new Error(msg)}if(res.status===204)return null;const ct=res.headers.get('content-type')||'';return ct.includes('json')?res.json():res.text();}
-async function ydEnsureFolder(c){const url='https://cloud-api.yandex.net/v1/disk/resources?'+new URLSearchParams({path:'disk:/'+String(c.folder||'Мирославочка').replace(/^\/+|\/+$/g,'')});try{await ydApi(url,c.token,{method:'PUT'});}catch(e){if(!/409|already exists|уже существует/i.test(e.message))throw e;}}
-async function ydDownloadSnapshot(c){const q=new URLSearchParams({path:ydPath(c.folder)});let j;try{j=await ydApi('https://cloud-api.yandex.net/v1/disk/resources/download?'+q,c.token);}catch(e){if(/404|Not Found/i.test(e.message))return null;throw e;}const r=await fetch(j.href);if(!r.ok)throw new Error('Не удалось скачать общую базу ('+r.status+')');const x=await r.json();if(!validSnapshot(x))throw new Error('Файл baby-data.json повреждён или имеет неизвестный формат');return x;}
-async function ydUploadSnapshot(c,snapshot){const q=new URLSearchParams({path:ydPath(c.folder),overwrite:'true'});const j=await ydApi('https://cloud-api.yandex.net/v1/disk/resources/upload?'+q,c.token);const r=await fetch(j.href,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(snapshot)});if(!r.ok)throw new Error('Не удалось сохранить общую базу ('+r.status+')');}
-function ydMerge(remote){if(!remote)return false;let changed=false;const tombs=new Map();[...(remote.deletedIds||[]),...ydDeleted()].forEach(x=>{const t=typeof x==='string'?{id:x,deletedAt:0}:x;if(!t?.id)return;const old=tombs.get(t.id);if(!old||Number(t.deletedAt||0)>Number(old.deletedAt||0))tombs.set(t.id,t);});const map=new Map((remote.events||[]).filter(e=>e&&e.id).map(e=>[e.id,e]));for(const e of state.events){if(!e?.id)continue;const r=map.get(e.id);if(!r||new Date(e.updatedAt||e.createdAt||0)>new Date(r.updatedAt||r.createdAt||0))map.set(e.id,e);}
- const before=JSON.stringify(state.events);for(const [id,e] of map){const tomb=tombs.get(id);if(tomb){const eventVersion=new Date(e.updatedAt||e.createdAt||e.startAt||0).getTime()||0;const deleteVersion=Number(tomb.deletedAt||0);if(eventVersion>deleteVersion)tombs.delete(id);}}state.events=[...map.values()].filter(e=>!tombs.has(e.id)).sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));if(JSON.stringify(state.events)!==before)changed=true;
- const rp=Number(remote.profileUpdatedAt||remote.savedAt||0),lp=Number(state.profileUpdatedAt||0);if(remote.profile&&rp>lp){state.profile={...defaults().profile,...remote.profile};state.profileUpdatedAt=rp;changed=true;}
- const merged=[...tombs.values()];localStorage.setItem(YD_DELETED_KEY,JSON.stringify(merged));return changed;}
-function ydSnapshot(){return {...state,version:1,appVersion:APP_VERSION,savedAt:Date.now(),profileUpdatedAt:state.profileUpdatedAt||0,deletedIds:ydDeleted()};}
-async function ydSync(silent=false){const c=ydConfig();if(!c?.token||ydBusy)return;ydBusy=true;const status=document.getElementById('yadiskStatus');if(status)status.textContent='Обновляю baby-data.json…';try{await ydEnsureFolder(c);let remote=await ydDownloadSnapshot(c);const before=JSON.stringify(ydSnapshot());if(remote){ydApplying=true;ydMerge(remote);ydApplying=false;}const local=ydSnapshot();const needsUpload=!remote||JSON.stringify({...remote, savedAt:0})!==JSON.stringify({...local,savedAt:0});if(needsUpload){await ydUploadSnapshot(c,local);}
- ydApplying=true;persist(false);ydApplying=false;ydLastSync=Date.now();if(status)status.textContent='Общая база синхронизирована · '+new Date(ydLastSync).toLocaleTimeString('ru-RU')+' · baby-data.json';if(!silent){render();notify('Общая база обновлена 🌷');}
- }catch(e){console.error('Yandex sync:',e);if(status)status.textContent='Не удалось синхронизировать: '+e.message;if(!silent)notify('Яндекс.Диск: '+e.message);}finally{ydBusy=false;}}
-function ydSchedulePush(){if(ydApplying||!ydConfig()?.token)return;clearTimeout(ydPushTimer);ydPushTimer=setTimeout(()=>ydSync(true),1200);}
-function ydConnect(){const token=document.getElementById('yadiskToken')?.value.trim(),folder=(document.getElementById('yadiskFolder')?.value||'Мирославочка').trim();if(!token){notify('Вставьте OAuth-токен Яндекса');return;}if(!folder){notify('Укажите имя папки');return;}ydSaveConfig({token,folder});ydSync(false);if(ydTimer)clearInterval(ydTimer);ydTimer=setInterval(()=>ydSync(true),15000);}
-function ydDisconnect(){if(ydTimer)clearInterval(ydTimer);clearTimeout(ydPushTimer);ydTimer=null;localStorage.removeItem(YD_CFG_KEY);const st=document.getElementById('yadiskStatus');if(st)st.textContent='Облачная синхронизация отключена. Локальная история сохранена.';const t=document.getElementById('yadiskToken');if(t)t.value='';notify('Синхронизация отключена');}
-function ydRestoreUi(){const c=ydConfig();if(!c)return;const f=document.getElementById('yadiskFolder');if(f)f.value=c.folder||'Мирославочка';const st=document.getElementById('yadiskStatus');if(st)st.textContent='Подключение к общей базе baby-data.json…';if(!ydTimer)ydTimer=setInterval(()=>ydSync(true),15000);ydSync(true);}
 
-// Global interactions (event delegation keeps the one-file app easy to update).
-document.addEventListener('click',e=>{if(e.target.closest('#fullscreenBtn')){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else{requestAppFullscreen(true);}return;}const yd=e.target.closest('[data-yadisk]');if(yd){if(yd.dataset.yadisk==='connect')ydConnect();if(yd.dataset.yadisk==='sync')ydSync(false);if(yd.dataset.yadisk==='disconnect')ydDisconnect();return;}const nav=e.target.closest('[data-tab]');if(nav){switchTab(nav.dataset.tab);return;}const action=e.target.closest('[data-action]');if(action){openAction(action.dataset.action);return;}const goto=e.target.closest('[data-goto]');if(goto){switchTab(goto.dataset.goto);return;}const stop=e.target.closest('[data-stop]');if(stop){stopTimer(stop.dataset.stop);return;}const start=e.target.closest('[data-start]');if(start){const form=start.closest('form');let opts={};if(form){if(start.dataset.start==='feeding'){opts.method=form.querySelector('[name=method]')?.value||'breast';opts.side=form.querySelector('[name=side]')?.value||'';}else if(start.dataset.start==='pumping'){opts.side=form.querySelector('[name=side]')?.value||'both';}else if(start.dataset.start==='sleep'){opts.sleepKind=form.querySelector('[name=sleepKind]')?.value||'nap';}}startTimer(start.dataset.start,opts);return;}const d=e.target.closest('[data-diaper]');if(d){const form=document.querySelector('#diaperForm');const note=form?.querySelector('[name="note"]')?.value||'';addEvent({type:'diaper',kind:d.dataset.diaper,startAt:iso(),note});closeModal();return;}const ev=e.target.closest('[data-event]');if(ev){const x=state.events.find(x=>x.id===ev.dataset.event);if(x)openEventDetails(x);return;}const shift=e.target.closest('[data-day-shift]');if(shift){const d=new Date(historyDate+'T12:00:00');d.setDate(d.getDate()+Number(shift.dataset.dayShift));historyDate=dateKey(d);render();return;}const filter=e.target.closest('[data-filter]');if(filter){historyFilter=filter.dataset.filter;render();return;}const month=e.target.closest('[data-month]');if(month){calendarMonth.setMonth(calendarMonth.getMonth()+Number(month.dataset.month));render();return;}const day=e.target.closest('[data-calendar-day]');if(day){calendarDate=day.dataset.calendarDay;historyDate=calendarDate;const picked=new Date(calendarDate+'T12:00:00');calendarMonth=new Date(picked.getFullYear(),picked.getMonth(),1);render();return;}const cgSave=e.target.closest('[data-caregivers-save]');if(cgSave){const names=[...new Set((document.getElementById('caregiverNames').value||'').split(',').map(x=>x.trim()).filter(Boolean))].slice(0,8);if(!names.length){notify('Добавьте хотя бы одного взрослого');return;}state.profile.caregivers=names;state.profileUpdatedAt=Date.now();state.profile.activeCaregiver=names.includes(document.getElementById('caregiverSelect')?.value)?document.getElementById('caregiverSelect').value:names[0];persist(true);render();notify('Участники обновлены');return;}const rs=e.target.closest('[data-reminder-save]');if(rs){const v=Number(document.getElementById('feedReminderMinutes').value);if(!Number.isFinite(v)||v<30||v>720){notify('Укажите интервал от 30 до 720 минут');return;}state.profile.feedReminderMinutes=v;state.profileUpdatedAt=Date.now();persist(true);render();notify('Интервал напоминания сохранён');return;}const rt=e.target.closest('[data-reminder-test]');if(rt){if(!('Notification'in window)){notify('Уведомления не поддерживаются этим браузером');return;}if(Notification.permission==='granted'){new Notification('Мирославочка 🌷',{body:'Проверка уведомлений работает.'});notify('Тестовое уведомление отправлено');}else if(Notification.permission!=='denied'){Notification.requestPermission().then(x=>{if(x==='granted')new Notification('Мирославочка 🌷',{body:'Уведомления включены.'});else notify('Разрешение на уведомления не получено');});}else notify('Уведомления запрещены в настройках браузера');return;}const backup=e.target.closest('[data-backup]');if(backup){if(backup.dataset.backup==='export')exportBackup();if(backup.dataset.backup==='import')document.getElementById('backupFile').click();if(backup.dataset.backup==='csv')exportCSV();if(backup.dataset.backup==='print')printReport();if(backup.dataset.backup==='clear')clearData();return;}if(e.target.closest('[data-close]')){closeModal();return;}if(e.target.closest('#profileBtn')||e.target.closest('#editProfile')||e.target.closest('#editProfileMore')){openProfile();return;}});
-document.addEventListener('submit',e=>{if(e.target.id==='eventForm'||e.target.id==='profileForm'){if(e.target.id==='eventForm'&&(e.target.dataset.editId||e.target.querySelector('[name="id"]')))return;e.preventDefault();handleForm(e.target);}});
-document.addEventListener('input',e=>{if(e.target.id!=='historySearch')return;historyQuery=e.target.value;const list=document.getElementById('historyResults'),count=document.getElementById('historyCount');if(!list||!count)return;const found=historySearchResults();count.textContent=(historyQuery.trim()?'Найдено':'Записей за день')+': '+found.length;list.innerHTML=found.length?found.map(x=>eventCard(x,!!historyQuery.trim())).join(''):`<div class="empty"><div class="empty-icon">🧸</div>${historyQuery.trim()?'Ничего не найдено. Попробуйте другое слово.':'За этот день записей нет.'}</div>`;});
-document.addEventListener('change',e=>{if(e.target.id==='caregiverSelect'){state.profile.activeCaregiver=e.target.value;persist(true);notify('Теперь отмечает: '+e.target.value);return;}if(e.target.id==='backupFile'&&e.target.files?.[0]){importBackup(e.target.files[0]);e.target.value='';}});
-function openEventDetails(e){const t=TYPES[e.type]||TYPES.note;openSheet(`${t.icon} ${eventTitle(e)}`,`<div class="profile-info" style="margin-bottom:10px"><span>Дата и время</span><b>${fmtFull(e.startAt)} · ${fmtTime(e.startAt)}${e.endAt?' — '+fmtTime(e.endAt):''}</b></div><p class="settings-desc">${esc(eventDetail(e))}</p>${e.note||e.text?`<div class="settings-card"><div class="settings-title">Заметка</div><p class="settings-desc">${esc(e.note||e.text)}</p></div>`:''}<div class="setting-actions"><button class="action-btn primary" data-edit-event="${esc(e.id)}">Изменить</button><button class="action-btn danger" data-delete-event="${esc(e.id)}">Удалить запись</button></div>`);}
-document.addEventListener('click',e=>{const del=e.target.closest('[data-delete-event]');if(del){deleteEvent(del.dataset.deleteEvent);return;}const edit=e.target.closest('[data-edit-event]');if(edit){const ev=state.events.find(x=>x.id===edit.dataset.editEvent);if(!ev)return;if(ev.type==='feeding'){openFeeding(ev);const f=document.querySelector('#eventForm');f.dataset.editId=ev.id;f.querySelector('[name="startAt"]').value=localInput(new Date(ev.startAt));f.querySelector('[name="endAt"]').value=ev.endAt?localInput(new Date(ev.endAt)):'';}else if(ev.type==='note'){openNote(ev);document.querySelector('#eventForm').dataset.editId=ev.id;}else{openSheet('Изменить событие',`<form id="eventForm"><input type="hidden" name="type" value="${esc(ev.type)}"><input type="hidden" name="id" value="${esc(ev.id)}">${field('Название','title',ev.title||eventTitle(ev))}${field('Дата и время','startAt',localInput(new Date(ev.startAt)),'datetime-local')}${textarea('Заметка','note',ev.note||ev.text||'')}<div class="sheet-actions"><button class="save-btn" type="submit">Сохранить</button></div></form>`); }return;}});
-// Override event form handler to update existing records where an ID is supplied.
-const originalHandleForm=handleForm;
-// Event forms with edit ID are handled by this submit capture before the delegated submit above.
-document.addEventListener('submit',e=>{if(e.target.id==='eventForm'&&e.target.dataset.editId){e.preventDefault();const fd=new FormData(e.target),o=Object.fromEntries(fd.entries()),id=e.target.dataset.editId;let startAt=fromLocal(o.startAt)||iso(),endAt=fromLocal(o.endAt);let patch={...o,id,startAt,endAt};delete patch.type;if(o.amount)patch.amount=Number(o.amount);else delete patch.amount;if(o.temperature)patch.temperature=Number(o.temperature);if(o.weight)patch.weight=Number(o.weight);if(o.height)patch.height=Number(o.height);if(o.head)patch.head=Number(o.head);Object.keys(patch).forEach(k=>{if(typeof patch[k]==='string'&&!patch[k].trim())delete patch[k];});patch.type=o.type||state.events.find(x=>x.id===id)?.type;updateEvent(patch);closeModal();}else if(e.target.id==='eventForm'&&e.target.querySelector('[name="id"]')){e.preventDefault();const fd=new FormData(e.target),o=Object.fromEntries(fd.entries()),id=o.id;let startAt=fromLocal(o.startAt)||iso();let patch={...o,id,startAt};delete patch.type;delete patch.id;patch.type=o.type;updateEvent({id,...patch});closeModal();}});
-function updateClock(){const d=now();document.getElementById('clock').textContent=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(d);document.getElementById('heroDate').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);document.querySelectorAll('[data-timer]').forEach(el=>{const v=state.active[el.dataset.timer];if(v)el.textContent=elapsedText(v.startAt);});}
-let lastReminderKey='';function checkFeedReminder(){const n=Number(state.profile.feedReminderMinutes)||0;if(!n||!('Notification'in window)||Notification.permission!=='granted')return;const last=state.events.filter(e=>e.type==='feeding').sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];if(!last)return;const due=new Date(last.startAt).getTime()+n*60000;if(Date.now()>=due){const key=last.id+':'+n;if(lastReminderKey!==key){lastReminderKey=key;try{new Notification('Мирославочка 🌷',{body:`Прошло около ${n} минут с последнего кормления. Отметьте событие, если это актуально.`});}catch(e){}}}}
-let swipeStart=null;
-const swipeTabs=['today','history','calendar','more'];
-function installSwipeNavigation(){
- const root=document.getElementById('mainView');
- if(!root)return;
- root.addEventListener('touchstart',e=>{
-  const t=e.target;
-  if(t.closest('input,textarea,select,.filter-row,.sheet,.quick-choices,[data-no-swipe]')){swipeStart=null;return;}
-  const p=e.changedTouches[0];swipeStart={x:p.clientX,y:p.clientY,horizontal:false};
- },{passive:true});
- root.addEventListener('touchmove',e=>{
-  if(!swipeStart)return;
-  const p=e.changedTouches[0],dx=p.clientX-swipeStart.x,dy=p.clientY-swipeStart.y;
-  if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.3){swipeStart.horizontal=true;e.preventDefault();}
- },{passive:false});
- root.addEventListener('touchend',e=>{
-  if(!swipeStart)return;
-  const p=e.changedTouches[0],dx=p.clientX-swipeStart.x,dy=p.clientY-swipeStart.y;
-  if(swipeStart.horizontal&&Math.abs(dx)>54&&Math.abs(dy)<75){
-   const index=swipeTabs.indexOf(tab),next=dx<0?Math.min(swipeTabs.length-1,index+1):Math.max(0,index-1);
-   if(next!==index)switchTab(swipeTabs[next]);
-  }
-  swipeStart=null;
- },{passive:true});
- root.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
-}
-const standaloneMode=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
-function syncFullscreenButton(){const b=document.getElementById('fullscreenBtn');if(!b)return;const active=!!document.fullscreenElement||standaloneMode();b.classList.toggle('is-hidden',active);b.setAttribute('aria-label',active?'Полноэкранный режим включён':'Открыть на весь экран');}
-async function requestAppFullscreen(showMessage=false){
- if(standaloneMode()||document.fullscreenElement){syncFullscreenButton();return true;}
- const target=document.documentElement;
- if(!target.requestFullscreen){if(showMessage)notify('Для запуска без панелей добавьте дневник на главный экран браузера.');syncFullscreenButton();return false;}
- try{await target.requestFullscreen({navigationUI:'hide'});syncFullscreenButton();return true;}
- catch(firstError){
-  try{await target.requestFullscreen();syncFullscreenButton();return true;}
-  catch(err){syncFullscreenButton();if(showMessage)notify('Браузер не разрешил полный экран. Добавьте дневник на главный экран.');return false;}
- }
-}
-document.addEventListener('fullscreenchange',syncFullscreenButton);
-// Browsers require a user gesture for fullscreen. Try on the very first touch/click, without an extra step.
-document.addEventListener('pointerdown',()=>{if(!standaloneMode()&&!document.fullscreenElement)requestAppFullscreen(false);},{once:true,passive:true});
-const THEME_KEY='malyavochka_theme_v1';
-function applyTheme(mode,save=true){const dark=mode==='dark';document.documentElement.classList.toggle('dark-theme',dark);const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить ночную тему');b.title=dark?'Светлая тема':'Ночная тема';}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#171c24':'#e9edf2';if(save){try{localStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}}
-function initTheme(){let mode='light';try{mode=localStorage.getItem(THEME_KEY)||'light'}catch(e){}applyTheme(mode,false);const b=document.getElementById('themeToggle');if(b&&!b.dataset.themeBound){b.dataset.themeBound='1';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();applyTheme(document.documentElement.classList.contains('dark-theme')?'light':'dark')});}}
+/* Original layer 12 id="art-direction-2-3-1" */
 
-async function init(){
- initTheme();await load();render();installSwipeNavigation();updateClock();ydRestoreUi();syncFullscreenButton();
- if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
- clockTimer=setInterval(()=>{updateClock();checkFeedReminder();},15000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateClock();render();syncFullscreenButton();}});
-}
-init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButton();});
-})();
-</script>
-
-<style id="art-direction-2-3-1">
 /* Art direction 2.3.1 — warm porcelain + lavender, restrained tactile depth */
 :root{
  --bg:#eeeae7;--paper:#f3f0ed;--paper2:#e9e4e1;--ink:#393540;--muted:#756e79;--line:#ded7d4;
@@ -1021,30 +769,11 @@ button:active,.pill-btn:active,.filter:active,.action-btn:active,.cal-arrow:acti
 }
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #80678f!important;outline-offset:3px!important}
 .app{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
-html.dark-theme{
- --bg:#22212a;--paper:#2c2933;--paper2:#27242d;--ink:#f0eaf2;--muted:#c0b5c5;--line:#45404b;
- --art-bg:#24222b;--art-surface:#2d2a34;--art-shadow-hi:#393541;--art-shadow-lo:#17161d;
- --art-raised:7px 7px 16px rgba(13,12,17,.48),-7px -7px 16px rgba(66,60,76,.28);
- --art-raised-small:3px 4px 9px rgba(13,12,17,.46),-3px -3px 8px rgba(66,60,76,.25);
- --art-inset:inset 3px 3px 7px rgba(13,12,17,.46),inset -3px -3px 7px rgba(66,60,76,.25)
-}
-html.dark-theme,html.dark-theme body{background:#24222b!important;color:#f0eaf2!important}
-html.dark-theme .hero{background:linear-gradient(135deg,#383143,#342c37 55%,#302d35)!important;box-shadow:7px 8px 18px rgba(10,9,13,.4),-6px -6px 16px rgba(65,59,75,.22)!important}
-html.dark-theme .clock,html.dark-theme .section-title,html.dark-theme .view-title,html.dark-theme .quick b,html.dark-theme .stat-value{color:#f0eaf2!important}
-html.dark-theme .hero-date,html.dark-theme .hero-sub,html.dark-theme .section-note,html.dark-theme .view-sub,html.dark-theme .quick small{color:#c6bacb!important}
-html.dark-theme .quick,html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,html.dark-theme .profile-info,html.dark-theme .profile-card,html.dark-theme .disclosure{
- background:linear-gradient(145deg,#302d37,#292630)!important;box-shadow:var(--art-raised)!important;color:#f0eaf2!important
-}
-html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea,html.dark-theme .sheet input,html.dark-theme .sheet select,html.dark-theme .sheet textarea{background:#24222b!important;color:#f0eaf2!important;border-color:#494250!important;box-shadow:var(--art-inset)!important}
-html.dark-theme .bottom-nav{background:rgba(36,34,43,.94)!important;box-shadow:0 -6px 18px rgba(0,0,0,.28),0 -1px 0 rgba(93,83,103,.28)!important}
-html.dark-theme .nav-btn{color:#c5b9cb!important}
-html.dark-theme .nav-btn.active,html.dark-theme .filter.active,html.dark-theme .action-btn.primary,html.dark-theme .save-btn,html.dark-theme .day-cell.selected{background:#393142!important;color:#eadcf2!important;box-shadow:var(--art-inset)!important}
-html.dark-theme .day-cell:not(.selected),html.dark-theme .pill-btn,html.dark-theme .filter,html.dark-theme .quick-choice,html.dark-theme .action-btn,html.dark-theme .cal-arrow,html.dark-theme .close-btn{background:linear-gradient(145deg,#302d37,#292630)!important;color:#f0eaf2!important;box-shadow:var(--art-raised-small)!important}
 @media(max-width:380px){.quick-grid{gap:10px!important}.quick{padding:12px!important}.bottom-nav{padding-left:9px!important;padding-right:9px!important}.nav-tabs{gap:5px!important}}
 @media(prefers-reduced-motion:reduce){.quick,.nav-btn,button{transition:none!important}}
-</style>
 
-<style id="art-direction-2-3-2">
+/* Original layer 13 id="art-direction-2-3-2" */
+
 /* 2.3.2 — responsive date/time controls and a deliberately redesigned night palette */
 
 /* Native date/time controls must shrink with their grid cell, never with the browser's intrinsic width. */
@@ -1165,6 +894,7 @@ html.dark-theme select:focus-visible,html.dark-theme textarea:focus-visible{
  outline:2px solid #c5a9d8!important;outline-offset:3px!important
 }
 @media(prefers-reduced-motion:reduce){html.dark-theme *{scroll-behavior:auto!important}}
+
 </style>
 
 </body>
