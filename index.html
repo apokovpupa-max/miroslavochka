@@ -510,7 +510,7 @@ body{margin:0!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.7';
+const APP_VERSION='2.3.8';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -712,7 +712,7 @@ const originalHandleForm=handleForm;
 // Event forms with edit ID are handled by this submit capture before the delegated submit above.
 document.addEventListener('submit',e=>{if(e.target.id==='eventForm'&&e.target.dataset.editId){e.preventDefault();const fd=new FormData(e.target),o=Object.fromEntries(fd.entries()),id=e.target.dataset.editId;let startAt=fromLocal(o.startAt)||iso(),endAt=fromLocal(o.endAt);let patch={...o,id,startAt,endAt};delete patch.type;if(o.amount)patch.amount=Number(o.amount);else delete patch.amount;if(o.temperature)patch.temperature=Number(o.temperature);if(o.weight)patch.weight=Number(o.weight);if(o.height)patch.height=Number(o.height);if(o.head)patch.head=Number(o.head);Object.keys(patch).forEach(k=>{if(typeof patch[k]==='string'&&!patch[k].trim())delete patch[k];});patch.type=o.type||state.events.find(x=>x.id===id)?.type;updateEvent(patch);closeModal();}else if(e.target.id==='eventForm'&&e.target.querySelector('[name="id"]')){e.preventDefault();const fd=new FormData(e.target),o=Object.fromEntries(fd.entries()),id=o.id;let startAt=fromLocal(o.startAt)||iso();let patch={...o,id,startAt};delete patch.type;delete patch.id;patch.type=o.type;updateEvent({id,...patch});closeModal();}});
 function updateClock(){const d=now();document.getElementById('clock').textContent=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(d);document.getElementById('heroDate').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(d);document.querySelectorAll('[data-timer]').forEach(el=>{const v=state.active[el.dataset.timer];if(v)el.textContent=elapsedText(v.startAt);});}
-let lastReminderKey='';function checkFeedReminder(){const n=Number(state.profile.feedReminderMinutes)||0;if(!n||!('Notification'in window)||Notification.permission!=='granted')return;const last=state.events.filter(e=>e.type==='feeding').sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];if(!last)return;const due=new Date(last.startAt).getTime()+n*60000;if(Date.now()>=due){const key=last.id+':'+n;if(lastReminderKey!==key){lastReminderKey=key;try{new Notification('Мирославочка 🌷',{body:`Прошло около ${n} минут с последнего кормления. Отметьте событие, если это актуально.`});}catch(e){}}}}
+let lastReminderKey='';try{lastReminderKey=localStorage.getItem('malyavochka_last_feed_reminder_v1')||'';}catch(e){}function checkFeedReminder(){const n=Number(state.profile.feedReminderMinutes)||0;if(!n||!('Notification'in window)||Notification.permission!=='granted')return;const last=state.events.filter(e=>e.type==='feeding').sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];if(!last)return;const due=new Date(last.startAt).getTime()+n*60000;if(Date.now()>=due){const key=last.id+':'+last.startAt+':'+n;if(lastReminderKey!==key){lastReminderKey=key;try{localStorage.setItem('malyavochka_last_feed_reminder_v1',key);}catch(e){}try{new Notification('Мирославочка 🌷',{body:`Прошло около ${n} минут с последнего кормления. Отметьте событие, если это актуально.`});}catch(e){}}}}
 let swipeStart=null;
 const swipeTabs=['today','history','calendar','more'];
 function installSwipeNavigation(){
