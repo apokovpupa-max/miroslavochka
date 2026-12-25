@@ -670,7 +670,7 @@ html.dark-theme .nav-btn.active{background:linear-gradient(145deg,#75558f,#60457
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.1';
+const APP_VERSION='2.3.2';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -1037,5 +1037,129 @@ html.dark-theme .day-cell:not(.selected),html.dark-theme .pill-btn,html.dark-the
 @media(max-width:380px){.quick-grid{gap:10px!important}.quick{padding:12px!important}.bottom-nav{padding-left:9px!important;padding-right:9px!important}.nav-tabs{gap:5px!important}}
 @media(prefers-reduced-motion:reduce){.quick,.nav-btn,button{transition:none!important}}
 </style>
+
+<style id="art-direction-2-3-2">
+/* 2.3.2 — responsive date/time controls and a deliberately redesigned night palette */
+
+/* Native date/time controls must shrink with their grid cell, never with the browser's intrinsic width. */
+.field-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important;min-width:0!important}
+.field-row>.field,.field{min-width:0!important;max-width:100%!important}
+.field input,.field select,.field textarea,.sheet input,.sheet select,.sheet textarea,
+input[type="datetime-local"],input[type="date"],input[type="time"]{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+}
+input[type="datetime-local"]{display:block!important;min-height:48px!important;padding-left:10px!important;padding-right:7px!important;font-variant-numeric:tabular-nums!important}
+.sheet, .sheet form{min-width:0!important;max-width:100%!important}
+.sheet{box-sizing:border-box!important;width:min(100%,560px)!important;overflow-x:hidden!important}
+.sheet *{min-width:0}
+.sheet .field-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:480px){
+ .sheet{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;padding-left:16px!important;padding-right:16px!important}
+ .sheet .field-row{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .sheet input[type="datetime-local"]{font-size:16px!important;letter-spacing:-.025em!important}
+}
+
+/* Night mode: warm ink/plum surfaces, restrained elevation, crisp text.
+   Neumorphic shadows are accents only; surface separation carries the hierarchy. */
+html.dark-theme{color-scheme:dark;
+ --night-bg:#1d1b23;--night-panel:#282530;--night-panel-2:#302c39;--night-well:#211f28;
+ --night-ink:#f4eff5;--night-muted:#c4b9ca;--night-soft:#a99daf;--night-line:#484150;
+ --night-lilac:#c5a9d8;--night-pink:#d7a0ad;
+}
+html.dark-theme,html.dark-theme body{
+ background:radial-gradient(ellipse at 50% -18%,#34303d 0%,#25222c 42%,#1d1b23 82%)!important;
+ color:var(--night-ink)!important
+}
+html.dark-theme .app{background:transparent!important;color:var(--night-ink)!important}
+html.dark-theme .topbar{background:transparent!important}
+html.dark-theme .brand h1,html.dark-theme .section-title,html.dark-theme .view-title,
+html.dark-theme .month-name,html.dark-theme .day-label,html.dark-theme .event-title,
+html.dark-theme .settings-title,html.dark-theme .sheet-title,html.dark-theme .stat-value,
+html.dark-theme .quick b,html.dark-theme .note-action b,html.dark-theme .insight-main,
+html.dark-theme .active-label,html.dark-theme .day-intro h2,html.dark-theme .compact-section-head h3,
+html.dark-theme .profile-name,html.dark-theme .sheet label{color:var(--night-ink)!important}
+html.dark-theme .eyebrow,html.dark-theme .hero-date,html.dark-theme .hero-sub,
+html.dark-theme .profile-age,html.dark-theme .view-sub,html.dark-theme .section-note,
+html.dark-theme .stat-top,html.dark-theme .stat-foot,html.dark-theme .event-detail,
+html.dark-theme .event-time,html.dark-theme .active-time,html.dark-theme .settings-desc,
+html.dark-theme .inline-help,html.dark-theme .small-print,html.dark-theme .quick small,
+html.dark-theme .note-action small,html.dark-theme .weekday,html.dark-theme .insight-foot,
+html.dark-theme .insight-head,html.dark-theme .swipe-cue,html.dark-theme .field label,
+html.dark-theme .week-caption,html.dark-theme .week-col small,html.dark-theme .day-age,
+html.dark-theme .day-kicker,html.dark-theme .compact-section-head p{color:var(--night-muted)!important}
+
+/* Elevated content surfaces */
+html.dark-theme .hero{background:linear-gradient(135deg,#3b3245 0%,#342d3b 54%,#302b36 100%)!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07)!important}
+html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,
+html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,
+html.dark-theme .empty,html.dark-theme .profile-info,html.dark-theme .disclosure,
+html.dark-theme .note-action,html.dark-theme .profile-card{
+ background:linear-gradient(155deg,#302c38,#292631)!important;
+ border:1px solid rgba(202,184,211,.09)!important;
+ box-shadow:0 5px 15px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035)!important;
+ color:var(--night-ink)!important
+}
+html.dark-theme .quick{background:linear-gradient(145deg,#332e3b,#2b2733)!important;
+ border:1px solid rgba(210,190,220,.1)!important;
+ box-shadow:0 7px 17px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055)!important}
+html.dark-theme .quick .qicon,html.dark-theme .event-icon,html.dark-theme .note-action-icon,
+html.dark-theme .active-orb,html.dark-theme .day-flower{
+ background:#282530!important;color:#d4c0df!important;border:1px solid rgba(210,190,220,.08)!important;
+ box-shadow:inset 2px 3px 7px rgba(0,0,0,.24),inset -1px -1px 3px rgba(255,255,255,.035)!important
+}
+html.dark-theme .quick.feed .qicon{color:#e0a9b7!important}
+html.dark-theme .quick.sleep .qicon{color:#c8b4e6!important}
+html.dark-theme .quick.diaper .qicon{color:#9bc9b7!important}
+html.dark-theme .quick.gas .qicon{color:#d8bd8c!important}
+
+/* Form controls: visible boundaries and legible values, not dark-on-dark wells. */
+html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea,
+html.dark-theme .sheet input,html.dark-theme .sheet select,html.dark-theme .sheet textarea,
+html.dark-theme input,html.dark-theme select,html.dark-theme textarea{
+ background:#211f28!important;color:#f4eff5!important;
+ border:1px solid #51495a!important;border-radius:13px!important;
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.22)!important;
+ caret-color:#d6b8e7!important
+}
+html.dark-theme input::placeholder,html.dark-theme textarea::placeholder{color:#9e93a6!important;opacity:1!important}
+html.dark-theme input[type="datetime-local"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.12) saturate(.5)!important;opacity:.9}
+html.dark-theme .field input:focus,html.dark-theme .field select:focus,html.dark-theme .field textarea:focus,
+html.dark-theme .sheet input:focus,html.dark-theme .sheet select:focus,html.dark-theme .sheet textarea:focus{
+ border-color:#b99acb!important;box-shadow:0 0 0 3px rgba(185,154,203,.16),inset 0 2px 5px rgba(0,0,0,.18)!important
+}
+html.dark-theme .sheet{background:#292631!important;color:var(--night-ink)!important;
+ border:1px solid rgba(218,198,226,.13)!important;box-shadow:0 18px 50px rgba(0,0,0,.45)!important}
+html.dark-theme .modal-backdrop{background:rgba(10,9,13,.68)!important}
+html.dark-theme .sheet-handle{background:#655b6c!important}
+html.dark-theme .close-btn,html.dark-theme .icon-btn,html.dark-theme .top-actions .icon-btn,
+html.dark-theme .pill-btn,html.dark-theme .filter,html.dark-theme .quick-choice,
+html.dark-theme .action-btn,html.dark-theme .cal-arrow,html.dark-theme .secondary-actions button{
+ background:#302c38!important;color:#e9e0ed!important;border:1px solid #494252!important;
+ box-shadow:0 3px 8px rgba(0,0,0,.2)!important
+}
+html.dark-theme .filter.active,html.dark-theme .nav-btn.active,
+html.dark-theme .action-btn.primary,html.dark-theme .save-btn,
+html.dark-theme .day-cell.selected{
+ background:linear-gradient(145deg,#574765,#493b57)!important;color:#fff!important;
+ border:1px solid #776185!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.18)!important
+}
+html.dark-theme .day-cell:not(.selected){background:#302c38!important;color:#e5dce9!important;border:1px solid #494252!important;box-shadow:0 3px 8px rgba(0,0,0,.16)!important}
+html.dark-theme .day-cell.today{outline-color:#c3a5d6!important}
+html.dark-theme .bottom-nav{background:rgba(29,27,35,.96)!important;
+ border-top:1px solid rgba(210,190,220,.1)!important;
+ box-shadow:0 -8px 24px rgba(0,0,0,.28)!important}
+html.dark-theme .nav-btn{background:transparent!important;color:#b9adbf!important;box-shadow:none!important}
+html.dark-theme .nav-btn.active{background:#393142!important;color:#f0e5f6!important}
+html.dark-theme .swipe-cue{color:#b6a8bd!important}
+html.dark-theme .swipe-progress i{background:#514858!important}
+html.dark-theme .swipe-progress i.active{background:#c0a1d2!important}
+html.dark-theme button:focus-visible,html.dark-theme input:focus-visible,
+html.dark-theme select:focus-visible,html.dark-theme textarea:focus-visible{
+ outline:2px solid #c5a9d8!important;outline-offset:3px!important
+}
+@media(prefers-reduced-motion:reduce){html.dark-theme *{scroll-behavior:auto!important}}
+</style>
+
 </body>
 </html>
