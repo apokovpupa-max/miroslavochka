@@ -634,6 +634,88 @@ html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .fiel
 html.dark-theme .nav-btn.active{background:linear-gradient(145deg,#75558f,#604579)!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.quick,.nav-btn,.icon-btn,.pill-btn,.action-btn{transition:none!important}}
 </style>
+
+<style id="neumorphism-reference-redesign-2-3-0">
+/* 2.3.0 — sculpted, tactile neumorphism: one material, raised and inset surfaces */
+:root{
+ --nm-bg:#e6eaf0;--nm-face:#e9edf3;--nm-face-hi:#f1f4f8;--nm-face-low:#dfe4ec;
+ --nm-ink:#273244;--nm-muted:#687589;--nm-accent:#8064a0;--nm-accent-soft:#e7def0;
+ --nm-light:rgba(255,255,255,.96);--nm-dark:rgba(137,151,171,.42);
+ --nm-raised:9px 9px 18px var(--nm-dark),-9px -9px 18px var(--nm-light);
+ --nm-raised-sm:5px 5px 10px rgba(137,151,171,.38),-5px -5px 10px rgba(255,255,255,.94);
+ --nm-inset:inset 5px 5px 10px rgba(137,151,171,.34),inset -5px -5px 10px rgba(255,255,255,.96);
+ --nm-inset-sm:inset 3px 3px 6px rgba(137,151,171,.3),inset -3px -3px 6px rgba(255,255,255,.9);
+ --nm-radius:22px;--nm-border:1px solid rgba(255,255,255,.72);
+ color-scheme:light
+}
+html,body{background:var(--nm-bg)!important;color:var(--nm-ink)!important}
+body{background:radial-gradient(ellipse at 18% 0%,#f7f9fc 0%,transparent 48%),var(--nm-bg)!important}
+.app{background:transparent!important;color:var(--nm-ink)!important}
+.topbar{background:var(--nm-face)!important;border:0!important;border-radius:0 0 24px 24px!important;box-shadow:0 5px 14px rgba(137,151,171,.16)!important}
+.brand-mark,.icon-btn,.top-actions .icon-btn{background:var(--nm-face)!important;border:0!important;border-radius:16px!important;box-shadow:var(--nm-raised-sm)!important;color:var(--nm-ink)!important}
+.hero,.day-intro{background:linear-gradient(145deg,var(--nm-face-hi),var(--nm-face-low))!important;border:0!important;border-radius:26px!important;box-shadow:var(--nm-raised)!important}
+.hero-art,.day-flower{filter:drop-shadow(3px 4px 3px rgba(95,105,125,.18))}
+.stat,.active-card,.event-row,.calendar-card,.settings-card,.insight-card,.empty,.profile-info,.disclosure,.profile-card,.sheet,.modal,.note-action{
+ background:var(--nm-face)!important;border:0!important;border-radius:var(--nm-radius)!important;box-shadow:var(--nm-raised)!important;color:var(--nm-ink)!important
+}
+.quick{background:var(--nm-face)!important;border:0!important;border-radius:22px!important;box-shadow:var(--nm-raised)!important;min-height:132px!important;transition:box-shadow .18s ease,transform .18s ease!important}
+.quick.feed,.quick.sleep,.quick.diaper,.quick.gas,.quick.note{background:var(--nm-face)!important;border-left:0!important}
+.quick .qicon,.note-action-icon,.active-orb,.event-icon{background:var(--nm-face)!important;border:0!important;border-radius:16px!important;box-shadow:var(--nm-inset-sm)!important;color:var(--nm-accent)!important}
+.quick b,.note-action b,.section-title,.view-title,.settings-title,.event-title,.stat-value,.month-name,.day-label,.insight-main{color:var(--nm-ink)!important}
+.quick small,.note-action small,.view-sub,.section-note,.settings-desc,.event-detail,.stat-foot,.stat-top,.small-print,.field label,.weekday,.week-caption,.week-col small{color:var(--nm-muted)!important}
+.nav-btn,.pill-btn,.filter,.quick-choice,.action-btn,.cal-arrow,.close-btn,.secondary-actions button,.save-btn,.stop-btn{
+ background:var(--nm-face)!important;color:var(--nm-ink)!important;border:0!important;border-radius:15px!important;box-shadow:var(--nm-raised-sm)!important;transition:box-shadow .16s ease,transform .16s ease!important
+}
+.nav-btn{min-height:54px!important}
+.nav-btn.active,.filter.active,.action-btn.primary,.save-btn{
+ background:var(--nm-accent-soft)!important;color:#5d4677!important;border:0!important;
+ box-shadow:inset 4px 4px 8px rgba(160,143,180,.34),inset -4px -4px 8px rgba(255,255,255,.94)!important
+}
+button:active,.quick:active,.nav-btn:active,.pill-btn:active,.filter:active,.action-btn:active,.cal-arrow:active,.quick-choice:active,.icon-btn:active,.secondary-actions button:active{
+ transform:translateY(1px)!important;box-shadow:var(--nm-inset)!important
+}
+.field input,.field select,.field textarea,.sheet input,.sheet select,.sheet textarea,input,select,textarea{
+ background:var(--nm-bg)!important;color:var(--nm-ink)!important;border:0!important;border-radius:14px!important;
+ box-shadow:var(--nm-inset)!important;font-size:16px!important
+}
+.field input::placeholder,.field textarea::placeholder,input::placeholder,textarea::placeholder{color:#8792a2!important;opacity:1}
+.day-cell:not(.selected){background:var(--nm-face)!important;color:var(--nm-ink)!important;border:0!important;border-radius:12px!important;box-shadow:var(--nm-raised-sm)!important}
+.day-cell.today{outline:2px solid var(--nm-accent)!important;outline-offset:-3px!important}
+.day-cell.selected{background:var(--nm-accent-soft)!important;color:#5d4677!important;border:0!important;box-shadow:var(--nm-inset-sm)!important}
+.bottom-nav{
+ position:fixed!important;inset:auto 0 0 0!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;
+ transform:none!important;width:100%!important;max-width:760px!important;margin:0 auto!important;z-index:9999!important;
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:6px!important;
+ padding:9px 13px calc(9px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:24px 24px 0 0!important;
+ background:rgba(230,234,240,.97)!important;box-shadow:0 -8px 20px rgba(137,151,171,.25),0 -2px 6px rgba(255,255,255,.9)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important
+}
+.nav-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+.nav-btn{border-radius:16px!important}
+.app{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9a7db8!important;outline-offset:3px!important}
+/* Dark material uses a light ridge and a deep ambient shadow. */
+html.dark-theme{
+ --nm-bg:#202733;--nm-face:#252f3d;--nm-face-hi:#2b3645;--nm-face-low:#202a37;
+ --nm-ink:#edf2f8;--nm-muted:#b8c3d1;--nm-accent:#c2a5df;--nm-accent-soft:#343044;
+ --nm-light:rgba(91,108,132,.2);--nm-dark:rgba(0,0,0,.52);
+ --nm-raised:9px 9px 18px rgba(0,0,0,.48),-8px -8px 18px rgba(91,108,132,.17);
+ --nm-raised-sm:5px 5px 10px rgba(0,0,0,.42),-4px -4px 9px rgba(91,108,132,.15);
+ --nm-inset:inset 5px 5px 10px rgba(0,0,0,.42),inset -4px -4px 9px rgba(91,108,132,.15);
+ --nm-inset-sm:inset 3px 3px 6px rgba(0,0,0,.4),inset -3px -3px 6px rgba(91,108,132,.14);
+ color-scheme:dark
+}
+html.dark-theme,html.dark-theme body{background:var(--nm-bg)!important;color:var(--nm-ink)!important}
+html.dark-theme .topbar,html.dark-theme .bottom-nav{background:rgba(32,39,51,.97)!important}
+html.dark-theme .hero,html.dark-theme .day-intro{background:linear-gradient(145deg,var(--nm-face-hi),var(--nm-face-low))!important}
+html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,html.dark-theme .empty,html.dark-theme .profile-info,html.dark-theme .disclosure,html.dark-theme .profile-card,html.dark-theme .sheet,html.dark-theme .modal,html.dark-theme .note-action,html.dark-theme .quick,html.dark-theme .nav-btn,html.dark-theme .pill-btn,html.dark-theme .filter,html.dark-theme .quick-choice,html.dark-theme .action-btn,html.dark-theme .cal-arrow,html.dark-theme .close-btn,html.dark-theme .icon-btn{background:var(--nm-face)!important;color:var(--nm-ink)!important;border:0!important;box-shadow:var(--nm-raised)!important}
+html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea,html.dark-theme .sheet input,html.dark-theme .sheet select,html.dark-theme .sheet textarea,html.dark-theme input,html.dark-theme select,html.dark-theme textarea{background:var(--nm-bg)!important;color:var(--nm-ink)!important;box-shadow:var(--nm-inset)!important}
+html.dark-theme .nav-btn.active,html.dark-theme .filter.active,html.dark-theme .action-btn.primary,html.dark-theme .save-btn,html.dark-theme .day-cell.selected{background:var(--nm-accent-soft)!important;color:#e8d8f8!important;box-shadow:var(--nm-inset-sm)!important}
+html.dark-theme .day-cell:not(.selected){background:var(--nm-face)!important;color:var(--nm-ink)!important;box-shadow:var(--nm-raised-sm)!important}
+html.dark-theme .quick .qicon,html.dark-theme .note-action-icon,html.dark-theme .active-orb,html.dark-theme .event-icon{background:var(--nm-face)!important;color:var(--nm-accent)!important;box-shadow:var(--nm-inset-sm)!important}
+@media(max-width:380px){.app{padding-left:12px!important;padding-right:12px!important}.bottom-nav{padding-left:9px!important;padding-right:9px!important}.nav-tabs{gap:6px!important}.nav-btn{min-height:50px!important;font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){button,.quick,.nav-btn{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -669,7 +751,7 @@ html.dark-theme .nav-btn.active{background:linear-gradient(145deg,#75558f,#60457
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.2.2';
+const APP_VERSION='2.3.0';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
