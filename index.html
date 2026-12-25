@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e9edf2">
+<meta name="theme-color" content="#eeeae7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -510,7 +510,7 @@ body{margin:0!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.8';
+const APP_VERSION='2.3.9';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -755,7 +755,7 @@ document.addEventListener('fullscreenchange',syncFullscreenButton);
 // Browsers require a user gesture for fullscreen. Try on the very first touch/click, without an extra step.
 document.addEventListener('pointerdown',()=>{if(!standaloneMode()&&!document.fullscreenElement)requestAppFullscreen(false);},{once:true,passive:true});
 const THEME_KEY='malyavochka_theme_v1';
-function applyTheme(mode,save=true){const dark=mode==='dark';document.documentElement.classList.toggle('dark-theme',dark);const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить ночную тему');b.title=dark?'Светлая тема':'Ночная тема';}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#171c24':'#e9edf2';if(save){try{localStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}}
+function applyTheme(mode,save=true){const dark=mode==='dark';document.documentElement.classList.toggle('dark-theme',dark);const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить ночную тему');b.title=dark?'Светлая тема':'Ночная тема';}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#1d1b23':'#eeeae7';if(save){try{localStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}}
 function initTheme(){let mode='light';try{mode=localStorage.getItem(THEME_KEY)||'light'}catch(e){}applyTheme(mode,false);const b=document.getElementById('themeToggle');if(b&&!b.dataset.themeBound){b.dataset.themeBound='1';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();applyTheme(document.documentElement.classList.contains('dark-theme')?'light':'dark')});}}
 
 async function init(){
