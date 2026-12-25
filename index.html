@@ -576,6 +576,64 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 html.dark-theme .bottom-nav{background:rgba(23,30,41,.98)!important;border-color:#405064!important;box-shadow:0 -7px 24px rgba(0,0,0,.4)!important}
 </style>
 
+
+<style id="miroslavochka-final-mobile-neumorphism-2-2-2">
+/* 2.2.2: one authoritative layout + coherent neumorphic surfaces */
+:root{
+ --nm-bg:#e9edf2;--nm-surface:#edf1f6;--nm-raised:#f3f6fa;--nm-inset:#e2e8ef;
+ --nm-ink:#202b38;--nm-muted:#536273;--nm-line:#cbd4df;
+ --nm-shadow:7px 7px 16px rgba(111,128,148,.22),-7px -7px 16px rgba(255,255,255,.92);
+ --nm-shadow-sm:4px 4px 9px rgba(111,128,148,.19),-4px -4px 9px rgba(255,255,255,.88);
+ --nm-inset-shadow:inset 3px 3px 7px rgba(111,128,148,.2),inset -3px -3px 7px rgba(255,255,255,.9);
+}
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:clip!important;background:var(--nm-bg)!important;color:var(--nm-ink)!important}
+body{margin:0!important}
+.app{width:100%!important;max-width:760px!important;margin:0 auto!important;padding-left:16px!important;padding-right:16px!important;padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+.bottom-nav{
+ position:fixed!important;inset:auto 0 0 0!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+ transform:none!important;margin:0 auto!important;width:100%!important;max-width:760px!important;
+ z-index:9999!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:5px!important;box-sizing:border-box!important;padding:7px 12px calc(8px + env(safe-area-inset-bottom))!important;
+ border:1px solid var(--nm-line)!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;
+ background:rgba(237,241,246,.98)!important;box-shadow:0 -7px 22px rgba(75,91,111,.18),0 -2px 8px rgba(255,255,255,.92)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important
+}
+.nav-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;width:100%!important}
+.nav-btn{min-width:0!important;width:100%!important;min-height:52px!important;border-radius:15px!important;background:var(--nm-surface)!important;color:var(--nm-ink)!important;border:1px solid var(--nm-line)!important;box-shadow:var(--nm-shadow-sm)!important}
+.nav-btn.active{background:linear-gradient(145deg,#80649d,#684d86)!important;color:#fff!important;border-color:#8f78a8!important;box-shadow:inset 1px 1px 3px rgba(255,255,255,.25),4px 4px 9px rgba(72,54,91,.22)!important}
+.swipe-cue{height:16px!important;min-height:16px!important}
+.hero,.day-intro,.stat,.active-card,.event-row,.calendar-card,.settings-card,.insight-card,.empty,.profile-info,.disclosure,.note-action,.profile-card,.sheet,.modal{
+ border:1px solid var(--nm-line)!important;border-radius:20px!important;box-shadow:var(--nm-shadow)!important
+}
+.hero,.day-intro{background:linear-gradient(145deg,#f4f7fb,#e8edf3)!important}
+.stat,.active-card,.event-row,.calendar-card,.settings-card,.insight-card,.empty,.profile-info,.disclosure,.note-action,.profile-card,.sheet,.modal{background:var(--nm-surface)!important}
+.quick,.icon-btn,.top-actions .icon-btn,.brand-mark,.pill-btn,.filter,.action-btn,.cal-arrow,.quick-choice,.close-btn,.secondary-actions button,.nav-btn{
+ border:1px solid var(--nm-line)!important;box-shadow:var(--nm-shadow-sm)!important
+}
+.quick{border-radius:21px!important}
+.field input,.field select,.field textarea,.sheet input,.sheet select,.sheet textarea{
+ background:var(--nm-inset)!important;border:1px solid var(--nm-line)!important;box-shadow:var(--nm-inset-shadow)!important;border-radius:12px!important;font-size:16px!important
+}
+.quick:active,.nav-btn:active,.icon-btn:active,.pill-btn:active,.action-btn:active,.cal-arrow:active,.secondary-actions button:active{box-shadow:var(--nm-inset-shadow)!important}
+@media(max-width:380px){
+ .app{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(116px + env(safe-area-inset-bottom))!important}
+ .bottom-nav{padding-left:8px!important;padding-right:8px!important}
+ .nav-tabs{gap:5px!important}.nav-btn{min-height:50px!important;font-size:10px!important}
+}
+html.dark-theme{
+ --nm-bg:#171e29;--nm-surface:#202b39;--nm-raised:#263344;--nm-inset:#182330;
+ --nm-ink:#f3f6fb;--nm-muted:#c0cad7;--nm-line:#405064;
+ --nm-shadow:7px 7px 16px rgba(0,0,0,.4),-5px -5px 13px rgba(90,108,132,.16);
+ --nm-shadow-sm:4px 4px 9px rgba(0,0,0,.36),-3px -3px 8px rgba(90,108,132,.14);
+ --nm-inset-shadow:inset 3px 3px 7px rgba(0,0,0,.38),inset -3px -3px 7px rgba(90,108,132,.15)
+}
+html.dark-theme,html.dark-theme body{background:var(--nm-bg)!important;color:var(--nm-ink)!important}
+html.dark-theme .bottom-nav{background:rgba(26,35,48,.98)!important;border-color:var(--nm-line)!important;box-shadow:0 -7px 22px rgba(0,0,0,.42)!important}
+html.dark-theme .nav-btn,html.dark-theme .stat,html.dark-theme .active-card,html.dark-theme .event-row,html.dark-theme .calendar-card,html.dark-theme .settings-card,html.dark-theme .insight-card,html.dark-theme .empty,html.dark-theme .profile-info,html.dark-theme .disclosure,html.dark-theme .note-action,html.dark-theme .profile-card,html.dark-theme .sheet,html.dark-theme .modal{background:var(--nm-surface)!important;color:var(--nm-ink)!important;border-color:var(--nm-line)!important;box-shadow:var(--nm-shadow)!important}
+html.dark-theme .field input,html.dark-theme .field select,html.dark-theme .field textarea,html.dark-theme .sheet input,html.dark-theme .sheet select,html.dark-theme .sheet textarea{background:var(--nm-inset)!important;color:var(--nm-ink)!important;border-color:#52647a!important;box-shadow:var(--nm-inset-shadow)!important}
+html.dark-theme .nav-btn.active{background:linear-gradient(145deg,#75558f,#604579)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.quick,.nav-btn,.icon-btn,.pill-btn,.action-btn{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -611,7 +669,7 @@ html.dark-theme .bottom-nav{background:rgba(23,30,41,.98)!important;border-color
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.2.2';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
