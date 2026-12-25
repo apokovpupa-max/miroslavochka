@@ -510,7 +510,7 @@ body{margin:0!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.13';
+const APP_VERSION='2.3.14';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -598,11 +598,12 @@ function renderCalendar(){const y=calendarMonth.getFullYear(),m=calendarMonth.ge
 function renderMore(){
  const last=state.events.filter(e=>e.type==='growth').sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];
  const weekStart=new Date(now());weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);
- const week=Array.from({length:7},(_,i)=>{const d=new Date(weekStart);d.setDate(d.getDate()+i);const k=dateKey(d),a=state.events.filter(e=>dateKey(e.startAt)===k);const dayStart=new Date(d);dayStart.setHours(0,0,0,0);const dayEnd=new Date(d);dayEnd.setHours(23,59,59,999);const sleep=state.events.filter(e=>e.type==='sleep'&&e.endAt).reduce((n,e)=>{const a=new Date(e.startAt),b=new Date(e.endAt),from=a>dayStart?a:dayStart,to=b<dayEnd?b:dayEnd;return n+(to>from?mins(from,to):0);},0);return {d,k,feeds:a.filter(e=>e.type==='feeding').length,sleep};});
+ const week=Array.from({length:7},(_,i)=>{const d=new Date(weekStart);d.setDate(d.getDate()+i);const k=dateKey(d),a=state.events.filter(e=>dateKey(e.startAt)===k);const dayStart=new Date(d);dayStart.setHours(0,0,0,0);const dayEnd=new Date(d);dayEnd.setDate(dayEnd.getDate()+1);dayEnd.setHours(0,0,0,0);const sleep=state.events.filter(e=>e.type==='sleep'&&e.endAt).reduce((n,e)=>{const a=new Date(e.startAt),b=new Date(e.endAt),from=a>dayStart?a:dayStart,to=b<dayEnd?b:dayEnd;return n+(to>from?mins(from,to):0);},0);return {d,k,feeds:a.filter(e=>e.type==='feeding').length,sleep};});
+ const maxFeeds=Math.max(1,...week.map(x=>x.feeds));
  document.getElementById('mainView').innerHTML=`
  <div class="view-title">Ещё</div><p class="view-sub">Дополнительные инструменты и настройки дневника.</p>
  <div class="settings-card extras-card"><div class="settings-title">Дополнительные записи</div><p class="settings-desc">Всё, что не нужно отмечать каждый день.</p><div class="quick-choices extra-choices"><button class="quick-choice" data-action="pumping"><span>🤍</span>Сцеживание</button><button class="quick-choice" data-action="activity"><span>🧸</span>Активность</button><button class="quick-choice" data-action="health"><span>🌡️</span>Здоровье</button><button class="quick-choice" data-action="growth"><span>📏</span>Рост и вес</button><button class="quick-choice" data-action="milestone"><span>⭐</span>Достижение</button></div></div>
- <div class="settings-card week-card"><div class="settings-title">Недельная статистика</div><p class="settings-desc">Последние 7 дней · неполный сон не учитывается.</p><div class="week-bars">${week.map(x=>`<div class="week-col"><div class="week-bar-wrap"><i style="height:${Math.max(3,Math.min(100,x.feeds*12))}%"></i></div><b>${x.feeds}</b><small>${new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(x.d)}</small></div>`).join('')}</div><div class="week-caption">Количество кормлений · цифра над столбцом</div><div class="week-totals"><span>Кормлений: <b>${week.reduce((n,x)=>n+x.feeds,0)}</b></span><span>Сон: <b>${dur(week.reduce((n,x)=>n+x.sleep,0))}</b></span></div></div>
+ <div class="settings-card week-card"><div class="settings-title">Недельная статистика</div><p class="settings-desc">Последние 7 дней · неполный сон не учитывается.</p><div class="week-bars" role="img" aria-label="Количество кормлений по дням за последние семь дней">${week.map(x=>`<div class="week-col" aria-label="${fmtFull(x.d)}: ${x.feeds} кормлений, сон ${dur(x.sleep)}"><div class="week-bar-wrap"><i style="height:${x.feeds?Math.max(6,Math.round(x.feeds/maxFeeds*100)):0}%"></i></div><b>${x.feeds}</b><small>${new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(x.d)}</small><small class="week-sleep">${x.sleep?dur(x.sleep):'—'}</small></div>`).join('')}</div><div class="week-caption">Столбцы — кормления (масштаб по максимуму недели); под днями — учтённый сон.</div><div class="week-totals"><span>Кормлений: <b>${week.reduce((n,x)=>n+x.feeds,0)}</b></span><span>Сон: <b>${dur(week.reduce((n,x)=>n+x.sleep,0))}</b></span></div></div>
  <div class="settings-card measurements-card"><div class="settings-title">Последние измерения</div><div class="profile-grid"><div class="profile-info"><span>Вес</span><b>${last?.weight?`${last.weight} кг`:'Пока нет данных'}</b></div><div class="profile-info"><span>Рост</span><b>${last?.height?`${last.height} см`:'Пока нет данных'}</b></div></div></div>
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">👨‍👩‍👧</span><span class="disclosure-title-wrap"><b>Участники дневника</b><small>Кто сейчас добавляет записи</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Отметки подписываются именем выбранного взрослого.</p><div class="field"><label>Сейчас отмечает</label><select id="caregiverSelect">${state.profile.caregivers.map(n=>`<option ${n===state.profile.activeCaregiver?'selected':''}>${esc(n)}</option>`).join('')}</select></div><div class="field"><label>Имена взрослых через запятую</label><input id="caregiverNames" value="${esc(state.profile.caregivers.join(', '))}" placeholder="Мама, Папа, Бабушка"></div><button class="action-btn primary full-action" data-caregivers-save>Сохранить участников</button></div></details>
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">⏰</span><span class="disclosure-title-wrap"><b>Напоминание о кормлении</b><small>Мягкое уведомление по интервалу</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Срабатывает, пока приложение открыто и браузер разрешает уведомления. После закрытия HTML фоновые напоминания не гарантируются.</p><div class="field"><label>Интервал, минут</label><input id="feedReminderMinutes" type="number" min="30" max="720" step="15" value="${state.profile.feedReminderMinutes||180}"></div><div class="setting-actions"><button class="action-btn primary" data-reminder-save>Сохранить интервал</button><button class="action-btn" data-reminder-test>Проверить уведомления</button></div><div class="inline-help" id="reminderStatus">${state.events.some(e=>e.type==='feeding')?'Отсчёт ведётся от последнего кормления.':'Напоминание начнёт отсчёт после первой записи о кормлении.'}</div></div></details>
@@ -1001,6 +1002,19 @@ html.dark-theme select:focus-visible,html.dark-theme textarea:focus-visible{
 .calendar-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.calendar-title-row .view-title{margin:0}.calendar-title-row .view-sub{margin:4px 0 0}.calendar-today-btn{border:1px solid var(--nm-line);background:var(--nm-surface);color:var(--nm-ink);border-radius:999px;min-height:42px;padding:0 15px;font-size:11px;font-weight:800;box-shadow:var(--nm-shadow)}.calendar-month-summary{margin:0 2px 12px;color:var(--nm-muted);font-size:10px}.calendar-month-summary b{color:var(--nm-ink);font-size:12px}
 .day-cell{min-height:44px}
 @media(max-width:380px){.app.is-today .day-intro{padding:15px 13px 12px}.last-feed-caption{display:none}}
+
+/* 2.3.14 — compact form controls and truthful weekly chart */
+.field-row,.field-row>.field,.sheet form,.sheet .field{min-width:0!important;max-width:100%!important}
+.sheet input[type="datetime-local"],.sheet input[type="date"],.sheet input[type="time"]{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;overflow:hidden!important;padding-left:9px!important;padding-right:5px!important;
+ font-size:16px!important;letter-spacing:-.035em!important
+}
+.week-col{min-width:0}
+.week-col .week-sleep{font-size:8px;line-height:1.15;white-space:nowrap;color:var(--nm-muted)}
+.week-bar-wrap i{transition:height .2s ease}
+@media(max-width:360px){.week-bars{gap:4px}.week-col .week-sleep{font-size:7px}.week-col b{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.week-bar-wrap i{transition:none!important}}
 
 /* 2.3.12 keyboard and calendar semantics */
 .event-row[role=button]{cursor:pointer;width:100%;text-align:left;min-height:58px}.event-row[role=button]:focus-visible{outline:3px solid rgba(169,152,201,.65)!important;outline-offset:2px}.event-row[role=button]:active{transform:scale(.99)}
