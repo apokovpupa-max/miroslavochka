@@ -510,7 +510,7 @@ body{margin:0!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.15';
+const APP_VERSION='2.3.16';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -634,7 +634,7 @@ document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,sele
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(!document.activeElement?.matches('input,textarea,select'))document.documentElement.classList.remove('keyboard-open');},80);});
 function field(label,name,value,type='text',extra=''){return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(value??'')}" ${extra}></div>`;}
 function textarea(label,name,value='',placeholder=''){return `<div class="field"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`;}
-function timeFields(start,end){return `<div class="field-row"><div class="field"><label>Начало</label><input name="startAt" type="datetime-local" value="${localInput(start)}" required></div><div class="field"><label>Окончание</label><input name="endAt" type="datetime-local" value="${localInput(end)}"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
+function timeFields(start,end){return `<div class="field-row"><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
 function openAction(action,id=null){if(action==='profile'){openProfile();return;}if(action==='diaper'){openSheet('Туалет и подгузник',`<form id="diaperForm"><p class="settings-desc">Что произошло?</p><div class="quick-choices"><button type="button" class="quick-choice" data-diaper="wet"><span>💧</span>Пописяла</button><button type="button" class="quick-choice" data-diaper="dirty"><span>💩</span>Покакала</button><button type="button" class="quick-choice" data-diaper="both"><span>🧷</span>И то и другое</button><button type="button" class="quick-choice" data-diaper="dry"><span>✨</span>Подгузник сухой</button><button type="button" class="quick-choice" data-diaper="potty"><span>🚽</span>Сходила на горшок</button></div><div class="field">${textarea('Комментарий (необязательно)','note','','Например, цвет, консистенция или особенность…')}</div></form>`);return;}
  if(action==='poop'){addEvent({type:'diaper',kind:'dirty',startAt:iso()});return;}if(action==='gas'){addEvent({type:'gas',startAt:iso()});return;}
  if(action==='sleep'){if(state.active.sleep){stopTimer('sleep');return;}openSheet('Сон',`<form id="eventForm"><input type="hidden" name="type" value="sleep"><div class="field"><label>Какой сон?</label><select name="sleepKind"><option value="nap">Дневной сон</option><option value="night">Ночной сон</option></select></div><button class="wide-btn" type="button" data-start="sleep">Начать сон сейчас 🌙</button><div class="section-head"><div class="section-title">Или добавить вручную</div></div>${timeFields(new Date(Date.now()-45*60000),now())}<div class="sheet-actions"><button class="save-btn" type="submit">Сохранить сон</button></div></form>`);return;}
@@ -1003,6 +1003,9 @@ html.dark-theme select:focus-visible,html.dark-theme textarea:focus-visible{
 .calendar-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.calendar-title-row .view-title{margin:0}.calendar-title-row .view-sub{margin:4px 0 0}.calendar-today-btn{border:1px solid var(--nm-line);background:var(--nm-surface);color:var(--nm-ink);border-radius:999px;min-height:42px;padding:0 15px;font-size:11px;font-weight:800;box-shadow:var(--nm-shadow)}.calendar-month-summary{margin:0 2px 12px;color:var(--nm-muted);font-size:10px}.calendar-month-summary b{color:var(--nm-ink);font-size:12px}
 .day-cell{min-height:44px}
 @media(max-width:380px){.app.is-today .day-intro{padding:15px 13px 12px}.last-feed-caption{display:none}}
+
+/* 2.3.16 — explicit labels for event date/time controls */
+.sheet input[type="datetime-local"]{touch-action:manipulation}
 
 /* 2.3.15 — active sleep is included in live day/week totals */
 .day-metric b,.week-col b{font-variant-numeric:tabular-nums}
