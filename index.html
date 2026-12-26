@@ -1217,15 +1217,23 @@ html.dark-theme .day-intro.gender-male{--portrait-edge-color:#354e65}
 </style>
 
 
-<style id="night-portrait-fade-2-5-57">
-/* Night mode uses the exact same horizontal edge fade as daytime (2.5.57). */
+<style id="night-portrait-fade-2-5-58">
+/* Night mode: blend the portrait into the card with the same SIDE overlay as daytime.
+   Keep the fade horizontal only; do not fade the bottom edge. */
 html.dark-theme .day-intro .day-photo-home img{
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.025) 12%,rgba(0,0,0,.10) 27%,rgba(0,0,0,.30) 43%,rgba(0,0,0,.62) 59%,rgba(0,0,0,.88) 73%,#000 88%)!important;
- mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.025) 12%,rgba(0,0,0,.10) 27%,rgba(0,0,0,.30) 43%,rgba(0,0,0,.62) 59%,rgba(0,0,0,.88) 73%,#000 88%)!important;
- -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
- -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
+ -webkit-mask-image:none!important;mask-image:none!important;
 }
-html.dark-theme .day-intro .day-photo-home:before,
+html.dark-theme .day-intro .day-photo-home:before{
+ display:block!important;content:""!important;position:absolute!important;
+ inset:0!important;z-index:2!important;pointer-events:none!important;
+ background:linear-gradient(90deg,#35453a 0%,rgba(53,69,58,.82) 15%,rgba(53,69,58,.2) 48%,transparent 72%)!important;
+}
+html.dark-theme .day-intro.gender-female .day-photo-home:before{
+ background:linear-gradient(90deg,#493541 0%,rgba(73,53,65,.82) 15%,rgba(73,53,65,.2) 48%,transparent 72%)!important;
+}
+html.dark-theme .day-intro.gender-male .day-photo-home:before{
+ background:linear-gradient(90deg,#304354 0%,rgba(48,67,84,.82) 15%,rgba(48,67,84,.2) 48%,transparent 72%)!important;
+}
 html.dark-theme .day-intro .day-photo-home:after{
  display:none!important;content:none!important;
 }
@@ -1265,7 +1273,7 @@ html.dark-theme .day-intro .day-photo-home:after{
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.57';
+const APP_VERSION='2.5.58';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
