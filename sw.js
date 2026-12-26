@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.67';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.68';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -18,7 +18,7 @@ async function cacheShell() {
 
   const optionalFiles = [
     'manifest.webmanifest',
-    'icons/app-icon.svg?v=2.5.67',
+    'icons/app-icon.svg?v=2.5.68',
     'recover.html',
     'icons/icon-192.png',
     'icons/icon-512.png',
