@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.28';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.29';
 const CORE = [
   './',
   './index.html',
