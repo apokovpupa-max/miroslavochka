@@ -1,37 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Малыш рядом">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ef"/><stop offset=".58" stop-color="#f3eee5"/><stop offset="1" stop-color="#e5eee5"/></linearGradient>
- <linearGradient id="basket" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9bd91"/><stop offset="1" stop-color="#bd855e"/></linearGradient>
- <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5d2b7"/><stop offset="1" stop-color="#849d7d"/></linearGradient>
- <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe4cf"/><stop offset="1" stop-color="#e9ad91"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f6df"/><stop offset=".52" stop-color="#e4edcf"/><stop offset="1" stop-color="#c5d8b8"/></linearGradient>
+ <linearGradient id="moon" x1=".15" y1=".1" x2=".85" y2=".95"><stop stop-color="#ffdc83"/><stop offset=".55" stop-color="#f5bd5e"/><stop offset="1" stop-color="#df9840"/></linearGradient>
+ <linearGradient id="skin" x1=".1" y1=".1" x2=".9" y2=".9"><stop stop-color="#ffe2c8"/><stop offset="1" stop-color="#edae8d"/></linearGradient>
+ <linearGradient id="blanket" x1=".1" y1=".1" x2=".9" y2="1"><stop stop-color="#fff9ed"/><stop offset="1" stop-color="#eadbc0"/></linearGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="385" cy="112" r="48" fill="#f3c66e" opacity=".18"/>
-<path d="M383 70c-20 12-29 34-23 55 6 22 28 36 50 31-9 13-25 21-43 18-29-4-48-31-43-59 5-27 30-47 59-45Z" fill="#e5b85f"/>
-<path d="M92 205c-9-35 7-68 30-83 5 28 0 56-30 83ZM118 170c6-40 33-65 61-68-4 30-22 55-61 68ZM401 218c-2-29 16-53 40-62 2 24-10 46-40 62Z" fill="#91a88b" opacity=".9"/>
-<ellipse cx="255" cy="421" rx="166" ry="25" fill="#7b6a5a" opacity=".16" filter="url(#shadow)"/>
-<!-- woven cradle -->
-<path d="M82 287c7-31 31-50 63-50h222c32 0 56 19 63 50l-25 123c-5 24-26 40-50 40H157c-24 0-45-16-50-40L82 287Z" fill="url(#basket)"/>
-<path d="M95 291c31-23 67-34 160-34s129 11 162 34" fill="none" stroke="#f4d5ad" stroke-width="13" stroke-linecap="round"/>
-<path d="M104 324h304M112 359h288M121 393h270" stroke="#f5d2a7" stroke-width="9" stroke-linecap="round" opacity=".8"/>
-<path d="M129 278c-13 25-15 58-7 91M383 278c13 25 15 58 7 91" fill="none" stroke="#a87551" stroke-width="9" stroke-linecap="round"/>
-<!-- baby head -->
-<path d="M154 253c-1-63 42-112 101-112 61 0 105 48 104 111-1 48-38 83-101 83-65 0-103-34-104-82Z" fill="url(#skin)"/>
-<path d="M153 247c-3-69 41-119 104-119 42 0 77 21 93 58-19-13-40-18-62-14-36 6-56 26-75 51-16 21-36 31-60 24Z" fill="#95634f"/>
-<path d="M177 196c17-34 49-53 83-53 24 0 47 8 64 25-28-9-57-2-78 16-18 15-30 33-48 40-9 4-18 5-28 3Z" fill="#b77b60"/>
-<path d="M213 266c12 9 25 9 37 0M292 266c11 8 23 8 34 0" fill="none" stroke="#80584d" stroke-width="7" stroke-linecap="round"/>
-<path d="M252 287c11 8 23 8 34 0" fill="none" stroke="#c77d75" stroke-width="6" stroke-linecap="round"/>
-<!-- bunny plush -->
-<ellipse cx="144" cy="323" rx="45" ry="49" fill="#fff3e5"/>
-<ellipse cx="116" cy="284" rx="15" ry="39" transform="rotate(-24 116 284)" fill="#fff3e5"/>
-<ellipse cx="161" cy="282" rx="15" ry="39" transform="rotate(18 161 282)" fill="#f5e5d5"/>
-<path d="M130 322q8 7 16 0M150 322q8 7 16 0" fill="none" stroke="#8c7167" stroke-width="4" stroke-linecap="round"/>
-<path d="M143 333l6 5 6-5" fill="none" stroke="#c98e83" stroke-width="4" stroke-linecap="round"/>
-<!-- blanket -->
-<path d="M189 326c42-22 83-24 126-8 43 16 73 43 91 78-22 30-58 45-105 43-58-2-111-21-146-57-14-15-9-42 34-56Z" fill="url(#blanket)"/>
-<path d="M203 353c40-14 81-10 120 8 27 12 48 28 65 48" fill="none" stroke="#e9efdf" stroke-width="8" stroke-linecap="round" opacity=".8"/>
-<g fill="#f7f2dc" opacity=".95"><path d="m271 355 5 12 13 1-10 8 3 12-11-7-11 7 3-12-10-8 13-1Z"/><path d="m349 387 4 9 10 1-8 6 2 10-8-6-9 6 3-10-8-6 10-1Z"/><path d="m224 391 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z"/></g>
-<path d="M355 116l5 13 14 1-11 9 4 13-12-8-12 8 4-13-11-9 14-1Z" fill="#e8b85d"/>
-<circle cx="92" cy="118" r="7" fill="#fff" opacity=".9"/><circle cx="422" cy="265" r="6" fill="#fff" opacity=".8"/>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="92" cy="111" r="7" fill="#fff8d8" opacity=".8"/>
+<path d="M132 70l8 17 18 2-14 12 4 18-16-9-16 9 4-18-14-12 18-2z" fill="#fff7d7"/>
+<path d="M424 113l6 13 14 2-10 9 3 14-13-7-12 7 3-14-11-9 14-2z" fill="#fff7d7"/>
+<path d="M395 251c0 0 14-21 29-8 13 12-1 29-29 47-28-18-42-35-29-47 15-13 29 8 29 8z" fill="#ef8a72"/>
+<path d="M345 71A188 188 0 1 0 345 441A145 145 0 0 1 345 71Z" fill="url(#moon)"/>
+<path d="M111 401c19-25 43-27 63-4 17-28 55-29 73 0 22-25 58-19 71 8 23-19 54-12 68 13 26-18 55-7 64 18H73c3-16 16-28 38-35z" fill="#fff8eb" opacity=".95"/>
+<ellipse cx="255" cy="435" rx="150" ry="15" fill="#8a9368" opacity=".13" filter="url(#soft)"/>
+<!-- sleeping baby -->
+<path d="M186 294c-12 27-4 59 20 79 31 26 97 24 129-9 24-25 27-65 3-88z" fill="url(#blanket)"/>
+<path d="M187 329c30 17 69 25 115 18 20-3 39-12 51-25 5 22-6 44-23 58-32 26-97 27-128 2-20-16-26-34-15-53z" fill="#e9d8b9"/>
+<path d="M184 281c-2-56 34-99 86-103 52-4 91 33 94 87 2 48-31 81-85 84-58 4-93-25-95-68z" fill="url(#skin)"/>
+<path d="M181 264c-8-50 13-91 51-111 34-18 78-9 101 19 12 15 18 33 18 52-18-14-32-28-43-44-13 21-35 33-61 36-22 2-40 20-66 48z" fill="#9b5836"/>
+<path d="M209 253c-10-12-10-23-4-31 4 11 13 18 23 19M289 246c8-8 18-10 27-4" fill="none" stroke="#573d33" stroke-width="6" stroke-linecap="round"/>
+<path d="M254 275c8 7 18 7 26 0" fill="none" stroke="#a95e4a" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="214" cy="276" rx="13" ry="7" fill="#e98980" opacity=".45"/>
+<ellipse cx="314" cy="274" rx="13" ry="7" fill="#e98980" opacity=".45"/>
+<path d="M177 302c23 13 44 31 64 56 18 23 34 31 59 30 30-1 51-16 59-42-16 17-39 21-59 13-31-12-43-44-80-60-17-7-31-7-43 3z" fill="#fffaf0"/>
+<path d="M232 361c27 11 65 13 98 0" fill="none" stroke="#d7c5a5" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M254 335l5 8 9 1-7 6 2 9-9-5-8 5 2-9-7-6 9-1zM319 365l4 7 8 1-6 5 2 8-8-4-7 4 2-8-6-5 8-1z" fill="#d8b16b" opacity=".7"/>
+<path d="M157 191l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fff4cc"/>
+<path d="M427 344l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff4cc"/>
 </svg>
