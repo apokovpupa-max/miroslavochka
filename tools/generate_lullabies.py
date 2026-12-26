@@ -70,22 +70,21 @@ def render(which,path):
   LIB.fluid_synth_cc(sy,channel,91,100); LIB.fluid_synth_cc(sy,channel,93,35)
  duration=max(e[0] for e in events)+5; total=int(duration*SR)
  left=np.zeros(total,dtype=np.float32); right=np.zeros(total,dtype=np.float32)
- pos=0; index=0; block=512
- while pos<total:
-  end=(pos+block)/SR
-  while index<len(events) and events[index][0]<=end:
-   t,ch,on,note,vel=events[index]; target=int(t*SR)
-   if target>pos:
-    count=min(target-pos,block); l=np.zeros(count,dtype=np.float32); r=np.zeros(count,dtype=np.float32)
-    LIB.fluid_synth_write_float(sy,count,l.ctypes.data,0,1,r.ctypes.data,0,1)
-    left[pos:pos+count]=l; right[pos:pos+count]=r; pos+=count
-   if on: LIB.fluid_synth_noteon(sy,ch,note,vel)
-   else: LIB.fluid_synth_noteoff(sy,ch,note)
-   block=max(1,min(512,total-pos)); end=(pos+block)/SR; index+=1
-  if pos<total:
-   count=min(block,total-pos); l=np.zeros(count,dtype=np.float32); r=np.zeros(count,dtype=np.float32)
+ pos=0; index=0
+ def advance(target):
+  nonlocal pos
+  while pos<target:
+   count=min(512,target-pos); l=np.zeros(count,dtype=np.float32); r=np.zeros(count,dtype=np.float32)
    LIB.fluid_synth_write_float(sy,count,l.ctypes.data,0,1,r.ctypes.data,0,1)
    left[pos:pos+count]=l; right[pos:pos+count]=r; pos+=count
+ while index<len(events):
+  target=max(pos,int(events[index][0]*SR)); advance(target)
+  while index<len(events) and int(events[index][0]*SR)<=pos:
+   t,ch,on,note,vel=events[index]
+   if on: LIB.fluid_synth_noteon(sy,ch,note,vel)
+   else: LIB.fluid_synth_noteoff(sy,ch,note)
+   index+=1
+ advance(total)
  x=np.stack([left,right],axis=1).astype(np.float64)
  sos=butter(2,42,fs=SR,btype='highpass',output='sos')
  x=np.stack([sosfiltfilt(sos,x[:,0]),sosfiltfilt(sos,x[:,1])],axis=1)
