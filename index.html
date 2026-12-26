@@ -1216,6 +1216,39 @@ html.dark-theme .day-intro.gender-female{--portrait-edge-color:#563b4b}
 html.dark-theme .day-intro.gender-male{--portrait-edge-color:#354e65}
 </style>
 
+
+<style id="night-portrait-fade-2-5-56">
+/* Match the daytime portrait fade, using the actual dark hero-card palette. */
+html.dark-theme .day-intro .day-photo-home img{
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+html.dark-theme .day-intro .day-photo-home:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:-1px!important;
+  z-index:2!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(90deg,#35453a 0%,rgba(53,69,58,.94) 12%,rgba(53,69,58,.78) 27%,rgba(53,69,58,.42) 46%,transparent 72%),
+    linear-gradient(180deg,transparent 55%,rgba(48,59,52,.28) 78%,#303b34 100%)!important;
+}
+html.dark-theme .day-intro.gender-female .day-photo-home:before{
+  background:
+    linear-gradient(90deg,#493541 0%,rgba(73,53,65,.94) 12%,rgba(73,53,65,.78) 27%,rgba(73,53,65,.42) 46%,transparent 72%),
+    linear-gradient(180deg,transparent 55%,rgba(70,55,68,.28) 78%,#463744 100%)!important;
+}
+html.dark-theme .day-intro.gender-male .day-photo-home:before{
+  background:
+    linear-gradient(90deg,#304354 0%,rgba(48,67,84,.94) 12%,rgba(48,67,84,.78) 27%,rgba(48,67,84,.42) 46%,transparent 72%),
+    linear-gradient(180deg,transparent 55%,rgba(48,66,83,.28) 78%,#304253 100%)!important;
+}
+html.dark-theme .day-intro .day-photo-home:after{
+  display:none!important;
+  content:none!important;
+}
+</style>
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row night-sound-grid"><button data-sound="white">〰️ Белый</button><button data-sound="pink">🌸 Розовый</button><button data-sound="brown">🌊 Коричневый</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="fan">🌀 Вентилятор</button></div><div class="night-control-title">Все колыбельные</div><div class="night-sound-row night-melody-grid"><button data-melody="1">🌙 Брамс</button><button data-melody="2">🌳 Rock-a-bye</button><button data-melody="3">⭐ Звёздочка</button><button data-melody="4">🧸 Hush Baby</button><button data-melody="5">🌌 All Through</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -1251,7 +1284,7 @@ html.dark-theme .day-intro.gender-male{--portrait-edge-color:#354e65}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.55';
+const APP_VERSION='2.5.56';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
