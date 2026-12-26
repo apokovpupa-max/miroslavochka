@@ -768,7 +768,7 @@ html.dark-theme select:focus-visible,html.dark-theme textarea:focus-visible{
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.3.20';
+const APP_VERSION='2.3.21';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -891,7 +891,7 @@ document.addEventListener('keydown',e=>{const dialog=document.querySelector('.sh
 document.addEventListener('keydown',e=>{const card=e.target.closest('[data-event][role=button]');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.click();}});
 document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select')){document.documentElement.classList.add('keyboard-open');keepFocusedFieldVisible(e.target);}});
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(!document.activeElement?.matches('input,textarea,select'))document.documentElement.classList.remove('keyboard-open');},80);});
-function field(label,name,value,type='text',extra=''){return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(value??'')}" ${extra}></div>`;}
+function field(label,name,value,type='text',extra=''){return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(value??'')}" ${type==='datetime-local'?'autocomplete="off"':''} ${extra}></div>`;}
  function dateTimeField(label,name,value){const id='dt_'+name;return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${name}" type="datetime-local" value="${localInput(value)}" autocomplete="off"></div>`;}
 function textarea(label,name,value='',placeholder=''){return `<div class="field"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`;}
 function timeFields(start,end){return `<div class="field-row"><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
