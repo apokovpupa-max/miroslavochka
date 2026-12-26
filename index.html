@@ -833,7 +833,7 @@ html.dark-theme .week-bar-wrap{background:#37303e!important}html.dark-theme .wee
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.2';
+const APP_VERSION='2.5.3';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -969,7 +969,28 @@ function stopTimer(kind){const v=state.active[kind];if(!v)return;const end=iso()
 function syncModalViewport(){const vv=window.visualViewport;const root=document.getElementById('modalRoot');if(!root)return;const backdrop=root.querySelector('.modal-backdrop');if(!backdrop)return;if(vv){backdrop.style.setProperty('--vv-top',`${Math.max(0,vv.offsetTop)}px`);backdrop.style.setProperty('--vv-height',`${vv.height}px`);}else{backdrop.style.setProperty('--vv-top','0px');backdrop.style.setProperty('--vv-height',`${window.innerHeight}px`);}}
 function keepFocusedFieldVisible(el){const sheet=el?.closest('.sheet');if(!sheet)return;syncModalViewport();requestAnimationFrame(()=>{const vv=window.visualViewport;const visibleBottom=vv?vv.offsetTop+vv.height:window.innerHeight;const r=el.getBoundingClientRect();const margin=24;if(r.bottom>visibleBottom-margin){sheet.scrollTop+=r.bottom-visibleBottom+margin;}else if(r.top< (vv?vv.offsetTop:0)+margin){sheet.scrollTop-=((vv?vv.offsetTop:0)+margin-r.top);}});}
 function closeModal(){document.getElementById('modalRoot').innerHTML='';document.documentElement.classList.remove('keyboard-open');const target=modalReturnFocus;modalReturnFocus=null;if(target&&target.isConnected){try{target.focus({preventScroll:true});}catch(e){target.focus();}}}
-function openSheet(title,body){modalReturnFocus=document.activeElement;document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><button class="close-btn" data-close aria-label="Закрыть">×</button></div>${body}</section></div>`;const backdrop=document.querySelector('.modal-backdrop');backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});syncModalViewport();requestAnimationFrame(()=>document.querySelector('.sheet [data-close]')?.focus({preventScroll:true}));}const handle=document.querySelector('.sheet-handle'),sheet=document.querySelector('.sheet');let dragY=0;handle?.addEventListener('pointerdown',e=>{dragY=e.clientY;handle.setPointerCapture?.(e.pointerId);});handle?.addEventListener('pointerup',e=>{const delta=e.clientY-dragY;if(delta< -18)sheet?.classList.add('sheet-expanded');else if(delta>35&&sheet?.scrollTop===0)sheet?.classList.remove('sheet-expanded');}); 
+function openSheet(title,body){modalReturnFocus=document.activeElement;document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><button class="close-btn" data-close aria-label="Закрыть">×</button></div>${body}</section></div>`;const backdrop=document.querySelector('.modal-backdrop');backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});syncModalViewport();requestAnimationFrame(()=>document.querySelector('.sheet [data-close]')?.focus({preventScroll:true}));}let sheetDrag=null;
+document.addEventListener('pointerdown',e=>{
+ const handle=e.target.closest('.sheet-handle');
+ if(!handle)return;
+ const sheet=handle.closest('.sheet');
+ if(!sheet)return;
+ sheetDrag={pointerId:e.pointerId,startY:e.clientY,lastY:e.clientY,sheet,moved:false};
+ try{handle.setPointerCapture(e.pointerId);}catch(err){}
+});
+document.addEventListener('pointermove',e=>{
+ if(!sheetDrag||e.pointerId!==sheetDrag.pointerId)return;
+ sheetDrag.lastY=e.clientY;
+ if(Math.abs(e.clientY-sheetDrag.startY)>8)sheetDrag.moved=true;
+});
+document.addEventListener('pointerup',e=>{
+ if(!sheetDrag||e.pointerId!==sheetDrag.pointerId)return;
+ const drag=sheetDrag;sheetDrag=null;
+ const delta=drag.lastY-drag.startY;
+ if(delta< -18)drag.sheet.classList.add('sheet-expanded');
+ else if(delta>35&&drag.sheet.scrollTop<=2)drag.sheet.classList.remove('sheet-expanded');
+});
+document.addEventListener('pointercancel',e=>{if(sheetDrag&&e.pointerId===sheetDrag.pointerId)sheetDrag=null;}); 
 if(window.visualViewport){window.visualViewport.addEventListener('resize',()=>{syncModalViewport();const a=document.activeElement;if(a&&a.matches('input,textarea,select'))keepFocusedFieldVisible(a);});window.visualViewport.addEventListener('scroll',syncModalViewport);}
 window.addEventListener('resize',syncModalViewport);
 document.addEventListener('keydown',e=>{const dialog=document.querySelector('.sheet[role="dialog"]');if(!dialog)return;if(e.key==='Escape'){e.preventDefault();closeModal();return;}if(e.key!=='Tab')return;const items=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);if(!items.length){e.preventDefault();dialog.focus();return;}const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
