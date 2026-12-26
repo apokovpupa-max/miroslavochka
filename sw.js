@@ -75,6 +75,8 @@ async function responseForRange(response, rangeHeader) {
     return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + length } });
   }
   const headers = new Headers(response.headers);
+  headers.delete('Content-Encoding');
+  headers.delete('Transfer-Encoding');
   headers.set('Accept-Ranges', 'bytes');
   headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + length);
   headers.set('Content-Length', String(end - start + 1));
