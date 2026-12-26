@@ -980,7 +980,7 @@ html.dark-theme .day-intro.gender-male .day-metric b{color:#f0f7ff!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.15';
+const APP_VERSION='2.5.16';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1360,6 +1360,9 @@ function initTheme(){let mode='light';try{mode=localStorage.getItem(THEME_KEY)||
 
 async function init(){
  initTheme();await load();render();installSwipeNavigation();updateClock();ydRestoreUi();syncFullscreenButton();
+ let completedUpdate=false;
+ try{completedUpdate=sessionStorage.getItem('malyavochka_update_completed')==='1';if(completedUpdate)sessionStorage.removeItem('malyavochka_update_completed');}catch(e){}
+ if(completedUpdate)setTimeout(()=>notify('Обновление успешно установлено ✓'),450);
  if('serviceWorker' in navigator&&location.protocol==='https:'){
   try{appSwRegistration=await navigator.serviceWorker.register('./sw.js');}catch(err){console.warn('Service worker registration failed',err);}
  }
@@ -1371,23 +1374,42 @@ async function init(){
   try{
    if('serviceWorker'in navigator&&location.protocol==='https:'){
     appSwRegistration=appSwRegistration||await navigator.serviceWorker.register('./sw.js');
+    let updateDetected=false;
+    const onUpdateFound=()=>{updateDetected=true;};
+    appSwRegistration.addEventListener('updatefound',onUpdateFound,{once:true});
     await appSwRegistration.update();
     const worker=appSwRegistration.installing||appSwRegistration.waiting;
-    if(worker&&worker.state!=='activated'){
+    if(worker){
+     updateDetected=true;
      await Promise.race([
-      new Promise(resolve=>{
-       const done=()=>{if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant')resolve();};
+      new Promise((resolve,reject)=>{
+       const done=()=>{
+        if(worker.state==='activated')resolve();
+        else if(worker.state==='redundant')reject(new Error('New service worker installation failed'));
+       };
        worker.addEventListener('statechange',done);done();
       }),
-      new Promise(resolve=>setTimeout(resolve,20000))
+      new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Update installation timed out')),20000))
      ]);
     }
+    appSwRegistration.removeEventListener('updatefound',onUpdateFound);
+    if(updateDetected){
+     try{sessionStorage.setItem('malyavochka_update_completed','1');}catch(e){}
+     if(label)label.textContent='Готово!';
+     location.reload();
+     return;
+    }
+    notify('У вас уже установлена последняя версия.');
+    if(label)label.textContent='Обновить';
+    updateBtn.disabled=false;appUpdateBusy=false;
+    return;
    }
-   if(label)label.textContent='Перезагрузка…';
-   location.reload();
+   notify('Проверка обновлений недоступна в этом режиме браузера.');
+   if(label)label.textContent='Обновить';
+   updateBtn.disabled=false;appUpdateBusy=false;
   }catch(err){
    console.error('App update failed',err);
-   notify('Не удалось проверить обновление. Проверьте подключение к интернету.');
+   notify('Не удалось установить обновление. Проверьте подключение и повторите попытку.');
    if(label)label.textContent='Обновить';
    updateBtn.disabled=false;appUpdateBusy=false;
   }
