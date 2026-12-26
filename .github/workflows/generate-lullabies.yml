@@ -19,13 +19,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fluidsynth timgm6mb-soundfont python3-mido ffmpeg
-      - name: Render five public-domain and traditional lullabies
+      - name: Render seven public-domain, traditional and original lullabies
         run: python3 tools/generate_lullabies.py
       - name: Commit rendered MP3 files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/lullaby-1.mp3 audio/lullaby-2.mp3 audio/lullaby-3.mp3 audio/lullaby-4.mp3 audio/lullaby-5.mp3
+          git add audio/lullaby-1.mp3 audio/lullaby-2.mp3 audio/lullaby-3.mp3 audio/lullaby-4.mp3 audio/lullaby-5.mp3 audio/lullaby-6.mp3 audio/lullaby-7.mp3
           git diff --cached --quiet || git commit -m "Add rendered lullaby MP3 tracks"
           git pull --rebase origin main
           git push
