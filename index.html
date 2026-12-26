@@ -867,7 +867,7 @@ html.dark-theme .week-bar-wrap{background:#37303e!important}html.dark-theme .wee
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.5';
+const APP_VERSION='2.5.6';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -889,7 +889,7 @@ const relative=v=>{if(!v)return 'ещё не отмечали';const m=mins(v,no
 const humanAge=b=>{if(!b)return 'Добавьте дату рождения в профиль';const birth=new Date(b+'T12:00:00'),today=now();if(birth>today)return 'Дата рождения ещё впереди';let m=(today.getFullYear()-birth.getFullYear())*12+today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())m--;if(m<1){const days=Math.floor((startOfDay(today)-startOfDay(birth))/86400000);return `${Math.max(0,days)} ${days===1?'день':'дней'}`;}const y=Math.floor(m/12),mo=m%12;return [y?`${y} ${y===1?'год':y<5?'года':'лет'}`:'',mo?`${mo} ${mo===1?'месяц':mo<5?'месяца':'месяцев'}`:''].filter(Boolean).join(' ')};
 const defaults=()=>({version:1,appVersion:APP_VERSION,savedAt:Date.now(),profile:{name:'Ребёнок',gender:'',birthDate:'',notes:'',caregivers:['Мама','Папа'],activeCaregiver:'Мама',feedReminderMinutes:180},events:[],active:{sleep:null,feeding:null,pumping:null},reminders:[]});
 let state=defaults(),tab='today',audioCtx=null,soundSource=null,soundGain=null,melodyTimer=null,soundTimer=null,soundVolume=.18,nightLightOn=false,nightLightLevel=.28,nightLightColor='#ffb45c',historyDate=dateKey(now()),calendarMonth=new Date(now().getFullYear(),now().getMonth(),1),calendarDate=dateKey(now()),historyFilter='all',historyQuery='',toastTimer=null,clockTimer=null;
-let melodyCurrent=0,melodyPlaying=false,melodyStartAt=0,melodyDuration=0,melodyOffset=0;
+let melodyCurrent=0,melodyPlaying=false,melodyDuration=0,melodyOffset=0,lullabyAudio=null;
 let db=null,saveChain=Promise.resolve(),lastDeletedEvent=null,modalReturnFocus=null;
 function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('IndexedDB unavailable'));return;}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);});}
 function dbRead(){return new Promise((resolve,reject)=>{if(!db)return reject(new Error('no db'));const tx=db.transaction(STORE,'readonly'),r=tx.objectStore(STORE).get('main');r.onsuccess=()=>resolve(r.result?.data||null);r.onerror=()=>reject(r.error);});}
@@ -981,94 +981,59 @@ function renderSleep(){document.getElementById('mainView').innerHTML=`
  <div class="calm-control"><label for="soundVolume">Громкость</label><input id="soundVolume" type="range" min="0" max="40" value="${Math.round(soundVolume*100)}"><span id="soundVolumeValue">${Math.round(soundVolume*100)}%</span></div><div class="calm-control"><label for="soundTimer">Таймер отключения</label><select id="soundTimer"><option value="0">Без таймера</option><option value="5">5 минут</option><option value="15">15 минут</option><option value="30">30 минут</option><option value="60">1 час</option><option value="120">2 часа</option></select></div><div class="calm-playing" id="soundStatus">Выберите звук — он запустится после нажатия</div><button class="calm-stop" data-sound-stop>Остановить звук</button></section>
  <section class="calm-panel"><div class="calm-section-head"><div><div class="calm-kicker">ТИХИЕ МЕЛОДИИ</div><h3>Колыбельные</h3></div><span class="calm-orb">♪</span></div><div class="lullaby-player" id="lullabyPlayer"><div class="lullaby-now"><div class="lullaby-art" id="lullabyArt">♪</div><div class="lullaby-track-info"><div class="lullaby-eyebrow">МУЗЫКАЛЬНЫЙ ПЛЕЕР</div><b id="lullabyTitle">Выберите колыбельную</b><small id="lullabySubtitle">Три разные спокойные композиции</small></div></div><div class="lullaby-progress"><span id="lullabyElapsed">0:00</span><input id="lullabySeek" type="range" min="0" max="100" value="0" aria-label="Позиция воспроизведения" disabled><span id="lullabyDuration">0:00</span></div><div class="lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button class="lullaby-play" data-lullaby-toggle aria-label="Воспроизвести или поставить на паузу">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div></div><div class="calm-melodies"><button class="calm-melody" data-melody="1" aria-pressed="false"><span>🌙</span><b>Лунная дорожка</b><small>Музыкальная шкатулка</small></button><button class="calm-melody" data-melody="2" aria-pressed="false"><span>🎹</span><b>Сладкие сны</b><small>Мягкое фортепиано</small></button><button class="calm-melody" data-melody="3" aria-pressed="false"><span>✨</span><b>Звёздочка</b><small>Колокольчики</small></button></div><button class="calm-stop" data-sound-stop>Остановить колыбельную</button></section>
  <section class="calm-panel"><div class="calm-section-head"><div><div class="calm-kicker">ПРИГЛУШЁННЫЙ СВЕТ</div><h3>Ночник</h3></div><span class="calm-orb">☾</span></div><p class="calm-copy">Отдельный полноэкранный режим: здесь можно менять оттенок и яркость, включать шум и колыбельные.</p><button class="night-toggle" data-nightlight-toggle>☾ Открыть ночник</button></section>
- <p class="calm-footnote">Звуки создаются внутри приложения и не требуют интернета. Воспроизведение запускается нажатием. Работа при заблокированном экране зависит от браузера и устройства. Не размещайте телефон в кроватке и не ставьте звук слишком громко.</p>`;}
+ <p class="calm-footnote">Три отдельные музыкальные композиции в MP3. После первой загрузки они доступны офлайн. Воспроизведение запускается нажатием. Работа при заблокированном экране зависит от браузера и устройства. Не размещайте телефон в кроватке и не ставьте звук слишком громко.</p>`;}
 function applyNightLight(){const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen');if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));}el.style.setProperty('--night-color',nightLightColor);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));const meta=document.querySelector('meta[name=\"theme-color\"]');if(meta)meta.content=nightLightOn?nightLightColor:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));}
-function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearTimeout(soundTimer);soundTimer=null;try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
+function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearTimeout(soundTimer);soundTimer=null;if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
 function scheduleSoundTimer(){clearTimeout(soundTimer);const m=Number(document.getElementById('soundTimer')?.value||0);if(m)soundTimer=setTimeout(stopCalmSound,m*60000);}
 async function audioReady(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){notify('Этот браузер не поддерживает встроенное воспроизведение');return false;}if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')await audioCtx.resume();return true;}
 async function startNoise(kind){stopCalmSound();if(!await audioReady())return;const rate=22050,len=rate*3,buf=audioCtx.createBuffer(1,len,rate),d=buf.getChannelData(0);let last=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(kind==='brown'){last=(last+.018*w)/1.018;d[i]=last*3.5;}else if(kind==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;const p=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926;d[i]=p;}else d[i]=w*.38;}const src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;let node=src;if(kind==='rain'||kind==='fan'){const flt=audioCtx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=kind==='rain'?1900:600;flt.Q.value=.55;src.connect(flt);node=flt;}soundGain=audioCtx.createGain();soundGain.gain.value=soundVolume;node.connect(soundGain);soundGain.connect(audioCtx.destination);soundSource=src;src.start();scheduleSoundTimer();const label='Играет: '+({white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'}[kind]);['soundStatus','nightAudioStatus'].forEach(id=>{const st=document.getElementById(id);if(st)st.textContent=label;});}
 const lullabies={
-  1:{title:'Лунная дорожка',subtitle:'Нежная музыкальная шкатулка',icon:'🌙',instrument:'box',beat:.72,notes:[523.25,659.25,783.99,659.25,587.33,659.25,880,783.99,659.25,587.33,523.25,392,440,523.25,587.33,523.25,440,392,349.23,392,440,523.25,440,392]},
-  2:{title:'Сладкие сны',subtitle:'Тихое и тёплое фортепиано',icon:'🎹',instrument:'piano',beat:.92,notes:[392,440,493.88,523.25,587.33,523.25,493.88,440,392,349.23,392,440,523.25,587.33,659.25,587.33,523.25,493.88,440,392,349.23,392,440,392]},
-  3:{title:'Звёздочка',subtitle:'Воздушные переливы колокольчиков',icon:'✨',instrument:'bells',beat:.82,notes:[659.25,587.33,523.25,440,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,523.25,440,392,440,523.25,587.33,659.25,587.33,523.25,440,392,349.23]}
+  1:{title:'Лунная дорожка',subtitle:'Музыкальная шкатулка, арфа и тёплый фон',icon:'🌙',duration:47.3},
+  2:{title:'Сладкие сны',subtitle:'Мягкое фортепиано и струнное сопровождение',icon:'🎹',duration:49.9},
+  3:{title:'Звёздочка',subtitle:'Нежная челеста, колокольный блеск и воздушный фон',icon:'✨',duration:46.1}
 };
-function lullabyTone(freq,start,duration,instrument,level=1){
- const profiles={
-  box:[[1,.92,'sine'],[2.76,.19,'sine'],[5.4,.045,'sine']],
-  piano:[[1,.78,'triangle'],[2,.19,'sine'],[3.01,.055,'sine']],
-  bells:[[1,.72,'sine'],[2.01,.25,'sine'],[3.92,.095,'sine'],[5.42,.035,'sine']]
- };
- (profiles[instrument]||profiles.box).forEach(([ratio,amp,type])=>{
-  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-  osc.type=type;osc.frequency.setValueAtTime(freq*ratio,start);
-  const attack=instrument==='piano'?.025:.009;
-  const peak=Math.max(.0001,level*amp);
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(peak,start+attack);
-  if(instrument==='piano')gain.gain.exponentialRampToValueAtTime(Math.max(.0001,peak*.38),start+Math.min(.22,duration*.38));
-  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  osc.connect(gain);gain.connect(soundGain);osc.start(start);osc.stop(start+duration+.035);
- });
-}
-function beginMelodyPlayback(offset=0){
- const previous=soundGain;
- if(previous&&audioCtx){try{previous.gain.cancelScheduledValues(audioCtx.currentTime);previous.gain.setTargetAtTime(0,audioCtx.currentTime,.035);setTimeout(()=>{try{previous.disconnect();}catch(e){}},350);}catch(e){}}
- soundGain=audioCtx.createGain();soundGain.gain.value=soundVolume;soundGain.connect(audioCtx.destination);
- const track=lullabies[melodyCurrent],nowAt=audioCtx.currentTime;
- melodyOffset=Math.max(0,Math.min(melodyDuration,offset));melodyStartAt=nowAt-melodyOffset;
- track.notes.forEach((freq,i)=>{
-  const at=i*track.beat;
-  if(at+track.beat<melodyOffset||!freq)return;
-  const start=nowAt+Math.max(0,at-melodyOffset);
-  const remaining=Math.max(.16,track.beat*.88-Math.max(0,melodyOffset-at));
-  lullabyTone(freq,start,remaining,track.instrument,1);
-  if(track.instrument==='box'&&i%4===0)lullabyTone(freq/2,start+.035,remaining*.9,'box',.24);
-  if(track.instrument==='piano'&&i%3===0)lullabyTone(freq*1.25,start+.018,remaining*.78,'piano',.20);
-  if(track.instrument==='bells'&&i%4===1)lullabyTone(freq*2,start+.11,remaining*1.1,'bells',.15);
- });
- melodyPlaying=true;clearInterval(melodyTimer);melodyTimer=setInterval(updateLullabyPlayer,180);
- updateLullabyPlayer();scheduleSoundTimer();
-}
 async function startMelody(which){
- stopCalmSound();if(!await audioReady())return;
- melodyCurrent=Number(which)||1;const track=lullabies[melodyCurrent];melodyDuration=track.notes.length*track.beat;
- beginMelodyPlayback(0);
+ stopCalmSound();melodyCurrent=Number(which)||1;const track=lullabies[melodyCurrent];
+ melodyDuration=track.duration;melodyOffset=0;
+ const audio=new Audio('./audio/lullaby-'+melodyCurrent+'.mp3');
+ audio.preload='auto';audio.loop=true;audio.volume=Math.min(1,soundVolume);lullabyAudio=audio;
+ audio.addEventListener('loadedmetadata',()=>{if(lullabyAudio===audio&&Number.isFinite(audio.duration)){melodyDuration=audio.duration;updateLullabyPlayer();}});
+ audio.addEventListener('error',()=>{if(lullabyAudio===audio){melodyPlaying=false;clearInterval(melodyTimer);notify('Не удалось загрузить колыбельную. Проверьте подключение и обновите приложение.');updateLullabyPlayer();}});
+ try{
+  await audio.play();melodyPlaying=true;clearInterval(melodyTimer);
+  melodyTimer=setInterval(updateLullabyPlayer,180);scheduleSoundTimer();updateLullabyPlayer();
+ }catch(e){melodyPlaying=false;notify('Браузер не смог запустить аудио. Нажмите воспроизведение ещё раз.');updateLullabyPlayer();}
 }
 async function toggleMelody(){
  if(!melodyCurrent){await startMelody(1);return;}
- if(melodyPlaying){
-  melodyOffset=Math.min(melodyDuration,Math.max(0,audioCtx.currentTime-melodyStartAt));
-  melodyPlaying=false;clearInterval(melodyTimer);melodyTimer=null;
-  try{await audioCtx.suspend();}catch(e){}
-  updateLullabyPlayer();
- }else{
-  if(!await audioReady())return;
-  beginMelodyPlayback(melodyOffset);
- }
+ if(!lullabyAudio){await startMelody(melodyCurrent);return;}
+ if(melodyPlaying){lullabyAudio.pause();melodyPlaying=false;updateLullabyPlayer();}
+ else{try{await lullabyAudio.play();melodyPlaying=true;updateLullabyPlayer();}catch(e){notify('Не удалось продолжить воспроизведение.');}}
 }
 function changeMelody(step){const next=melodyCurrent?((melodyCurrent-1+step+3)%3)+1:(step<0?3:1);startMelody(next);}
 function seekMelody(value){
- if(!melodyCurrent)return;
- const offset=melodyDuration*Math.max(0,Math.min(100,Number(value)||0))/100;
- if(melodyPlaying)beginMelodyPlayback(offset);else{melodyOffset=offset;updateLullabyPlayer();}
+ if(!melodyCurrent||!lullabyAudio||!Number.isFinite(lullabyAudio.duration))return;
+ const offset=lullabyAudio.duration*Math.max(0,Math.min(100,Number(value)||0))/100;
+ try{lullabyAudio.currentTime=offset;melodyOffset=offset;updateLullabyPlayer();}catch(e){}
 }
 function timeLabel(seconds){const n=Math.max(0,Math.floor(seconds||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function updateLullabyPlayer(){
- const track=lullabies[melodyCurrent],elapsed=melodyPlaying&&audioCtx?Math.max(0,audioCtx.currentTime-melodyStartAt):melodyOffset;
- if(melodyCurrent&&elapsed>=melodyDuration){startMelody(melodyCurrent);return;}
+ const track=lullabies[melodyCurrent],audio=lullabyAudio;
+ const elapsed=audio&&Number.isFinite(audio.currentTime)?audio.currentTime:melodyOffset;
+ if(audio&&Number.isFinite(audio.duration)&&audio.duration>0)melodyDuration=audio.duration;
  const title=document.getElementById('lullabyTitle'),subtitle=document.getElementById('lullabySubtitle'),art=document.getElementById('lullabyArt'),seek=document.getElementById('lullabySeek'),elapsedEl=document.getElementById('lullabyElapsed'),durationEl=document.getElementById('lullabyDuration');
  if(title)title.textContent=track?track.title:'Выберите колыбельную';
- if(subtitle)subtitle.textContent=track?(melodyPlaying?'Сейчас звучит · '+track.subtitle:'На паузе · '+track.subtitle):'Три разные спокойные композиции';
+ if(subtitle)subtitle.textContent=track?(melodyPlaying?'Сейчас звучит · '+track.subtitle:'На паузе · '+track.subtitle):'Три отдельные музыкальные композиции';
  if(art)art.textContent=track?track.icon:'♪';
- if(seek){seek.disabled=!track;seek.value=track?String(Math.round(elapsed/melodyDuration*100)):0;}
+ if(seek){seek.disabled=!track;seek.value=track&&melodyDuration?String(Math.round(elapsed/melodyDuration*100)):0;}
  if(elapsedEl)elapsedEl.textContent=timeLabel(elapsed);
  if(durationEl)durationEl.textContent=timeLabel(melodyDuration);
  document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.textContent=melodyPlaying?'Ⅱ':'▶';b.setAttribute('aria-label',melodyPlaying?'Пауза':'Продолжить');});
  document.querySelectorAll('[data-melody]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.melody)===melodyCurrent)));
  if(track){const label=(melodyPlaying?'Играет: ':'Пауза: ')+track.title;['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=label;});}
- else{['lullabyPlayer'].forEach(id=>{const el=document.getElementById(id);if(el)el.dataset.playing='false';});}
+ else{const el=document.getElementById('lullabyPlayer');if(el)el.dataset.playing='false';}
 }
- function updateCalmVolume(v){soundVolume=Math.max(0,Math.min(.4,Number(v)/100));if(soundGain&&audioCtx)soundGain.gain.setTargetAtTime(soundVolume,audioCtx.currentTime,.05);const o=document.getElementById('soundVolumeValue');if(o)o.textContent=Math.round(soundVolume*100)+'%';}
+function updateCalmVolume(v){soundVolume=Math.max(0,Math.min(.4,Number(v)/100));if(soundGain&&audioCtx)soundGain.gain.setTargetAtTime(soundVolume,audioCtx.currentTime,.05);if(lullabyAudio)lullabyAudio.volume=Math.min(1,soundVolume);const o=document.getElementById('soundVolumeValue');if(o)o.textContent=Math.round(soundVolume*100)+'%';}
 function updateNightLight(v){nightLightLevel=Math.max(.05,Math.min(.7,Number(v)/100));applyNightLight();}
 
 function render(){renderHeader();document.querySelector('.app')?.classList.toggle('is-today',tab==='today');if(tab==='today')renderToday();if(tab==='history')renderHistory();if(tab==='calendar')renderCalendar();if(tab==='more')renderMore();if(tab==='sleep')renderSleep();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const order=['today','history','calendar','sleep','more'],i=order.indexOf(tab),labels=['Сегодня','Журнал','Календарь','Сон','Ещё'];const cue=i===0?'Свайпните влево — Журнал':i===order.length-1?'Свайпните вправо — Календарь':`← ${labels[i-1]}     Свайп     ${labels[i+1]} →`;const cueEl=document.getElementById('swipeCueText');if(cueEl)cueEl.textContent=cue;const cueLeft=document.getElementById('swipeCueLeft'),cueRight=document.getElementById('swipeCueRight');if(cueLeft)cueLeft.style.visibility=i>0?'visible':'hidden';if(cueRight)cueRight.style.visibility=i<order.length-1?'visible':'hidden';document.querySelectorAll('.swipe-progress i').forEach((d,n)=>d.classList.toggle('active',n===i));}
