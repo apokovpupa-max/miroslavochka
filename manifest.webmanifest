@@ -4,7 +4,7 @@
   "short_name": "Малыш рядом",
   "description": "Дневник заботы и развития ребёнка: сон, кормление, подгузники, здоровье и важные моменты.",
   "lang": "ru",
-  "start_url": "./?v=2.5.94",
+  "start_url": "./?v=2.5.95",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -16,7 +16,7 @@
   "theme_color": "#f5f0f7",
   "icons": [
     {
-      "src": "./icons/app-icon.jpg?v=2.5.94",
+      "src": "./icons/app-icon.jpg?v=2.5.95",
       "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
