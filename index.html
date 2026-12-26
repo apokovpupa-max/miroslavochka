@@ -875,6 +875,21 @@ html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;bo
 /* 2.5.9 — modal forms must sit above the fixed bottom navigation. */
 #modalRoot{position:relative;z-index:10000!important}
 #modalRoot .modal-backdrop{z-index:10000!important}
+
+/* 2.5.10 — global layer contract: every app window overlays the bottom navigation. */
+:root{--layer-navigation:100;--layer-app-overlay:20000;--layer-system-overlay:2147483647}
+.bottom-nav{z-index:var(--layer-navigation)!important}
+#modalRoot{position:relative!important;z-index:var(--layer-app-overlay)!important;isolation:isolate}
+#modalRoot .modal-backdrop,
+#modalRoot [role="dialog"],
+#modalRoot .sheet{z-index:var(--layer-app-overlay)!important}
+body > .modal-backdrop,
+body > [role="dialog"],
+body > .app-overlay,
+body > .drawer-overlay,
+body > .menu-overlay,
+body > .popover-overlay{z-index:var(--layer-app-overlay)!important}
+#nightLightOverlay{z-index:var(--layer-system-overlay)!important}
 </style>
 </head>
 <body>
@@ -909,7 +924,7 @@ html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;bo
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.9';
+const APP_VERSION='2.5.10';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
