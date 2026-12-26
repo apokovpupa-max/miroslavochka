@@ -1188,7 +1188,7 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.32';
+const APP_VERSION='2.5.33';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1534,35 +1534,52 @@ function exportBackup(){const blob=new Blob([JSON.stringify({...state,exportedAt
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
 function importBackup(file){const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!validSnapshot(x))throw new Error('Файл не похож на резервную копию.');const merge=confirm(`В файле найдено записей: ${x.events.length}.\n\nОК — объединить с текущими (без дублей по ID).\nОтмена — заменить текущую историю данными из файла.`);if(merge){const map=new Map(state.events.map(e=>[e.id,e]));x.events.forEach(e=>map.set(e.id,e));state.events=[...map.values()].sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));state.profile={...state.profile,...x.profile};}else{exportBackup();state={...defaults(),...x,profile:{...defaults().profile,...x.profile},active:{...defaults().active,...x.active}};}persist(true);render();notify('Данные восстановлены');}catch(e){alert('Не удалось восстановить копию: '+e.message);}};reader.readAsText(file);}
 function exportCSV(){const cols=['Дата и время','Тип','Событие','Детали','Заметка'];const rows=state.events.slice().sort((a,b)=>new Date(a.startAt)-new Date(b.startAt)).map(e=>[new Date(e.startAt).toLocaleString('ru-RU'),TYPES[e.type]?.label||e.type,eventTitle(e),eventDetail(e),e.note||e.text||'']);const csv=[cols,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`miroslavochka-journal-${dateKey(now())}.csv`);notify('Журнал CSV скачан');}
-function printReport(){const rows=state.events.slice().sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));const w=window.open('','_blank');if(!w){notify('Разрешите всплывающее окно для печати');return;}w.document.write(`<!doctype html><html lang="ru"><meta charset="utf-8"><title>Дневник ребёнка</title><style>body{font:14px Arial,sans-serif;color:#333;padding:24px}h1{font-size:22px}p{color:#777}.row{padding:9px 0;border-bottom:1px solid #ddd}.time{font-weight:bold;margin-right:12px}.note{color:#777;font-size:12px;margin-top:4px}@media print{body{padding:0}}
-.insight-card{margin-top:13px;padding:15px 16px;border:1px solid #e8dfeb;border-radius:20px;background:linear-gradient(120deg,#fffdfa,#f4eff8);box-shadow:0 6px 20px rgba(83,65,68,.04)}.insight-head{display:flex;justify-content:space-between;gap:8px;font-size:11px}.insight-head span,.insight-foot{font-size:9px;color:#958b95}.insight-main{font-size:12px;margin-top:9px}.insight-main strong{font-size:16px;color:#806e9c}.insight-foot{margin-top:5px;line-height:1.5}.week-bars{height:115px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;margin-top:12px}.week-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}.week-bar-wrap{height:72px;width:100%;display:flex;align-items:end;background:#f5f0f7;border-radius:8px 8px 4px 4px;overflow:hidden}.week-bar-wrap i{display:block;width:100%;background:linear-gradient(180deg,#c4b4dd,#9e8bbf);border-radius:7px 7px 2px 2px}.week-col b{font-size:10px}.week-col small{font-size:9px;color:#9b929b}.week-caption{font-size:9px;color:#9b929b;margin-top:8px}.week-totals{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:10px;color:#8f8690}.week-totals b{color:#554b5a}
-/* Version 1.5 — clearer swipe navigation and tactile page transitions */
-.app{padding-bottom:calc(126px + env(safe-area-inset-bottom))}
-.bottom-nav{display:flex;flex-direction:column;gap:4px;padding:7px 14px calc(8px + env(safe-area-inset-bottom));width:min(100%,650px)}
-.nav-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
-.swipe-cue{height:25px;display:flex;align-items:center;justify-content:center;gap:8px;color:#81758d;font-size:10px;font-weight:800;letter-spacing:.05px;white-space:nowrap;position:relative}
-.swipe-cue-arrow{font-size:17px;line-height:1;color:#a89bb5;animation:swipeNudge 1.8s ease-in-out infinite}
-.swipe-cue-arrow:first-child{animation-delay:.9s}
-.swipe-progress{display:flex;align-items:center;gap:4px;margin-left:3px}
-.swipe-progress i{display:block;width:5px;height:5px;border-radius:99px;background:#ded8e3;transition:all .22s ease}
-.swipe-progress i.active{width:17px;background:#88749d}
-.nav-btn{min-width:0}
-#mainView.slide-next{animation:pageInNext .23s ease both}
-#mainView.slide-prev{animation:pageInPrev .23s ease both}
-@keyframes pageInNext{from{opacity:.55;transform:translateX(17px)}to{opacity:1;transform:translateX(0)}}
-@keyframes pageInPrev{from{opacity:.55;transform:translateX(-17px)}to{opacity:1;transform:translateX(0)}}
-@keyframes swipeNudge{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(3px);opacity:1}}
-@media(max-width:360px){.swipe-cue{font-size:9px;gap:5px}.nav-tabs{gap:3px}.nav-btn{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.swipe-cue-arrow{animation:none}#mainView.slide-next,#mainView.slide-prev{animation:none}}
-
-
-/* 2.4.3 — keep the profile action visible while the sheet scrolls */
-.profile-form{padding-bottom:2px}
-.profile-form .profile-actions{position:sticky;bottom:0;z-index:3;margin:14px -2px 0;padding:12px 2px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,253,250,0),#fffdfa 24%)}
-.profile-form .profile-actions .save-btn{width:100%;min-height:48px;font-size:13px;letter-spacing:.1px;box-shadow:0 6px 16px rgba(112,91,139,.18)}
-
-</style><h1>Дневник ${esc(state.profile.name||'ребёнка')}</h1><p>Сформировано: ${new Date().toLocaleString('ru-RU')} · Всего записей: ${rows.length}</p>${rows.map(e=>`<div class="row"><span class="time">${fmtDate(e.startAt)} ${fmtTime(e.startAt)}</span><b>${esc(eventTitle(e))}</b><div class="note">${esc(eventDetail(e))}</div></div>`).join('')}<script>window.onload=()=>window.print()<\/script></html>`);w.document.close();}
-function clearData(){if(!confirm('Точно удалить ВСЮ историю и настройки? Сначала скачайте резервную копию, если данные могут понадобиться.'))return;if(!confirm('Последнее подтверждение: очистить данные Мирославочки на этом устройстве?'))return;state=defaults();persist(true);render();notify('Локальные данные очищены');}
+function printReport(){
+ const all=state.events.filter(e=>e&&e.startAt&&Number.isFinite(new Date(e.startAt).getTime())).sort((a,b)=>new Date(a.startAt)-new Date(b.startAt));
+ const publicTypes=new Set(['feeding','sleep','diaper','pumping','activity','growth','milestone']);
+ const rows=all.filter(e=>publicTypes.has(e.type));
+ const feeds=all.filter(e=>e.type==='feeding'),sleeps=all.filter(e=>e.type==='sleep'&&e.endAt),diapers=all.filter(e=>e.type==='diaper'),activities=all.filter(e=>e.type==='activity'),growth=all.filter(e=>e.type==='growth'),milestones=all.filter(e=>e.type==='milestone');
+ const totalSleep=sleeps.reduce((n,e)=>n+mins(e.startAt,e.endAt),0);
+ const first=all[0]?.startAt,last=all[all.length-1]?.startAt;
+ const age=state.profile.birthDate?humanAge(state.profile.birthDate):'Дата рождения не указана';
+ const birth=state.profile.birthDate?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(new Date(state.profile.birthDate+'T12:00:00')):'';
+ const latestGrowth=growth[growth.length-1];
+ const photo=state.profile.photoData||'';
+ const safeName=esc(state.profile.name||'Наш малыш');
+ const dateRange=first?fmtDate(first)+' — '+fmtDate(last):'Пока нет записей';
+ const highlights=[
+  feeds.length?['🍼','Кормлений',String(feeds.length)]:null,
+  sleeps.length?['🌙','Снов записано',String(sleeps.length)]:null,
+  totalSleep?['💤','Суммарно сна',dur(totalSleep)]:null,
+  diapers.length?['🧷','Отметок подгузника',String(diapers.length)]:null,
+  activities.length?['🧸','Активностей',String(activities.length)]:null,
+  milestones.length?['⭐','Достижений',String(milestones.length)]:null
+ ].filter(Boolean);
+ const eventLine=e=>{
+  const date=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric'}).format(new Date(e.startAt));
+  let detail='';
+  if(e.type==='feeding'){detail=e.method==='breast'?'Грудное вскармливание':e.method==='formula'?'Молочная смесь':e.method==='milk'?'Сцеженное молоко':e.method==='solids'?'Знакомство с прикормом':'Кормление';if(e.amount)detail+=' · '+e.amount+' мл';}
+  else if(e.type==='sleep')detail=(e.sleepKind==='night'?'Ночной сон':'Дневной сон')+(e.endAt?' · '+dur(mins(e.startAt,e.endAt)):'');
+  else if(e.type==='diaper')detail='Забота и ежедневный уход';
+  else if(e.type==='pumping')detail='Сцеживание'+(e.amount?' · '+e.amount+' мл':'');
+  else if(e.type==='activity')detail=esc(e.activityName||'Время для игр и занятий');
+  else if(e.type==='growth')detail=[e.weight?e.weight+' кг':'',e.height?e.height+' см':'',e.head?'Окружность головы '+e.head+' см':''].filter(Boolean).join(' · ')||'Измерение роста';
+  else if(e.type==='milestone')detail=esc(e.title||'Новое достижение');
+  const title=e.type==='milestone'?'Новое достижение':e.type==='growth'?'Рост и развитие':e.type==='activity'?'Активность':e.type==='sleep'?'Сон':e.type==='diaper'?'Ежедневный уход':e.type==='pumping'?'Сцеживание':'Кормление';
+  const icon=e.type==='milestone'?'⭐':e.type==='growth'?'📏':e.type==='activity'?'🧸':e.type==='sleep'?'🌙':e.type==='diaper'?'🧷':e.type==='pumping'?'🤍':'🍼';
+  return '<article class="event"><div class="event-icon">'+icon+'</div><div class="event-copy"><div class="event-top"><b>'+title+'</b><time>'+date+' · '+fmtTime(e.startAt)+'</time></div><p>'+detail+'</p></div></article>';
+ };
+ const w=window.open('','_blank');if(!w){notify('Разрешите всплывающее окно для формирования отчёта');return;}
+ const coverPhoto=photo?'<img class="cover-photo" src="'+photo+'" alt="Фотография малыша">':'<div class="cover-placeholder">🌷</div>';
+ const statHtml=highlights.length?highlights.map(x=>'<div class="stat"><span>'+x[0]+'</span><small>'+x[1]+'</small><b>'+x[2]+'</b></div>').join(''):'<p class="muted">Статистика появится по мере заполнения дневника.</p>';
+ const growthHtml=latestGrowth?'<section class="panel"><div class="section-kicker">МАЛЕНЬКИЕ ШАГИ</div><h2>Рост и развитие</h2><div class="growth-grid">'+(latestGrowth.weight?'<div><b>'+latestGrowth.weight+' <small>кг</small></b><span>Вес</span></div>':'')+(latestGrowth.height?'<div><b>'+latestGrowth.height+' <small>см</small></b><span>Рост</span></div>':'')+(latestGrowth.head?'<div><b>'+latestGrowth.head+' <small>см</small></b><span>Окружность головы</span></div>':'')+'</div><p class="muted">Последнее измерение · '+fmtDate(latestGrowth.startAt)+'</p></section>':'';
+ const milestoneHtml=milestones.length?'<section class="panel"><div class="section-kicker">ПАМЯТНЫЕ МОМЕНТЫ</div><h2>Наши достижения</h2><div class="milestones">'+milestones.slice(-12).reverse().map(e=>'<div class="milestone"><span>⭐</span><div><b>'+esc(e.title||'Новое достижение')+'</b><small>'+fmtDate(e.startAt)+'</small></div></div>').join('')+'</div></section>':'';
+ const eventHtml=rows.slice().reverse().slice(0,36).map(eventLine).join('');
+ w.document.open();w.document.write('<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>История '+safeName+'</title><style>'+
+ '*{box-sizing:border-box}body{margin:0;background:#f4f0f5;color:#393341;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.sheet{width:min(900px,100%);margin:28px auto;background:#fffdfb;box-shadow:0 18px 60px #51445a18;overflow:hidden}.cover{min-height:440px;padding:48px 56px 42px;background:radial-gradient(circle at 90% 8%,#f4dce7 0,transparent 34%),linear-gradient(135deg,#f6eff9,#fff6ef 70%);display:grid;grid-template-columns:1fr 230px;gap:28px;align-items:center;position:relative}.eyebrow,.section-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#987fa9}.cover h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,6vw,58px);line-height:1.04;margin:16px 0 12px;color:#554461}.cover .subtitle{font-size:17px;color:#776b7e}.age-pill{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #d9c9df;border-radius:30px;color:#765f87;background:#ffffffa8;font-weight:700}.cover-photo,.cover-placeholder{width:210px;height:260px;object-fit:cover;object-position:center 28%;border-radius:110px 110px 34px 34px;box-shadow:0 18px 34px #5b486426}.cover-placeholder{display:grid;place-items:center;font-size:76px;background:#ffffff9c}.cover-foot{position:absolute;bottom:22px;left:56px;color:#8f8293;font-size:11px}.content{padding:36px 56px 48px}.intro{font-family:Georgia,serif;font-size:23px;line-height:1.4;color:#695775;margin:0 0 24px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 32px}.stat{min-height:112px;padding:17px;border-radius:18px;background:linear-gradient(145deg,#f8f2fa,#fff8f2);border:1px solid #eee4ef;display:flex;flex-direction:column}.stat span{font-size:20px}.stat small{font-size:11px;color:#8e8291;margin-top:8px}.stat b{font-size:19px;color:#5d4c6a;margin-top:2px}.panel{margin:24px 0;padding:24px;border:1px solid #eee5ee;border-radius:22px;background:#fff}.panel h2{font:500 27px Georgia,serif;color:#5c4c67;margin:7px 0 16px}.growth-grid{display:flex;gap:30px;flex-wrap:wrap}.growth-grid div{display:flex;flex-direction:column}.growth-grid b{font-size:28px;color:#826b94}.growth-grid b small{font-size:14px}.growth-grid span,.muted{font-size:11px;color:#958b98}.milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.milestone{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#faf6fb}.milestone>span{font-size:19px}.milestone div{display:flex;flex-direction:column}.milestone b{font-size:13px}.milestone small{font-size:10px;color:#968a9b;margin-top:3px}.history{margin-top:30px}.history h2{font:500 28px Georgia,serif;color:#5c4c67}.event{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0ebf0;break-inside:avoid}.event-icon{width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:#f6f0f8;display:grid;place-items:center}.event-copy{flex:1;min-width:0}.event-top{display:flex;justify-content:space-between;gap:12px}.event-top b{font-size:13px}.event time{font-size:10px;color:#948999;white-space:nowrap}.event p{font-size:12px;color:#746b78;margin:3px 0 0}.footer{text-align:center;padding:24px;color:#9b909e;font-size:10px;border-top:1px solid #eee8ee}.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:12px;background:#f4f0f5dd;backdrop-filter:blur(12px)}.toolbar button{border:0;border-radius:30px;padding:12px 20px;font-weight:700;background:#78658a;color:#fff;font-size:13px}.toolbar button.secondary{background:#fff;color:#65556e;border:1px solid #e6dce9}.empty{padding:24px;border-radius:16px;background:#faf6fb;color:#8e8291}@media(max-width:600px){.sheet{margin:0}.cover{padding:35px 24px 56px;grid-template-columns:1fr 116px;gap:12px;min-height:330px}.cover-photo,.cover-placeholder{width:112px;height:160px}.cover h1{font-size:38px}.cover .subtitle{font-size:14px}.cover-foot{left:24px}.content{padding:26px 22px 34px}.stat-grid{gap:8px}.stat{padding:12px;min-height:100px}.stat b{font-size:16px}.panel{padding:18px}.milestones{grid-template-columns:1fr}.event-top{display:block}.event time{display:block;margin-top:2px}}@page{size:A4;margin:12mm}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none}.sheet{width:100%;margin:0;box-shadow:none}.cover{min-height:255mm;break-after:page}.content{padding:0}.panel,.event{break-inside:avoid}.footer{margin-top:24px}}'+
+ '</style></head><body><div class="toolbar"><button onclick="window.print()">Сохранить в PDF / Печать</button><button class="secondary" onclick="window.close()">Закрыть</button></div><main class="sheet"><header class="cover"><div><div class="eyebrow">НАША МАЛЕНЬКАЯ ИСТОРИЯ</div><h1>'+safeName+'</h1><div class="subtitle">Дневник заботы и развития</div><div class="age-pill">'+esc(age)+'</div></div>'+coverPhoto+'<div class="cover-foot">'+(birth?'Родился(ась) '+birth+' · ':'')+'Период дневника: '+dateRange+'</div></header><div class="content"><p class="intro">Каждый день — маленькое открытие. Каждый шаг — большая история любви, заботы и взросления.</p><div class="section-kicker">НАША ИСТОРИЯ В ЦИФРАХ</div><div class="stat-grid">'+statHtml+'</div>'+growthHtml+milestoneHtml+'<section class="history"><div class="section-kicker">ДНЕВНИК МОМЕНТОВ</div><h2>Что мы уже пережили</h2>'+(eventHtml||'<div class="empty">Здесь появятся первые памятные события малыша.</div>')+'</section></div><footer class="footer">Создано в приложении «Малыш рядом» · '+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(now())+'<br>Самые важные моменты складываются из маленьких ежедневных забот.</footer></main></body></html>');
+ w.document.close();
+}function clearData(){if(!confirm('Точно удалить ВСЮ историю и настройки? Сначала скачайте резервную копию, если данные могут понадобиться.'))return;if(!confirm('Последнее подтверждение: очистить данные Мирославочки на этом устройстве?'))return;state=defaults();persist(true);render();notify('Локальные данные очищены');}
 // Yandex.Disk: one shared JSON dump in one folder.
 const YD_CFG_KEY='miroslavochka_yadisk_config_v1';
 let ydBusy=false,ydTimer=null,ydPushTimer=null,ydLastSync=0,ydApplying=false;
