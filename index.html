@@ -1165,7 +1165,7 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 .voice-intro-icon{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#eee6f4,#e5efe9);font-size:30px}
 .voice-intro b{display:block;font-size:16px;color:var(--nm-ink,#34313a)}
 .voice-intro p{margin:6px 0 0;color:var(--nm-muted,#77717e);font-size:12px;line-height:1.5}
-.voice-hold-btn{width:100%;min-height:58px;margin:5px 0 12px;border:0;border-radius:17px;background:linear-gradient(135deg,#88729c,#6f8b7c);color:white;font-size:14px;font-weight:850;box-shadow:0 8px 18px rgba(102,91,116,.2);touch-action:none;user-select:none;-webkit-user-select:none}
+.voice-hold-btn{width:100%;min-height:58px;margin:5px 0 12px;border:0;border-radius:17px;background:linear-gradient(135deg,#88729c,#6f8b7c);color:white;font-size:14px;font-weight:850;box-shadow:0 8px 18px rgba(102,91,116,.2);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .voice-hold-btn:disabled{opacity:.45;box-shadow:none}
 .voice-hold-btn.is-recording{background:linear-gradient(135deg,#b56f7e,#a45b6a);animation:voicePulse 1.25s ease-in-out infinite}
 @keyframes voicePulse{50%{box-shadow:0 0 0 7px rgba(181,111,126,.13),0 8px 20px rgba(102,91,116,.2);transform:scale(1.01)}}
@@ -1219,7 +1219,7 @@ html.dark-theme .voice-review-group,html.dark-theme .voice-review-original{backg
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.39';
+const APP_VERSION='2.5.40';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1491,178 +1491,8 @@ function setSheetExpanded(sheet,expanded){
  if(!sheet?.isConnected)return;
  sheet.classList.toggle('sheet-expanded',!!expanded);
  const button=sheet.querySelector('[data-sheet-expand]');
- if(button){button.setAttribute('aria-expanded',String(!!expanded));button.setAttribute('aria-label',expanded?'Свернуть окно':'Развернуть окно');button.innerHTML=expanded?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M4 4l6 6M20 9V4h-5M20 4l-6 6M4 15v5h5M4 20l6-6M20 15v5h-5M20 20l-6-6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M3 3l7 7M15 3h6v6M21 3l-7 7M3 15v6h6M3 21l7-7M15 21h6v-6M21 21l-7-7"/></svg>';}
-}
-function toggleSheetExpanded(sheet){setSheetExpanded(sheet,!sheet?.classList.contains('sheet-expanded'));}
-function openSheet(title,body){
- modalReturnFocus=document.activeElement;
- document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><div class="sheet-head-actions"><button class="sheet-expand-btn" type="button" data-sheet-expand aria-label="Развернуть окно" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M4 4l6 6M15 20h5v-5m0 5-6-6"/></svg></button><button class="close-btn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>${body}</section></div>`;
- const backdrop=document.querySelector('#modalRoot .modal-backdrop');
- const sheet=backdrop?.querySelector('.sheet');
- backdrop?.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
- sheet?.querySelector('[data-sheet-expand]')?.addEventListener('click',()=>toggleSheetExpanded(sheet));
- syncModalViewport();
- requestAnimationFrame(()=>sheet?.querySelector('[data-close]')?.focus({preventScroll:true}));
-}
-let sheetDrag=null;
-function finishSheetDrag(startY,lastY,sheet){
- const delta=lastY-startY;
- if(!sheet?.isConnected)return;
- if(delta< -22)setSheetExpanded(sheet,true);
- else if(delta>28&&sheet.scrollTop<=4)setSheetExpanded(sheet,false);
-}
-document.addEventListener('pointerdown',e=>{
- const handle=e.target?.closest?.('.sheet-handle');
- if(!handle||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
- const sheet=handle.closest('.sheet');if(!sheet)return;
- sheetDrag={pointerId:e.pointerId,startY:e.clientY,lastY:e.clientY,sheet,handle};
- try{handle.setPointerCapture(e.pointerId);}catch(err){}
-});
-document.addEventListener('pointermove',e=>{if(sheetDrag&&e.pointerId===sheetDrag.pointerId)sheetDrag.lastY=e.clientY;});
-document.addEventListener('pointerup',e=>{if(!sheetDrag||e.pointerId!==sheetDrag.pointerId)return;const d=sheetDrag;sheetDrag=null;finishSheetDrag(d.startY,d.lastY,d.sheet);});
-document.addEventListener('pointercancel',e=>{if(sheetDrag&&e.pointerId===sheetDrag.pointerId)sheetDrag=null;});
-if(window.visualViewport){window.visualViewport.addEventListener('resize',()=>{syncModalViewport();const a=document.activeElement;if(a&&a.matches('input,textarea,select'))keepFocusedFieldVisible(a);});window.visualViewport.addEventListener('scroll',syncModalViewport);}
-window.addEventListener('resize',syncModalViewport);
-document.addEventListener('keydown',e=>{const dialog=document.querySelector('.sheet[role="dialog"]');if(!dialog)return;if(e.key==='Escape'){e.preventDefault();closeModal();return;}if(e.key!=='Tab')return;const items=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);if(!items.length){e.preventDefault();dialog.focus();return;}const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
-document.addEventListener('keydown',e=>{const card=e.target.closest('[data-event][role=button]');if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.click();}});
-document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select')){document.documentElement.classList.add('keyboard-open');keepFocusedFieldVisible(e.target);}});
-document.addEventListener('focusout',()=>{setTimeout(()=>{if(!document.activeElement?.matches('input,textarea,select'))document.documentElement.classList.remove('keyboard-open');},80);});
-function field(label,name,value,type='text',extra=''){return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(value??'')}" ${type==='datetime-local'?'autocomplete="off"':''} ${extra}></div>`;}
- function dateTimeField(label,name,value){const id='dt_'+name;return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${name}" type="datetime-local" value="${localInput(value)}" autocomplete="off"></div>`;}
-function textarea(label,name,value='',placeholder=''){return `<div class="field"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`;}
-function timeFields(start,end){return `<div class="field-row"><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
-let voiceRecognition=null,voiceIsRecording=false,voiceFinalText='';
-function voiceSetStatus(message,isError=false){
- const el=document.getElementById('voiceStatus');
- if(el){el.textContent=message;el.classList.toggle('is-error',!!isError);}
-}
-function stopVoiceCapture(abort=false){
- const rec=voiceRecognition;
- if(!rec)return;
- voiceIsRecording=false;
- const btn=document.getElementById('voiceHoldButton');
- if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Нажмите и удерживайте, чтобы говорить';}
- try{if(abort)rec.abort();else rec.stop();}catch(e){}
- if(abort)voiceRecognition=null;
-}
-function startVoiceCapture(){
- if(voiceIsRecording)return;
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){voiceSetStatus('Распознавание речи не поддерживается. Введите фразу вручную.',true);return;}
- const input=document.getElementById('voiceTranscript');if(!input)return;
- voiceFinalText='';input.value='';
- const rec=new Speech();voiceRecognition=rec;
- rec.lang='ru-RU';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
- rec.onresult=function(event){
-  let freshFinal='',interim='';
-  for(let i=event.resultIndex;i<event.results.length;i++){
-   const result=event.results[i],phrase=result[0]&&result[0].transcript?result[0].transcript.trim():'';
-   if(!phrase)continue;
-   if(result.isFinal)freshFinal+=(freshFinal?' ':'')+phrase;else interim+=(interim?' ':'')+phrase;
-  }
-  if(freshFinal)voiceFinalText=(voiceFinalText+' '+freshFinal).trim();
-  input.value=[voiceFinalText,interim].filter(Boolean).join(' ').trim();
-  voiceSetStatus(interim?'Слушаю… '+interim:'Речь распознана. Можно продолжать или отпустить кнопку.');
- };
- rec.onerror=function(event){
-  const messages={'not-allowed':'Нет разрешения на микрофон. Разрешите доступ в настройках браузера.','service-not-allowed':'Браузер запретил сервис распознавания речи.','network':'Сервис распознавания недоступен. Проверьте интернет или введите фразу вручную.','no-speech':'Речь не услышана. Попробуйте ещё раз.','audio-capture':'Не удалось получить звук с микрофона.'};
-  voiceSetStatus(messages[event.error]||'Ошибка распознавания. Можно ввести текст вручную.',true);
- };
- rec.onend=function(){
-  if(voiceRecognition!==rec)return;
-  voiceIsRecording=false;voiceRecognition=null;
-  const btn=document.getElementById('voiceHoldButton');
-  if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Нажмите и удерживайте, чтобы говорить';}
-  if(input.value.trim())voiceSetStatus('Готово. Проверьте фразу и нажмите «Разобрать запись».');
-  else if(!document.getElementById('voiceStatus')?.classList.contains('is-error'))voiceSetStatus('Ничего не распознано. Попробуйте ещё раз или введите текст.');
- };
- try{
-  rec.start();voiceIsRecording=true;
-  const btn=document.getElementById('voiceHoldButton');
-  if(btn){btn.classList.add('is-recording');btn.textContent='🔴 Слушаю — отпустите, чтобы закончить';}
-  voiceSetStatus('Говорите обычными словами. Например: «Кормление грудью, левая, с 15:30 до 16:20».');
- }catch(error){voiceRecognition=null;voiceIsRecording=false;voiceSetStatus('Не удалось запустить микрофон. Проверьте разрешение и попробуйте снова.',true);}
-}
-function voiceMonthNumber(name){
- const months={января:0,февраля:1,марта:2,апреля:3,мая:4,июня:5,июля:6,августа:7,сентября:8,октября:9,ноября:10,декабря:11};
- return months[name]??-1;
-}
-function voiceParseTranscript(raw){
- const original=String(raw||'').trim();
- const text=original.toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ');
- const current=now();let day=new Date(current.getFullYear(),current.getMonth(),current.getDate()),explicitDate=false;
- const named=text.match(/(?<!\d)(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(\d{4}))?/);
- const numeric=text.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\b/);
- if(named){
-  let year=Number(named[3]||current.getFullYear());day=new Date(year,voiceMonthNumber(named[2]),Number(named[1]),12,0,0,0);
-  if(!named[3]&&day>new Date(current.getFullYear(),current.getMonth(),current.getDate()+1))day.setFullYear(day.getFullYear()-1);explicitDate=true;
- }else if(numeric){
-  let year=numeric[3]?Number(numeric[3]):current.getFullYear();if(year<100)year+=2000;
-  day=new Date(year,Number(numeric[2])-1,Number(numeric[1]),12,0,0,0);
-  if(!numeric[3]&&day>new Date(current.getFullYear(),current.getMonth(),current.getDate()+1))day.setFullYear(day.getFullYear()-1);explicitDate=true;
- }else if(/позавчера/.test(text)){day.setDate(day.getDate()-2);explicitDate=true;}
- else if(/вчера/.test(text)){day.setDate(day.getDate()-1);explicitDate=true;}
- else if(/завтра/.test(text)){day.setDate(day.getDate()+1);explicitDate=true;}
- else if(/сегодня/.test(text))explicitDate=true;
- if(!Number.isFinite(day.getTime())){day=new Date(current.getFullYear(),current.getMonth(),current.getDate());explicitDate=false;}
- const times=[],colon=/\b([01]?\d|2[0-3]):([0-5]\d)\b/g;let match;
- while((match=colon.exec(text))!==null)times.push({h:Number(match[1]),m:Number(match[2])});
- const spoken=/\b(?:с|до|в|к)?\s*([01]?\d|2[0-3])\s*час(?:а|ов)?(?:\s*([0-5]?\d)\s*(?:минут(?:а|ы)?|м)?)?/g;
- while((match=spoken.exec(text))!==null)times.push({h:Number(match[1]),m:Number(match[2]||0)});
- const makeTime=function(t){return new Date(day.getFullYear(),day.getMonth(),day.getDate(),t.h,t.m,0,0);};
- let startDate,endDate=null;
- if(times.length){startDate=makeTime(times[0]);if(times.length>1){endDate=makeTime(times[1]);if(endDate<startDate)endDate.setDate(endDate.getDate()+1);}}
- else if(explicitDate)startDate=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12,0,0,0);
- else startDate=new Date(current);
- const duration=text.match(/(\d{1,3})\s*(?:минут(?:а|ы)?|мин\.?|минуточек)/);
- if(duration&&times.length===1)endDate=new Date(startDate.getTime()+Number(duration[1])*60000);
- else if(duration&&times.length===0&&!explicitDate){endDate=new Date(current);startDate=new Date(current.getTime()-Number(duration[1])*60000);}
- let type='note',event={};
- if(/сцежив|сцедил|сцедила|молокоотсос/.test(text)){type='pumping';event.side=/лев/.test(text)?'left':/прав/.test(text)?'right':'both';}
- else if(/кормлен|кормила|кормил|груд|смес|бутылоч|прикорм|сосал|поел|поела/.test(text)){
-  type='feeding';event.method=/прикорм|каша|пюре/.test(text)?'solids':/смес|бутылоч/.test(text)?'formula':/сцеженн.*молок/.test(text)?'milk':'breast';
-  if(event.method==='breast')event.side=/обе груд|с обеих|обеими/.test(text)?'both':/лев(?:ой|ую|ая)?\s*(?:груд|сторон)|груд.{0,12}лев/.test(text)?'left':/прав(?:ой|ую|ая)?\s*(?:груд|сторон)|груд.{0,12}прав/.test(text)?'right':'';
-  const amount=text.match(/(\d+(?:[,.]\d+)?)\s*(?:мл|миллилитр\w*)/);if(amount)event.amount=Number(amount[1].replace(',','.'));
-  if(event.method==='solids'){const food=text.match(/(?:прикорм|каша|пюре)\s*(?:из|—|-)?\s*([а-я-]{3,})/);if(food)event.food=food[1];}
- }else if(/сон|спал|спала|уснул|уснула|проснул|проснулась|дремал|дремала/.test(text)){type='sleep';event.sleepKind=/ночн|на ночь|вечером/.test(text)?'night':'nap';}
- else if(/подгуз|попис|мочеиспуск|покак|какаш|стул|горшок/.test(text)){
-  type='diaper';event.kind=/и покак|и попис|оба дела|моча и стул/.test(text)?'both':/покак|стул|какаш/.test(text)?'dirty':/сухой|сух/.test(text)?'dry':/горшок/.test(text)?'potty':'wet';
- }else if(/газик|пукнул|пукнула|отошли газы/.test(text))type='gas';
- else if(/вес|рост|окружност.*голов|взвесил|измерил/.test(text)){
-  type='growth';
-  const weight=text.match(/(?:вес|весит)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*кг/)||text.match(/(\d+(?:[,.]\d+)?)\s*кг/);
-  const height=text.match(/(?:рост)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*см/)||text.match(/(\d+(?:[,.]\d+)?)\s*см/);
-  const head=text.match(/(?:голов|ог)\D{0,12}(\d+(?:[,.]\d+)?)\s*см/);
-  if(weight)event.weight=Number(weight[1].replace(',','.'));if(height)event.height=Number(height[1].replace(',','.'));if(head)event.head=Number(head[1].replace(',','.'));
- }else if(/прогул|гулял|гуляла|купал|купала|играл|играли|массаж|животик|занимал/.test(text)){
-  type='activity';event.activityName=/прогул|гулял/.test(text)?'Прогулка':/купал/.test(text)?'Купание':/массаж/.test(text)?'Массаж':/животик/.test(text)?'Время на животике':/играл/.test(text)?'Игра':'Занятие';
- }else if(/температур|лекарств|симптом|врач|болит|прививк/.test(text)){
-  type='health';event.healthName=/температур/.test(text)?'Температура':/лекарств/.test(text)?'Лекарство':/прививк/.test(text)?'Прививка':/врач/.test(text)?'Визит к врачу':'Симптом';
-  const temp=text.match(/температур\w*\s*(?:была|был|стала|составила)?\s*(\d{2}(?:[,.]\d+)?)/);if(temp)event.temperature=Number(temp[1].replace(',','.'));
- }else if(/достижен|перв(?:ая|ый|ое|ые)\s+(?:улыб|слов|шаг|переворот|зуб)|первы[ей]\s+(?:шаг|слов|зуб)|улыбнул|перевернул|пополз|полз|сел|села|встал|встала|первое слово/.test(text)){type='milestone';event.title=original;}else if(/заметк|запомнить|важно/.test(text)){type='note';event.title='Голосовая заметка';event.text=original;}
- if(type==='note'&&!event.text){event.title='Голосовая заметка';event.text=original;}
- event.type=type;event.startAt=startDate.toISOString();if(endDate)event.endAt=endDate.toISOString();event.voiceTranscript=original;
- return event;
-}
-function voiceOpen(){
- stopVoiceCapture(true);
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- openSheet('Голосовой дневник',
-  '<div class="voice-intro"><div class="voice-intro-icon">🎙️</div><b>Расскажите, что произошло</b><p>Говорите свободно: что делали, когда, сколько длилось и какие были подробности. Я разложу рассказ по полям дневника.</p></div>'+
-  '<button type="button" class="voice-hold-btn" id="voiceHoldButton" '+(Speech?'':'disabled')+'>🎙️ Нажмите и удерживайте, чтобы говорить</button>'+
-  '<div class="voice-status" id="voiceStatus">'+(Speech?'Удерживайте кнопку во время речи, отпустите — запись закончится.':'В этом браузере нет распознавания речи. Можно ввести фразу вручную.')+'</div>'+
-  '<div class="field"><label for="voiceTranscript">Что распознано (можно исправить)</label><textarea class="voice-transcript" id="voiceTranscript" placeholder="Например: было кормление 18 января, грудью левой с 15:30 до 16:20"></textarea></div>'+
-  '<div class="sheet-actions"><button type="button" class="save-btn" id="voiceParseButton">Разобрать запись →</button></div>'+
-  '<p class="inline-help">Распознавание выполняет браузер. Для него может понадобиться интернет и разрешение на микрофон. Перед сохранением вы проверите все данные.</p>');
- const button=document.getElementById('voiceHoldButton');
  if(button){
-  button.addEventListener('pointerdown',function(e){if(!Speech||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();try{button.setPointerCapture(e.pointerId);}catch(err){}startVoiceCapture();});
-  button.addEventListener('pointerup',function(){if(voiceIsRecording)stopVoiceCapture(false);});
-  button.addEventListener('pointercancel',function(){if(voiceIsRecording)stopVoiceCapture(false);});
-  button.addEventListener('lostpointercapture',function(){if(voiceIsRecording)stopVoiceCapture(false);});
-  button.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startVoiceCapture();}});
-  button.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(voiceIsRecording)stopVoiceCapture(false);}});
-  button.addEventListener('click',function(e){if(e.detail===0&&Speech){if(voiceIsRecording)stopVoiceCapture(false);else startVoiceCapture();}});
+  button.addEventListener('click',function(){if(voiceIsRecording)stopVoiceCapture(false);else startVoiceCapture();});
  }
  document.getElementById('voiceParseButton')?.addEventListener('click',function(){
   const value=document.getElementById('voiceTranscript')?.value||'';
@@ -1789,9 +1619,10 @@ function printReport(){
  const highlights=activities.slice(-5).reverse();
  const activityHtml=highlights.length?highlights.map(e=>'<div class="detail-row"><span>'+escHtml(eventTitle(e))+' <small>'+dateFmt(e.startAt)+'</small></span><b>✦</b></div>').join(''):'<p class="muted">Добавляйте прогулки, игры и занятия — они появятся в этой подборке.</p>';
  const w=window.open('','_blank');if(!w){notify('Разрешите всплывающее окно для создания отчёта');return;}
+ const returnUrl=escHtml(location.href);
  const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>История '+escHtml(name)+' — Малыш рядом</title><style>'+
- '*{box-sizing:border-box}body{margin:0;background:#eef0f4;color:#302b38;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:12px;background:#fffE;backdrop-filter:blur(14px);border-bottom:1px solid #e8e4eb}.toolbar button{border:0;border-radius:12px;padding:12px 18px;background:#78658e;color:white;font-weight:800;font-size:13px}.toolbar .secondary{background:#f0edf3;color:#655a70}.page{width:100%;max-width:900px;margin:22px auto;background:white;padding:42px 48px;box-shadow:0 12px 50px #382b3a12}.cover{position:relative;overflow:hidden;border-radius:28px;padding:34px;background:linear-gradient(128deg,#3e394d,#71627f 58%,#b99eae);color:white;min-height:270px;display:flex;align-items:center;gap:28px}.cover:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff44;border-radius:50%;right:-105px;top:-125px;box-shadow:0 0 0 26px #ffffff12,0 0 0 58px #ffffff0b}.portrait,.portrait-placeholder{width:158px;height:190px;object-fit:cover;object-position:center 28%;border-radius:23px;border:4px solid #ffffff80;box-shadow:0 12px 28px #241b2b40;flex:none}.portrait-placeholder{display:grid;place-items:center;font-size:64px;background:#ffffff24}.cover-copy{position:relative;z-index:1;min-width:0}.brand{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;font-weight:800}.cover h1{font-size:42px;line-height:1.04;letter-spacing:-1.6px;margin:13px 0 8px;overflow-wrap:anywhere}.cover .age{font-size:17px;font-weight:650}.cover .period{font-size:11px;opacity:.78;margin-top:20px}.intro{font-size:15px;color:#625969;margin:25px 2px 22px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.metric{background:linear-gradient(145deg,#f8f6fa,#f1edf5);border:1px solid #eee8f1;border-radius:19px;padding:16px 13px;min-width:0}.metric-icon{font-size:19px}.metric b{display:block;font-size:26px;line-height:1.15;margin:8px 0 4px;letter-spacing:-.8px}.metric small{font-size:10px;color:#827987}.section{margin-top:31px;break-inside:avoid}.section h2{font-size:20px;margin:0 0 4px;letter-spacing:-.5px}.section .sub{font-size:11px;color:#948a98;margin:0 0 14px}.months{height:154px;display:grid;grid-template-columns:repeat(6,1fr);gap:13px;align-items:end;padding:10px 12px 0;background:#faf8fb;border-radius:18px}.month{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}.barbox{height:94px;width:100%;background:#eee9f2;border-radius:9px;display:flex;align-items:end;overflow:hidden}.barbox i{display:block;width:100%;background:linear-gradient(180deg,#c5a9d2,#827099);border-radius:8px 8px 3px 3px}.month b{font-size:11px}.month small{font-size:10px;color:#8f8493;text-transform:capitalize}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:#fbfafc;border:1px solid #eee9f1;border-radius:18px;padding:17px}.panel h3{margin:0 0 10px;font-size:14px}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eeeaf0;font-size:12px}.detail-row:last-child{border-bottom:0}.detail-row small{display:block;color:#968d9b;font-size:10px;margin-top:2px}.growth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.growth-grid>div{background:#f0f5f1;border-radius:16px;padding:15px}.growth-grid small,.growth-grid b,.growth-grid em{display:block}.growth-grid small{font-size:10px;color:#718278}.growth-grid b{font-size:22px;margin:4px 0}.growth-grid em{font-size:10px;color:#638875;font-style:normal}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.milestone{display:flex;gap:10px;align-items:flex-start;padding:13px;background:#fbf8f1;border-radius:15px;break-inside:avoid}.milestone>span{font-size:20px;color:#c49b55}.milestone b,.milestone small{display:block}.milestone b{font-size:12px}.milestone small{font-size:10px;color:#8d8490;margin-top:3px}.muted{color:#918895;font-size:12px}.tiny{font-size:10px}.footer{margin-top:36px;padding-top:17px;border-top:1px solid #eee8ed;display:flex;justify-content:space-between;gap:12px;color:#a097a3;font-size:9px}.footer strong{color:#81748a}.privacy{margin-top:10px;font-size:9px;color:#a097a3;text-align:center}@media(max-width:620px){.toolbar{position:static}.page{padding:17px;margin:0}.cover{padding:19px;gap:14px;min-height:185px}.portrait,.portrait-placeholder{width:104px;height:132px}.cover h1{font-size:29px}.cover .age{font-size:14px}.brand{font-size:8px;letter-spacing:1px}.metrics{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.growth-grid{grid-template-columns:1fr 1fr}.milestones{grid-template-columns:1fr}.section{margin-top:24px}}@page{size:A4;margin:12mm}@media print{body{background:white}.toolbar{display:none}.page{max-width:none;margin:0;padding:0;box-shadow:none}.cover,.metric,.months,.growth-grid>div,.milestone,.panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover{break-inside:avoid}.section{break-inside:avoid}.intro{orphans:2;widows:2}}'+
- '</style></head><body><nav class="toolbar"><button onclick="window.print()">Сохранить отчёт в PDF</button><button class="secondary" onclick="if(navigator.share){navigator.share({title:document.title,text:\'Наша история из дневника «Малыш рядом»\'}).catch(()=>{});}else{alert(\'На этом устройстве поделиться можно после сохранения PDF.\')}">Поделиться</button></nav><main class="page"><section class="cover">'+photo+'<div class="cover-copy"><div class="brand">МАЛЫШ РЯДОМ · ДНЕВНИК ЗАБОТЫ И РАЗВИТИЯ</div><h1>'+escHtml(name)+'</h1><div class="age">'+escHtml(age)+'</div><div class="period">Наша история · '+dateFmt(start)+' — '+dateFmt(end)+'</div></div></section><p class="intro">Маленькие открытия, большие перемены и тысячи заботливых моментов. За этот период в нашей семейной летописи появилось '+rows.length+' записей — каждая хранит частичку нашей истории.</p><section class="metrics">'+stat('🍼',feeds.length,'кормлений отмечено')+stat('🌙',dur(sleepMinutes),'сна записано')+stat('🧸',activities.length,'активностей')+stat('⭐',milestones.length,'достижений')+'</section><section class="section"><h2>Наша история в цифрах</h2><p class="sub">За '+days+' '+(days===1?'день':days<5?'дня':'дней')+' ведения дневника · '+rows.length+' записей всего</p><div class="two-col"><div class="panel"><h3>Кормления</h3>'+feedRows+'<div class="detail-row"><span>Записано объёма</span><b>'+(feedAmounts.length?num(feedMl)+' мл':'—')+'</b></div></div><div class="panel"><h3>Сон</h3><div class="detail-row"><span>Завершённых снов</span><b>'+sleeps.length+'</b></div><div class="detail-row"><span>Средняя длительность</span><b>'+(sleeps.length?dur(sleepAvg):'—')+'</b></div><div class="detail-row"><span>Всего сна</span><b>'+dur(sleepMinutes)+'</b></div><div class="detail-row"><span>Смен подгузника</span><b>'+diapers.length+'</b></div></div></div></section><section class="section"><h2>Ритм нашей жизни</h2><p class="sub">Все записи дневника по месяцам за последние шесть месяцев</p><div class="months">'+monthHtml+'</div></section><section class="section"><h2>Как мы растём</h2><p class="sub">Последние сохранённые измерения</p>'+growthHtml+'</section><section class="section"><h2>Маленькие победы</h2><p class="sub">Достижения, которые хочется сохранить</p><div class="milestones">'+milestoneHtml+'</div></section><section class="section"><h2>Моменты вместе</h2><p class="sub">Недавние занятия и активности</p><div class="panel">'+activityHtml+'</div></section><div class="footer"><span>Создано с заботой в приложении <strong>«Малыш рядом»</strong></span><span>'+dateFmt(now())+'</span></div><p class="privacy">Отчёт сформирован из записей семейного дневника. Медицинские выводы не делаются.</p></main></body></html>';
+ '*{box-sizing:border-box}body{margin:0;background:#eef0f4;color:#302b38;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:12px;background:#fffE;backdrop-filter:blur(14px);border-bottom:1px solid #e8e4eb}.toolbar button,.toolbar .back{border:0;border-radius:12px;padding:12px 18px;background:#78658e;color:white;font-weight:800;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.toolbar .secondary{background:#f0edf3;color:#655a70}.toolbar .back{background:#f0edf3;color:#655a70}.page{width:100%;max-width:900px;margin:22px auto;background:white;padding:42px 48px;box-shadow:0 12px 50px #382b3a12}.cover{position:relative;overflow:hidden;border-radius:28px;padding:34px;background:linear-gradient(128deg,#3e394d,#71627f 58%,#b99eae);color:white;min-height:270px;display:flex;align-items:center;gap:28px}.cover:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff44;border-radius:50%;right:-105px;top:-125px;box-shadow:0 0 0 26px #ffffff12,0 0 0 58px #ffffff0b}.portrait,.portrait-placeholder{width:158px;height:190px;object-fit:cover;object-position:center 28%;border-radius:23px;border:4px solid #ffffff80;box-shadow:0 12px 28px #241b2b40;flex:none}.portrait-placeholder{display:grid;place-items:center;font-size:64px;background:#ffffff24}.cover-copy{position:relative;z-index:1;min-width:0}.brand{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;font-weight:800}.cover h1{font-size:42px;line-height:1.04;letter-spacing:-1.6px;margin:13px 0 8px;overflow-wrap:anywhere}.cover .age{font-size:17px;font-weight:650}.cover .period{font-size:11px;opacity:.78;margin-top:20px}.intro{font-size:15px;color:#625969;margin:25px 2px 22px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.metric{background:linear-gradient(145deg,#f8f6fa,#f1edf5);border:1px solid #eee8f1;border-radius:19px;padding:16px 13px;min-width:0}.metric-icon{font-size:19px}.metric b{display:block;font-size:26px;line-height:1.15;margin:8px 0 4px;letter-spacing:-.8px}.metric small{font-size:10px;color:#827987}.section{margin-top:31px;break-inside:avoid}.section h2{font-size:20px;margin:0 0 4px;letter-spacing:-.5px}.section .sub{font-size:11px;color:#948a98;margin:0 0 14px}.months{height:154px;display:grid;grid-template-columns:repeat(6,1fr);gap:13px;align-items:end;padding:10px 12px 0;background:#faf8fb;border-radius:18px}.month{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px}.barbox{height:94px;width:100%;background:#eee9f2;border-radius:9px;display:flex;align-items:end;overflow:hidden}.barbox i{display:block;width:100%;background:linear-gradient(180deg,#c5a9d2,#827099);border-radius:8px 8px 3px 3px}.month b{font-size:11px}.month small{font-size:10px;color:#8f8493;text-transform:capitalize}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:#fbfafc;border:1px solid #eee9f1;border-radius:18px;padding:17px}.panel h3{margin:0 0 10px;font-size:14px}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eeeaf0;font-size:12px}.detail-row:last-child{border-bottom:0}.detail-row small{display:block;color:#968d9b;font-size:10px;margin-top:2px}.growth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.growth-grid>div{background:#f0f5f1;border-radius:16px;padding:15px}.growth-grid small,.growth-grid b,.growth-grid em{display:block}.growth-grid small{font-size:10px;color:#718278}.growth-grid b{font-size:22px;margin:4px 0}.growth-grid em{font-size:10px;color:#638875;font-style:normal}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.milestone{display:flex;gap:10px;align-items:flex-start;padding:13px;background:#fbf8f1;border-radius:15px;break-inside:avoid}.milestone>span{font-size:20px;color:#c49b55}.milestone b,.milestone small{display:block}.milestone b{font-size:12px}.milestone small{font-size:10px;color:#8d8490;margin-top:3px}.muted{color:#918895;font-size:12px}.tiny{font-size:10px}.footer{margin-top:36px;padding-top:17px;border-top:1px solid #eee8ed;display:flex;justify-content:space-between;gap:12px;color:#a097a3;font-size:9px}.footer strong{color:#81748a}.privacy{margin-top:10px;font-size:9px;color:#a097a3;text-align:center}@media(max-width:620px){.toolbar{position:static}.page{padding:17px;margin:0}.cover{padding:19px;gap:14px;min-height:185px}.portrait,.portrait-placeholder{width:104px;height:132px}.cover h1{font-size:29px}.cover .age{font-size:14px}.brand{font-size:8px;letter-spacing:1px}.metrics{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.growth-grid{grid-template-columns:1fr 1fr}.milestones{grid-template-columns:1fr}.section{margin-top:24px}}@page{size:A4;margin:12mm}@media print{body{background:white}.toolbar{display:none}.page{max-width:none;margin:0;padding:0;box-shadow:none}.cover,.metric,.months,.growth-grid>div,.milestone,.panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover{break-inside:avoid}.section{break-inside:avoid}.intro{orphans:2;widows:2}}'+
+ '</style></head><body><nav class="toolbar"><a class="back" href="'+returnUrl+'">← Назад в приложение</a><button onclick="window.print()">Сохранить отчёт в PDF</button><button class="secondary" onclick="if(navigator.share){navigator.share({title:document.title,text:\'Наша история из дневника «Малыш рядом»\'}).catch(()=>{});}else{alert(\'На этом устройстве поделиться можно после сохранения PDF.\')}">Поделиться</button></nav><main class="page"><section class="cover">'+photo+'<div class="cover-copy"><div class="brand">МАЛЫШ РЯДОМ · ДНЕВНИК ЗАБОТЫ И РАЗВИТИЯ</div><h1>'+escHtml(name)+'</h1><div class="age">'+escHtml(age)+'</div><div class="period">Наша история · '+dateFmt(start)+' — '+dateFmt(end)+'</div></div></section><p class="intro">Маленькие открытия, большие перемены и тысячи заботливых моментов. За этот период в нашей семейной летописи появилось '+rows.length+' записей — каждая хранит частичку нашей истории.</p><section class="metrics">'+stat('🍼',feeds.length,'кормлений отмечено')+stat('🌙',dur(sleepMinutes),'сна записано')+stat('🧸',activities.length,'активностей')+stat('⭐',milestones.length,'достижений')+'</section><section class="section"><h2>Наша история в цифрах</h2><p class="sub">За '+days+' '+(days===1?'день':days<5?'дня':'дней')+' ведения дневника · '+rows.length+' записей всего</p><div class="two-col"><div class="panel"><h3>Кормления</h3>'+feedRows+'<div class="detail-row"><span>Записано объёма</span><b>'+(feedAmounts.length?num(feedMl)+' мл':'—')+'</b></div></div><div class="panel"><h3>Сон</h3><div class="detail-row"><span>Завершённых снов</span><b>'+sleeps.length+'</b></div><div class="detail-row"><span>Средняя длительность</span><b>'+(sleeps.length?dur(sleepAvg):'—')+'</b></div><div class="detail-row"><span>Всего сна</span><b>'+dur(sleepMinutes)+'</b></div><div class="detail-row"><span>Смен подгузника</span><b>'+diapers.length+'</b></div></div></div></section><section class="section"><h2>Ритм нашей жизни</h2><p class="sub">Все записи дневника по месяцам за последние шесть месяцев</p><div class="months">'+monthHtml+'</div></section><section class="section"><h2>Как мы растём</h2><p class="sub">Последние сохранённые измерения</p>'+growthHtml+'</section><section class="section"><h2>Маленькие победы</h2><p class="sub">Достижения, которые хочется сохранить</p><div class="milestones">'+milestoneHtml+'</div></section><section class="section"><h2>Моменты вместе</h2><p class="sub">Недавние занятия и активности</p><div class="panel">'+activityHtml+'</div></section><div class="footer"><span>Создано с заботой в приложении <strong>«Малыш рядом»</strong></span><span>'+dateFmt(now())+'</span></div><p class="privacy">Отчёт сформирован из записей семейного дневника. Медицинские выводы не делаются.</p></main></body></html>';
  w.document.open();w.document.write(html);w.document.close();
 }
 function clearData(){if(!confirm('Точно удалить ВСЮ историю и настройки? Сначала скачайте резервную копию, если данные могут понадобиться.'))return;if(!confirm('Последнее подтверждение: очистить данные Мирославочки на этом устройстве?'))return;state=defaults();persist(true);render();notify('Локальные данные очищены');}
