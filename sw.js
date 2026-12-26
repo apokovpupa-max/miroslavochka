@@ -18,6 +18,7 @@ async function cacheShell() {
 
   const optionalFiles = [
     'manifest.webmanifest',
+    'icons/app-icon.svg?v=2.5.65',
     'recover.html',
     'icons/icon-192.png',
     'icons/icon-512.png',
