@@ -2047,12 +2047,13 @@ async function playStoryCard(cardOrIndex){
  if(idx<0)return;
  const item=storyCatalog[idx];if(!item)return;
  const a=document.getElementById('storyAudio'),player=document.getElementById('storyPlayer');if(!a||!player)return;
+ if(a.dataset.storyUrl!==item.url)storySaveProgress(true);
  activeStoryIndex=idx;player.hidden=false;
  const title=document.getElementById('storyPlayerTitle');if(title)title.textContent=item.title;
  const note=document.getElementById('storyPlayerNote');if(note)note.textContent='Загружаем сказку…';
  document.querySelectorAll('.story-card').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
  if(a.dataset.storyUrl!==item.url){
-  storySaveProgress(true);a.pause();a.src=item.url;a.dataset.storyUrl=item.url;a.load();
+  a.pause();a.src=item.url;a.dataset.storyUrl=item.url;a.load();
   const saved=storyRestoreTime(item.url);storyRestorePending=saved>0;
   if(storyRestorePending){
    try{await new Promise((resolve,reject)=>{if(a.readyState>=1)return resolve();const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(new Error('audio metadata'));},cleanup=()=>{a.removeEventListener('loadedmetadata',ok);a.removeEventListener('error',bad);};a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',bad,{once:true});});a.currentTime=saved;storyRestorePending=false;if(note)note.textContent='Продолжаем с '+storyFormatTime(saved);}
