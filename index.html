@@ -1062,9 +1062,11 @@ function scheduleSoundTimer(){clearTimeout(soundTimer);const m=Number(document.g
 async function audioReady(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){notify('Этот браузер не поддерживает встроенное воспроизведение');return false;}if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')await audioCtx.resume();return true;}
 async function startNoise(kind){stopCalmSound();if(!await audioReady())return;const rate=22050,len=rate*3,buf=audioCtx.createBuffer(1,len,rate),d=buf.getChannelData(0);let last=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;if(kind==='brown'){last=(last+.018*w)/1.018;d[i]=last*3.5;}else if(kind==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;const p=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926;d[i]=p;}else d[i]=w*.38;}const src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;let node=src;if(kind==='rain'||kind==='fan'){const flt=audioCtx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=kind==='rain'?1900:600;flt.Q.value=.55;src.connect(flt);node=flt;}soundGain=audioCtx.createGain();soundGain.gain.value=soundVolume;node.connect(soundGain);soundGain.connect(audioCtx.destination);soundSource=src;src.start();scheduleSoundTimer();const label='Играет: '+({white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'}[kind]);['soundStatus','nightAudioStatus'].forEach(id=>{const st=document.getElementById(id);if(st)st.textContent=label;});}
 const lullabies={
-  1:{title:'Лунная дорожка',subtitle:'Музыкальная шкатулка, арфа и тёплый фон',icon:'🌙',duration:47.3},
-  2:{title:'Сладкие сны',subtitle:'Мягкое фортепиано и струнное сопровождение',icon:'🎹',duration:49.9},
-  3:{title:'Звёздочка',subtitle:'Нежная челеста, колокольный блеск и воздушный фон',icon:'✨',duration:46.1}
+  1:{title:'Колыбельная Брамса',subtitle:'Классическая мелодия в мягкой аранжировке',icon:'🌙',duration:180},
+  2:{title:'Rock-a-bye Baby',subtitle:'Английская народная колыбельная',icon:'🌳',duration:180},
+  3:{title:'Мерцай, звёздочка',subtitle:'Знакомая народная мелодия',icon:'⭐',duration:180},
+  4:{title:'Hush Little Baby',subtitle:'Американская народная песенка',icon:'🧸',duration:180},
+  5:{title:'All Through the Night',subtitle:'Валлийская колыбельная',icon:'🌌',duration:180}
 };
 async function startMelody(which){
  stopCalmSound();melodyCurrent=Number(which)||1;const track=lullabies[melodyCurrent];
@@ -1084,7 +1086,7 @@ async function toggleMelody(){
  if(melodyPlaying){lullabyAudio.pause();melodyPlaying=false;updateLullabyPlayer();}
  else{try{await lullabyAudio.play();melodyPlaying=true;updateLullabyPlayer();}catch(e){notify('Не удалось продолжить воспроизведение.');}}
 }
-function changeMelody(step){const next=melodyCurrent?((melodyCurrent-1+step+5)%5)+1:(step<0?3:1);startMelody(next);}
+function changeMelody(step){const next=melodyCurrent?((melodyCurrent-1+step+5)%5)+1 :(step<0?5:1);startMelody(next);}
 function seekMelody(value){
  if(!melodyCurrent||!lullabyAudio||!Number.isFinite(lullabyAudio.duration))return;
  const offset=lullabyAudio.duration*Math.max(0,Math.min(100,Number(value)||0))/100;
@@ -1097,7 +1099,7 @@ function updateLullabyPlayer(){
  if(audio&&Number.isFinite(audio.duration)&&audio.duration>0)melodyDuration=audio.duration;
  const title=document.getElementById('lullabyTitle'),subtitle=document.getElementById('lullabySubtitle'),art=document.getElementById('lullabyArt'),seek=document.getElementById('lullabySeek'),elapsedEl=document.getElementById('lullabyElapsed'),durationEl=document.getElementById('lullabyDuration');
  if(title)title.textContent=track?track.title:'Выберите колыбельную';
- if(subtitle)subtitle.textContent=track?(melodyPlaying?'Сейчас звучит · '+track.subtitle:'На паузе · '+track.subtitle):'Три отдельные музыкальные композиции';
+ if(subtitle)subtitle.textContent=track?(melodyPlaying?'Сейчас звучит · '+track.subtitle:'На паузе · '+track.subtitle):'Пять мелодичных колыбельных';
  if(art)art.textContent=track?track.icon:'♪';
  if(seek){seek.disabled=!track;seek.value=track&&melodyDuration?String(Math.round(elapsed/melodyDuration*100)):0;}
  if(elapsedEl)elapsedEl.textContent=timeLabel(elapsed);
