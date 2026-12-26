@@ -863,6 +863,16 @@ html.dark-theme #modalRoot .sheet-handle::after{background:#71667c}
 html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;border-color:#494252}
 @media(prefers-reduced-motion:reduce){#modalRoot .sheet{transition:none!important}}
 </style>
+<style id="bottom-nav-clearance-2-5-8">
+/* 2.5.8: reserve space for the actual rendered navigation height, including device safe-area insets. */
+:root{--bottom-nav-height:104px}
+.app{
+ padding-bottom:calc(var(--bottom-nav-height) + 28px + env(safe-area-inset-bottom))!important;
+}
+@media(max-width:380px){
+ .app{padding-bottom:calc(var(--bottom-nav-height) + 30px + env(safe-area-inset-bottom))!important}
+}
+</style>
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row"><button data-sound="white">〰️ Шум</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="brown">🌊 Низкий</button></div><div class="night-control-title">Колыбельные</div><div class="night-sound-row"><button data-melody="1">🌙 Лунная</button><button data-melody="2">✨ Звёзды</button><button data-melody="3">🧸 Вечер</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -896,7 +906,24 @@ html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;bo
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.7';
+const APP_VERSION='2.5.8';
+// Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
+function updateBottomNavClearance(){
+ const nav=document.querySelector('.bottom-nav');
+ if(!nav)return;
+ const h=Math.ceil(nav.getBoundingClientRect().height);
+ if(h>0)document.documentElement.style.setProperty('--bottom-nav-height',h+'px');
+}
+const bottomNav=document.querySelector('.bottom-nav');
+if(bottomNav){
+ updateBottomNavClearance();
+ if('ResizeObserver' in window){const navResizeObserver=new ResizeObserver(updateBottomNavClearance);navResizeObserver.observe(bottomNav);}
+ window.addEventListener('resize',updateBottomNavClearance,{passive:true});
+ window.addEventListener('orientationchange',()=>setTimeout(updateBottomNavClearance,120),{passive:true});
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',updateBottomNavClearance,{passive:true});
+ requestAnimationFrame(updateBottomNavClearance);
+}
+
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
