@@ -196,6 +196,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 html,body{background:#e9edf2!important;color:#202a36!important;min-height:100%;min-height:100dvh}
 body{line-height:1.42;overscroll-behavior-y:contain}
 .app{width:min(100%,760px);padding-left:16px;padding-right:16px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.top-actions .update-app-btn{width:auto!important;min-width:94px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:800;white-space:nowrap}
+.top-actions .update-app-btn svg{width:17px;height:17px;flex:0 0 auto}
+.top-actions .update-app-btn:disabled{opacity:.65}
+@media(max-width:390px){.top-actions{gap:5px}.top-actions .update-app-btn{min-width:38px;width:38px!important;padding:0}.top-actions .update-app-btn span{display:none}}
 .top-actions{display:flex;align-items:center;gap:8px}
 .top-actions .icon-btn{width:44px;height:44px;background:#eef2f6!important;border:1px solid #c7d0dc!important;color:#344253!important;box-shadow:4px 4px 9px rgba(111,126,145,.2),-4px -4px 9px rgba(255,255,255,.92)!important}
 .fullscreen-btn.is-hidden{display:none!important}
@@ -898,6 +902,7 @@ body > .popover-overlay{z-index:var(--layer-app-overlay)!important}
   <header class="topbar">
     <div class="brand"><div class="brand-mark"><span>🌷</span></div><div><p class="eyebrow">МАЛЕНЬКИЕ МОМЕНТЫ · БОЛЬШАЯ ЛЮБОВЬ</p><h1>Малыш рядом</h1></div></div>
     <div class="top-actions">
+      <button class="icon-btn update-app-btn" id="updateAppBtn" aria-label="Обновить приложение" title="Проверить и установить обновления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg><span>Обновить</span></button>
       <button class="icon-btn fullscreen-btn" id="fullscreenBtn" aria-label="Открыть на весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Включить ночную тему" title="Ночная тема" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke-linecap="round"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.7 8.7 0 1 0 20.5 15.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn" id="profileBtn" aria-label="Профиль ребёнка" title="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.7 3.1-5.5 7-5.5s6.3 1.8 7 5.5"/></svg></button>
@@ -924,7 +929,7 @@ body > .popover-overlay{z-index:var(--layer-app-overlay)!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.11';
+const APP_VERSION='2.5.12';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -962,7 +967,7 @@ const dur=n=>{n=Math.max(0,Math.round(n||0));const h=Math.floor(n/60),m=n%60;ret
 const relative=v=>{if(!v)return 'ещё не отмечали';const m=mins(v,now());if(m<1)return 'только что';if(m<60)return `${m} мин назад`;const h=Math.floor(m/60),r=m%60;return r?`${h} ч ${r} мин назад`:`${h} ч назад`};
 const humanAge=b=>{if(!b)return 'Добавьте дату рождения в профиль';const birth=new Date(b+'T12:00:00'),today=now();if(birth>today)return 'Дата рождения ещё впереди';let m=(today.getFullYear()-birth.getFullYear())*12+today.getMonth()-birth.getMonth();if(today.getDate()<birth.getDate())m--;if(m<1){const days=Math.floor((startOfDay(today)-startOfDay(birth))/86400000);return `${Math.max(0,days)} ${days===1?'день':'дней'}`;}const y=Math.floor(m/12),mo=m%12;return [y?`${y} ${y===1?'год':y<5?'года':'лет'}`:'',mo?`${mo} ${mo===1?'месяц':mo<5?'месяца':'месяцев'}`:''].filter(Boolean).join(' ')};
 const defaults=()=>({version:1,appVersion:APP_VERSION,savedAt:Date.now(),profile:{name:'Ребёнок',gender:'',birthDate:'',notes:'',caregivers:['Мама','Папа'],activeCaregiver:'Мама',feedReminderMinutes:180},events:[],active:{sleep:null,feeding:null,pumping:null},reminders:[]});
-let state=defaults(),tab='today',audioCtx=null,soundSource=null,soundGain=null,melodyTimer=null,soundTimer=null,soundVolume=.18,nightLightOn=false,nightLightLevel=.28,nightLightColor='#ffb45c',historyDate=dateKey(now()),calendarMonth=new Date(now().getFullYear(),now().getMonth(),1),calendarDate=dateKey(now()),historyFilter='all',historyQuery='',toastTimer=null,clockTimer=null;
+let appSwRegistration=null,appUpdateBusy=false;\nlet state=defaults(),tab='today',audioCtx=null,soundSource=null,soundGain=null,melodyTimer=null,soundTimer=null,soundVolume=.18,nightLightOn=false,nightLightLevel=.28,nightLightColor='#ffb45c',historyDate=dateKey(now()),calendarMonth=new Date(now().getFullYear(),now().getMonth(),1),calendarDate=dateKey(now()),historyFilter='all',historyQuery='',toastTimer=null,clockTimer=null;
 let melodyCurrent=0,melodyPlaying=false,melodyDuration=0,melodyOffset=0,lullabyAudio=null;
 let db=null,saveChain=Promise.resolve(),lastDeletedEvent=null,modalReturnFocus=null;
 function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('IndexedDB unavailable'));return;}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);});}
@@ -1302,7 +1307,38 @@ function initTheme(){let mode='light';try{mode=localStorage.getItem(THEME_KEY)||
 
 async function init(){
  initTheme();await load();render();installSwipeNavigation();updateClock();ydRestoreUi();syncFullscreenButton();
- if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
+ if('serviceWorker' in navigator&&location.protocol==='https:'){
+  try{appSwRegistration=await navigator.serviceWorker.register('./sw.js');}catch(err){console.warn('Service worker registration failed',err);}
+ }
+ const updateBtn=document.getElementById('updateAppBtn');
+ if(updateBtn)updateBtn.addEventListener('click',async()=>{
+  if(appUpdateBusy)return;
+  appUpdateBusy=true;updateBtn.disabled=true;
+  const label=updateBtn.querySelector('span');if(label)label.textContent='Проверяю…';
+  try{
+   if('serviceWorker'in navigator&&location.protocol==='https:'){
+    appSwRegistration=appSwRegistration||await navigator.serviceWorker.register('./sw.js');
+    await appSwRegistration.update();
+    const worker=appSwRegistration.installing||appSwRegistration.waiting;
+    if(worker&&worker.state!=='activated'){
+     await Promise.race([
+      new Promise(resolve=>{
+       const done=()=>{if(worker.state==='installed'||worker.state==='activated'||worker.state==='redundant')resolve();};
+       worker.addEventListener('statechange',done);done();
+      }),
+      new Promise(resolve=>setTimeout(resolve,20000))
+     ]);
+    }
+   }
+   if(label)label.textContent='Перезагрузка…';
+   location.reload();
+  }catch(err){
+   console.error('App update failed',err);
+   notify('Не удалось проверить обновление. Проверьте подключение к интернету.');
+   if(label)label.textContent='Обновить';
+   updateBtn.disabled=false;appUpdateBusy=false;
+  }
+ });
  clockTimer=setInterval(()=>{updateClock();checkFeedReminder();},15000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateClock();render();syncFullscreenButton();}});
 }
