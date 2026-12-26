@@ -1119,15 +1119,21 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 </style>
 
 /* 2.5.27 — fade the photograph itself, not just a tinted overlay. */
-<style id="portrait-alpha-edge-2-5-27">
+<style id="portrait-edge-blur-2-5-29">
+/* Blend only the left boundary: preserve full photo contrast and blur the seam itself. */
 .day-intro .day-photo-home img{
- -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.015) 18%,rgba(0,0,0,.10) 34%,rgba(0,0,0,.34) 52%,rgba(0,0,0,.72) 72%,#000 91%)!important;
- mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.015) 18%,rgba(0,0,0,.10) 34%,rgba(0,0,0,.34) 52%,rgba(0,0,0,.72) 72%,#000 91%)!important;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.24) 10%,rgba(0,0,0,.72) 22%,#000 34%)!important;
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.24) 10%,rgba(0,0,0,.72) 22%,#000 34%)!important;
  -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
  -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
 }
-/* Keep the soft card-colour wash above the alpha fade for a seamless blend. */
-.day-intro .day-photo-home:before{z-index:2!important}
+.day-intro .day-photo-home:before{
+ z-index:2!important;background:transparent!important;
+ -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 14%,rgba(0,0,0,.58) 27%,transparent 43%);
+ mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 14%,rgba(0,0,0,.58) 27%,transparent 43%);
+}
+.day-intro.gender-female .day-photo-home:before,.day-intro.gender-male .day-photo-home:before{background:transparent!important}
 </style>
 </head>
 <body>
@@ -1164,7 +1170,7 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.28';
+const APP_VERSION='2.5.29';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
