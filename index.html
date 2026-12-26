@@ -872,6 +872,9 @@ html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;bo
 @media(max-width:380px){
  .app{padding-bottom:calc(var(--bottom-nav-height) + 30px + env(safe-area-inset-bottom))!important}
 }
+/* 2.5.9 — modal forms must sit above the fixed bottom navigation. */
+#modalRoot{position:relative;z-index:10000!important}
+#modalRoot .modal-backdrop{z-index:10000!important}
 </style>
 </head>
 <body>
@@ -906,7 +909,7 @@ html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;bo
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.8';
+const APP_VERSION='2.5.9';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
