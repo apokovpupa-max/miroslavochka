@@ -1,62 +1,47 @@
 const CACHE_NAME = 'miroslavochka-pwa-2.5.55';
-const CORE = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
-  './audio/lullaby-1.mp3',
-  './audio/lullaby-2.mp3',
-  './audio/lullaby-3.mp3',
-  './audio/lullaby-4.mp3',
-  './audio/lullaby-5.mp3'
-];
+const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE))
-      .then(() => self.skipWaiting())
-  );
+  // A missing audio/icon file must never prevent the recovery worker from installing.
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-      .then(() => self.clients.matchAll({type:'window',includeUncontrolled:true}))
-      .then(windows => Promise.all(windows.map(client => client.navigate(client.url).catch(() => null))))
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith(APP_CACHE_PREFIX) && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    await Promise.all(windows
+      .filter(client => client.url.startsWith(self.registration.scope))
+      .map(client => client.navigate(client.url).catch(() => null)));
+  })());
 });
 
 self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-        }
-        return response;
-      }).catch(() => caches.match('./index.html'))
-    );
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (request.mode === 'navigate') {
+    // Network-only navigation: do not serve the previously broken cached HTML.
+    event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
-
-  event.respondWith(
-    caches.match(req).then(cached => cached || fetch(req).then(response => {
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request, { cache: 'no-cache' });
       if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
       }
       return response;
-    }))
-  );
+    } catch (error) {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      throw error;
+    }
+  })());
 });
 
 self.addEventListener('message', event => {
