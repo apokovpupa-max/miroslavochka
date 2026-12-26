@@ -1219,7 +1219,7 @@ html.dark-theme .voice-review-group,html.dark-theme .voice-review-original{backg
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.37';
+const APP_VERSION='2.5.38';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1639,7 +1639,7 @@ function voiceParseTranscript(raw){
  }else if(/температур|лекарств|симптом|врач|болит|прививк/.test(text)){
   type='health';event.healthName=/температур/.test(text)?'Температура':/лекарств/.test(text)?'Лекарство':/прививк/.test(text)?'Прививка':/врач/.test(text)?'Визит к врачу':'Симптом';
   const temp=text.match(/температур\w*\s*(?:была|был|стала|составила)?\s*(\d{2}(?:[,.]\d+)?)/);if(temp)event.temperature=Number(temp[1].replace(',','.'));
- }else if(/достижен|перв(?:ая|ый|ое)\\s+(?:улыб|слово|шаг|переворот)|улыбнул|перевернул|пополз|полз|сел|села|встал|встала|первое слово/.test(text)){type='milestone';event.title=original;}else if(/заметк|запомнить|важно/.test(text)){type='note';event.title='Голосовая заметка';event.text=original;}
+ }else if(/достижен|перв(?:ая|ый|ое)\s+(?:улыб|слово|шаг|переворот)|улыбнул|перевернул|пополз|полз|сел|села|встал|встала|первое слово/.test(text)){type='milestone';event.title=original;}else if(/заметк|запомнить|важно/.test(text)){type='note';event.title='Голосовая заметка';event.text=original;}
  if(type==='note'&&!event.text){event.title='Голосовая заметка';event.text=original;}
  event.type=type;event.startAt=startDate.toISOString();if(endDate)event.endAt=endDate.toISOString();event.voiceTranscript=original;
  return event;
