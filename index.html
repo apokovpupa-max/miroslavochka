@@ -899,6 +899,53 @@ body > .menu-overlay,
 body > .popover-overlay{z-index:var(--layer-app-overlay)!important}
 #nightLightOverlay{z-index:var(--layer-system-overlay)!important}
 </style>
+<style id="gender-card-theme-2-5-15">
+/* 2.5.15 — gender themes for the main child summary card */
+.day-intro.gender-female{
+ background:linear-gradient(135deg,#fff1f5 0%,#f9dfe8 56%,#f5e8f0 100%)!important;
+ border:1px solid #efcbd8!important;
+ box-shadow:0 10px 26px rgba(190,112,143,.13)!important;
+ color:#654451!important;
+}
+.day-intro.gender-female .day-kicker{color:#a76b82!important}
+.day-intro.gender-female h2{color:#704657!important}
+.day-intro.gender-female .day-age{color:#986f80!important}
+.day-intro.gender-female .day-flower{color:#a85f7b!important}
+.day-intro.gender-female .day-summary{border-top:1px solid #edcbd8!important}
+.day-intro.gender-female .day-metric b{color:#75495b!important}
+.day-intro.gender-female .day-metric small{color:#987586!important}
+.day-intro.gender-male{
+ background:linear-gradient(135deg,#eff7ff 0%,#dcebf8 56%,#e8f1fa 100%)!important;
+ border:1px solid #c9deef!important;
+ box-shadow:0 10px 26px rgba(91,139,180,.14)!important;
+ color:#344e66!important;
+}
+.day-intro.gender-male .day-kicker{color:#6486a5!important}
+.day-intro.gender-male h2{color:#34516c!important}
+.day-intro.gender-male .day-age{color:#6e8aa3!important}
+.day-intro.gender-male .day-flower{color:#527da3!important}
+.day-intro.gender-male .day-summary{border-top:1px solid #cbdfee!important}
+.day-intro.gender-male .day-metric b{color:#385a78!important}
+.day-intro.gender-male .day-metric small{color:#718da6!important}
+html.dark-theme .day-intro.gender-female{
+ background:linear-gradient(135deg,#493541 0%,#563b4b 58%,#463744 100%)!important;
+ border-color:#795365!important;color:#fff!important;
+}
+html.dark-theme .day-intro.gender-female .day-kicker,
+html.dark-theme .day-intro.gender-female .day-age,
+html.dark-theme .day-intro.gender-female .day-metric small{color:#e0b7c7!important}
+html.dark-theme .day-intro.gender-female h2,
+html.dark-theme .day-intro.gender-female .day-metric b{color:#fff0f5!important}
+html.dark-theme .day-intro.gender-male{
+ background:linear-gradient(135deg,#304354 0%,#354e65 58%,#304253 100%)!important;
+ border-color:#4c6a85!important;color:#fff!important;
+}
+html.dark-theme .day-intro.gender-male .day-kicker,
+html.dark-theme .day-intro.gender-male .day-age,
+html.dark-theme .day-intro.gender-male .day-metric small{color:#b9d1e6!important}
+html.dark-theme .day-intro.gender-male h2,
+html.dark-theme .day-intro.gender-male .day-metric b{color:#f0f7ff!important}
+</style>
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row"><button data-sound="white">〰️ Шум</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="brown">🌊 Низкий</button></div><div class="night-control-title">Колыбельные</div><div class="night-sound-row"><button data-melody="1">🌙 Лунная</button><button data-melody="2">✨ Звёзды</button><button data-melody="3">🧸 Вечер</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -933,7 +980,7 @@ body > .popover-overlay{z-index:var(--layer-app-overlay)!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.14';
+const APP_VERSION='2.5.15';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1222,52 +1269,6 @@ function printReport(){const rows=state.events.slice().sort((a,b)=>new Date(a.st
 .profile-form{padding-bottom:2px}
 .profile-form .profile-actions{position:sticky;bottom:0;z-index:3;margin:14px -2px 0;padding:12px 2px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,253,250,0),#fffdfa 24%)}
 .profile-form .profile-actions .save-btn{width:100%;min-height:48px;font-size:13px;letter-spacing:.1px;box-shadow:0 6px 16px rgba(112,91,139,.18)}
-
-/* 2.5.14 — child-gender color for the Today summary card */
-.day-intro.gender-female{
- background:linear-gradient(135deg,#fff1f5 0%,#f9dfe8 56%,#f5e8f0 100%)!important;
- border:1px solid #efcbd8!important;
- box-shadow:0 10px 26px rgba(190,112,143,.13)!important;
- color:#654451!important;
-}
-.day-intro.gender-female .day-kicker{color:#a76b82!important}
-.day-intro.gender-female h2{color:#704657!important}
-.day-intro.gender-female .day-age{color:#986f80!important}
-.day-intro.gender-female .day-flower{color:#a85f7b!important}
-.day-intro.gender-female .day-summary{border-top:1px solid #edcbd8!important}
-.day-intro.gender-female .day-metric b{color:#75495b!important}
-.day-intro.gender-female .day-metric small{color:#987586!important}
-.day-intro.gender-male{
- background:linear-gradient(135deg,#eff7ff 0%,#dcebf8 56%,#e8f1fa 100%)!important;
- border:1px solid #c9deef!important;
- box-shadow:0 10px 26px rgba(91,139,180,.14)!important;
- color:#344e66!important;
-}
-.day-intro.gender-male .day-kicker{color:#6486a5!important}
-.day-intro.gender-male h2{color:#34516c!important}
-.day-intro.gender-male .day-age{color:#6e8aa3!important}
-.day-intro.gender-male .day-flower{color:#527da3!important}
-.day-intro.gender-male .day-summary{border-top:1px solid #cbdfee!important}
-.day-intro.gender-male .day-metric b{color:#385a78!important}
-.day-intro.gender-male .day-metric small{color:#718da6!important}
-html.dark-theme .day-intro.gender-female{
- background:linear-gradient(135deg,#493541 0%,#563b4b 58%,#463744 100%)!important;
- border-color:#795365!important;color:#fff!important;
-}
-html.dark-theme .day-intro.gender-female .day-kicker,
-html.dark-theme .day-intro.gender-female .day-age,
-html.dark-theme .day-intro.gender-female .day-metric small{color:#e0b7c7!important}
-html.dark-theme .day-intro.gender-female h2,
-html.dark-theme .day-intro.gender-female .day-metric b{color:#fff0f5!important}
-html.dark-theme .day-intro.gender-male{
- background:linear-gradient(135deg,#304354 0%,#354e65 58%,#304253 100%)!important;
- border-color:#4c6a85!important;color:#fff!important;
-}
-html.dark-theme .day-intro.gender-male .day-kicker,
-html.dark-theme .day-intro.gender-male .day-age,
-html.dark-theme .day-intro.gender-male .day-metric small{color:#b9d1e6!important}
-html.dark-theme .day-intro.gender-male h2,
-html.dark-theme .day-intro.gender-male .day-metric b{color:#f0f7ff!important}
 
 </style><h1>Дневник ${esc(state.profile.name||'ребёнка')}</h1><p>Сформировано: ${new Date().toLocaleString('ru-RU')} · Всего записей: ${rows.length}</p>${rows.map(e=>`<div class="row"><span class="time">${fmtDate(e.startAt)} ${fmtTime(e.startAt)}</span><b>${esc(eventTitle(e))}</b><div class="note">${esc(eventDetail(e))}</div></div>`).join('')}<script>window.onload=()=>window.print()<\/script></html>`);w.document.close();}
 function clearData(){if(!confirm('Точно удалить ВСЮ историю и настройки? Сначала скачайте резервную копию, если данные могут понадобиться.'))return;if(!confirm('Последнее подтверждение: очистить данные Мирославочки на этом устройстве?'))return;state=defaults();persist(true);render();notify('Локальные данные очищены');}
