@@ -995,7 +995,7 @@ html.dark-theme .weekday.weekend{color:#e6c875!important;background:#51452b}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.17';
+const APP_VERSION='2.5.18';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1403,7 +1403,7 @@ async function init(){
   let confirmed=false;
   for(let attempt=0;attempt<12;attempt++){
    const activeVersion=await getControlledWorkerVersion(1000);
-   if(activeVersion&&activeVersion.includes(expectedVersion)){confirmed=true;break;}
+   if(activeVersion&&activeVersion===expectedVersion){confirmed=true;break;}
    await new Promise(resolve=>setTimeout(resolve,450));
   }
   try{sessionStorage.removeItem('malyavochka_update_completed');}catch(e){}
@@ -1444,7 +1444,7 @@ async function init(){
     appSwRegistration.removeEventListener('updatefound',onUpdateFound);
     if(!updateDetected){
      const currentVersion=await getControlledWorkerVersion(1500);
-     updateDetected=!!(currentVersion&&currentVersion!==previousVersion&&!currentVersion.includes(APP_VERSION));
+     updateDetected=!!(currentVersion&&currentVersion!==previousVersion);
     }
     if(updateDetected){
      await waitForControllerChange(previousController,25000);
@@ -1454,8 +1454,8 @@ async function init(){
       if(activeVersion&&activeVersion.includes(APP_VERSION))break;
       await new Promise(resolve=>setTimeout(resolve,400));
      }
-     if(!activeVersion||!activeVersion.includes(APP_VERSION))throw new Error('The new service worker version could not be verified');
-     try{sessionStorage.setItem('malyavochka_update_completed',APP_VERSION);}catch(e){}
+     if(!activeVersion||activeVersion===previousVersion)throw new Error('The new service worker version could not be verified');
+     try{sessionStorage.setItem('malyavochka_update_completed',activeVersion);}catch(e){}
      if(label)label.textContent='Готово!';
      location.reload();
      return;
