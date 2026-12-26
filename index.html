@@ -1273,7 +1273,7 @@ html.dark-theme .day-intro .day-photo-home:after{
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.59';
+const APP_VERSION='2.5.60';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1964,8 +1964,29 @@ function waitForControllerChange(previous,timeout=25000){
   navigator.serviceWorker.addEventListener('controllerchange',changed);changed();
  });
 }
+function updateOfflineStatus(){
+ const el=document.getElementById('saveStatus');
+ if(!el)return;
+ el.textContent=navigator.onLine
+  ? 'Автосохранение на устройстве включено · интернет доступен · версия '+APP_VERSION
+  : 'Офлайн-режим: записи сохраняются на устройстве · версия '+APP_VERSION;
+}
+window.addEventListener('offline',()=>{
+ updateOfflineStatus();
+ notify('Нет интернета. Дневник продолжает работать и сохранять записи на устройстве.');
+});
+window.addEventListener('online',()=>{
+ updateOfflineStatus();
+ notify('Интернет восстановлен. Проверяю обновления и синхронизацию…');
+ if(ydConfig()?.token)ydSync(true);
+ if('serviceWorker'in navigator&&appSwRegistration)appSwRegistration.update().catch(()=>{});
+});
 async function init(){
- initTheme();await load();render();installSwipeNavigation();updateClock();ydRestoreUi();syncFullscreenButton();
+ initTheme();await load();
+ if(navigator.storage&&navigator.storage.persist){
+  navigator.storage.persist().then(granted=>console.info('Persistent storage:',granted?'granted':'not granted')).catch(()=>{});
+ }
+ render();installSwipeNavigation();updateClock();ydRestoreUi();syncFullscreenButton();updateOfflineStatus();
  let expectedVersion=null;
  try{expectedVersion=sessionStorage.getItem('malyavochka_update_completed');}catch(e){}
  if(expectedVersion){
@@ -1996,6 +2017,7 @@ async function init(){
  const updateBtn=document.getElementById('updateAppBtn');
  if(updateBtn)updateBtn.addEventListener('click',async()=>{
   if(appUpdateBusy)return;
+  if(!navigator.onLine){notify('Сейчас нет интернета. Приложение уже работает из локальной копии; обновление проверю при появлении связи.');return;}
   appUpdateBusy=true;updateBtn.disabled=true;
   const label=updateBtn.querySelector('span');if(label)label.textContent='Проверяю…';
   try{
