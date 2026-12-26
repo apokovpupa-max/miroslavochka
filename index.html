@@ -1086,6 +1086,27 @@ html.nightlight-open,html.nightlight-open body{background:#000!important}
 @media(prefers-reduced-motion:reduce){.day-intro .day-photo-home{transition:none!important}}
 
 </style>
+
+<style id="modal-controls-polish-2-5-25">
+/* 2.5.25 — refined, consistent modal controls */
+#modalRoot .sheet-head{gap:14px;min-height:46px}
+#modalRoot .sheet-head-actions{gap:9px}
+#modalRoot .sheet-expand-btn,#modalRoot .close-btn{
+ width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;
+ display:grid!important;place-items:center!important;border-radius:15px!important;
+ line-height:1!important;transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+ -webkit-tap-highlight-color:transparent;flex-shrink:0;
+}
+#modalRoot .sheet-expand-btn{background:linear-gradient(145deg,#f4f0f8,#e9e3f1)!important;border:1px solid #e1d8eb!important;color:#77658e!important;box-shadow:0 3px 9px rgba(94,75,111,.09),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#modalRoot .close-btn{background:linear-gradient(145deg,#fbf0f1,#f6e5e8)!important;border:1px solid #f0dadd!important;color:#a66d79!important;font-size:0!important;box-shadow:0 3px 9px rgba(140,89,103,.07),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#modalRoot .sheet-expand-btn svg,#modalRoot .close-btn svg{width:19px!important;height:19px!important;display:block!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#modalRoot .sheet-expand-btn:active,#modalRoot .close-btn:active{transform:scale(.92)!important}
+#modalRoot .sheet-expand-btn:focus-visible,#modalRoot .close-btn:focus-visible{outline:3px solid rgba(169,152,201,.32)!important;outline-offset:3px!important}
+html.dark-theme #modalRoot .sheet-expand-btn{background:linear-gradient(145deg,#393342,#302a39)!important;border-color:#51465d!important;color:#d7c8e8!important}
+html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,#382a32)!important;border-color:#5b414b!important;color:#edb9c2!important}
+@media(hover:hover){#modalRoot .sheet-expand-btn:hover{background:#e9e1f1!important;box-shadow:0 5px 13px rgba(94,75,111,.14)!important}#modalRoot .close-btn:hover{background:#f6e1e5!important}}
+@media(prefers-reduced-motion:reduce){#modalRoot .sheet-expand-btn,#modalRoot .close-btn{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row night-sound-grid"><button data-sound="white">〰️ Белый</button><button data-sound="pink">🌸 Розовый</button><button data-sound="brown">🌊 Коричневый</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="fan">🌀 Вентилятор</button></div><div class="night-control-title">Все колыбельные</div><div class="night-sound-row night-melody-grid"><button data-melody="1">🌙 Брамс</button><button data-melody="2">🌳 Rock-a-bye</button><button data-melody="3">⭐ Звёздочка</button><button data-melody="4">🧸 Hush Baby</button><button data-melody="5">🌌 All Through</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -1121,7 +1142,7 @@ html.nightlight-open,html.nightlight-open body{background:#000!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.24';
+const APP_VERSION='2.5.25';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1370,12 +1391,12 @@ function setSheetExpanded(sheet,expanded){
  if(!sheet?.isConnected)return;
  sheet.classList.toggle('sheet-expanded',!!expanded);
  const button=sheet.querySelector('[data-sheet-expand]');
- if(button){button.setAttribute('aria-expanded',String(!!expanded));button.setAttribute('aria-label',expanded?'Свернуть окно':'Развернуть окно');button.textContent=expanded?'↙':'⤢';}
+ if(button){button.setAttribute('aria-expanded',String(!!expanded));button.setAttribute('aria-label',expanded?'Свернуть окно':'Развернуть окно');button.innerHTML=expanded?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M4 4l6 6M15 20h5v-5m0 5-6-6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M4 4l6-6M15 20h5v-5m0 5-6 6"/></svg>';}
 }
 function toggleSheetExpanded(sheet){setSheetExpanded(sheet,!sheet?.classList.contains('sheet-expanded'));}
 function openSheet(title,body){
  modalReturnFocus=document.activeElement;
- document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><div class="sheet-head-actions"><button class="sheet-expand-btn" type="button" data-sheet-expand aria-label="Развернуть окно" aria-expanded="false">⤢</button><button class="close-btn" data-close aria-label="Закрыть">×</button></div></div>${body}</section></div>`;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><div class="sheet-head-actions"><button class="sheet-expand-btn" type="button" data-sheet-expand aria-label="Развернуть окно" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M4 4l6 6M15 20h5v-5m0 5-6-6"/></svg></button><button class="close-btn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>${body}</section></div>`;
  const backdrop=document.querySelector('#modalRoot .modal-backdrop');
  const sheet=backdrop?.querySelector('.sheet');
  backdrop?.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
