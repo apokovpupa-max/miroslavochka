@@ -1251,7 +1251,7 @@ html.dark-theme .day-intro.gender-male{--portrait-edge-color:#354e65}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.54';
+const APP_VERSION='2.5.55';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1959,8 +1959,6 @@ async function init(){
  }
  if('serviceWorker' in navigator&&location.protocol==='https:'){
   try{
-   appSwRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-   await appSwRegistration.update();
    const reloadKey='malyavochka_controller_reload_version';
    navigator.serviceWorker.addEventListener('controllerchange',()=>{
     let seen='';try{seen=sessionStorage.getItem(reloadKey)||'';}catch(e){}
@@ -1969,6 +1967,8 @@ async function init(){
      location.reload();
     }
    });
+   appSwRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+   await appSwRegistration.update();
   }catch(err){console.warn('Service worker registration/update failed',err);}
  }
  const updateBtn=document.getElementById('updateAppBtn');
