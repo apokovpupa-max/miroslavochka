@@ -2099,10 +2099,13 @@ async function playStoryCard(cardOrIndex){
  try{await a.play();if(note&&!note.textContent.startsWith('Продолжаем'))note.textContent='';storySyncUI();}
  catch(err){if(note)note.textContent='Не удалось запустить аудио. Нажмите ▶ ещё раз или выберите другую сказку.';storySyncUI();}
 }
-function storyStep(delta){storySaveProgress(true);const next=(activeStoryIndex+delta+storyCatalog.length)%storyCatalog.length;playStoryCard(next);}
+function storyStep(delta){storySaveProgress(true);const next=(activeStoryIndex+delta+storyCatalog.length)%storyCatalog.length;storyRenderCover(next,true);if(storyCatalog[next]?.url)playStoryCard(next);}
 function storySwipeSetup(){
- const shelf=document.querySelector('.story-shelf');if(!shelf||shelf.dataset.swipeReady)return;shelf.dataset.swipeReady='1';
- shelf.addEventListener('scroll',()=>{shelf.classList.add('story-is-scrolling');},{passive:true});
+ const shelf=document.getElementById('storyShelf');if(!shelf||shelf.dataset.swipeReady)return;shelf.dataset.swipeReady='1';
+ let sx=0,sy=0;
+ shelf.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
+ shelf.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25)storyNavigate(dx<0?1:-1);},{passive:true});
+ shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')storyNavigate(1);if(e.key==='ArrowLeft')storyNavigate(-1);});
 }
 function storyPlayerSetup(){
  storyRenderCover(activeStoryIndex<0?0:activeStoryIndex,false);
