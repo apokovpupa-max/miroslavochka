@@ -1531,6 +1531,197 @@ function field(label,name,value,type='text',extra=''){return `<div class="field"
  function dateTimeField(label,name,value){const id='dt_'+name;return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${name}" type="datetime-local" value="${localInput(value)}" autocomplete="off"></div>`;}
 function textarea(label,name,value='',placeholder=''){return `<div class="field"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`;}
 function timeFields(start,end){return `<div class="field-row"><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
+let voiceRecognition=null,voiceIsRecording=false,voiceFinalText='';
+function voiceSetStatus(message,isError=false){
+ const el=document.getElementById('voiceStatus');
+ if(el){el.textContent=message;el.classList.toggle('is-error',!!isError);}
+}
+function stopVoiceCapture(abort=false){
+ const rec=voiceRecognition;
+ if(!rec)return;
+ voiceIsRecording=false;
+ const btn=document.getElementById('voiceHoldButton');
+ if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Нажмите и удерживайте, чтобы говорить';}
+ try{if(abort)rec.abort();else rec.stop();}catch(e){}
+ if(abort)voiceRecognition=null;
+}
+function startVoiceCapture(){
+ if(voiceIsRecording)return;
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){voiceSetStatus('Распознавание речи не поддерживается. Введите фразу вручную.',true);return;}
+ const input=document.getElementById('voiceTranscript');if(!input)return;
+ voiceFinalText='';input.value='';
+ const rec=new Speech();voiceRecognition=rec;
+ rec.lang='ru-RU';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+ rec.onresult=function(event){
+  let freshFinal='',interim='';
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   const result=event.results[i],phrase=result[0]&&result[0].transcript?result[0].transcript.trim():'';
+   if(!phrase)continue;
+   if(result.isFinal)freshFinal+=(freshFinal?' ':'')+phrase;else interim+=(interim?' ':'')+phrase;
+  }
+  if(freshFinal)voiceFinalText=(voiceFinalText+' '+freshFinal).trim();
+  input.value=[voiceFinalText,interim].filter(Boolean).join(' ').trim();
+  voiceSetStatus(interim?'Слушаю… '+interim:'Речь распознана. Можно продолжать или отпустить кнопку.');
+ };
+ rec.onerror=function(event){
+  const messages={'not-allowed':'Нет разрешения на микрофон. Разрешите доступ в настройках браузера.','service-not-allowed':'Браузер запретил сервис распознавания речи.','network':'Сервис распознавания недоступен. Проверьте интернет или введите фразу вручную.','no-speech':'Речь не услышана. Попробуйте ещё раз.','audio-capture':'Не удалось получить звук с микрофона.'};
+  voiceSetStatus(messages[event.error]||'Ошибка распознавания. Можно ввести текст вручную.',true);
+ };
+ rec.onend=function(){
+  if(voiceRecognition!==rec)return;
+  voiceIsRecording=false;voiceRecognition=null;
+  const btn=document.getElementById('voiceHoldButton');
+  if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Нажмите и удерживайте, чтобы говорить';}
+  if(input.value.trim())voiceSetStatus('Готово. Проверьте фразу и нажмите «Разобрать запись».');
+  else if(!document.getElementById('voiceStatus')?.classList.contains('is-error'))voiceSetStatus('Ничего не распознано. Попробуйте ещё раз или введите текст.');
+ };
+ try{
+  rec.start();voiceIsRecording=true;
+  const btn=document.getElementById('voiceHoldButton');
+  if(btn){btn.classList.add('is-recording');btn.textContent='🔴 Слушаю — отпустите, чтобы закончить';}
+  voiceSetStatus('Говорите обычными словами. Например: «Кормление грудью, левая, с 15:30 до 16:20».');
+ }catch(error){voiceRecognition=null;voiceIsRecording=false;voiceSetStatus('Не удалось запустить микрофон. Проверьте разрешение и попробуйте снова.',true);}
+}
+function voiceMonthNumber(name){
+ const months={января:0,февраля:1,марта:2,апреля:3,мая:4,июня:5,июля:6,августа:7,сентября:8,октября:9,ноября:10,декабря:11};
+ return months[name]??-1;
+}
+function voiceParseTranscript(raw){
+ const original=String(raw||'').trim();
+ const text=original.toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ');
+ const current=now();let day=new Date(current.getFullYear(),current.getMonth(),current.getDate()),explicitDate=false;
+ const named=text.match(/\b(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(\d{4}))?\b/);
+ const numeric=text.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\b/);
+ if(named){
+  let year=Number(named[3]||current.getFullYear());day=new Date(year,voiceMonthNumber(named[2]),Number(named[1]),12,0,0,0);
+  if(!named[3]&&day>new Date(current.getFullYear(),current.getMonth(),current.getDate()+1))day.setFullYear(day.getFullYear()-1);explicitDate=true;
+ }else if(numeric){
+  let year=numeric[3]?Number(numeric[3]):current.getFullYear();if(year<100)year+=2000;
+  day=new Date(year,Number(numeric[2])-1,Number(numeric[1]),12,0,0,0);
+  if(!numeric[3]&&day>new Date(current.getFullYear(),current.getMonth(),current.getDate()+1))day.setFullYear(day.getFullYear()-1);explicitDate=true;
+ }else if(/\bпозавчера\b/.test(text)){day.setDate(day.getDate()-2);explicitDate=true;}
+ else if(/\bвчера\b/.test(text)){day.setDate(day.getDate()-1);explicitDate=true;}
+ else if(/\bзавтра\b/.test(text)){day.setDate(day.getDate()+1);explicitDate=true;}
+ else if(/\bсегодня\b/.test(text))explicitDate=true;
+ if(!Number.isFinite(day.getTime())){day=new Date(current.getFullYear(),current.getMonth(),current.getDate());explicitDate=false;}
+ const times=[],colon=/\b([01]?\d|2[0-3]):([0-5]\d)\b/g;let match;
+ while((match=colon.exec(text))!==null)times.push({h:Number(match[1]),m:Number(match[2])});
+ const spoken=/\b(?:с|до|в|к)?\s*([01]?\d|2[0-3])\s*час(?:а|ов)?(?:\s*([0-5]?\d)\s*(?:минут(?:а|ы)?|м)?)?/g;
+ while((match=spoken.exec(text))!==null)times.push({h:Number(match[1]),m:Number(match[2]||0)});
+ const makeTime=function(t){return new Date(day.getFullYear(),day.getMonth(),day.getDate(),t.h,t.m,0,0);};
+ let startDate,endDate=null;
+ if(times.length){startDate=makeTime(times[0]);if(times.length>1){endDate=makeTime(times[1]);if(endDate<startDate)endDate.setDate(endDate.getDate()+1);}}
+ else if(explicitDate)startDate=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12,0,0,0);
+ else startDate=new Date(current);
+ const duration=text.match(/\b(\d{1,3})\s*(?:минут(?:а|ы)?|мин\.?|минуточек)\b/);
+ if(duration&&times.length===1)endDate=new Date(startDate.getTime()+Number(duration[1])*60000);
+ else if(duration&&times.length===0&&!explicitDate){endDate=new Date(current);startDate=new Date(current.getTime()-Number(duration[1])*60000);}
+ let type='note',event={};
+ if(/сцежив|сцедил|сцедила|молокоотсос/.test(text)){type='pumping';event.side=/лев/.test(text)?'left':/прав/.test(text)?'right':'both';}
+ else if(/кормлен|кормила|кормил|груд|смес|бутылоч|прикорм|сосал|поел|поела/.test(text)){
+  type='feeding';event.method=/прикорм|каша|пюре/.test(text)?'solids':/смес|бутылоч/.test(text)?'formula':/сцеженн.*молок/.test(text)?'milk':'breast';
+  if(event.method==='breast')event.side=/обе груд|с обеих|обеими/.test(text)?'both':/лев(?:ой|ую|ая)?\s*(?:груд|сторон)|груд.{0,12}лев/.test(text)?'left':/прав(?:ой|ую|ая)?\s*(?:груд|сторон)|груд.{0,12}прав/.test(text)?'right':'';
+  const amount=text.match(/\b(\d+(?:[,.]\d+)?)\s*(?:мл|миллилитр\w*)\b/);if(amount)event.amount=Number(amount[1].replace(',','.'));
+  if(event.method==='solids'){const food=text.match(/(?:прикорм|каша|пюре)\s*(?:из|—|-)?\s*([а-я-]{3,})/);if(food)event.food=food[1];}
+ }else if(/сон|спал|спала|уснул|уснула|проснул|проснулась|дремал|дремала/.test(text)){type='sleep';event.sleepKind=/ночн|на ночь|вечером/.test(text)?'night':'nap';}
+ else if(/подгуз|попис|мочеиспуск|покак|какаш|стул|горшок/.test(text)){
+  type='diaper';event.kind=/и покак|и попис|оба дела|моча и стул/.test(text)?'both':/покак|стул|какаш/.test(text)?'dirty':/сухой|сух/.test(text)?'dry':/горшок/.test(text)?'potty':'wet';
+ }else if(/газик|пукнул|пукнула|отошли газы/.test(text))type='gas';
+ else if(/вес|рост|окружност.*голов|взвесил|измерил/.test(text)){
+  type='growth';
+  const weight=text.match(/(?:вес|весит)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*кг/)||text.match(/\b(\d+(?:[,.]\d+)?)\s*кг\b/);
+  const height=text.match(/(?:рост)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*см/)||text.match(/\b(\d+(?:[,.]\d+)?)\s*см\b/);
+  const head=text.match(/(?:голов|ог)\D{0,12}(\d+(?:[,.]\d+)?)\s*см/);
+  if(weight)event.weight=Number(weight[1].replace(',','.'));if(height)event.height=Number(height[1].replace(',','.'));if(head)event.head=Number(head[1].replace(',','.'));
+ }else if(/прогул|гулял|гуляла|купал|купала|играл|играли|массаж|животик|занимал/.test(text)){
+  type='activity';event.activityName=/прогул|гулял/.test(text)?'Прогулка':/купал/.test(text)?'Купание':/массаж/.test(text)?'Массаж':/животик/.test(text)?'Время на животике':/играл/.test(text)?'Игра':'Занятие';
+ }else if(/температур|лекарств|симптом|врач|болит|прививк/.test(text)){
+  type='health';event.healthName=/температур/.test(text)?'Температура':/лекарств/.test(text)?'Лекарство':/прививк/.test(text)?'Прививка':/врач/.test(text)?'Визит к врачу':'Симптом';
+  const temp=text.match(/температур\w*\s*(?:была|был|стала|составила)?\s*(\d{2}(?:[,.]\d+)?)/);if(temp)event.temperature=Number(temp[1].replace(',','.'));
+ }else if(/заметк|запомнить|важно/.test(text)){type='note';event.title='Голосовая заметка';event.text=original;}
+ if(type==='note'&&!event.text){event.title='Голосовая заметка';event.text=original;}
+ event.type=type;event.startAt=startDate.toISOString();if(endDate)event.endAt=endDate.toISOString();event.voiceTranscript=original;
+ return event;
+}
+function voiceOpen(){
+ stopVoiceCapture(true);
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ openSheet('Голосовой дневник',
+  '<div class="voice-intro"><div class="voice-intro-icon">🎙️</div><b>Расскажите, что произошло</b><p>Говорите свободно: что делали, когда, сколько длилось и какие были подробности. Я разложу рассказ по полям дневника.</p></div>'+
+  '<button type="button" class="voice-hold-btn" id="voiceHoldButton" '+(Speech?'':'disabled')+'>🎙️ Нажмите и удерживайте, чтобы говорить</button>'+
+  '<div class="voice-status" id="voiceStatus">'+(Speech?'Удерживайте кнопку во время речи, отпустите — запись закончится.':'В этом браузере нет распознавания речи. Можно ввести фразу вручную.')+'</div>'+
+  '<div class="field"><label for="voiceTranscript">Что распознано (можно исправить)</label><textarea class="voice-transcript" id="voiceTranscript" placeholder="Например: было кормление 18 января, грудью левой с 15:30 до 16:20"></textarea></div>'+
+  '<div class="sheet-actions"><button type="button" class="save-btn" id="voiceParseButton">Разобрать запись →</button></div>'+
+  '<p class="inline-help">Распознавание выполняет браузер. Для него может понадобиться интернет и разрешение на микрофон. Перед сохранением вы проверите все данные.</p>');
+ const button=document.getElementById('voiceHoldButton');
+ if(button){
+  button.addEventListener('pointerdown',function(e){if(!Speech||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();try{button.setPointerCapture(e.pointerId);}catch(err){}startVoiceCapture();});
+  button.addEventListener('pointerup',function(){if(voiceIsRecording)stopVoiceCapture(false);});
+  button.addEventListener('pointercancel',function(){if(voiceIsRecording)stopVoiceCapture(false);});
+  button.addEventListener('lostpointercapture',function(){if(voiceIsRecording)stopVoiceCapture(false);});
+  button.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startVoiceCapture();}});
+  button.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(voiceIsRecording)stopVoiceCapture(false);}});
+  button.addEventListener('click',function(e){if(e.detail===0&&Speech){if(voiceIsRecording)stopVoiceCapture(false);else startVoiceCapture();}});
+ }
+ document.getElementById('voiceParseButton')?.addEventListener('click',function(){
+  const value=document.getElementById('voiceTranscript')?.value||'';
+  if(!value.trim()){voiceSetStatus('Сначала произнесите или введите фразу.',true);return;}
+  openVoiceReview(voiceParseTranscript(value));
+ });
+}
+function voiceReviewSyncFields(){
+ const type=document.getElementById('voiceEventType')?.value||'note';
+ document.querySelectorAll('[data-voice-fields]').forEach(el=>{el.hidden=el.dataset.voiceFields!==type;});
+ const method=document.getElementById('voiceMethod')?.value,side=document.getElementById('voiceSideGroup');
+ if(side)side.hidden=type!=='feeding'||method!=='breast';
+}
+function openVoiceReview(parsed){
+ stopVoiceCapture(true);
+ const type=parsed.type||'note';
+ const names={feeding:'Кормление',sleep:'Сон',diaper:'Подгузник',gas:'Газики',pumping:'Сцеживание',activity:'Активность',health:'Здоровье',growth:'Рост и вес',milestone:'Достижение',note:'Заметка'};
+ const start=localInput(new Date(parsed.startAt||now())),end=parsed.endAt?localInput(new Date(parsed.endAt)):'';
+ const select=function(label,name,options,value,id){return '<div class="field"><label for="'+(id||('voice_'+name))+'">'+label+'</label><select id="'+(id||('voice_'+name))+'" name="'+name+'">'+options.map(o=>'<option value="'+o[0]+'" '+(o[0]===String(value??'')?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>';};
+ const number=function(label,name,value,extra){return field(label,name,value??'','number',extra||'min="0" step="0.1"');};
+ const sideOptions=[['','Не указано'],['left','Левая'],['right','Правая'],['both','Обе']];
+ const body=
+  '<p class="voice-review-help">Проверьте результат: распознавание может ошибаться в датах, цифрах и названиях. Ничего не сохранится, пока вы не нажмёте кнопку внизу.</p>'+
+  '<div class="voice-review-original"><b>Исходная фраза</b><br>'+esc(parsed.voiceTranscript||'')+'</div>'+
+  '<form id="voiceReviewForm">'+
+   select('Тип события','type',Object.keys(names).map(k=>[k,names[k]]),type,'voiceEventType')+
+   '<div class="field-row"><div class="field"><label for="voiceStartAt">Начало</label><input id="voiceStartAt" name="startAt" type="datetime-local" value="'+esc(start)+'" required></div><div class="field"><label for="voiceEndAt">Окончание</label><input id="voiceEndAt" name="endAt" type="datetime-local" value="'+esc(end)+'"></div></div>'+
+   '<div class="voice-review-group" data-voice-fields="feeding">'+select('Чем кормили?','method',[['breast','Грудь'],['formula','Смесь'],['milk','Сцеженное молоко'],['solids','Прикорм']],parsed.method||'breast','voiceMethod')+'<div id="voiceSideGroup">'+select('Какая грудь?','side',sideOptions,parsed.side||'','voiceSide')+'</div>'+number('Объём, мл','amount',parsed.amount,'min="0" step="5"')+field('Еда (для прикорма)','food',parsed.food||'')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="sleep">'+select('Какой сон?','sleepKind',[['nap','Дневной'],['night','Ночной']],parsed.sleepKind||'nap')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="diaper">'+select('Что произошло?','kind',[['wet','Мочеиспускание'],['dirty','Стул'],['both','Моча и стул'],['dry','Подгузник сухой'],['potty','Горшок']],parsed.kind||'wet')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="pumping">'+select('Сторона','side',sideOptions,parsed.side||'both')+number('Количество молока, мл','amount',parsed.amount,'min="0" step="5"')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="activity">'+select('Что делали?','activityName',[['Прогулка','Прогулка'],['Купание','Купание'],['Время на животике','Время на животике'],['Игра','Игра'],['Массаж','Массаж'],['Занятие','Занятие'],['Другое','Другое']],parsed.activityName||'Прогулка')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="health">'+select('Тип записи','healthName',[['Температура','Температура'],['Лекарство','Лекарство'],['Симптом','Симптом'],['Визит к врачу','Визит к врачу'],['Прививка','Прививка'],['Другое','Другое']],parsed.healthName||'Температура')+number('Температура, °C','temperature',parsed.temperature,'min="30" max="45" step="0.1"')+field('Название / доза','value',parsed.value||'')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="growth">'+number('Вес, кг','weight',parsed.weight,'min="0" step="0.01"')+number('Рост, см','height',parsed.height,'min="0" step="0.1"')+number('Окружность головы, см','head',parsed.head,'min="0" step="0.1"')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="milestone">'+field('Что нового?','title',parsed.title||'','text','maxlength="120"')+'</div>'+
+   '<div class="voice-review-group" data-voice-fields="note">'+field('Заголовок','title',parsed.title||'Голосовая заметка')+textarea('Текст заметки','text',parsed.text||parsed.voiceTranscript||'')+'</div>'+
+   '<div class="field"><label for="voiceNote">Дополнительная заметка</label><textarea id="voiceNote" name="note" placeholder="Можно добавить подробности…">'+esc(parsed.note||'')+'</textarea></div>'+
+   '<input type="hidden" name="voiceTranscript" value="'+esc(parsed.voiceTranscript||'')+'">'+
+   '<div class="sheet-actions"><button type="button" class="secondary-btn" id="voiceBackButton">← Исправить фразу</button><button type="submit" class="save-btn">Сохранить запись</button></div>'+
+  '</form>';
+ openSheet('Проверьте запись',body);voiceReviewSyncFields();
+ document.getElementById('voiceEventType')?.addEventListener('change',voiceReviewSyncFields);
+ document.getElementById('voiceMethod')?.addEventListener('change',voiceReviewSyncFields);
+ document.getElementById('voiceBackButton')?.addEventListener('click',function(){
+  const transcript=parsed.voiceTranscript||'';voiceOpen();
+  const box=document.getElementById('voiceTranscript');if(box)box.value=transcript;
+  voiceSetStatus('Исправьте распознанную фразу и разберите её ещё раз.');
+ });
+ document.getElementById('voiceReviewForm')?.addEventListener('submit',function(e){
+  e.preventDefault();const o=Object.fromEntries(new FormData(e.currentTarget).entries());
+  const event={type:o.type||'note',startAt:fromLocal(o.startAt)||iso(),voiceTranscript:o.voiceTranscript||''};
+  if(o.endAt)event.endAt=fromLocal(o.endAt);
+  ['method','side','food','sleepKind','kind','activityName','healthName','value','title','text','note'].forEach(k=>{if(o[k]!==undefined&&String(o[k]).trim())event[k]=String(o[k]).trim();});
+  ['amount','temperature','weight','height','head'].forEach(k=>{if(o[k]!==undefined&&String(o[k]).trim())event[k]=Number(o[k]);});
+  if(event.type==='note'&&!event.text)event.text=event.title||event.voiceTranscript;
+  if(event.type==='milestone'&&!event.title)event.title='Новое достижение';
+  addEvent(event);closeModal();
+ });
+}
 function openAction(action,id=null){if(action==='moreActions'){openSheet('Другие записи','<div class="quick-choices"><button type="button" class="quick-choice" data-action="health"><span>🌡️</span>Здоровье</button><button type="button" class="quick-choice" data-action="growth"><span>📏</span>Рост и вес</button><button type="button" class="quick-choice" data-action="milestone"><span>⭐</span>Достижение</button></div><p class="inline-help">Здесь собраны записи, которые нужны реже. Основные действия остаются на главном экране.</p>');return;}if(action==='profile'){openProfile();return;}if(action==='diaper'){openSheet('Туалет и подгузник',`<form id="diaperForm"><p class="settings-desc">Что произошло?</p><div class="quick-choices"><button type="button" class="quick-choice" data-diaper="wet"><span>💧</span>${childWord('Пописяла','Пописял','Мочеиспускание')}</button><button type="button" class="quick-choice" data-diaper="dirty"><span>💩</span>${childWord('Покакала','Покакал','Стул')}</button><button type="button" class="quick-choice" data-diaper="both"><span>🧷</span>${childWord('Пописяла и покакала','Пописял и покакал','Мочеиспускание и стул')}</button><button type="button" class="quick-choice" data-diaper="dry"><span>✨</span>Подгузник сухой</button><button type="button" class="quick-choice" data-diaper="potty"><span>🚽</span>${childWord('Сходила на горшок','Сходил на горшок','Горшок')}</button></div><div class="field">${textarea('Комментарий (необязательно)','note','','Например, цвет, консистенция или особенность…')}</div></form>`);return;}
  if(action==='poop'){addEvent({type:'diaper',kind:'dirty',startAt:iso()});return;}if(action==='gas'){addEvent({type:'gas',startAt:iso()});return;}
  if(action==='sleep'){if(state.active.sleep){stopTimer('sleep');return;}openSheet('Сон',`<form id="eventForm"><input type="hidden" name="type" value="sleep"><div class="field"><label>Какой сон?</label><select name="sleepKind"><option value="nap">Дневной сон</option><option value="night">Ночной сон</option></select></div><button class="wide-btn" type="button" data-start="sleep">Начать сон сейчас 🌙</button><div class="section-head"><div class="section-title">Или добавить вручную</div></div>${timeFields(new Date(Date.now()-45*60000),now())}<div class="sheet-actions"><button class="save-btn" type="submit">Сохранить сон</button></div></form>`);return;}
