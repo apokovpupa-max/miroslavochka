@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.54';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.55';
 const CORE = [
   './',
   './index.html',
@@ -26,6 +26,8 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({type:'window',includeUncontrolled:true}))
+      .then(windows => Promise.all(windows.map(client => client.navigate(client.url).catch(() => null))))
   );
 });
 
