@@ -829,7 +829,7 @@ html.dark-theme .week-bar-wrap{background:#37303e!important}html.dark-theme .wee
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.4.1';
+const APP_VERSION='2.4.2';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -867,7 +867,7 @@ function eventTitle(e){if(e.type==='feeding'){const m={breast:'Грудное в
 function eventDetail(e){const parts=[];if(e.createdBy)parts.push('Отметил(а): '+e.createdBy);if(e.type==='diaper')parts.push(({wet:'Мокрый подгузник',dirty:'Стул',both:'Моча и стул',dry:'Сухой подгузник',potty:'Горшок'})[e.kind]||'Отметка туалета');if(e.type==='gas')parts.push('Отметка добавлена');if(e.type==='feeding'){if(e.method==='breast'&&e.side)parts.push(e.side==='left'?'левая грудь':e.side==='right'?'правая грудь':'обе груди');if(e.amount)parts.push(`${e.amount} мл`);if(e.endAt)parts.push(dur(mins(e.startAt,e.endAt)));}if(e.type==='sleep'&&e.endAt)parts.push(dur(mins(e.startAt,e.endAt)));if(e.type==='pumping'){if(e.amount)parts.push(`${e.amount} мл`);if(e.endAt)parts.push(dur(mins(e.startAt,e.endAt)));}if(e.type==='health'&&e.temperature)parts.push(`${e.temperature} °C`);if(e.type==='health'&&e.value)parts.push(e.value);if(e.type==='activity'&&e.endAt)parts.push(dur(mins(e.startAt,e.endAt)));if(e.type==='milestone'&&e.title)parts.push(e.title);if(e.type==='growth'){if(e.weight)parts.push(`${e.weight} кг`);if(e.height)parts.push(`${e.height} см`);if(e.head)parts.push(`ОГ ${e.head} см`);}if(e.note)parts.push(e.note);if(e.text)parts.push(e.text);if(e.food)parts.push(e.food);return parts.join(' · ')||'Нажмите, чтобы посмотреть детали';}
 function elapsedText(start){return dur(mins(start,now()));}
 function activeHTML(){const items=Object.entries(state.active).filter(([,v])=>v);if(!items.length)return '';return items.map(([kind,v])=>{const sleep=kind==='sleep',feed=kind==='feeding';return `<div class="active-card"><div class="active-orb">${sleep?'🌙':feed?'🍼':'🤍'}</div><div class="active-content"><div class="active-label">${sleep?'Малышка спит':feed?'Идёт кормление':'Идёт сцеживание'}</div><div class="active-time">Начало в ${fmtTime(v.startAt)}${v.side?` · ${v.side==='left'?'левая':v.side==='right'?'правая':'обе'} сторона`:''}</div></div><div class="timer" data-timer="${kind}">${elapsedText(v.startAt)}</div>${sleep?'':`<button class="stop-btn" data-stop="${kind}">Завершить</button>`}</div>`;}).join('');}
-function renderHeader(){document.getElementById('heroName').textContent=state.profile.name||'Мирославочка';document.getElementById('heroAge').textContent=humanAge(state.profile.birthDate);}
+function renderHeader(){const name=document.getElementById('heroName'),age=document.getElementById('heroAge');if(name)name.textContent=state.profile.name||'Мирославочка';if(age)age.textContent=humanAge(state.profile.birthDate);}
 function sleepMinutesBetween(start,end,rangeStart,rangeEnd){const a=new Date(start),b=new Date(end);if(!Number.isFinite(a.getTime())||!Number.isFinite(b.getTime()))return 0;const from=a>rangeStart?a:rangeStart,to=b<rangeEnd?b:rangeEnd;return to>from?mins(from,to):0;}
 function renderToday(){
  const ev=todayEvents();
