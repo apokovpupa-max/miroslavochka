@@ -12,9 +12,15 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#f5f2ee",
-  "theme_color": "#f5f2ee",
+  "background_color": "#f5f0f7",
+  "theme_color": "#f5f0f7",
   "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
