@@ -21,11 +21,5 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-    ,{
-      "src": "./icons/icon-512.png?v=2.5.85",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
   ]
 }
