@@ -1188,7 +1188,7 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.34';
+const APP_VERSION='2.5.35';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1289,7 +1289,7 @@ function renderToday(){
  const activeFeed=!!state.active.feeding;
  document.getElementById('mainView').innerHTML=`
  <section class="day-intro${state.profile.gender==='female'?' gender-female':state.profile.gender==='male'?' gender-male':''}">
-   <div class="day-intro-top"><div class="day-intro-copy"><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div><button class="age-detail-link" data-goto="development">Развитие и прогнозы →</button></div><button type="button" class="day-flower day-photo-home" data-profile-photo-button data-profile-photo-open aria-label="Добавить или заменить фотографию ребёнка">${profilePhotoButtonContent()}</button></div>
+   <div class="day-intro-top"><div class="day-intro-copy"><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div><button class="age-detail-link" data-goto="development">Развитие и прогнозы →</button></div><div class="day-flower day-photo-home" data-profile-photo-button role="img" aria-label="Фотография ребёнка">${profilePhotoButtonContent()}</div></div>
    <div class="day-summary">
      <div class="day-metric"><span>🍼</span><b>${feeds}</b><small>кормлений</small></div>
      <div class="day-metric"><span>🌙</span><b>${sleep?dur(sleep):'—'}</b><small>сна сегодня</small></div>
