@@ -285,6 +285,10 @@ html:not(.dark-theme) .theme-toggle .theme-moon{display:none!important}
 body{background:#edf1f5!important;color:#26313d}
 .app{padding-left:17px!important;padding-right:17px!important;padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
 .day-intro{margin:8px 0 18px;padding:20px 19px 15px;border:1px solid #dfe6ed;border-radius:25px;background:linear-gradient(145deg,#f9fbfd,#e8eef4);box-shadow:0 8px 22px rgba(72,91,112,.07)}
+.day-intro.gender-female{background:linear-gradient(145deg,#fff8fa 0%,#f9e5eb 100%);border-color:#f0d4dd;box-shadow:0 8px 22px rgba(180,112,137,.09)}
+.day-intro.gender-female .day-kicker{color:#a76f82}.day-intro.gender-female h2{color:#694653}.day-intro.gender-female .day-age{color:#9a7481}.day-intro.gender-female .day-flower{background:#f8dfe7}.day-intro.gender-female .day-summary{border-top-color:#efd3dd}.day-intro.gender-female .day-metric b{color:#704b59}.day-intro.gender-female .day-metric small{color:#a17c89}
+.day-intro.gender-male{background:linear-gradient(145deg,#f7fbff 0%,#e1edf8 100%);border-color:#d1e1ef;box-shadow:0 8px 22px rgba(91,132,169,.09)}
+.day-intro.gender-male .day-kicker{color:#6486a5}.day-intro.gender-male h2{color:#344f68}.day-intro.gender-male .day-age{color:#718ba2}.day-intro.gender-male .day-flower{background:#dcebf7}.day-intro.gender-male .day-summary{border-top-color:#d2e2ef}.day-intro.gender-male .day-metric b{color:#38546e}.day-intro.gender-male .day-metric small{color:#7891a7}
 .day-intro-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .day-kicker{font-size:11px;font-weight:800;letter-spacing:.25px;color:#778493;text-transform:capitalize}
 .day-intro h2{font-size:24px;line-height:1.12;letter-spacing:-.7px;margin:7px 0 4px;color:#27323e}
@@ -929,7 +933,7 @@ body > .popover-overlay{z-index:var(--layer-app-overlay)!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.12';
+const APP_VERSION='2.5.13';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1001,7 +1005,7 @@ function renderToday(){
  const activeSleep=!!state.active.sleep;
  const activeFeed=!!state.active.feeding;
  document.getElementById('mainView').innerHTML=`
- <section class="day-intro">
+ <section class="day-intro${state.profile.gender==='female'?' gender-female':state.profile.gender==='male'?' gender-male':''}">
    <div class="day-intro-top"><div><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div></div><div class="day-flower" aria-hidden="true">🌷</div></div>
    <div class="day-summary">
      <div class="day-metric"><span>🍼</span><b>${feeds}</b><small>кормлений</small></div>
