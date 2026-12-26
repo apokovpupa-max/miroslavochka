@@ -1559,7 +1559,7 @@ function startVoiceRecognitionInstance(){
  voiceRecognition=rec;rec.lang='ru-RU';rec.continuous=!voiceIsAndroid;rec.interimResults=true;rec.maxAlternatives=1;
  rec.onstart=()=>{if(voiceRecognition===rec){voiceButtonState(true);voiceSetStatus('Слушаю. Говорите обычными словами; когда закончите, нажмите «Завершить диктовку».');}};
  rec.onresult=function(event){
-  if(voiceRecognition!==rec)return;let freshFinal='',interim='';
+  if(voiceRecognition!==rec)return;voiceRestartCount=0;let freshFinal='',interim='';
   for(let i=event.resultIndex;i<event.results.length;i++){const result=event.results[i],phrase=result[0]?.transcript?.trim()||'';if(!phrase)continue;if(result.isFinal)freshFinal+=(freshFinal?' ':'')+phrase;else interim+=(interim?' ':'')+phrase;}
   if(freshFinal)voiceFinalText=(voiceFinalText+' '+freshFinal).trim();
   input.value=[voiceFinalText,interim].filter(Boolean).join(' ').trim();
