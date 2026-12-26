@@ -13,7 +13,7 @@
   ],
   "orientation": "portrait",
   "background_color": "#f5f2ee",
-  "theme_color": "#f4f1ed",
+  "theme_color": "#f5f2ee",
   "icons": [
     {
       "src": "./icons/icon-192.png",
