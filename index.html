@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/app-icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
@@ -893,6 +893,19 @@ html.dark-theme .sheet-title{color:#edf2ed!important}
 @media(max-width:370px){.app{padding-left:12px!important;padding-right:12px!important}.day-intro{padding:16px 13px 13px!important}.day-photo-home{width:66px!important;height:66px!important}.quick-grid.v2 .quick{min-height:78px!important;padding:10px!important;grid-template-columns:32px minmax(0,1fr) 9px!important;gap:7px!important}.quick-grid.v2 .qicon{width:32px!important;height:32px!important}.nav-btn{font-size:7.5px!important;min-height:54px!important}.nav-btn svg{width:18px!important;height:18px!important}}
 @media(prefers-reduced-motion:reduce){.quick-grid.v2 .quick,.nav-btn,.event-row{transition:none!important}}
 
+
+/* 2.5.61: refined icon system — crisp line icons, soft active capsule, consistent rhythm. */
+.nav-tabs{gap:4px!important}
+.nav-btn{position:relative;min-width:0;min-height:61px;border-radius:18px!important;gap:5px!important;font-size:10px!important;font-weight:750!important;letter-spacing:-.1px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-btn svg{width:24px!important;height:24px!important;stroke-width:1.75!important;overflow:visible}
+.nav-btn.active{background:linear-gradient(145deg,#f0eaf7,#e9e3f2)!important;color:#735d91!important;box-shadow:inset 0 0 0 1px rgba(132,105,162,.08)}
+.nav-btn.active svg{stroke-width:2!important;filter:drop-shadow(0 2px 2px rgba(105,83,133,.12))}
+.nav-btn:active{transform:scale(.96)}
+@media(max-width:390px){.nav-btn{font-size:9px!important;min-height:58px}.nav-btn svg{width:22px!important;height:22px!important}}
+.brand-mark{background:transparent!important;box-shadow:none!important;border-radius:16px!important;overflow:hidden}
+.brand-mark span{font-size:0!important}
+.brand-mark:before{display:none!important}
+.brand-mark:after{content:"";position:absolute;inset:0;background:url('icons/app-icon.svg') center/cover no-repeat;border-radius:inherit}
 </style>
 
 
@@ -1261,19 +1274,19 @@ html.dark-theme .day-intro .day-photo-home:after{
     <span class="swipe-progress" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></span>
   </div>
   <div class="nav-tabs">
-    <button class="nav-btn active" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" stroke-linejoin="round"/></svg>Сегодня</button>
-    <button class="nav-btn" data-tab="development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18" stroke-linecap="round"/><circle cx="12" cy="12" r="6"/></svg>Развитие</button>
-    <button class="nav-btn" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16M4 10h16M4 15h10M4 20h8" stroke-linecap="round"/><path d="M18 15v6m-3-3h6" stroke-linecap="round"/></svg>Журнал</button>
-    <button class="nav-btn" data-tab="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18" stroke-linecap="round"/></svg>Календарь</button>
-    <button class="nav-btn" data-tab="sleep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.7 8.7 0 1 0 20.5 15.5Z"/></svg>Сон</button>
-    <button class="nav-btn" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Ещё</button>
+    <button class="nav-btn active" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3.5 10 8.5-7 8.5 7v9.2a1.8 1.8 0 0 1-1.8 1.8h-4.4v-6.2h-4.6V21H5.3a1.8 1.8 0 0 1-1.8-1.8Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-6.2h6V21" stroke-linecap="round" stroke-linejoin="round"/></svg>Сегодня</button>
+    <button class="nav-btn" data-tab="development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 14 8l4.8 2-4.8 2-2 4.8-2-4.8-4.8-2 4.8-2Z" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z" stroke-linejoin="round"/></svg>Развитие</button>
+    <button class="nav-btn" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3a1.5 1.5 0 0 1 1-1.5Z" stroke-linejoin="round"/><path d="M14 4v4h4M9 13h6M9 16.5h6" stroke-linecap="round"/></svg>Журнал</button>
+    <button class="nav-btn" data-tab="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="16" rx="3" stroke-linejoin="round"/><path d="M8 3v4M16 3v4M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01" stroke-linecap="round"/></svg>Календарь</button>
+    <button class="nav-btn" data-tab="sleep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19.8 15.1A8.4 8.4 0 0 1 8.9 4.2 8.6 8.6 0 1 0 19.8 15.1Z" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.5 3 .6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z" stroke-linejoin="round"/></svg>Сон</button>
+    <button class="nav-btn" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Ещё</button>
   </div>
 </nav>
 <div id="modalRoot"></div><div class="toast" id="toast" role="status"></div>
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.60';
+const APP_VERSION='2.5.61';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
