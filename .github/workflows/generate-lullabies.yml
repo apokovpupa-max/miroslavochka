@@ -1,0 +1,30 @@
+name: Render lullaby MP3 tracks
+
+on:
+  push:
+    paths:
+      - 'tools/generate_lullabies.py'
+      - '.github/workflows/generate-lullabies.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install audio renderer and SoundFont
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfluidsynth3 timgm6mb-soundfont python3-numpy python3-scipy ffmpeg
+      - name: Render three original lullabies
+        run: python3 tools/generate_lullabies.py
+      - name: Commit rendered MP3 files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/lullaby-1.mp3 audio/lullaby-2.mp3 audio/lullaby-3.mp3
+          git diff --cached --quiet || git commit -m "Add rendered lullaby MP3 tracks"
+          git push
