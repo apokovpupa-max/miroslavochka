@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.60';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.61';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -10,6 +10,11 @@ async function cacheShell() {
   if (!indexResponse.ok) throw new Error('App shell could not be cached: ' + indexResponse.status);
   await cache.put(indexRequest, indexResponse.clone());
   await cache.put(APP_SCOPE_URL, indexResponse.clone());
+  // Installed launchers may normalize the start URL by removing the trailing slash.
+  const scopeWithoutSlash = APP_SCOPE_URL.replace(/\\/$/, '');
+  if (scopeWithoutSlash && scopeWithoutSlash !== APP_SCOPE_URL) {
+    await cache.put(scopeWithoutSlash, indexResponse.clone());
+  }
 
   const optionalFiles = [
     'manifest.webmanifest',
@@ -131,15 +136,19 @@ self.addEventListener('fetch', event => {
         const response = await fetch(request, { cache: 'no-store' });
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, response.clone());
-          await cache.put(INDEX_URL, response.clone());
-          await cache.put(APP_SCOPE_URL, response.clone());
+          try { await cache.put(request, response.clone()); } catch (cacheError) {}
+          try { await cache.put(INDEX_URL, response.clone()); } catch (cacheError) {}
+          try { await cache.put(APP_SCOPE_URL, response.clone()); } catch (cacheError) {}
         }
         return response;
       } catch (error) {
-        const cached = await caches.match(request)
-          || await caches.match(INDEX_URL)
-          || await caches.match(APP_SCOPE_URL);
+        const cache = await caches.open(CACHE_NAME);
+        const scopeWithoutSlash = APP_SCOPE_URL.replace(/\\/$/, '');
+        const cached = await cache.match(request, { ignoreSearch: true })
+          || await cache.match(APP_SCOPE_URL)
+          || (scopeWithoutSlash ? await cache.match(scopeWithoutSlash) : null)
+          || await cache.match(INDEX_URL)
+          || await caches.match(request, { ignoreSearch: true });
         if (cached) return cached;
         const recovery = await caches.match(new URL('recover.html', APP_SCOPE_URL).href);
         if (recovery) return recovery;
