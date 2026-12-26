@@ -1,11 +1,14 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.5';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.6';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './audio/lullaby-1.mp3',
+  './audio/lullaby-2.mp3',
+  './audio/lullaby-3.mp3'
 ];
 
 self.addEventListener('install', event => {
