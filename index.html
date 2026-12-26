@@ -1591,7 +1591,7 @@ function voiceParseTranscript(raw){
  const original=String(raw||'').trim();
  const text=original.toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ');
  const current=now();let day=new Date(current.getFullYear(),current.getMonth(),current.getDate()),explicitDate=false;
- const named=text.match(/\b(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(\d{4}))?\b/);
+ const named=text.match(/(?<!\d)(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+(\d{4}))?/);
  const numeric=text.match(/\b(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?\b/);
  if(named){
   let year=Number(named[3]||current.getFullYear());day=new Date(year,voiceMonthNumber(named[2]),Number(named[1]),12,0,0,0);
@@ -1600,10 +1600,10 @@ function voiceParseTranscript(raw){
   let year=numeric[3]?Number(numeric[3]):current.getFullYear();if(year<100)year+=2000;
   day=new Date(year,Number(numeric[2])-1,Number(numeric[1]),12,0,0,0);
   if(!numeric[3]&&day>new Date(current.getFullYear(),current.getMonth(),current.getDate()+1))day.setFullYear(day.getFullYear()-1);explicitDate=true;
- }else if(/\bпозавчера\b/.test(text)){day.setDate(day.getDate()-2);explicitDate=true;}
- else if(/\bвчера\b/.test(text)){day.setDate(day.getDate()-1);explicitDate=true;}
- else if(/\bзавтра\b/.test(text)){day.setDate(day.getDate()+1);explicitDate=true;}
- else if(/\bсегодня\b/.test(text))explicitDate=true;
+ }else if(/позавчера/.test(text)){day.setDate(day.getDate()-2);explicitDate=true;}
+ else if(/вчера/.test(text)){day.setDate(day.getDate()-1);explicitDate=true;}
+ else if(/завтра/.test(text)){day.setDate(day.getDate()+1);explicitDate=true;}
+ else if(/сегодня/.test(text))explicitDate=true;
  if(!Number.isFinite(day.getTime())){day=new Date(current.getFullYear(),current.getMonth(),current.getDate());explicitDate=false;}
  const times=[],colon=/\b([01]?\d|2[0-3]):([0-5]\d)\b/g;let match;
  while((match=colon.exec(text))!==null)times.push({h:Number(match[1]),m:Number(match[2])});
@@ -1614,7 +1614,7 @@ function voiceParseTranscript(raw){
  if(times.length){startDate=makeTime(times[0]);if(times.length>1){endDate=makeTime(times[1]);if(endDate<startDate)endDate.setDate(endDate.getDate()+1);}}
  else if(explicitDate)startDate=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12,0,0,0);
  else startDate=new Date(current);
- const duration=text.match(/\b(\d{1,3})\s*(?:минут(?:а|ы)?|мин\.?|минуточек)\b/);
+ const duration=text.match(/(\d{1,3})\s*(?:минут(?:а|ы)?|мин\.?|минуточек)/);
  if(duration&&times.length===1)endDate=new Date(startDate.getTime()+Number(duration[1])*60000);
  else if(duration&&times.length===0&&!explicitDate){endDate=new Date(current);startDate=new Date(current.getTime()-Number(duration[1])*60000);}
  let type='note',event={};
@@ -1622,7 +1622,7 @@ function voiceParseTranscript(raw){
  else if(/кормлен|кормила|кормил|груд|смес|бутылоч|прикорм|сосал|поел|поела/.test(text)){
   type='feeding';event.method=/прикорм|каша|пюре/.test(text)?'solids':/смес|бутылоч/.test(text)?'formula':/сцеженн.*молок/.test(text)?'milk':'breast';
   if(event.method==='breast')event.side=/обе груд|с обеих|обеими/.test(text)?'both':/лев(?:ой|ую|ая)?\s*(?:груд|сторон)|груд.{0,12}лев/.test(text)?'left':/прав(?:ой|ую|ая)?\s*(?:груд|сторон)|груд.{0,12}прав/.test(text)?'right':'';
-  const amount=text.match(/\b(\d+(?:[,.]\d+)?)\s*(?:мл|миллилитр\w*)\b/);if(amount)event.amount=Number(amount[1].replace(',','.'));
+  const amount=text.match(/(\d+(?:[,.]\d+)?)\s*(?:мл|миллилитр\w*)/);if(amount)event.amount=Number(amount[1].replace(',','.'));
   if(event.method==='solids'){const food=text.match(/(?:прикорм|каша|пюре)\s*(?:из|—|-)?\s*([а-я-]{3,})/);if(food)event.food=food[1];}
  }else if(/сон|спал|спала|уснул|уснула|проснул|проснулась|дремал|дремала/.test(text)){type='sleep';event.sleepKind=/ночн|на ночь|вечером/.test(text)?'night':'nap';}
  else if(/подгуз|попис|мочеиспуск|покак|какаш|стул|горшок/.test(text)){
@@ -1630,8 +1630,8 @@ function voiceParseTranscript(raw){
  }else if(/газик|пукнул|пукнула|отошли газы/.test(text))type='gas';
  else if(/вес|рост|окружност.*голов|взвесил|измерил/.test(text)){
   type='growth';
-  const weight=text.match(/(?:вес|весит)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*кг/)||text.match(/\b(\d+(?:[,.]\d+)?)\s*кг\b/);
-  const height=text.match(/(?:рост)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*см/)||text.match(/\b(\d+(?:[,.]\d+)?)\s*см\b/);
+  const weight=text.match(/(?:вес|весит)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*кг/)||text.match(/(\d+(?:[,.]\d+)?)\s*кг/);
+  const height=text.match(/(?:рост)\s*(?:был|была|составил)?\s*(\d+(?:[,.]\d+)?)\s*см/)||text.match(/(\d+(?:[,.]\d+)?)\s*см/);
   const head=text.match(/(?:голов|ог)\D{0,12}(\d+(?:[,.]\d+)?)\s*см/);
   if(weight)event.weight=Number(weight[1].replace(',','.'));if(height)event.height=Number(height[1].replace(',','.'));if(head)event.head=Number(head[1].replace(',','.'));
  }else if(/прогул|гулял|гуляла|купал|купала|играл|играли|массаж|животик|занимал/.test(text)){
