@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'tools/generate_lullabies.py'
+      - 'tools/render_icons.py'
       - '.github/workflows/generate-lullabies.yml'
   workflow_dispatch:
 
@@ -18,14 +19,16 @@ jobs:
       - name: Install audio renderer and SoundFont
         run: |
           sudo apt-get update
-          sudo apt-get install -y fluidsynth timgm6mb-soundfont python3-mido ffmpeg
+          sudo apt-get install -y fluidsynth timgm6mb-soundfont python3-mido ffmpeg python3-cairosvg
+      - name: Render refreshed PWA icons for Android and iOS
+        run: python3 tools/render_icons.py
       - name: Render seven public-domain, traditional and original lullabies
         run: python3 tools/generate_lullabies.py
       - name: Commit rendered MP3 files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/lullaby-1.mp3 audio/lullaby-2.mp3 audio/lullaby-3.mp3 audio/lullaby-4.mp3 audio/lullaby-5.mp3 audio/lullaby-6.mp3 audio/lullaby-7.mp3
+          git add icons/apple-touch-icon.png icons/icon-192.png icons/icon-512.png audio/lullaby-1.mp3 audio/lullaby-2.mp3 audio/lullaby-3.mp3 audio/lullaby-4.mp3 audio/lullaby-5.mp3 audio/lullaby-6.mp3 audio/lullaby-7.mp3
           git diff --cached --quiet || git commit -m "Add rendered lullaby MP3 tracks"
           git pull --rebase origin main
           git push
