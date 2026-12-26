@@ -1230,7 +1230,7 @@ html.dark-theme .voice-review-group,html.dark-theme .voice-review-original{backg
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.43';
+const APP_VERSION='2.5.44';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1542,68 +1542,54 @@ function field(label,name,value,type='text',extra=''){return `<div class="field"
  function dateTimeField(label,name,value){const id='dt_'+name;return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${name}" type="datetime-local" value="${localInput(value)}" autocomplete="off"></div>`;}
 function textarea(label,name,value='',placeholder=''){return `<div class="field"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`;}
 function timeFields(start,end){return `<div class="field-row"><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
-let voiceRecognition=null,voiceIsRecording=false,voiceFinalText='';
-function voiceSetStatus(message,isError=false){
- const el=document.getElementById('voiceStatus');
- if(el){el.textContent=message;el.classList.toggle('is-error',!!isError);}
-}
-function voiceKeyboardFallback(message){
- const status=document.getElementById('voiceStatus');
- if(status){status.textContent=message+' Можно продолжить через микрофон клавиатуры или набрать текст вручную.';status.classList.add('is-error');}
- const button=document.getElementById('voiceKeyboardButton');
- if(button)button.hidden=false;
-}
+let voiceRecognition=null,voiceIsRecording=false,voiceFinalText='',voiceRestartTimer=null,voiceRestartCount=0;
+const voiceIsAndroid=/Android/i.test(navigator.userAgent);
+function voiceSetStatus(message,isError=false){const el=document.getElementById('voiceStatus');if(el){el.textContent=message;el.classList.toggle('is-error',!!isError);}}
+function voiceButtonState(recording){const btn=document.getElementById('voiceHoldButton');if(btn){btn.classList.toggle('is-recording',!!recording);btn.textContent=recording?'⏹ Завершить диктовку':'🎙️ Начать диктовку';}}
 function stopVoiceCapture(abort=false){
- const rec=voiceRecognition;
- if(!rec)return;
- voiceIsRecording=false;
- const btn=document.getElementById('voiceHoldButton');
- if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Начать диктовку';}
- try{if(abort)rec.abort();else rec.stop();}catch(e){}
- if(abort)voiceRecognition=null;
+ voiceIsRecording=false;if(voiceRestartTimer){clearTimeout(voiceRestartTimer);voiceRestartTimer=null;}
+ const rec=voiceRecognition;voiceRecognition=null;voiceButtonState(false);
+ if(rec){try{if(abort)rec.abort();else rec.stop();}catch(e){}}
 }
-function startVoiceCapture(){
- if(voiceIsRecording)return;
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- const input=document.getElementById('voiceTranscript');if(!input)return;
- if(!Speech){voiceKeyboardFallback('В этом режиме Safari недоступно встроенное распознавание речи.');return;}
- voiceFinalText='';input.value='';
- const rec=new Speech();voiceRecognition=rec;
- rec.lang='ru-RU';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+function startVoiceRecognitionInstance(){
+ if(!voiceIsRecording)return;
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition,input=document.getElementById('voiceTranscript');
+ if(!Speech||!input){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Встроенное распознавание речи недоступно в этом браузере. Откройте дневник в Chrome и разрешите микрофон.',true);return;}
+ let rec;try{rec=new Speech();}catch(e){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Не удалось запустить системное распознавание речи.',true);return;}
+ voiceRecognition=rec;rec.lang='ru-RU';rec.continuous=!voiceIsAndroid;rec.interimResults=true;rec.maxAlternatives=1;
+ rec.onstart=()=>{if(voiceRecognition===rec){voiceButtonState(true);voiceSetStatus('Слушаю. Говорите обычными словами; когда закончите, нажмите «Завершить диктовку».');}};
  rec.onresult=function(event){
-  let freshFinal='',interim='';
-  for(let i=event.resultIndex;i<event.results.length;i++){
-   const result=event.results[i],phrase=result[0]&&result[0].transcript?result[0].transcript.trim():'';
-   if(!phrase)continue;
-   if(result.isFinal)freshFinal+=(freshFinal?' ':'')+phrase;else interim+=(interim?' ':'')+phrase;
-  }
+  if(voiceRecognition!==rec)return;let freshFinal='',interim='';
+  for(let i=event.resultIndex;i<event.results.length;i++){const result=event.results[i],phrase=result[0]?.transcript?.trim()||'';if(!phrase)continue;if(result.isFinal)freshFinal+=(freshFinal?' ':'')+phrase;else interim+=(interim?' ':'')+phrase;}
   if(freshFinal)voiceFinalText=(voiceFinalText+' '+freshFinal).trim();
   input.value=[voiceFinalText,interim].filter(Boolean).join(' ').trim();
-  voiceSetStatus(interim?'Слушаю… '+interim:'Речь распознана. Можно продолжать или отпустить кнопку.');
+  voiceSetStatus(interim?'Распознаю: '+interim:'Речь распознана. Продолжайте говорить или завершите запись.');
  };
  rec.onerror=function(event){
-  const messages={'not-allowed':'Браузеру не разрешён доступ к микрофону. Разрешите микрофон для сайта в настройках браузера.','service-not-allowed':'Браузер не смог запустить службу распознавания речи.','network':'Служба распознавания речи недоступна или нет соединения с ней.','no-speech':'Речь не услышана. Попробуйте ещё раз.','audio-capture':'Не удалось получить звук с микрофона. Проверьте разрешение и подключение микрофона.','language-not-supported':'Служба распознавания не поддерживает русский язык.'};
-  const message=messages[event.error]||('Ошибка распознавания: '+(event.error||'неизвестная ошибка')+'.');
-  voiceIsRecording=false;
-  const btn=document.getElementById('voiceHoldButton');
-  if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Повторить распознавание';}
-  voiceKeyboardFallback(message);
-  try{rec.stop();}catch(e){}
+  if(voiceRecognition!==rec)return;
+  const err=event.error||'unknown';
+  const messages={'not-allowed':'Нет разрешения на микрофон. Разрешите доступ для сайта в настройках браузера.','service-not-allowed':'Системная служба распознавания речи запретила запуск.','network':'Служба распознавания речи недоступна. Проверьте интернет.','no-speech':'Пока не услышал речь. Продолжаю слушать…','audio-capture':'Не удалось получить звук с микрофона.','language-not-supported':'Системное распознавание не поддерживает русский язык.','aborted':'Системное распознавание прервало сессию. Автоматически перезапускаю микрофон…'};
+  if(err==='aborted'||err==='no-speech'){voiceSetStatus(messages[err]);return;}
+  voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(messages[err]||('Не удалось распознать речь ('+err+'). Нажмите «Начать диктовку» и попробуйте ещё раз.'),true);
  };
  rec.onend=function(){
-  if(voiceRecognition!==rec)return;
-  voiceIsRecording=false;voiceRecognition=null;
-  const btn=document.getElementById('voiceHoldButton');
-  if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Начать диктовку';}
-  if(input.value.trim())voiceSetStatus('Готово. Проверьте фразу и нажмите «Разобрать запись».');
-  else if(!document.getElementById('voiceStatus')?.classList.contains('is-error'))voiceSetStatus('Ничего не распознано. Попробуйте ещё раз или воспользуйтесь микрофоном клавиатуры.');
+  if(voiceRecognition!==rec)return;voiceRecognition=null;
+  if(!voiceIsRecording){voiceButtonState(false);if(input.value.trim())voiceSetStatus('Готово. Проверьте фразу и нажмите «Разобрать запись».');return;}
+  if(voiceIsAndroid){
+   voiceRestartCount++;
+   if(voiceRestartCount>8){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Распознавание остановилось. Текст сохранён — нажмите «Разобрать запись».':'Системная служба несколько раз прервала распознавание. Проверьте доступ к микрофону и службу Google для распознавания речи.',true);return;}
+   voiceRestartTimer=setTimeout(()=>{voiceRestartTimer=null;if(voiceIsRecording)startVoiceRecognitionInstance();},400);
+  }else{voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Готово. Проверьте фразу и нажмите «Разобрать запись».':'Речь не распознана. Попробуйте ещё раз.',!input.value.trim());}
  };
- try{
-  rec.start();voiceIsRecording=true;
-  const btn=document.getElementById('voiceHoldButton');
-  if(btn){btn.classList.add('is-recording');btn.textContent='⏹ Завершить диктовку';}
-  voiceSetStatus('Говорите обычными словами. Нажмите кнопку ещё раз, когда закончите.');
- }catch(error){voiceRecognition=null;voiceIsRecording=false;const btn=document.getElementById('voiceHoldButton');if(btn){btn.classList.remove('is-recording');btn.textContent='🎙️ Повторить распознавание';}voiceKeyboardFallback('Не удалось запустить распознавание в браузере.');}
+ try{rec.start();voiceButtonState(true);voiceSetStatus('Запускаю микрофон…');}
+ catch(e){if(voiceRecognition===rec)voiceRecognition=null;voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Браузер не смог запустить системное распознавание. Проверьте разрешение на микрофон.',true);}
+}
+function startVoiceCapture(){
+ if(voiceIsRecording)return;const input=document.getElementById('voiceTranscript');if(!input)return;
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){voiceSetStatus('В этом браузере нет встроенного распознавания речи. Откройте приложение в Chrome и разрешите микрофон.',true);return;}
+ voiceFinalText=input.value.trim();if(!voiceFinalText)input.value='';
+ voiceRestartCount=0;voiceIsRecording=true;startVoiceRecognitionInstance();
 }
 function voiceMonthNumber(name){
  const months={января:0,февраля:1,марта:2,апреля:3,мая:4,июня:5,июля:6,августа:7,сентября:8,октября:9,ноября:10,декабря:11};
@@ -1683,19 +1669,13 @@ function voiceOpen(){
  openSheet('Голосовой дневник',
   '<div class="voice-intro"><div class="voice-intro-icon">🎙️</div><b>Расскажите, что произошло</b><p>Говорите свободно: что делали, когда, сколько длилось и какие были подробности. Я разложу рассказ по полям дневника.</p></div>'+
   '<button type="button" class="voice-hold-btn" id="voiceHoldButton">🎙️ Начать диктовку</button>'+
-  '<div class="voice-status" id="voiceStatus">'+(Speech?'Нажмите «Начать диктовку», говорите, затем нажмите «Завершить диктовку».':'Встроенное распознавание может быть недоступно в этом режиме iPhone. Нажмите поле текста и используйте микрофон на клавиатуре.')+'</div>'+
-  '<div class="field"><label for="voiceTranscript">Текст записи (можно надиктовать или ввести)</label><textarea class="voice-transcript" id="voiceTranscript" placeholder="Нажмите сюда и используйте микрофон клавиатуры, если распознавание браузера не сработает. Например: кормление грудью с 15:30 до 16:20"></textarea><button type="button" class="secondary-btn" id="voiceKeyboardButton" hidden>🎙️ Диктовать через клавиатуру</button></div>'+
+  '<div class="voice-status" id="voiceStatus">'+(Speech?'Нажмите кнопку и начинайте говорить. Распознавание продолжится автоматически, пока вы не завершите запись.':'В этом браузере не найдено встроенное распознавание речи. Откройте приложение в Chrome и разрешите микрофон.')+'</div>'+
+  '<div class="field"><label for="voiceTranscript">Распознанный текст</label><textarea class="voice-transcript" id="voiceTranscript" placeholder="Здесь появится ваша речь…"></textarea></div>'+
   '<div class="sheet-actions"><button type="button" class="save-btn" id="voiceParseButton">Разобрать запись →</button></div>'+
-  '<p class="inline-help">Распознавание выполняет браузер. Для него может понадобиться интернет и разрешение на микрофон. Перед сохранением вы проверите все данные.</p>');
+  '<p class="inline-help">Используется системное распознавание речи браузера. Перед сохранением вы сможете проверить и исправить результат.</p>');
  const button=document.getElementById('voiceHoldButton');
- if(button){button.addEventListener('click',function(){if(voiceIsRecording)stopVoiceCapture(false);else startVoiceCapture();});}
- const keyboardButton=document.getElementById('voiceKeyboardButton');
- keyboardButton?.addEventListener('click',function(){const input=document.getElementById('voiceTranscript');if(input){input.focus();voiceSetStatus('Открылось поле ввода. Нажмите значок микрофона на клавиатуре и надиктуйте запись.');}});
- document.getElementById('voiceParseButton')?.addEventListener('click',function(){
-  const value=document.getElementById('voiceTranscript')?.value||'';
-  if(!value.trim()){voiceSetStatus('Сначала произнесите или введите фразу.',true);return;}
-  openVoiceReview(voiceParseTranscript(value));
- });
+ if(button)button.addEventListener('click',()=>{if(voiceIsRecording)stopVoiceCapture(false);else startVoiceCapture();});
+ document.getElementById('voiceParseButton')?.addEventListener('click',function(){const value=document.getElementById('voiceTranscript')?.value||'';if(!value.trim()){voiceSetStatus('Сначала нажмите микрофон и произнесите фразу.',true);return;}openVoiceReview(voiceParseTranscript(value));});
 }
 function voiceReviewSyncFields(){
  const type=document.getElementById('voiceEventType')?.value||'note';
