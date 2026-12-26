@@ -1135,6 +1135,19 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 }
 .day-intro.gender-female .day-photo-home:before,.day-intro.gender-male .day-photo-home:before{background:transparent!important}
 </style>
+
+<style id="portrait-edge-fade-2-5-31">
+/* 2.5.31: remove the hard left seam by fading the portrait itself over a wider area. */
+.day-intro .day-photo-home{background:transparent!important;overflow:hidden!important}
+.day-intro .day-photo-home img{
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.025) 12%,rgba(0,0,0,.10) 27%,rgba(0,0,0,.30) 43%,rgba(0,0,0,.62) 59%,rgba(0,0,0,.88) 73%,#000 88%)!important;
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.025) 12%,rgba(0,0,0,.10) 27%,rgba(0,0,0,.30) 43%,rgba(0,0,0,.62) 59%,rgba(0,0,0,.88) 73%,#000 88%)!important;
+ -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+ -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
+}
+.day-intro .day-photo-home:before,.day-intro .day-photo-home:after{display:none!important;content:none!important}
+</style>
+
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row night-sound-grid"><button data-sound="white">〰️ Белый</button><button data-sound="pink">🌸 Розовый</button><button data-sound="brown">🌊 Коричневый</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="fan">🌀 Вентилятор</button></div><div class="night-control-title">Все колыбельные</div><div class="night-sound-row night-melody-grid"><button data-melody="1">🌙 Брамс</button><button data-melody="2">🌳 Rock-a-bye</button><button data-melody="3">⭐ Звёздочка</button><button data-melody="4">🧸 Hush Baby</button><button data-melody="5">🌌 All Through</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -1170,7 +1183,7 @@ html.dark-theme #modalRoot .close-btn{background:linear-gradient(145deg,#443239,
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.30';
+const APP_VERSION='2.5.31';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
