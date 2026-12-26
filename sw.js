@@ -11,7 +11,7 @@ async function cacheShell() {
   await cache.put(indexRequest, indexResponse.clone());
   await cache.put(APP_SCOPE_URL, indexResponse.clone());
   // Installed launchers may normalize the start URL by removing the trailing slash.
-  const scopeWithoutSlash = APP_SCOPE_URL.replace(/\\/$/, '');
+  const scopeWithoutSlash = APP_SCOPE_URL.replace(/\/$/, '');
   if (scopeWithoutSlash && scopeWithoutSlash !== APP_SCOPE_URL) {
     await cache.put(scopeWithoutSlash, indexResponse.clone());
   }
@@ -143,7 +143,7 @@ self.addEventListener('fetch', event => {
         return response;
       } catch (error) {
         const cache = await caches.open(CACHE_NAME);
-        const scopeWithoutSlash = APP_SCOPE_URL.replace(/\\/$/, '');
+        const scopeWithoutSlash = APP_SCOPE_URL.replace(/\/$/, '');
         const cached = await cache.match(request, { ignoreSearch: true })
           || await cache.match(APP_SCOPE_URL)
           || (scopeWithoutSlash ? await cache.match(scopeWithoutSlash) : null)
