@@ -834,6 +834,35 @@ html.dark-theme .week-bar-wrap{background:#37303e!important}html.dark-theme .wee
 .dark-theme .calm-melody[aria-pressed=true]{background:#40354c!important;color:#fff!important}
 </style>
 
+<style id="modal-sheet-2-5-7">
+/* 2.5.7: sheets now expand to a real viewport height; provide a reliable tap control as well as dragging. */
+#modalRoot .sheet{box-sizing:border-box!important;transition:height .22s ease,max-height .22s ease,border-radius .22s ease!important}
+#modalRoot .sheet.sheet-expanded{
+ height:calc(var(--vv-height,100dvh) - 8px)!important;
+ min-height:calc(var(--vv-height,100dvh) - 8px)!important;
+ max-height:calc(var(--vv-height,100dvh) - 8px)!important;
+ border-radius:18px 18px 0 0!important;
+}
+#modalRoot .sheet-handle{
+ width:100%!important;height:38px!important;min-height:38px!important;margin:0 0 7px!important;
+ position:sticky!important;top:-9px!important;z-index:5!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:var(--paper,#edf1f6)!important;cursor:grab!important;touch-action:none!important;
+ user-select:none!important;-webkit-user-select:none!important;
+}
+#modalRoot .sheet-handle::after{content:"";display:block;width:44px;height:5px;border-radius:99px;background:#aab5c3}
+#modalRoot .sheet-head-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+#modalRoot .sheet-expand-btn{
+ width:40px;height:40px;border:1px solid var(--line,#cbd4df);border-radius:13px;
+ background:var(--paper-soft,#edf1f6);color:var(--ink,#26313d);font-size:21px;font-weight:700;
+ display:grid;place-items:center;line-height:1;padding:0;box-shadow:var(--shadow-soft,none)
+}
+#modalRoot .sheet-expand-btn:active{transform:scale(.94)}
+html.dark-theme #modalRoot .sheet-handle{background:#25222c!important}
+html.dark-theme #modalRoot .sheet-handle::after{background:#71667c}
+html.dark-theme #modalRoot .sheet-expand-btn{background:#302c38;color:#e9e0ed;border-color:#494252}
+@media(prefers-reduced-motion:reduce){#modalRoot .sheet{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row"><button data-sound="white">〰️ Шум</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="brown">🌊 Низкий</button></div><div class="night-control-title">Колыбельные</div><div class="night-sound-row"><button data-melody="1">🌙 Лунная</button><button data-melody="2">✨ Звёзды</button><button data-melody="3">🧸 Вечер</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -867,7 +896,7 @@ html.dark-theme .week-bar-wrap{background:#37303e!important}html.dark-theme .wee
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.6';
+const APP_VERSION='2.5.7';
 const DB_NAME='malyavochka_miroslavochka_data'; // Keep this name stable between app updates.
 const STORE='snapshot';
 const LS_KEY='malyavochka_miroslavochka_backup_v1';
@@ -1047,41 +1076,40 @@ function stopTimer(kind){const v=state.active[kind];if(!v)return;const end=iso()
 function syncModalViewport(){const vv=window.visualViewport;const root=document.getElementById('modalRoot');if(!root)return;const backdrop=root.querySelector('.modal-backdrop');if(!backdrop)return;if(vv){backdrop.style.setProperty('--vv-top',`${Math.max(0,vv.offsetTop)}px`);backdrop.style.setProperty('--vv-height',`${vv.height}px`);}else{backdrop.style.setProperty('--vv-top','0px');backdrop.style.setProperty('--vv-height',`${window.innerHeight}px`);}}
 function keepFocusedFieldVisible(el){const sheet=el?.closest('.sheet');if(!sheet)return;syncModalViewport();requestAnimationFrame(()=>{const vv=window.visualViewport;const visibleBottom=vv?vv.offsetTop+vv.height:window.innerHeight;const r=el.getBoundingClientRect();const margin=24;if(r.bottom>visibleBottom-margin){sheet.scrollTop+=r.bottom-visibleBottom+margin;}else if(r.top< (vv?vv.offsetTop:0)+margin){sheet.scrollTop-=((vv?vv.offsetTop:0)+margin-r.top);}});}
 function closeModal(){document.getElementById('modalRoot').innerHTML='';document.documentElement.classList.remove('keyboard-open');const target=modalReturnFocus;modalReturnFocus=null;if(target&&target.isConnected){try{target.focus({preventScroll:true});}catch(e){target.focus();}}}
-function openSheet(title,body){modalReturnFocus=document.activeElement;document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><button class="close-btn" data-close aria-label="Закрыть">×</button></div>${body}</section></div>`;const backdrop=document.querySelector('.modal-backdrop');backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});syncModalViewport();requestAnimationFrame(()=>document.querySelector('.sheet [data-close]')?.focus({preventScroll:true}));}let sheetDrag=null;
+function setSheetExpanded(sheet,expanded){
+ if(!sheet?.isConnected)return;
+ sheet.classList.toggle('sheet-expanded',!!expanded);
+ const button=sheet.querySelector('[data-sheet-expand]');
+ if(button){button.setAttribute('aria-expanded',String(!!expanded));button.setAttribute('aria-label',expanded?'Свернуть окно':'Развернуть окно');button.textContent=expanded?'↙':'⤢';}
+}
+function toggleSheetExpanded(sheet){setSheetExpanded(sheet,!sheet?.classList.contains('sheet-expanded'));}
+function openSheet(title,body){
+ modalReturnFocus=document.activeElement;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><div class="sheet-head-actions"><button class="sheet-expand-btn" type="button" data-sheet-expand aria-label="Развернуть окно" aria-expanded="false">⤢</button><button class="close-btn" data-close aria-label="Закрыть">×</button></div></div>${body}</section></div>`;
+ const backdrop=document.querySelector('#modalRoot .modal-backdrop');
+ const sheet=backdrop?.querySelector('.sheet');
+ backdrop?.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+ sheet?.querySelector('[data-sheet-expand]')?.addEventListener('click',()=>toggleSheetExpanded(sheet));
+ syncModalViewport();
+ requestAnimationFrame(()=>sheet?.querySelector('[data-close]')?.focus({preventScroll:true}));
+}
+let sheetDrag=null;
 function finishSheetDrag(startY,lastY,sheet){
  const delta=lastY-startY;
  if(!sheet?.isConnected)return;
- if(delta< -14)sheet.classList.add('sheet-expanded');
- else if(delta>24&&sheet.scrollTop<=4)sheet.classList.remove('sheet-expanded');
+ if(delta< -22)setSheetExpanded(sheet,true);
+ else if(delta>28&&sheet.scrollTop<=4)setSheetExpanded(sheet,false);
 }
 document.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='mouse')return;
- const handle=e.target.closest('.sheet-handle');if(!handle)return;
+ const handle=e.target?.closest?.('.sheet-handle');
+ if(!handle||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
  const sheet=handle.closest('.sheet');if(!sheet)return;
- sheetDrag={pointerId:e.pointerId,startY:e.clientY,lastY:e.clientY,sheet};
+ sheetDrag={pointerId:e.pointerId,startY:e.clientY,lastY:e.clientY,sheet,handle};
  try{handle.setPointerCapture(e.pointerId);}catch(err){}
 });
 document.addEventListener('pointermove',e=>{if(sheetDrag&&e.pointerId===sheetDrag.pointerId)sheetDrag.lastY=e.clientY;});
 document.addEventListener('pointerup',e=>{if(!sheetDrag||e.pointerId!==sheetDrag.pointerId)return;const d=sheetDrag;sheetDrag=null;finishSheetDrag(d.startY,d.lastY,d.sheet);});
 document.addEventListener('pointercancel',e=>{if(sheetDrag&&e.pointerId===sheetDrag.pointerId)sheetDrag=null;});
-let touchSheetDrag=null;
-document.addEventListener('touchstart',e=>{
- const handle=e.target.closest('.sheet-handle');if(!handle)return;
- const sheet=handle.closest('.sheet');if(!sheet)return;
- const t=e.changedTouches[0];touchSheetDrag={identifier:t.identifier,startY:t.clientY,lastY:t.clientY,sheet};
-},{passive:true});
-document.addEventListener('touchmove',e=>{
- if(!touchSheetDrag)return;
- const t=[...e.changedTouches].find(x=>x.identifier===touchSheetDrag.identifier);if(!t)return;
- touchSheetDrag.lastY=t.clientY;
- if(Math.abs(t.clientY-touchSheetDrag.startY)>4)e.preventDefault();
-},{passive:false});
-document.addEventListener('touchend',e=>{
- if(!touchSheetDrag)return;
- const t=[...e.changedTouches].find(x=>x.identifier===touchSheetDrag.identifier);if(!t)return;
- const d=touchSheetDrag;touchSheetDrag=null;finishSheetDrag(d.startY,t.clientY,d.sheet);
-},{passive:true});
-document.addEventListener('touchcancel',()=>{touchSheetDrag=null;},{passive:true}); 
 if(window.visualViewport){window.visualViewport.addEventListener('resize',()=>{syncModalViewport();const a=document.activeElement;if(a&&a.matches('input,textarea,select'))keepFocusedFieldVisible(a);});window.visualViewport.addEventListener('scroll',syncModalViewport);}
 window.addEventListener('resize',syncModalViewport);
 document.addEventListener('keydown',e=>{const dialog=document.querySelector('.sheet[role="dialog"]');if(!dialog)return;if(e.key==='Escape'){e.preventDefault();closeModal();return;}if(e.key!=='Tab')return;const items=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);if(!items.length){e.preventDefault();dialog.focus();return;}const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
