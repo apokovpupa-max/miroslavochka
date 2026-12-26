@@ -20,7 +20,9 @@ async function cacheShell() {
     'manifest.webmanifest?v=2.5.79',
     'icons/app-icon.svg?v=2.5.79',
     'recover.html',
-    'icons/apple-touch-icon.png?v=2.5.79'
+    'icons/apple-touch-icon.png?v=2.5.79',
+    'icons/icon-192.png?v=2.5.79',
+    'icons/icon-512.png?v=2.5.79'
   ];
   await Promise.allSettled(optionalFiles.map(async path => {
     const url = new URL(path, APP_SCOPE_URL).href;
