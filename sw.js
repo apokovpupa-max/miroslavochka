@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.84';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.85';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -17,12 +17,12 @@ async function cacheShell() {
   }
 
   const optionalFiles = [
-    'manifest.webmanifest?v=2.5.84',
-    'icons/app-icon.svg?v=2.5.84',
+    'manifest.webmanifest?v=2.5.85',
+    'icons/app-icon.svg?v=2.5.85',
     'recover.html',
-    'icons/apple-touch-icon.png?v=2.5.84',
-    'icons/icon-192.png?v=2.5.84',
-    'icons/icon-512.png?v=2.5.84'
+    'icons/apple-touch-icon.png?v=2.5.85',
+    'icons/icon-192.png?v=2.5.85',
+    'icons/icon-512.png?v=2.5.85'
   ];
   await Promise.allSettled(optionalFiles.map(async path => {
     const url = new URL(path, APP_SCOPE_URL).href;
