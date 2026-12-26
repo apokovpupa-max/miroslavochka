@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.58';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.59';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 
 self.addEventListener('install', event => {
