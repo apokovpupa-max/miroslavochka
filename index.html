@@ -1715,8 +1715,10 @@ function openVoiceReview(parsed){
   e.preventDefault();const o=Object.fromEntries(new FormData(e.currentTarget).entries());
   const event={type:o.type||'note',startAt:fromLocal(o.startAt)||iso(),voiceTranscript:o.voiceTranscript||''};
   if(o.endAt)event.endAt=fromLocal(o.endAt);
-  ['method','side','food','sleepKind','kind','activityName','healthName','value','title','text','note'].forEach(k=>{if(o[k]!==undefined&&String(o[k]).trim())event[k]=String(o[k]).trim();});
-  ['amount','temperature','weight','height','head'].forEach(k=>{if(o[k]!==undefined&&String(o[k]).trim())event[k]=Number(o[k]);});
+  const allowed={feeding:['method','side','food'],sleep:['sleepKind'],diaper:['kind'],pumping:['side'],activity:['activityName'],health:['healthName','value'],growth:[],milestone:['title'],note:['title','text']};
+  (allowed[event.type]||[]).concat(['note']).forEach(k=>{if(o[k]!==undefined&&String(o[k]).trim())event[k]=String(o[k]).trim();});
+  const numericAllowed={feeding:['amount'],pumping:['amount'],health:['temperature'],growth:['weight','height','head']};
+  (numericAllowed[event.type]||[]).forEach(k=>{if(o[k]!==undefined&&String(o[k]).trim())event[k]=Number(o[k]);});
   if(event.type==='note'&&!event.text)event.text=event.title||event.voiceTranscript;
   if(event.type==='milestone'&&!event.title)event.title='Новое достижение';
   addEvent(event);closeModal();
