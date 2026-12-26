@@ -2045,8 +2045,7 @@ async function playStoryCard(cardOrIndex){
 function storyStep(delta){const next=(activeStoryIndex+delta+storyCatalog.length)%storyCatalog.length;playStoryCard(next);}
 function storySwipeSetup(){
  const shelf=document.querySelector('.story-shelf');if(!shelf||shelf.dataset.swipeReady)return;shelf.dataset.swipeReady='1';
- shelf.addEventListener('touchstart',e=>{const t=e.touches[0];storyTouchStartX=t.clientX;storyTouchStartY=t.clientY;},{passive:true});
- shelf.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-storyTouchStartX,dy=t.clientY-storyTouchStartY;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.25){shelf.scrollBy({left:dx<0?Math.max(180,shelf.clientWidth*.78):-Math.max(180,shelf.clientWidth*.78),behavior:'smooth'});}},{passive:true});
+ shelf.addEventListener('scroll',()=>{shelf.classList.add('story-is-scrolling');},{passive:true});
 }
 function storyPlayerSetup(){
  const a=document.getElementById('storyAudio');if(!a||a.dataset.playerReady)return;a.dataset.playerReady='1';
