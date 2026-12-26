@@ -946,6 +946,21 @@ html.dark-theme .day-intro.gender-male .day-metric small{color:#b9d1e6!important
 html.dark-theme .day-intro.gender-male h2,
 html.dark-theme .day-intro.gender-male .day-metric b{color:#f0f7ff!important}
 </style>
+<style id="calendar-gender-weekend-2-5-17">
+/* Calendar day colors follow the child's profile; weekends are yellow for everyone. */
+.day-cell.weekday-female:not(.selected){background:#fbe8ee!important;color:#805365!important;box-shadow:inset 0 0 0 1px #f1d0dc!important}
+.day-cell.weekday-male:not(.selected){background:#e6f1fb!important;color:#456681!important;box-shadow:inset 0 0 0 1px #cbdff0!important}
+.day-cell.weekday-neutral:not(.selected){background:#f0edf5!important;color:#62566f!important;box-shadow:inset 0 0 0 1px #e1d9eb!important}
+.day-cell.weekend:not(.selected){background:#fff3ce!important;color:#80672d!important;box-shadow:inset 0 0 0 1px #f1dfaa!important}
+.day-cell.muted{opacity:.48}
+.day-cell.today:not(.selected){outline:2px solid #9a88ad!important;outline-offset:-2px}
+.weekday.weekend{color:#b18a37!important;background:#fff6dc;border-radius:8px}
+html.dark-theme .day-cell.weekday-female:not(.selected){background:#493541!important;color:#f0cbd8!important;box-shadow:inset 0 0 0 1px #755364!important}
+html.dark-theme .day-cell.weekday-male:not(.selected){background:#304354!important;color:#c9e0f4!important;box-shadow:inset 0 0 0 1px #4c6a85!important}
+html.dark-theme .day-cell.weekday-neutral:not(.selected){background:#40384a!important;color:#e0d5ed!important;box-shadow:inset 0 0 0 1px #62556f!important}
+html.dark-theme .day-cell.weekend:not(.selected){background:#51452b!important;color:#f4df9f!important;box-shadow:inset 0 0 0 1px #77653a!important}
+html.dark-theme .weekday.weekend{color:#e6c875!important;background:#51452b}
+</style>
 </head>
 <body>
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen"><div class="night-top"><span>ТИХАЯ НОЧЬ</span><button data-nightlight-close aria-label="Закрыть ночник">×</button></div><div class="night-center"><div class="night-moon">☾</div><div class="night-caption">Мягкий свет рядом</div></div><div class="night-controls"><div class="night-control-title">Цвет света</div><div class="night-colors"><button data-night-color="#ffb45c" class="night-color amber" aria-label="Янтарный свет" aria-pressed="true"></button><button data-night-color="#ffd9a3" class="night-color warm" aria-label="Тёплый белый свет" aria-pressed="false"></button><button data-night-color="#e86b62" class="night-color red" aria-label="Красноватый свет" aria-pressed="false"></button></div><div class="night-control-row"><label for="nightLightLevel">Яркость</label><input id="nightLightLevel" type="range" min="5" max="70" value="28"><span id="nightLightValue">28%</span></div><div class="night-control-title">Шум и звуки</div><div class="night-sound-row"><button data-sound="white">〰️ Шум</button><button data-sound="rain">🌧️ Дождь</button><button data-sound="brown">🌊 Низкий</button></div><div class="night-control-title">Колыбельные</div><div class="night-sound-row"><button data-melody="1">🌙 Лунная</button><button data-melody="2">✨ Звёзды</button><button data-melody="3">🧸 Вечер</button></div><div class="night-lullaby-controls"><button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button><button data-lullaby-toggle aria-label="Пауза или продолжить">▶</button><button data-lullaby-next aria-label="Следующая колыбельная">⏭</button></div><div class="night-audio-status" id="nightAudioStatus">Выберите колыбельную</div><div class="night-bottom-actions"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div></div></div></div>
@@ -980,7 +995,7 @@ html.dark-theme .day-intro.gender-male .day-metric b{color:#f0f7ff!important}
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.16';
+const APP_VERSION='2.5.17';
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
  const nav=document.querySelector('.bottom-nav');
@@ -1084,8 +1099,8 @@ function historySearchResults(){const q=historyQuery.trim().toLocaleLowerCase('r
 function renderHistory(){const d=new Date(historyDate+'T12:00:00'),q=historyQuery.trim(),ev=historySearchResults();document.getElementById('mainView').innerHTML=`<div class="view-title">Журнал ребёнка</div><p class="view-sub">Ищите записи по названию, заметкам, дате или тому, кто их добавил.</p><div class="field history-search"><label for="historySearch">Поиск по всему дневнику</label><input id="historySearch" type="search" value="${esc(historyQuery)}" placeholder="Например: ночной сон, смесь, температура" autocomplete="off"></div>${q?'':`<div class="toolbar"><button class="pill-btn" data-day-shift="-1">← Предыдущий</button><div class="day-label">${fmtFull(d)}</div><button class="pill-btn" data-day-shift="1">Следующий →</button></div>`}<div class="filter-row">${[['all','Все'],['feeding','Кормление'],['sleep','Сон'],['diaper','Туалет'],['gas','Пук'],['note','Заметки'],['health','Здоровье']].map(([v,l])=>`<button class="filter ${historyFilter===v?'active':''}" data-filter="${v}">${l}</button>`).join('')}</div><div class="inline-help" id="historyCount">${q?'Найдено':'Записей за день'}: ${ev.length}</div><div class="timeline" id="historyResults">${ev.length?ev.map(e=>eventCard(e,!!q)).join(''):`<div class="empty"><div class="empty-icon">🧸</div>${q?'Ничего не найдено. Попробуйте другое слово.':'За этот день записей нет.'}</div>`}</div>`;}
 
 function eventTouchesRange(e,start,end){const a=new Date(e.startAt).getTime();if(!Number.isFinite(a))return false;const rawEnd=e.endAt?new Date(e.endAt).getTime():a;const b=Number.isFinite(rawEnd)?Math.max(a,rawEnd):a;return a<end&&b>=start;}
-function renderCalendar(){const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();let cells='';for(let i=0;i<42;i++){let day,month=m,year=y,muted=false;if(i<offset){day=prevDays-offset+i+1;month=m-1;muted=true;}else if(i>=offset+days){day=i-offset-days+1;month=m+1;muted=true;}else day=i-offset+1;if(month<0){month=11;year--;}if(month>11){month=0;year++;}const key=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;const dayStart=new Date(year,month,day).getTime(),dayEnd=new Date(year,month,day+1).getTime();const dayE=state.events.filter(e=>eventTouchesRange(e,dayStart,dayEnd));const types=[...new Set(dayE.map(e=>e.type==='feeding'?'feed':e.type==='sleep'?'sleep':e.type==='diaper'?'diaper':['health','growth'].includes(e.type)?'health':'other'))].slice(0,3);cells+=`<button class="day-cell ${muted?'muted':''} ${key===dateKey(now())?'today':''} ${key===calendarDate?'selected':''}" data-calendar-day="${key}" aria-label="${new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(new Date(year,month,day,12))}, ${dayE.length} событий" aria-pressed="${key===calendarDate}">${day}${types.length?`<span class="dots">${types.map(t=>`<i class="dot ${t==='feed'?'feed':t==='sleep'?'sleep':t==='diaper'?'diaper':t==='health'?'health':''}"></i>`).join('')}</span>`:''}</button>`;}
- const selected=new Date(calendarDate+'T12:00:00'),selectedStart=new Date(calendarDate+'T00:00:00').getTime(),selectedEnd=new Date(calendarDate+'T00:00:00');selectedEnd.setDate(selectedEnd.getDate()+1);const ev=state.events.filter(e=>eventTouchesRange(e,selectedStart,selectedEnd.getTime())).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt)),monthStart=new Date(y,m,1).getTime(),monthEnd=new Date(y,m+1,1).getTime(),monthEvents=state.events.filter(e=>eventTouchesRange(e,monthStart,monthEnd));let activeDays=0;for(let day=1;day<=days;day++){const ds=new Date(y,m,day).getTime(),de=new Date(y,m,day+1).getTime();if(state.events.some(e=>eventTouchesRange(e,ds,de)))activeDays++;}document.getElementById('mainView').innerHTML=`<div class="calendar-title-row"><div><div class="view-title">Календарь</div><p class="view-sub">История событий по дням.</p></div><button class="calendar-today-btn" type="button" data-calendar-today>Сегодня</button></div><div class="calendar-card"><div class="calendar-head"><button class="cal-arrow" data-month="-1">‹</button><div class="month-name">${new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(calendarMonth)}</div><button class="cal-arrow" data-month="1">›</button></div><div class="calendar-month-summary"><b>${monthEvents.length}</b> событий · <b>${activeDays}</b> дней с записями</div><div class="weekdays">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="weekday">${x}</div>`).join('')}</div><div class="calendar-grid">${cells}</div></div><div class="section-head"><div class="section-title">${fmtFull(selected)}</div><div class="section-note">${ev.length} ${ev.length===1?'событие':ev.length<5?'события':'событий'}</div></div><div class="timeline">${ev.length?ev.map(eventCard).join(''):`<div class="empty"><div class="empty-icon">🌷</div>В этот день пока тихо.</div>`}</div>`;}
+function renderCalendar(){const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();let cells='';for(let i=0;i<42;i++){let day,month=m,year=y,muted=false;if(i<offset){day=prevDays-offset+i+1;month=m-1;muted=true;}else if(i>=offset+days){day=i-offset-days+1;month=m+1;muted=true;}else day=i-offset+1;if(month<0){month=11;year--;}if(month>11){month=0;year++;}const key=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;const dayStart=new Date(year,month,day).getTime(),dayEnd=new Date(year,month,day+1).getTime();const dayE=state.events.filter(e=>eventTouchesRange(e,dayStart,dayEnd));const weekdayIndex=(new Date(year,month,day).getDay()+6)%7;const genderClass=state.profile.gender==='female'?'weekday-female':state.profile.gender==='male'?'weekday-male':'weekday-neutral';const dayClass=weekdayIndex>=5?'weekend':genderClass;const types=[...new Set(dayE.map(e=>e.type==='feeding'?'feed':e.type==='sleep'?'sleep':e.type==='diaper'?'diaper':['health','growth'].includes(e.type)?'health':'other'))].slice(0,3);cells+=`<button class="day-cell ${dayClass} ${muted?'muted':''} ${key===dateKey(now())?'today':''} ${key===calendarDate?'selected':''}" data-calendar-day="${key}" aria-label="${new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(new Date(year,month,day,12))}, ${dayE.length} событий" aria-pressed="${key===calendarDate}">${day}${types.length?`<span class="dots">${types.map(t=>`<i class="dot ${t==='feed'?'feed':t==='sleep'?'sleep':t==='diaper'?'diaper':t==='health'?'health':''}"></i>`).join('')}</span>`:''}</button>`;}
+ const selected=new Date(calendarDate+'T12:00:00'),selectedStart=new Date(calendarDate+'T00:00:00').getTime(),selectedEnd=new Date(calendarDate+'T00:00:00');selectedEnd.setDate(selectedEnd.getDate()+1);const ev=state.events.filter(e=>eventTouchesRange(e,selectedStart,selectedEnd.getTime())).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt)),monthStart=new Date(y,m,1).getTime(),monthEnd=new Date(y,m+1,1).getTime(),monthEvents=state.events.filter(e=>eventTouchesRange(e,monthStart,monthEnd));let activeDays=0;for(let day=1;day<=days;day++){const ds=new Date(y,m,day).getTime(),de=new Date(y,m,day+1).getTime();if(state.events.some(e=>eventTouchesRange(e,ds,de)))activeDays++;}document.getElementById('mainView').innerHTML=`<div class="calendar-title-row"><div><div class="view-title">Календарь</div><p class="view-sub">История событий по дням.</p></div><button class="calendar-today-btn" type="button" data-calendar-today>Сегодня</button></div><div class="calendar-card"><div class="calendar-head"><button class="cal-arrow" data-month="-1">‹</button><div class="month-name">${new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(calendarMonth)}</div><button class="cal-arrow" data-month="1">›</button></div><div class="calendar-month-summary"><b>${monthEvents.length}</b> событий · <b>${activeDays}</b> дней с записями</div><div class="weekdays">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((x,i)=>`<div class="weekday ${i>=5?'weekend':''}">${x}</div>`).join('')}</div><div class="calendar-grid">${cells}</div></div><div class="section-head"><div class="section-title">${fmtFull(selected)}</div><div class="section-note">${ev.length} ${ev.length===1?'событие':ev.length<5?'события':'событий'}</div></div><div class="timeline">${ev.length?ev.map(eventCard).join(''):`<div class="empty"><div class="empty-icon">🌷</div>В этот день пока тихо.</div>`}</div>`;}
 function renderMore(){
  const last=state.events.filter(e=>e.type==='growth').sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];
  const weekStart=new Date(now());weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);
@@ -1358,11 +1373,43 @@ const THEME_KEY='malyavochka_theme_v1';
 function applyTheme(mode,save=true){const dark=mode==='dark';document.documentElement.classList.toggle('dark-theme',dark);const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить ночную тему');b.title=dark?'Светлая тема':'Ночная тема';}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#1d1b23':'#eeeae7';if(save){try{localStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}}
 function initTheme(){let mode='light';try{mode=localStorage.getItem(THEME_KEY)||'light'}catch(e){}applyTheme(mode,false);const b=document.getElementById('themeToggle');if(b&&!b.dataset.themeBound){b.dataset.themeBound='1';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();applyTheme(document.documentElement.classList.contains('dark-theme')?'light':'dark')});}}
 
+async function getControlledWorkerVersion(timeout=1200){
+ if(!('serviceWorker'in navigator)||!navigator.serviceWorker.controller||!('MessageChannel'in window))return null;
+ return new Promise(resolve=>{
+  const channel=new MessageChannel();
+  const timer=setTimeout(()=>{channel.port1.close();resolve(null);},timeout);
+  channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(event.data&&event.data.cacheName||null);};
+  try{navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'},[channel.port2]);}
+  catch(error){clearTimeout(timer);channel.port1.close();resolve(null);}
+ });
+}
+function waitForControllerChange(previous,timeout=25000){
+ const current=navigator.serviceWorker.controller;
+ if(current&&current!==previous)return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{navigator.serviceWorker.removeEventListener('controllerchange',changed);reject(new Error('The new version did not take control of this page'));},timeout);
+  function changed(){
+   const controller=navigator.serviceWorker.controller;
+   if(controller&&controller!==previous){clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',changed);resolve();}
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',changed);changed();
+ });
+}
 async function init(){
  initTheme();await load();render();installSwipeNavigation();updateClock();ydRestoreUi();syncFullscreenButton();
- let completedUpdate=false;
- try{completedUpdate=sessionStorage.getItem('malyavochka_update_completed')==='1';if(completedUpdate)sessionStorage.removeItem('malyavochka_update_completed');}catch(e){}
- if(completedUpdate)setTimeout(()=>notify('Обновление успешно установлено ✓'),450);
+ let expectedVersion=null;
+ try{expectedVersion=sessionStorage.getItem('malyavochka_update_completed');}catch(e){}
+ if(expectedVersion){
+  let confirmed=false;
+  for(let attempt=0;attempt<12;attempt++){
+   const activeVersion=await getControlledWorkerVersion(1000);
+   if(activeVersion&&activeVersion.includes(expectedVersion)){confirmed=true;break;}
+   await new Promise(resolve=>setTimeout(resolve,450));
+  }
+  try{sessionStorage.removeItem('malyavochka_update_completed');}catch(e){}
+  if(confirmed)setTimeout(()=>notify('Обновление успешно установлено ✓'),450);
+  else setTimeout(()=>notify('Новая версия загружена, но iPhone пока не подтвердил переключение. Нажмите «Обновить» ещё раз.'),450);
+ }
  if('serviceWorker' in navigator&&location.protocol==='https:'){
   try{appSwRegistration=await navigator.serviceWorker.register('./sw.js');}catch(err){console.warn('Service worker registration failed',err);}
  }
@@ -1374,11 +1421,13 @@ async function init(){
   try{
    if('serviceWorker'in navigator&&location.protocol==='https:'){
     appSwRegistration=appSwRegistration||await navigator.serviceWorker.register('./sw.js');
+    const previousController=navigator.serviceWorker.controller;
+    const previousVersion=await getControlledWorkerVersion(1000);
     let updateDetected=false;
     const onUpdateFound=()=>{updateDetected=true;};
-    appSwRegistration.addEventListener('updatefound',onUpdateFound,{once:true});
+    appSwRegistration.addEventListener('updatefound',onUpdateFound);
     await appSwRegistration.update();
-    const worker=appSwRegistration.installing||appSwRegistration.waiting;
+    let worker=appSwRegistration.installing||appSwRegistration.waiting;
     if(worker){
      updateDetected=true;
      await Promise.race([
@@ -1389,12 +1438,24 @@ async function init(){
        };
        worker.addEventListener('statechange',done);done();
       }),
-      new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Update installation timed out')),20000))
+      new Promise((resolve,reject)=>setTimeout(()=>reject(new Error('Update installation timed out')),30000))
      ]);
     }
     appSwRegistration.removeEventListener('updatefound',onUpdateFound);
+    if(!updateDetected){
+     const currentVersion=await getControlledWorkerVersion(1500);
+     updateDetected=!!(currentVersion&&currentVersion!==previousVersion&&!currentVersion.includes(APP_VERSION));
+    }
     if(updateDetected){
-     try{sessionStorage.setItem('malyavochka_update_completed','1');}catch(e){}
+     await waitForControllerChange(previousController,25000);
+     let activeVersion=null;
+     for(let attempt=0;attempt<8;attempt++){
+      activeVersion=await getControlledWorkerVersion(1200);
+      if(activeVersion&&activeVersion.includes(APP_VERSION))break;
+      await new Promise(resolve=>setTimeout(resolve,400));
+     }
+     if(!activeVersion||!activeVersion.includes(APP_VERSION))throw new Error('The new service worker version could not be verified');
+     try{sessionStorage.setItem('malyavochka_update_completed',APP_VERSION);}catch(e){}
      if(label)label.textContent='Готово!';
      location.reload();
      return;
@@ -1409,7 +1470,7 @@ async function init(){
    updateBtn.disabled=false;appUpdateBusy=false;
   }catch(err){
    console.error('App update failed',err);
-   notify('Не удалось установить обновление. Проверьте подключение и повторите попытку.');
+   notify('Не удалось завершить обновление. Если это iPhone, подождите немного и нажмите «Обновить» ещё раз.');
    if(label)label.textContent='Обновить';
    updateBtn.disabled=false;appUpdateBusy=false;
   }
