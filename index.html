@@ -1503,8 +1503,7 @@ const QP_PATHS={feeding:'<rect x="8.5" y="2.5" width="7" height="3.2" rx="1"/><p
 function qpIcon(k){return `<svg class="qp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QP_PATHS[k]||QP_PATHS.note}</svg>`;}
 function quickPanelHTML(ctx){
   const rows=qpList().map(k=>{let l=QP_ALL[k];if(k==='feeding'&&ctx.activeFeed)l='Кормление идёт';if(k==='sleep')l=ctx.activeSleep?'Завершить сон':'Сон';return `<button type="button" class="qp-btn" data-action="${k}"><span class="qp-ic">${qpIcon(k)}</span><span class="qp-lb">${l}</span></button>`}).join('');
-  const voice=`<button type="button" class="qp-btn" data-voice-open><span class="qp-ic">${qpIcon('voice')}</span><span class="qp-lb">Записать голосом</span></button>`;
-  return `<div class="qp-wrap"><div class="qp-head"><div><h3>Добавить запись</h3><p>Нажмите, чтобы записать</p></div><button type="button" class="qp-gear" data-qp-edit aria-label="Настроить панель">${qpIcon('gear')}</button></div><div class="qp-list">${rows}${voice}</div></div>`;
+  return `<div class="qp-wrap"><div class="qp-head"><div><h3>Добавить запись</h3><p>Нажмите, чтобы записать</p></div><div class="qp-head-actions"><button type="button" class="qp-mic" data-voice-open aria-label="Голосовой ввод" title="Голосовой ввод">${qpIcon('voice')}</button><button type="button" class="qp-gear" data-qp-edit aria-label="Настроить панель">${qpIcon('gear')}</button></div></div><div class="qp-list">${rows}</div></div>`;
 }
 let qpDraft=null;
 function qpSheet(){
@@ -1562,7 +1561,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.10';
+const APP_VERSION='2.6.11';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -3025,8 +3024,11 @@ html:not(.dark-theme) body .nav-tabs .nav-btn svg{width:24px!important;height:24
 </style>
 <style id="qp-final">
 .qp-head{margin:0 0 14px!important;align-items:center!important}
-.qp-gear{width:44px;height:44px;border:0;border-radius:50%;background:#e8ebf0;color:#6b4f88;display:grid;place-items:center;padding:0;box-shadow:5px 5px 10px rgba(120,130,150,.22),-4px -4px 8px rgba(255,255,255,.9)}
-.qp-gear .qp-svg{width:22px;height:22px}
+.qp-head-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.qp-gear,.qp-mic{width:44px;height:44px;border:0;border-radius:50%;background:#e8ebf0;color:#6b4f88;display:grid;place-items:center;padding:0;box-shadow:5px 5px 10px rgba(120,130,150,.22),-4px -4px 8px rgba(255,255,255,.9)}
+.qp-gear .qp-svg,.qp-mic .qp-svg{width:22px;height:22px}
+.qp-mic{color:#6d8c7d;background:linear-gradient(145deg,#edf3ef,#e1ebe5)}
+.qp-mic:active{transform:scale(.94)}
 .qp-list{display:flex!important;flex-direction:column!important;gap:12px!important;margin:0 0 22px!important;overflow:visible!important;padding:0!important}
 .qp-btn{width:100%!important;min-width:0!important;height:64px!important;flex:none!important;border:0;border-radius:32px;background:#e8ebf0;display:flex;align-items:center;gap:14px;padding:0 22px 0 10px;color:#2b3340;font:inherit;text-align:left;box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;cursor:pointer;transition:box-shadow .18s ease,transform .12s ease;margin:0}
 .qp-btn:active{transform:scale(.985);box-shadow:inset 4px 4px 9px rgba(120,130,150,.32),inset -3px -3px 7px rgba(255,255,255,.9)!important}
@@ -3044,7 +3046,8 @@ html:not(.dark-theme) body .nav-tabs .nav-btn svg{width:24px!important;height:24
 <style id="dark-review">
 html.dark-theme .qp-head h3{color:#eef1f6!important}
 html.dark-theme .qp-head p{color:#9aa3b2!important}
-html.dark-theme .qp-gear{background:#2a303b!important;color:#c7b3e6!important;box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html.dark-theme .qp-gear,html.dark-theme .qp-mic{background:#2a303b!important;color:#c7b3e6!important;box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html.dark-theme .qp-mic{color:#a9cdb8!important}
 html.dark-theme .qp-btn{background:#2a303b!important;color:#e7eaf0!important;box-shadow:0 8px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05)!important}
 html.dark-theme .qp-btn:active{box-shadow:inset 4px 4px 9px rgba(0,0,0,.5),inset -2px -2px 6px rgba(255,255,255,.04)!important}
 html.dark-theme .qp-ic{background:#232933!important;color:#c7b3e6!important;box-shadow:inset 3px 3px 6px rgba(0,0,0,.5),inset -2px -2px 5px rgba(255,255,255,.04)!important}
