@@ -2072,7 +2072,7 @@ function renderDevelopment(){
  const growth=state.events.filter(e=>e.type==='growth'&&e.weight).sort((a,b)=>new Date(a.startAt)-new Date(b.startAt)).slice(-6),weights=growth.map(e=>Number(e.weight)),min=weights.length?Math.min(...weights):0,max=weights.length?Math.max(...weights):0;
  let mh='';
  if(age===null)mh='<div class="empty">Добавьте дату рождения в профиле — появятся ориентиры по возрасту.</div>';
- else if(firstStage<0)mh='<div class="empty">Подборка ориентиров в приложении рассчитана до пяти лет.</div>';
+ else if(age>60)mh='<div class="empty">Подборка ориентиров в приложении рассчитана до пяти лет.</div>';
  else visibleStages.forEach(stage=>{
   const stageItems=items.filter(x=>x[2]===stage),markedCount=stageItems.filter(x=>done.includes(x[0])).length;
   const stageTitle=stage===0.25?'Первые 7 дней':stage===0.75?'2–4 недели':stage===1?'Около 1 месяца':stage<12?'К '+stage+' месяцам':stage===12?'К году':stage%12===0?'К '+(stage/12)+' годам':'К '+Math.floor(stage/12)+' г. '+(stage%12)+' мес.';
