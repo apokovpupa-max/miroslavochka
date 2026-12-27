@@ -1700,7 +1700,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.31';
+const APP_VERSION='2.6.33';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -3954,10 +3954,129 @@ html body #lullabyPlayer:not(:empty){display:none!important}
 html:not(.dark-theme) body .calm-unified-panel .sound-mode-switch{width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important;min-height:60px!important}
 html:not(.dark-theme) body .calm-unified-panel .sound-mode-switch button{min-width:0!important;overflow:hidden!important;white-space:nowrap!important}
 </style>
-<style id="sleep-neu-3">
-html:not(.dark-theme) body #mainView input[type=range]{-webkit-appearance:none!important;appearance:none!important;width:100%!important;height:12px!important;border-radius:999px!important;background:linear-gradient(90deg,#8d7aa6 0 var(--p,50%),#e1e6ec var(--p,50%) 100%)!important;box-shadow:inset 3px 3px 6px rgba(120,130,150,.3),inset -3px -3px 6px rgba(255,255,255,.92)!important;border:0!important;outline:none!important;margin:10px 0!important}
-html:not(.dark-theme) body #mainView input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;width:26px!important;height:26px!important;border-radius:50%!important;background:linear-gradient(145deg,#f4f6f9,#dfe4ea)!important;border:0!important;box-shadow:4px 4px 9px rgba(120,130,150,.35),-3px -3px 7px rgba(255,255,255,.95)!important;cursor:pointer}
-html:not(.dark-theme) body #mainView input[type=range]::-moz-range-thumb{width:26px!important;height:26px!important;border-radius:50%!important;background:linear-gradient(145deg,#f4f6f9,#dfe4ea)!important;border:0!important;box-shadow:4px 4px 9px rgba(120,130,150,.35),-3px -3px 7px rgba(255,255,255,.95)!important}
+
+<style id="volume-steps-css">
+html body .vol-steps{display:flex!important;align-items:center!important;gap:12px!important;margin:14px 0 6px!important}
+html body .vol-btn{flex:0 0 42px!important;width:42px!important;height:42px!important;border:0!important;border-radius:50%!important;padding:0!important;font-size:22px!important;font-weight:500!important;color:#6b4f88!important;background:#e8ebf0!important;box-shadow:5px 5px 10px rgba(120,130,150,.25),-3px -3px 8px rgba(255,255,255,.95)!important;display:grid!important;place-items:center!important;line-height:1!important}
+html body .vol-btn:active{box-shadow:inset 3px 3px 7px rgba(120,130,150,.3),inset -2px -2px 5px rgba(255,255,255,.9)!important}
+html body .vol-bar{flex:1!important;display:grid!important;grid-template-columns:repeat(10,1fr)!important;gap:5px!important;height:34px!important;padding:6px!important;box-sizing:border-box!important;border-radius:999px!important;background:#e8ebf0!important;box-shadow:inset 4px 4px 8px rgba(120,130,150,.28),inset -4px -4px 8px rgba(255,255,255,.92)!important;cursor:pointer}
+html body .vol-bar span{display:block!important;border-radius:999px!important;background:#d3d9e1!important;box-shadow:inset 1px 1px 2px rgba(120,130,150,.25)!important;transition:background .25s ease,transform .25s ease!important}
+html body .vol-bar span.on{background:linear-gradient(180deg,#9b87b5,#6b4f88)!important;box-shadow:0 2px 6px rgba(107,79,136,.35)!important}
+html body .vol-bar span:active{transform:scaleY(.85)!important}
+html body .calm-control #soundVolume{display:none!important}
+html body .calm-control{display:block!important}
+html body .calm-control label{display:block!important;margin-bottom:6px!important}
+html body .calm-control #soundVolumeValue{display:none!important}
+html body .vol-steps::after{content:none!important}
+html body #mainView .vol-steps + *{margin-top:0}
+</style>
+
+<script id="volume-steps">
+(function(){
+  const STEPS=10;
+  function build(root){
+    const range=root.querySelector('#soundVolume'); if(!range||root.querySelector('.vol-steps'))return;
+    range.hidden=true; range.setAttribute('aria-hidden','true'); range.tabIndex=-1;
+    const wrap=document.createElement('div'); wrap.className='vol-steps';
+    wrap.innerHTML='<button type="button" class="vol-btn" data-vol="-1" aria-label="Тише">&minus;</button><div class="vol-bar" role="slider" aria-label="Громкость" aria-valuemin="0" aria-valuemax="40">'+Array.from({length:STEPS},(_,i)=>'<span data-seg="'+i+'"></span>').join('')+'</div><button type="button" class="vol-btn" data-vol="1" aria-label="Громче">+</button>';
+    range.parentNode.insertBefore(wrap,range.nextSibling);
+    paint();
+  }
+  function paint(){
+    const range=document.getElementById('soundVolume'); if(!range)return;
+    const v=Number(range.value)||0, on=Math.round(v/40*10);
+    document.querySelectorAll('.vol-bar').forEach(bar=>{bar.setAttribute('aria-valuenow',String(v));bar.querySelectorAll('span').forEach((sp,i)=>sp.classList.toggle('on',i<on));});
+  }
+  function setVol(v){
+    const range=document.getElementById('soundVolume'); if(!range)return;
+    range.value=String(Math.max(0,Math.min(40,v)));
+    range.dispatchEvent(new Event('input',{bubbles:true}));
+    paint();
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest&&e.target.closest('.vol-btn');
+    if(btn){const range=document.getElementById('soundVolume');setVol(Number(range.value)+Number(btn.dataset.vol)*4);return;}
+    const seg=e.target.closest&&e.target.closest('.vol-bar span');
+    if(seg){setVol((Number(seg.dataset.seg)+1)*4);}
+  });
+  document.addEventListener('input',e=>{if(e.target&&e.target.id==='soundVolume')paint();});
+  new MutationObserver(()=>{const c=document.querySelector('.calm-control');if(c&&!c.querySelector('.vol-steps'))build(c.parentNode||document);}).observe(document.body,{childList:true,subtree:true});
+  const c0=document.querySelector('.calm-control'); if(c0)build(c0.parentNode||document);
+})();
+</script>
+<style id="dark-volumetric">
+/* ===== Тёмная неоморфная система: тот же объём, что и в светлой ===== */
+html.dark-theme body{background:#21252d!important}
+html.dark-theme body #mainView .settings-card,html.dark-theme body #mainView .calendar-card,html.dark-theme body #mainView .extras-card,html.dark-theme body #mainView .week-card,html.dark-theme body #mainView .insight-card,html.dark-theme body #mainView .active-card,html.dark-theme body #mainView .profile-card,html.dark-theme body #mainView .dev-age-card,html.dark-theme body #mainView .dev-forecast,html.dark-theme body #mainView .calm-panel,html.dark-theme body #mainView .day-intro,html.dark-theme body #mainView .last-feed-note,html.dark-theme body #mainView .empty,html.dark-theme body #mainView .sound-timer-card,html.dark-theme body #mainView .story-empty,html.dark-theme body #mainView .event-row,html.dark-theme body #mainView .quick,html.dark-theme body #mainView .disclosure,html.dark-theme body #mainView .note-action,html.dark-theme body #mainView [class*="card"]{background:linear-gradient(145deg,#2b313b,#232832)!important;border:0!important;color:#e7eaf0!important;box-shadow:10px 10px 22px rgba(0,0,0,.55),-6px -6px 16px rgba(255,255,255,.045),inset 0 1px 0 rgba(255,255,255,.05)!important;border-radius:24px!important}
+html.dark-theme body #mainView .event-row,html.dark-theme body #mainView .quick,html.dark-theme body #mainView .last-feed-note{border-radius:24px!important}
+html.dark-theme body #mainView .calm-melody,html.dark-theme body #mainView .calm-sound{background:linear-gradient(145deg,#2b313b,#232832)!important;box-shadow:9px 9px 18px rgba(0,0,0,.55),-5px -5px 12px rgba(255,255,255,.04)!important;border:0!important;border-radius:20px!important}
+html.dark-theme body #mainView .calm-sound[aria-pressed="true"],html.dark-theme body #mainView .calm-melody[aria-pressed="true"]{background:linear-gradient(145deg,#1f242c,#262c35)!important;box-shadow:inset 7px 7px 14px rgba(0,0,0,.65),inset -4px -4px 10px rgba(255,255,255,.035)!important}
+html.dark-theme body #mainView button:not(.nav-btn):not(.calm-sound):not(.calm-melody):not(.qp-btn):not(.filter):not(.day-cell):not(.quick-choice):not(.qp-move button):not(.story-library-play):not(.story-library-like):not(.tp-time):not(.tp-date):not(.vol-bar span):not(.sound-mode-switch button):not(.sound-mode-thumb):not([data-story-library-open]):not(.save-btn){background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;border:0!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important}
+html.dark-theme body #mainView button:not(.nav-btn):not(.calm-sound):not(.calm-melody):not(.qp-btn):not(.filter):not(.day-cell):not(.quick-choice):not(.story-library-play):not(.story-library-like):not(.sound-mode-switch button):not([data-story-library-open]):not(.save-btn):active{box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -3px -3px 8px rgba(255,255,255,.035)!important}
+html.dark-theme body #mainView .qp-btn{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;box-shadow:10px 10px 20px rgba(0,0,0,.55),-5px -5px 14px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #mainView .qp-ic,html.dark-theme body #mainView .event-icon,html.dark-theme body #mainView .qp-gear,html.dark-theme body #mainView .story-empty-icon{background:linear-gradient(145deg,#1f242c,#272d37)!important;color:#c7b3e6!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -3px -3px 8px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #mainView .filter{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c9d0db!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #mainView .filter.active{background:linear-gradient(145deg,#1f242c,#262c35)!important;color:#c7b3e6!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -3px -3px 8px rgba(255,255,255,.035)!important}
+html.dark-theme body #mainView .day-cell{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.035)!important;border:0!important}
+html.dark-theme body #mainView .day-cell.selected,html.dark-theme body #mainView .day-cell.today{background:linear-gradient(145deg,#1f242c,#262c35)!important;color:#c7b3e6!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -2px -2px 6px rgba(255,255,255,.035)!important}
+html.dark-theme body #mainView .sound-mode-switch{background:#1f242c!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -4px -4px 10px rgba(255,255,255,.035)!important;border:0!important}
+html.dark-theme body #mainView .sound-mode-thumb{background:linear-gradient(145deg,#3a4150,#2c323d)!important;box-shadow:8px 8px 16px rgba(0,0,0,.55),-4px -4px 10px rgba(255,255,255,.05)!important}
+html.dark-theme body #mainView .sound-mode-switch button{color:#8b93a3!important}
+html.dark-theme body #mainView .sound-mode-switch button[aria-pressed="true"]{color:#d9cdef!important}
+html.dark-theme body #mainView .vol-bar{background:#1f242c!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -3px -3px 8px rgba(255,255,255,.035)!important}
+html.dark-theme body #mainView .vol-bar span{background:#353c48!important;box-shadow:inset 1px 1px 2px rgba(0,0,0,.4)!important}
+html.dark-theme body #mainView .vol-bar span.on{background:linear-gradient(180deg,#b7a2d6,#8a6fb0)!important;box-shadow:0 0 8px rgba(183,162,214,.35)!important}
+html.dark-theme body #mainView .vol-btn{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important}
+html.dark-theme body #mainView .toolbar,html.dark-theme body #mainView .history-search input,html.dark-theme body #mainView input,html.dark-theme body #mainView select,html.dark-theme body #mainView textarea{background:#1f242c!important;color:#e7eaf0!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -3px -3px 8px rgba(255,255,255,.035)!important;border:0!important}
+html.dark-theme body #mainView input::placeholder,html.dark-theme body #mainView textarea::placeholder{color:#6f7787!important}
+html.dark-theme body #mainView label,html.dark-theme body #mainView .field label{color:#9aa3b2!important}
+html.dark-theme body #mainView .toolbar{background:linear-gradient(145deg,#2b313b,#232832)!important;box-shadow:10px 10px 20px rgba(0,0,0,.55),-5px -5px 14px rgba(255,255,255,.04)!important}
+html.dark-theme body #mainView .toolbar .day-label{color:#eef1f6!important}
+html.dark-theme body #mainView .pill-btn,html.dark-theme body #mainView .cal-arrow,html.dark-theme body #mainView .story-shelf-arrow:not([data-story-library-open]){background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #mainView .tp-now,html.dark-theme body #mainView .tp-date-edit{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
+html.dark-theme body #mainView .tp-time{background:#1f242c!important;color:#f1f4f9!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -4px -4px 10px rgba(255,255,255,.035)!important}
+html.dark-theme body #mainView .tp-label{color:#eef1f6!important}
+html.dark-theme body #mainView .tp-date-chip{color:#9aa3b2!important}
+html.dark-theme body #mainView .sheet-title,html.dark-theme body #mainView h3,html.dark-theme body #mainView .view-title,html.dark-theme body .view-title{color:#f3f5f9!important}
+html.dark-theme body #mainView .calm-kicker,html.dark-theme body #mainView .day-kicker,html.dark-theme body #mainView .settings-title{color:#b5a6cc!important}
+/* навигация: без прямоугольной рамки, объём как у светлой */
+html.dark-theme body nav.bottom-nav{background:#21252d!important;border:0!important;border-radius:28px!important;box-shadow:12px 12px 26px rgba(0,0,0,.6),-6px -6px 18px rgba(255,255,255,.035)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+html.dark-theme body nav.bottom-nav::before,html.dark-theme body nav.bottom-nav::after{content:none!important;display:none!important}
+html.dark-theme body .nav-tabs{background:#1f242c!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -3px -3px 8px rgba(255,255,255,.035)!important;border-radius:24px!important}
+html.dark-theme body .nav-tabs .nav-btn{background:linear-gradient(145deg,#2b313b,#232832)!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;color:#aeb6c4!important}
+html.dark-theme body .nav-tabs .nav-btn.active{background:linear-gradient(145deg,#1f242c,#262c35)!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.65),inset -3px -3px 8px rgba(255,255,255,.035)!important;color:#c7b3e6!important}
+/* шапка */
+html.dark-theme body .icon-btn,html.dark-theme body .toolbar .icon-btn{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;box-shadow:8px 8px 16px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;border:0!important}
+/* шторки и окна */
+html.dark-theme body #modalRoot .sheet,html.dark-theme body .story-library-dialog{background:linear-gradient(180deg,#262b34,#20242c)!important;box-shadow:0 -12px 34px rgba(0,0,0,.55)!important;border:0!important}
+html.dark-theme body #modalRoot .sheet-head-actions button,html.dark-theme body #modalRoot .icon-btn{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important}
+html.dark-theme body #modalRoot .save-btn{background:linear-gradient(145deg,#8a77a0,#5f4d7c)!important;color:#fff!important;box-shadow:0 12px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)!important}
+html.dark-theme body #modalRoot select{background-color:#1f242c!important}
+html.dark-theme body .story-library-row.story-library-row,html.dark-theme body #storyLibraryModal #storyLibraryList .story-library-row.story-library-row{background:linear-gradient(145deg,#2b313b,#232832)!important;box-shadow:9px 9px 18px rgba(0,0,0,.55),-5px -5px 12px rgba(255,255,255,.04)!important}
+html.dark-theme body #storyLibraryModal #storyLibraryList button.story-library-like.story-library-like{background:linear-gradient(145deg,#1f242c,#262c35)!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6),inset -3px -3px 7px rgba(255,255,255,.035)!important}
+html.dark-theme body #toast{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#eef1f6!important;box-shadow:10px 10px 20px rgba(0,0,0,.6),-4px -4px 12px rgba(255,255,255,.04)!important}
+/* ===== обложки и стрелки сказок ===== */
+html body .story-shelf-tools .story-shelf-arrow:not([data-story-library-open]){touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;width:44px!important;height:44px!important;min-width:44px!important;cursor:pointer!important;position:relative!important;z-index:3!important}
+html body #storyCover{display:block!important;margin:0 auto!important;text-align:left!important;touch-action:pan-y!important;max-width:280px!important;width:100%!important}
+html body #storyCover .story-cover-art{display:block!important}
+html body .story-shelf-tools{position:relative!important;z-index:2!important}
+html.dark-theme body #storyCover{box-shadow:12px 14px 26px rgba(0,0,0,.6),-4px -4px 12px rgba(255,255,255,.035)!important}
+html.dark-theme body .story-shelf-tools b{color:#9aa3b2!important}
+html.dark-theme body .story-empty b{color:#eef1f6!important}
+html.dark-theme body .story-empty p{color:#9aa3b2!important}
+</style>
+<style id="dark-volumetric-2">
+html.dark-theme body #mainView .calm-orb,html.dark-theme body #mainView .sound-mode-orb{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #mainView input[type=range]{-webkit-appearance:none!important;appearance:none!important;height:10px!important;border-radius:999px!important;background:#1f242c!important;box-shadow:inset 4px 4px 8px rgba(0,0,0,.6),inset -2px -2px 6px rgba(255,255,255,.035)!important;border:0!important;outline:none!important}
+html.dark-theme body #mainView input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;width:24px!important;height:24px!important;border-radius:50%!important;background:linear-gradient(145deg,#3a4150,#2c323d)!important;box-shadow:5px 5px 10px rgba(0,0,0,.6),-3px -3px 8px rgba(255,255,255,.05)!important;border:0!important}
+html.dark-theme body #mainView input[type=range]::-moz-range-thumb{width:24px!important;height:24px!important;border-radius:50%!important;background:linear-gradient(145deg,#3a4150,#2c323d)!important;border:0!important;box-shadow:5px 5px 10px rgba(0,0,0,.6)!important}
+html.dark-theme body #mainView .sound-timer-card{background:linear-gradient(145deg,#2b313b,#232832)!important}
+</style>
+<style id="story-tools-align">
+html body .story-shelf-tools{align-items:center!important}
+html body .story-shelf-tools .story-shelf-arrows{align-items:center!important;align-self:center!important;margin:0!important}
+html body .story-shelf-tools .story-shelf-arrow{margin:0!important;align-self:center!important;height:44px!important;min-height:44px!important}
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]{height:44px!important}
 </style>
 </body>
 </html>
