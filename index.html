@@ -1699,7 +1699,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.26';
+const APP_VERSION='2.6.27';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -2527,19 +2527,19 @@ const storyCatalog=[
  {title:'Оле-Лукойе',subtitle:'Сказки перед сном',art:'☂️',theme:'ole',cover:'images/stories/ole.jpg?v=u2',url:'https://narodstory.net/wp-content/uploads/2024/10/ole-lukoie.mp3'},
  {title:'Верните Рекса',subtitle:'Добрая история о дружбе',art:'🐕',theme:'rex',durationLabel:'≈ 12 мин',cover:'images/stories/rex.jpg?v=u4',url:'https://karunika.ru/_dr/17/1758_vernite_reksa.mp3'},
  {title:'Красная Шапочка',cover:'images/stories/redhood.jpg?v=u8',subtitle:'Сказка Шарля Перро',art:'🧺',theme:'redhood',durationLabel:'≈ 12 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/krasnaya_shapochka.mp3'},
- {title:'Колобок',subtitle:'Русская народная сказка',art:'🥯',artOverlay:true,durationLabel:'≈ 7 мин',theme:'kolobok',cover:'',url:'https://narodstory.net/wp-content/uploads/2024/10/001.mp3'},
+ {title:'Колобок',cover:'images/stories/kolobok.jpg?v=u1',subtitle:'Русская народная сказка',art:'🥯',durationLabel:'≈ 7 мин',theme:'kolobok',url:'https://narodstory.net/wp-content/uploads/2024/10/001.mp3'},
  {title:'Репка',cover:'images/stories/repka.jpg?v=u1',subtitle:'Русская народная сказка',art:'🌱',durationLabel:'≈ 5 мин',theme:'repka',url:'https://narodstory.net/wp-content/uploads/2024/10/003.mp3'},
  {title:'Маша и медведь',cover:'images/stories/masha.jpg?v=u1',subtitle:'Русская народная сказка',art:'🐻',durationLabel:'≈ 11 мин',theme:'masha-bear',url:'https://narodstory.net/wp-content/uploads/2024/10/005.mp3'},
  {title:'Три медведя',cover:'images/stories/threebears.jpg?v=u1',subtitle:'Сказка Льва Толстого',art:'🐻',durationLabel:'≈ 7 мин',theme:'three-bears',url:'https://narodstory.net/wp-content/uploads/2024/10/Tri-medvedya.mp3'},
  {title:'Бременские музыканты',cover:'images/stories/bremen.jpg?v=u1',subtitle:'Сказка братьев Гримм',art:'🎺',theme:'bremen',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/027.mp3'},
- {title:'Теремок',subtitle:'Русская народная сказка',art:'🏡',artOverlay:true,theme:'teremok',cover:'',durationLabel:'≈ 7 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/002.mp3'},
+ {title:'Теремок',cover:'images/stories/teremok.jpg?v=u1',subtitle:'Русская народная сказка',art:'🏡',theme:'teremok',durationLabel:'≈ 7 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/002.mp3'},
  {title:'Кот серый лоб, козёл да баран',subtitle:'Русская народная сказка',art:'🐈',artOverlay:true,theme:'grey-cat',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/kot-seryj-lob-kozel-da-baran.mp3'},
  {title:'Иван-царевич, жар-птица и серый волк',subtitle:'Русская народная сказка',art:'🦊',artOverlay:true,theme:'firebird',cover:'',durationLabel:'≈ 31 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/ob-ivane-careviche-zhar-ptice-i-o-serom-volke.mp3'},
- {title:'Дюймовочка',subtitle:'Сказка Ганса Христиана Андерсена',art:'🌷',artOverlay:true,theme:'thumbelina',cover:'',durationLabel:'≈ 34 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/duymovochka.mp3'},
+ {title:'Дюймовочка',cover:'images/stories/thumbelina.jpg?v=u1',subtitle:'Сказка Ганса Христиана Андерсена',art:'🌷',theme:'thumbelina',durationLabel:'≈ 34 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/duymovochka.mp3'},
  {title:'Никита Кожемяка',subtitle:'Русская народная сказка',art:'🛡️',artOverlay:true,theme:'nikita',cover:'',durationLabel:'≈ 9 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/nikita-kozhemyaka.mp3'},
  {title:'Волк и семеро козлят',subtitle:'Сказка братьев Гримм',art:'🐺',artOverlay:true,theme:'wolf-kids',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/020.mp3'},
  {title:'Сказка о золотом петушке',subtitle:'Александр Пушкин',art:'🐓',artOverlay:true,theme:'golden-rooster',cover:'',durationLabel:'≈ 12 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/zolotoy_petushok.mp3'},
- {title:'Муха-Цокотуха',subtitle:'Корней Чуковский',art:'🪰',artOverlay:true,theme:'fly-tsokotuha',cover:'',durationLabel:'≈ 5 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/mucha-cokotucha.mp3'},
+ {title:'Муха-Цокотуха',cover:'images/stories/mukha.jpg?v=u1',subtitle:'Корней Чуковский',art:'🪰',theme:'fly-tsokotuha',durationLabel:'≈ 5 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/mucha-cokotucha.mp3'},
  {title:'Сивка-бурка',subtitle:'Русская народная сказка',art:'🐎',artOverlay:true,theme:'sivka',cover:'',durationLabel:'≈ 17 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/sivka-burka.mp3'},
  {title:'Морозко',subtitle:'Русская народная сказка',art:'❄️',artOverlay:true,theme:'morozko',cover:'',durationLabel:'≈ 6 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/morozko.mp3'}
 ];
