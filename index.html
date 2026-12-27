@@ -1456,6 +1456,37 @@ html.dark-theme body #modalRoot .tp-card .inline-help{color:#b8c0cc!important}
 .dark-theme .dev-fact-meta a{color:#d8c2e4}
 @media(max-width:360px){.sound-mode-switch button{font-size:10px;gap:4px}.dev-fact-card{padding:14px}.dev-fact-card h3{font-size:16px}}
 </style>
+<style id="sleep-card-size-match-2615">
+/* Keep noise and lullaby tiles identical in the unified sleep selector. */
+html body #mainView .calm-sound-grid .calm-sound,
+html body #mainView .calm-melodies .calm-melody.melody-card{
+ box-sizing:border-box!important;
+ flex:0 0 148px!important;
+ width:148px!important;
+ min-width:148px!important;
+ max-width:148px!important;
+ height:174px!important;
+ min-height:174px!important;
+ max-height:174px!important;
+}
+html body #mainView .calm-sound-grid .calm-sound .sound-cover,
+html body #mainView .calm-melodies .calm-melody.melody-card>.melody-cover{
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:100%!important;
+ max-width:100%!important;
+ height:112px!important;
+ min-height:112px!important;
+ max-height:112px!important;
+ flex:0 0 112px!important;
+}
+@media(max-width:360px){
+ html body #mainView .calm-sound-grid .calm-sound,
+ html body #mainView .calm-melodies .calm-melody.melody-card{
+  flex-basis:142px!important;width:142px!important;min-width:142px!important;max-width:142px!important;
+ }
+}
+</style>
 </head>
 <body>
 <style id="app-splash">
@@ -1596,7 +1627,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.14';
+const APP_VERSION='2.6.15';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
