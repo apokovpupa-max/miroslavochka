@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.5.99-covers2';
+const CACHE_NAME = 'miroslavochka-pwa-2.5.99-covers3';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -17,6 +17,16 @@ async function cacheShell() {
   }
 
   const optionalFiles = [
+    'images/stories/prostokvashino.jpg?v=u3',
+    'images/stories/flower.jpg?v=u3',
+    'images/stories/buratino.jpg?v=u3',
+    'images/stories/rex.jpg?v=u3',
+    'images/stories/emerald.jpg?v=u3',
+    'images/stories/peppi.jpg?v=u3',
+    'images/stories/ole.jpg?v=u3',
+    'images/stories/snow.jpg?v=u3',
+    'images/stories/gav.jpg?v=u3',
+    'images/stories/pooh.jpg?v=u3',
     'images/stories/peppi.jpg?v=u2',
     'images/stories/ole.jpg?v=u2',
     'images/stories/emerald.jpg?v=u2',
