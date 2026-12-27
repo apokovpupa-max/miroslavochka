@@ -2650,6 +2650,38 @@ html body .quick .quick-copy{padding-right:0!important;padding-top:24px!importan
 html body .quick .quick-copy b{display:block;padding-right:28px}
 html body .quick .quick-arrow{top:12px!important;right:12px!important;margin-top:0!important}
 </style>
+<style id="photo-fade">
+/* The header photo melts into the card: no tile, no border, soft radial fade at every edge. */
+html body .day-intro .day-flower.day-photo-home,
+html body .day-intro .day-photo-home{
+  background:transparent!important;box-shadow:none!important;border:0!important;outline:0!important;
+  overflow:visible!important;isolation:isolate!important;
+}
+html body .day-intro .day-photo-home:before,
+html body .day-intro .day-photo-home:after{display:none!important;content:none!important}
+html body .day-intro .day-photo-home img,
+html body .day-intro .day-photo-home .photo-placeholder{
+  -webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 68%,rgba(0,0,0,.6) 88%,transparent 100%)!important;
+          mask-image:radial-gradient(closest-side at 50% 50%,#000 68%,rgba(0,0,0,.6) 88%,transparent 100%)!important;
+  border:0!important;box-shadow:none!important;
+}
+html body .day-intro .day-photo-home img{background:transparent!important}
+html.dark-theme body .day-intro .day-photo-home img,
+html.dark-theme body .day-intro .day-photo-home .photo-placeholder{
+  -webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 68%,rgba(0,0,0,.6) 88%,transparent 100%)!important;
+          mask-image:radial-gradient(closest-side at 50% 50%,#000 68%,rgba(0,0,0,.6) 88%,transparent 100%)!important;
+}
+</style>
+<style id="photo-fade-2">
+html.dark-theme body .day-intro .day-flower.day-photo-home,
+html.dark-theme body .day-intro .day-photo-home{background:transparent!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+html.dark-theme body .day-intro .day-photo-home:before,
+html.dark-theme body .day-intro .day-photo-home:after,
+html.dark-theme body .day-intro.gender-male .day-photo-home:before,
+html.dark-theme body .day-intro.gender-female .day-photo-home:before,
+html.dark-theme body .day-intro.gender-male .day-photo-home:after,
+html.dark-theme body .day-intro.gender-female .day-photo-home:after{display:none!important;content:none!important;background:none!important}
+</style>
 </body>
 </html>
 
