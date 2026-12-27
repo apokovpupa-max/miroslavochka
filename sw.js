@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.6.33-offline';
+const CACHE_NAME = 'miroslavochka-pwa-2.6.34-offline';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
