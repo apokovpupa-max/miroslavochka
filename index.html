@@ -1421,7 +1421,7 @@ html.dark-theme body #modalRoot .tp-date-chip,
 html.dark-theme body #modalRoot .tp-card .inline-help{color:#b8c0cc!important}
 </style>
 
-<style id="lullaby-cycle-timer-depth">.lullaby-now-status{margin:4px 0 14px;padding:13px 15px;border-radius:15px;background:var(--paper2,#faf8f6);border:1px solid var(--line,#e9e5e1);font-size:12px;font-weight:800;color:var(--ink,#28252d);box-shadow:0 4px 12px rgba(48,38,57,.06)}.lullaby-now-status[data-playing="true"]{border-color:#9c85b7}.lullaby-timer-card{margin:0 0 12px}html.dark-theme .calm-panel{background:linear-gradient(155deg,#302c38,#27232e)!important;border-color:rgba(222,205,236,.13)!important;box-shadow:0 9px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.055)!important}html.dark-theme .calm-sound{background:linear-gradient(145deg,#393342,#292530)!important;border:1px solid rgba(222,205,236,.15)!important;box-shadow:7px 8px 16px rgba(0,0,0,.4),-4px -4px 10px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.08)!important}html.dark-theme .calm-sound[aria-pressed="true"]{background:#24212b!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.55),inset -3px -3px 7px rgba(255,255,255,.045)!important}</style></head>
+<style id="lullaby-cycle-timer-depth">.lullaby-now-status{margin:4px 0 14px;padding:13px 15px;border-radius:15px;background:var(--paper2,#faf8f6);border:1px solid var(--line,#e9e5e1);font-size:12px;font-weight:800;color:var(--ink,#28252d);box-shadow:0 4px 12px rgba(48,38,57,.06)}.lullaby-now-status[data-playing="true"]{border-color:#9c85b7}.lullaby-timer-card{margin:0 0 12px}html.dark-theme .calm-panel{background:linear-gradient(155deg,#302c38,#27232e)!important;border-color:rgba(222,205,236,.13)!important;box-shadow:0 9px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.055)!important}html.dark-theme .calm-sound{background:linear-gradient(145deg,#393342,#292530)!important;border:1px solid rgba(222,205,236,.15)!important;box-shadow:7px 8px 16px rgba(0,0,0,.4),-4px -4px 10px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.08)!important}html.dark-theme .calm-sound[aria-pressed="true"]{background:#24212b!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.55),inset -3px -3px 7px rgba(255,255,255,.045)!important}</style><style id="night-lullaby-autoplay">#nightLightOverlay .nl-now-hint{margin:8px 0 0;font-size:11px;line-height:1.4;text-align:center;opacity:.8}#nightLightOverlay .nl-play{padding:13px 15px!important}</style></head>
 <body>
 <style id="app-splash">
 #appSplash{position:fixed;inset:0;z-index:2147483646;background:#04203b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,0px) 24px calc(env(safe-area-inset-bottom,0px) + 56px);box-sizing:border-box;transition:opacity .45s ease;opacity:1}
@@ -1438,11 +1438,7 @@ html.dark-theme body #modalRoot .tp-card .inline-help{color:#b8c0cc!important}
 <div class="nl-panel">
 <section class="nl-card nl-play">
 <div class="nl-now" id="nightAudioStatus" aria-live="polite">Выберите колыбельную</div>
-<div class="nl-transport">
-<button data-lullaby-prev aria-label="Предыдущая колыбельная">⏮</button>
-<button class="nl-main" data-lullaby-toggle aria-label="Пауза или продолжить">▶</button>
-<button data-lullaby-next aria-label="Следующая колыбельная">⏭</button>
-</div>
+<p class="nl-now-hint">Колыбельные сменяются автоматически по кругу</p>
 </section>
 <section class="nl-card">
 <div class="nl-label">Свет</div>
@@ -1564,7 +1560,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.12';
+const APP_VERSION='2.6.13';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
