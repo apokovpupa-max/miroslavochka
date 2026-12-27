@@ -1699,7 +1699,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.28';
+const APP_VERSION='2.6.29';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -2540,8 +2540,8 @@ const storyCatalog=[
  {title:'Волк и семеро козлят',subtitle:'Сказка братьев Гримм',art:'🐺',artOverlay:true,theme:'wolf-kids',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/020.mp3'},
  {title:'Сказка о золотом петушке',subtitle:'Александр Пушкин',art:'🐓',artOverlay:true,theme:'golden-rooster',cover:'',durationLabel:'≈ 12 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/zolotoy_petushok.mp3'},
  {title:'Муха-Цокотуха',cover:'images/stories/mukha.jpg?v=u1',subtitle:'Корней Чуковский',art:'🪰',theme:'fly-tsokotuha',durationLabel:'≈ 5 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/mucha-cokotucha.mp3'},
- {title:'Сивка-бурка',subtitle:'Русская народная сказка',art:'🐎',artOverlay:true,theme:'sivka',cover:'',durationLabel:'≈ 17 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/sivka-burka.mp3'},
- {title:'Морозко',subtitle:'Русская народная сказка',art:'❄️',artOverlay:true,theme:'morozko',cover:'',durationLabel:'≈ 6 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/morozko.mp3'}
+ {title:'Сивка-бурка',cover:'images/stories/sivka.jpg?v=u1',subtitle:'Русская народная сказка',art:'🐎',theme:'sivka',durationLabel:'≈ 17 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/sivka-burka.mp3'},
+ {title:'Морозко',cover:'images/stories/morozko.jpg?v=u1',subtitle:'Русская народная сказка',art:'❄️',theme:'morozko',durationLabel:'≈ 6 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/morozko.mp3'}
 ];
 let activeStoryIndex=-1,storyTouchStartX=0,storyTouchStartY=0;
 const STORY_PROGRESS_KEY='malysh_ryadom_story_progress_v1';
