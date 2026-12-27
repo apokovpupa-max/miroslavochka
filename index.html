@@ -1699,7 +1699,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.29';
+const APP_VERSION='2.6.30';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -2537,8 +2537,8 @@ const storyCatalog=[
  {title:'Иван-царевич, жар-птица и серый волк',cover:'images/stories/ivan.jpg?v=u1',subtitle:'Русская народная сказка',art:'🦊',theme:'firebird',durationLabel:'≈ 31 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/ob-ivane-careviche-zhar-ptice-i-o-serom-volke.mp3'},
  {title:'Дюймовочка',cover:'images/stories/thumbelina.jpg?v=u1',subtitle:'Сказка Ганса Христиана Андерсена',art:'🌷',theme:'thumbelina',durationLabel:'≈ 34 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/duymovochka.mp3'},
  {title:'Никита Кожемяка',cover:'images/stories/nikita.jpg?v=u1',subtitle:'Русская народная сказка',art:'🛡️',theme:'nikita',durationLabel:'≈ 9 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/nikita-kozhemyaka.mp3'},
- {title:'Волк и семеро козлят',subtitle:'Сказка братьев Гримм',art:'🐺',artOverlay:true,theme:'wolf-kids',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/020.mp3'},
- {title:'Сказка о золотом петушке',subtitle:'Александр Пушкин',art:'🐓',artOverlay:true,theme:'golden-rooster',cover:'',durationLabel:'≈ 12 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/zolotoy_petushok.mp3'},
+ {title:'Волк и семеро козлят',cover:'images/stories/volk.jpg?v=u1',subtitle:'Сказка братьев Гримм',art:'🐺',theme:'wolf-kids',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/020.mp3'},
+ {title:'Сказка о золотом петушке',cover:'images/stories/petushok.jpg?v=u1',subtitle:'Александр Пушкин',art:'🐓',theme:'golden-rooster',durationLabel:'≈ 12 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/zolotoy_petushok.mp3'},
  {title:'Муха-Цокотуха',cover:'images/stories/mukha.jpg?v=u1',subtitle:'Корней Чуковский',art:'🪰',theme:'fly-tsokotuha',durationLabel:'≈ 5 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/mucha-cokotucha.mp3'},
  {title:'Сивка-бурка',cover:'images/stories/sivka.jpg?v=u1',subtitle:'Русская народная сказка',art:'🐎',theme:'sivka',durationLabel:'≈ 17 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/sivka-burka.mp3'},
  {title:'Морозко',cover:'images/stories/morozko.jpg?v=u1',subtitle:'Русская народная сказка',art:'❄️',theme:'morozko',durationLabel:'≈ 6 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/morozko.mp3'}
@@ -3910,6 +3910,31 @@ html.dark-theme body #storyLibraryModal .story-library-dialog{background:#232830
 html.dark-theme body #modalRoot .sheet-head-actions button,html.dark-theme body #modalRoot .icon-btn,html.dark-theme body .story-library-dialog .icon-btn{background:#2a303b!important;color:#e7eaf0!important;border:0!important;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)!important}
 html.dark-theme body #modalRoot .sheet-head-actions button:focus:not(:focus-visible),html.dark-theme body #modalRoot .icon-btn:focus:not(:focus-visible){box-shadow:0 6px 14px rgba(0,0,0,.45)!important;outline:none!important}
 html.dark-theme body #modalRoot .sheet-title,html.dark-theme body #modalRoot .sheet-title *{color:#eef1f6!important}
+</style>
+<style id="library-wow">
+html body #storyLibraryModal #storyLibraryList .story-library-row.story-library-row{animation:libRowIn linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+@keyframes libRowIn{from{opacity:0;transform:perspective(700px) translateY(60px) rotateX(18deg) scale(.9)}to{opacity:1;transform:none}}
+html body #storyLibraryModal .story-library-thumb{width:64px!important;height:64px!important;flex-basis:64px!important;border-radius:20px!important;transition:transform .35s cubic-bezier(.2,.8,.2,1)!important}
+html body #storyLibraryModal .story-library-row:active .story-library-thumb{transform:scale(.92) rotate(-3deg)!important}
+html body #storyLibraryModal .story-library-row:hover .story-library-thumb{transform:scale(1.04)!important}
+html body #storyLibraryModal .story-library-row.story-library-row{transition:transform .25s ease,box-shadow .25s ease!important}
+html body #storyLibraryModal .story-library-row:active{transform:scale(.975)!important}
+html body #storyLibraryModal button.story-library-like.story-library-like{transition:transform .2s ease!important}
+html body #storyLibraryModal button.story-library-like[aria-pressed="true"].story-library-like{animation:heartPop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes heartPop{0%{transform:scale(.6)}60%{transform:scale(1.28)}100%{transform:scale(1)}}
+html body #storyLibraryModal .story-library-copy b{font-size:16px!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-weight:700!important}
+html body #storyLibraryModal .story-library-list{scroll-snap-type:y proximity!important;scrollbar-width:none!important}
+html body #storyLibraryModal .story-library-list::-webkit-scrollbar{display:none}
+html body #storyLibraryModal .story-library-row{scroll-snap-align:start!important}
+/* кнопка «Библиотека» */
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]{position:relative!important;gap:8px!important;padding:0 18px 0 14px!important;background:linear-gradient(145deg,#8a77a0,#6b5a85)!important;color:#fff!important;box-shadow:0 10px 20px rgba(107,90,133,.32),inset 0 1px 0 rgba(255,255,255,.22)!important;border-radius:999px!important;height:42px!important;font-size:0!important}
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]::before{content:"";display:block!important;width:18px!important;height:18px!important;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/><path d='M4 20.5V5.5M9 7.5h7'/></svg>") no-repeat center/contain!important;transform:none!important;border:0!important}
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after{color:#fff!important;font-size:13px!important;font-weight:800!important;content:"Библиотека"!important}
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]:active{transform:scale(.96)!important;box-shadow:inset 3px 3px 8px rgba(40,30,60,.4)!important}
+</style>
+<style id="library-btn-fix">
+html body .story-shelf-tools button.story-shelf-arrow[data-story-library-open].story-shelf-arrow{background:linear-gradient(145deg,#8a77a0,#6b5a85)!important;color:#fff!important;box-shadow:0 10px 20px rgba(107,90,133,.32),inset 0 1px 0 rgba(255,255,255,.22)!important;width:auto!important;min-width:0!important}
+html body .story-shelf-tools button.story-shelf-arrow[data-story-library-open].story-shelf-arrow::after{color:#fff!important}
 </style>
 </body>
 </html>
