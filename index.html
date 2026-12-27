@@ -1479,7 +1479,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.5.102';
+const APP_VERSION='2.6.2';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -2367,7 +2367,32 @@ async function init(){
    await appSwRegistration.update();
   }catch(err){console.warn('Service worker registration/update failed',err);}
  }
- const updateBtn=document.getElementById('updateAppBtn');
+ function setUpdateState(state,version){
+  const b=document.getElementById('updateAppBtn');if(!b)return;
+  b.classList.toggle('update-ok',state==='ok');
+  b.classList.toggle('update-new',state==='new');
+  b.classList.toggle('update-checking',state==='checking');
+  const t=state==='new'?'Доступна новая версия '+version+'. Нажмите, чтобы обновить':state==='ok'?'Установлена последняя версия '+APP_VERSION:'Проверяю обновления…';
+  b.setAttribute('title',t);b.setAttribute('aria-label',t);
+}
+async function checkAppUpdate(){
+  if(!navigator.onLine||document.hidden){setUpdateState('checking');return;}
+  if(window.__appUpdateCheckBusy)return;window.__appUpdateCheckBusy=true;
+  try{
+    const url=new URL('./index.html',location.href);url.searchParams.set('__version_check',String(Date.now()));
+    const res=await fetch(url.href,{cache:'no-store',credentials:'same-origin'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const html=await res.text();
+    const m=html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+    if(!m){setUpdateState('checking');return;}
+    setUpdateState(m[1]!==APP_VERSION?'new':'ok',m[1]);
+  }catch(e){setUpdateState('checking');}
+  finally{window.__appUpdateCheckBusy=false;}
+}
+setTimeout(checkAppUpdate,2500);
+setInterval(checkAppUpdate,15*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAppUpdate();});
+const updateBtn=document.getElementById('updateAppBtn');
  if(updateBtn)updateBtn.addEventListener('click',async()=>{
   if(appUpdateBusy)return;
   if(!navigator.onLine){notify('Нет интернета. Записи остаются на устройстве; обновление будет доступно после подключения.');return;}
@@ -2919,6 +2944,15 @@ html.dark-theme .nav-tabs .nav-btn.active svg{stroke:#c7b3e6!important}
 </style>
 <style id="header-fit">
 html.dark-theme header h1,html.dark-theme .app-header h1,html:not(.dark-theme) header h1{white-space:nowrap!important;font-size:clamp(17px,4.6vw,21px)!important}
+</style>
+<style id="update-status">
+html body #updateAppBtn.update-app-btn{transition:box-shadow .4s ease,color .4s ease}
+html body #updateAppBtn.update-app-btn.update-ok{color:#3fae6a!important;box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 8px rgba(255,255,255,.9),0 0 0 1px rgba(80,190,120,.3),0 0 12px rgba(80,200,120,.45)!important}
+html body #updateAppBtn.update-app-btn.update-new{color:#c98a00!important;box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 8px rgba(255,255,255,.9),0 0 0 1px rgba(235,180,40,.5),0 0 16px rgba(240,190,50,.7)!important;animation:updPulse 2.4s ease-in-out infinite}
+@keyframes updPulse{0%,100%{box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 8px rgba(255,255,255,.9),0 0 0 1px rgba(235,180,40,.5),0 0 10px rgba(240,190,50,.5)}50%{box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 8px rgba(255,255,255,.9),0 0 0 1px rgba(235,180,40,.7),0 0 20px rgba(240,190,50,.9)}}
+html.dark-theme body #updateAppBtn.update-app-btn.update-ok{box-shadow:0 0 0 1px rgba(80,190,120,.4),0 0 14px rgba(80,200,120,.55),0 6px 14px rgba(0,0,0,.4)!important;color:#5fd08a!important}
+html.dark-theme body #updateAppBtn.update-app-btn.update-new{box-shadow:0 0 0 1px rgba(235,180,40,.6),0 0 18px rgba(240,190,50,.75),0 6px 14px rgba(0,0,0,.4)!important;color:#ffc94d!important;animation:updPulseDark 2.4s ease-in-out infinite}
+@keyframes updPulseDark{0%,100%{box-shadow:0 0 0 1px rgba(235,180,40,.6),0 0 10px rgba(240,190,50,.5),0 6px 14px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 1px rgba(235,180,40,.8),0 0 22px rgba(240,190,50,.9),0 6px 14px rgba(0,0,0,.4)}}
 </style>
 </body>
 </html>
