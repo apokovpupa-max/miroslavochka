@@ -1444,7 +1444,7 @@ html.dark-theme .day-intro .day-photo-home:after{
 <script>
 (()=>{
 'use strict';
-const APP_VERSION='2.5.101';
+const APP_VERSION='2.5.102';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -2074,12 +2074,12 @@ const storyCatalog=[
  {title:'Трое из Простоквашино',subtitle:'Деревенские истории',art:'🐱',theme:'prostokvashino',cover:'images/stories/prostokvashino.jpg?v=u4',url:'https://russkaja-skazka.ru/wp-content/uploads/2017/12/troe-iz-prostokvashino-1977-audioskazku-audioknigu-slushat.mp3'},
  {title:'Пеппи Длинныйчулок',subtitle:'Неугомонная героиня',art:'🧡',theme:'peppi',cover:'images/stories/peppi.jpg?v=u2',url:'https://russkaja-skazka.ru/wp-content/uploads/2017/05/peppi-dlinnyj-chulok-audioskazka-1985-staraya-plastinka.mp3'},
  {title:'Цветик-семицветик',subtitle:'Волшебный цветок',art:'🌸',theme:'flower',cover:'images/stories/flower.jpg?v=u4',url:'https://skazkisuslika.ru/wp-content/uploads/2016/12/cvetik-semicvetik.mp3'},
- {title:'Золотой ключик',subtitle:'Тайна золотого ключа',art:'🗝️',theme:'buratino',cover:'images/stories/buratino.jpg?v=u4',url:'https://slavclub.ru/wp-content/uploads/2020/07/zolotoi-klyuchik-ili-priklyuchenija-buratino-1.mp3'},
+ {title:'Золотой ключик',subtitle:'Тайна золотого ключа',art:'🗝️',theme:'buratino',cover:'images/stories/buratino.jpg?v=u4',url:'https://karunika.ru/vseaudioskazki/1/zolotoj_kljuchik.mp3'},
  {title:'Снежная королева',subtitle:'Сказка Андерсена',art:'❄️',theme:'snow',cover:'images/stories/snow.jpg?v=u2',url:'https://skazkisuslika.ru/wp-content/uploads/2016/12/snezhnaja-koroleva-1.mp3'},
  {title:'Котёнок по имени Гав',subtitle:'Друзья на чердаке',art:'🐾',theme:'gav',cover:'images/stories/gav.jpg?v=u2',url:'https://pedportal.net/attachments/000/767/347/767347.mp3?1427808008='},
  {title:'Винни-Пух',subtitle:'Лесные приключения',art:'🍯',theme:'pooh',cover:'images/stories/pooh.jpg?v=u2',url:'https://russkaja-skazka.ru/wp-content/uploads/2017/07/vinni-puh-i-vse-vse-vse-2007-audioskazku-audioknigu-slushat.mp3'},
- {title:'Оле-Лукойе',subtitle:'Сказки перед сном',art:'☂️',theme:'ole',cover:'images/stories/ole.jpg?v=u2',},
- {title:'Верните Рекса',subtitle:'Добрая история о дружбе',art:'🐕',theme:'rex',cover:'images/stories/rex.jpg?v=u4',},
+ {title:'Оле-Лукойе',subtitle:'Сказки перед сном',art:'☂️',theme:'ole',cover:'images/stories/ole.jpg?v=u2',url:'https://narodstory.net/wp-content/uploads/2024/10/ole-lukoie.mp3'},
+ {title:'Верните Рекса',subtitle:'Добрая история о дружбе',art:'🐕',theme:'rex',cover:'images/stories/rex.jpg?v=u4',url:'https://karunika.ru/_dr/17/1758_vernite_reksa.mp3'},
  {title:'Красная Шапочка',subtitle:'Сказка Шарля Перро',art:'🧺',theme:'redhood',cover:'images/stories/flower.jpg?v=u4',url:'https://narodstory.net/wp-content/uploads/2024/10/krasnaya_shapochka.mp3'}
 ];
 let activeStoryIndex=-1,storyTouchStartX=0,storyTouchStartY=0;
@@ -2101,11 +2101,15 @@ function storyRenderCover(index,animate=true){
 function storyNavigate(delta){storyRenderCover(activeStoryIndex+delta,true);}
 function storySavedProgress(){try{return JSON.parse(localStorage.getItem(STORY_PROGRESS_KEY)||'{}')}catch(e){return {};}}
 function storySaveProgress(force=false){
- const a=document.getElementById('storyAudio');if(!a||activeStoryIndex<0||!Number.isFinite(a.currentTime))return;
+ const a=document.getElementById('storyAudio');
+ if(!a||!Number.isFinite(a.currentTime))return;
+ const item=storyCatalog.find(x=>x.url&&x.url===a.dataset.storyUrl)||(activeStoryIndex>=0?storyCatalog[activeStoryIndex]:null);
+ if(!item?.url||!a.getAttribute('src'))return;
  const now=Date.now();if(!force&&now-storyLastSavedAt<5000)return;storyLastSavedAt=now;
- const item=storyCatalog[activeStoryIndex];if(!item)return;
- if(a.ended||a.currentTime<2){const all=storySavedProgress();delete all[item.url];localStorage.setItem(STORY_PROGRESS_KEY,JSON.stringify(all));return;}
- const all=storySavedProgress();all[item.url]={title:item.title,time:a.currentTime,duration:Number.isFinite(a.duration)?a.duration:0,savedAt:now};
+ const all=storySavedProgress();
+ if(a.ended){delete all[item.url];try{localStorage.setItem(STORY_PROGRESS_KEY,JSON.stringify(all));}catch(e){}return;}
+ if(a.currentTime<2)return;
+ all[item.url]={title:item.title,time:a.currentTime,duration:Number.isFinite(a.duration)?a.duration:0,savedAt:now};
  try{localStorage.setItem(STORY_PROGRESS_KEY,JSON.stringify(all));}catch(e){}
 }
 function storyRestoreTime(url){const p=storySavedProgress()[url];return p&&Number.isFinite(Number(p.time))?Math.max(0,Number(p.time)):0;}
@@ -2124,23 +2128,48 @@ async function playStoryCard(cardOrIndex){
  if(idx<0)return;
  const item=storyCatalog[idx];if(!item)return;
  const a=document.getElementById('storyAudio'),player=document.getElementById('storyPlayer');if(!a||!player)return;
- a.pause();a.removeAttribute('src');a.load();a.removeAttribute('crossorigin');a.preload='auto';
- if(!item.url){activeStoryIndex=idx;player.hidden=false;const title=document.getElementById('storyPlayerTitle');if(title)title.textContent=item.title;const note=document.getElementById('storyPlayerNote');if(note)note.textContent='Для этой сказки ещё не найден проверенный прямой аудиофайл. Внешние сайты не открываем.';document.querySelectorAll('.story-card').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));return;}
- if(a.dataset.storyUrl!==item.url)storySaveProgress(true);
+ const sameTrack=!!item.url&&a.dataset.storyUrl===item.url&&!!a.getAttribute('src');
+ if(!sameTrack){
+  storySaveProgress(true);
+  a.pause();a.removeAttribute('src');a.removeAttribute('crossorigin');delete a.dataset.storyUrl;a.load();
+ }
+ if(!item.url){
+  activeStoryIndex=idx;player.hidden=false;
+  const title=document.getElementById('storyPlayerTitle');if(title)title.textContent=item.title;
+  const note=document.getElementById('storyPlayerNote');if(note)note.textContent='Для этой сказки ещё не найден проверенный прямой аудиофайл. Внешние сайты не открываем.';
+  document.querySelectorAll('.story-card').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
+  return;
+ }
  activeStoryIndex=idx;player.hidden=false;
  const title=document.getElementById('storyPlayerTitle');if(title)title.textContent=item.title;
- const note=document.getElementById('storyPlayerNote');if(note)note.textContent='Загружаем сказку…';
+ const note=document.getElementById('storyPlayerNote');if(note)note.textContent=sameTrack?'Продолжаем воспроизведение…':'Загружаем сказку…';
  document.querySelectorAll('.story-card').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx)));
- if(a.dataset.storyUrl!==item.url){
-  a.pause();a.src=item.url;a.dataset.storyUrl=item.url;a.preload='auto';a.load();
+ if(!sameTrack){
+  a.preload='auto';a.src=item.url;a.dataset.storyUrl=item.url;a.load();
   const saved=storyRestoreTime(item.url);storyRestorePending=saved>0;
   if(storyRestorePending){
-   try{await new Promise((resolve,reject)=>{if(a.readyState>=1)return resolve();const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(new Error('audio metadata'));},cleanup=()=>{a.removeEventListener('loadedmetadata',ok);a.removeEventListener('error',bad);};a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',bad,{once:true});});a.currentTime=saved;storyRestorePending=false;if(note)note.textContent='Продолжаем с '+storyFormatTime(saved);}
-   catch(e){storyRestorePending=false;}
+   try{
+    await new Promise((resolve,reject)=>{
+     if(a.readyState>=1)return resolve();
+     const ok=()=>{cleanup();resolve();},bad=()=>{cleanup();reject(new Error('audio metadata'));};
+     const cleanup=()=>{a.removeEventListener('loadedmetadata',ok);a.removeEventListener('error',bad);};
+     a.addEventListener('loadedmetadata',ok,{once:true});a.addEventListener('error',bad,{once:true});
+    });
+    if(Number.isFinite(a.duration)&&a.duration>0)a.currentTime=Math.min(saved,Math.max(0,a.duration-1));
+    else a.currentTime=saved;
+    storyRestorePending=false;
+    if(note)note.textContent='Продолжаем с '+storyFormatTime(a.currentTime);
+   }catch(e){storyRestorePending=false;}
   }
  }
- try{await a.play();if(note&&!note.textContent.startsWith('Продолжаем'))note.textContent='';storySyncUI();}
- catch(err){if(note)note.textContent='Не удалось запустить аудио. Нажмите ▶ ещё раз или выберите другую сказку.';storySyncUI();}
+ try{
+  await a.play();
+  if(note&&!note.textContent.startsWith('Продолжаем'))note.textContent='';
+  storySyncUI();
+ }catch(err){
+  if(note)note.textContent='Не удалось запустить аудио. Проверьте подключение и нажмите ▶ ещё раз.';
+  storySyncUI();
+ }
 }
 function storyStep(delta){storySaveProgress(true);const next=(activeStoryIndex+delta+storyCatalog.length)%storyCatalog.length;storyRenderCover(next,true);if(storyCatalog[next]?.url)playStoryCard(next);}
 function storySwipeSetup(){
