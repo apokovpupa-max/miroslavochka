@@ -2682,6 +2682,18 @@ html.dark-theme body .day-intro.gender-female .day-photo-home:before,
 html.dark-theme body .day-intro.gender-male .day-photo-home:after,
 html.dark-theme body .day-intro.gender-female .day-photo-home:after{display:none!important;content:none!important;background:none!important}
 </style>
+<style id="story-covers-unified">
+/* Every story cover: same 3:4 picture box, same top edge, same title band.
+   Long titles wrap inside a fixed two-line band, so the picture never shifts. */
+html body #storyCover.story-card{justify-content:flex-start!important;align-items:stretch!important;padding:14px 14px 12px!important;gap:12px!important;background:#fbf4e6!important;border:6px solid #fbf4e6!important;border-radius:22px!important;box-shadow:var(--nm-raised)!important;height:auto!important;min-height:0!important;max-height:none!important}
+html body #storyCover .story-cover-art{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:3/4!important;flex:none!important;border-radius:16px!important;overflow:hidden!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;transform:none!important;font-size:0!important}
+html body #storyCover .story-cover-copy{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0 6px!important;min-height:68px!important;height:68px!important;background:none!important;text-align:center!important}
+html body #storyCover .story-cover-copy small,html body #storyCover .story-cover-copy em{display:none!important}
+html body #storyCover .story-cover-copy b{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font-size:17px!important;line-height:1.2!important;text-align:center!important;color:#4a3357!important;text-shadow:none!important;font-family:"Cormorant Garamond","Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:700!important;max-width:100%!important}
+html body #storyCover .story-cover-copy b:after{content:"──  ✦  ──";display:block;margin-top:6px;font-size:11px;font-style:normal;letter-spacing:2px;color:#b8a0cf;text-align:center}
+html.dark-theme body #storyCover.story-card{background:var(--nm-bg)!important;border-color:var(--nm-bg)!important}
+html.dark-theme body #storyCover .story-cover-copy b{color:#e9dcf2!important}
+</style>
 </body>
 </html>
 
