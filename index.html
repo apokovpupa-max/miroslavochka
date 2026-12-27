@@ -1371,6 +1371,15 @@ html.dark-theme .day-intro .day-photo-home:after{
 </style><style id="disable-page-zoom">html,body{touch-action:pan-x pan-y!important;-ms-touch-action:pan-x pan-y!important}input,textarea,select{touch-action:pan-x pan-y!important}</style>
 </head>
 <body>
+<style id="app-splash">
+#appSplash{position:fixed;inset:0;z-index:2147483646;background:#04203b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,0px) 24px calc(env(safe-area-inset-bottom,0px) + 56px);box-sizing:border-box;transition:opacity .45s ease;opacity:1}
+#appSplash.is-hidden{opacity:0;pointer-events:none}
+#appSplash .appSplash-center{flex:1;display:flex;align-items:center;justify-content:center}
+#appSplash img{width:min(46vw,200px);height:auto;border-radius:22%;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#appSplash .appSplash-title{font-family:Georgia,serif;font-size:22px;letter-spacing:.5px;color:#fbeedd}
+</style>
+<div id="appSplash" aria-hidden="true"><div class="appSplash-center"><img src="icons/app-icon.jpg?v=2.6.1" alt=""></div><div class="appSplash-title">Малыш рядом</div></div>
+
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen" data-no-swipe>
 <div class="nl-top"><span>ТИХАЯ НОЧЬ</span><button class="nl-close" data-nightlight-close aria-label="Закрыть ночник">×</button></div>
 <div class="nl-hero"><span class="nl-moon" aria-hidden="true">☾</span><span class="nl-caption">Мягкий свет рядом</span></div>
@@ -2410,6 +2419,9 @@ body #storyCover .story-cover-copy b:after{content:"──  ✦  ──";display
 #nightLightOverlay .nl-slider input::-moz-range-track{height:6px;border-radius:6px;background:rgba(255,240,220,.25)}
 #nightLightOverlay .nl-slider input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fbeedd;border:0}
 </style>
+<script id="app-splash-hide">
+(function(){var el=document.getElementById('appSplash');if(!el)return;var start=Date.now();function hide(){var left=Math.max(0,1400-(Date.now()-start));setTimeout(function(){el.classList.add('is-hidden');setTimeout(function(){el.remove();},500);},left);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,4000);})();
+</script>
 </body>
 </html>
 
