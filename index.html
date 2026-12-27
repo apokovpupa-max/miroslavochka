@@ -1701,7 +1701,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.38';
+const APP_VERSION='2.6.39';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -4224,9 +4224,15 @@ html body #mainView .compact-section-head{align-items:center!important;gap:12px!
   // 2) белые яркие внешние тени на светлой теме — смягчаем (внутренние не трогаем)
   const WHITE=/rgba\(255, 255, 255, (0\.[5-9]\d*|1)\)/;
   let scheduled=false;
+  function clearSoftened(){
+    document.querySelectorAll('[data-softened]').forEach(el=>{
+      el.style.removeProperty('box-shadow');
+      delete el.dataset.softened;
+    });
+  }
   function soften(){
     scheduled=false;
-    if(document.documentElement.classList.contains('dark-theme'))return;
+    if(document.documentElement.classList.contains('dark-theme')){clearSoftened();return;}
     document.querySelectorAll('#mainView *,#modalRoot *,nav.bottom-nav,nav.bottom-nav *').forEach(el=>{
       const bs=getComputedStyle(el).boxShadow;
       if(!bs||bs==='none'||!WHITE.test(bs))return;
@@ -4243,6 +4249,7 @@ html body #mainView .compact-section-head{align-items:center!important;gap:12px!
   function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{fixVolButtons();soften();});}
   new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
   document.addEventListener('click',schedule,true);
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   schedule();
 })();
 </script>
@@ -4250,6 +4257,50 @@ html body #mainView .compact-section-head{align-items:center!important;gap:12px!
 html body .vol-btn{display:grid!important;place-items:center!important;font-size:0!important;color:#6b4f88!important;background:#e8ebf0!important}
 html body .vol-btn .vol-ic{width:20px!important;height:20px!important;display:block!important}
 html.dark-theme body .vol-btn{color:#c7b3e6!important;background:linear-gradient(145deg,#2b313b,#232832)!important}
+</style>
+<style id="dark-soft-shadows">
+/* Night theme: one soft, dark shadow system (no white halos, no glowing edges).
+   Reference: dark neumorphic control panels. Accent colour is used only for the active state. */
+html.dark-theme{
+  --dk-bg:#1f2330;--dk-lo:#121520;--dk-hi:rgba(255,255,255,.045);
+  --dk-raised:7px 7px 16px #121520,-5px -5px 12px rgba(255,255,255,.04);
+  --dk-raised-sm:4px 4px 10px #121520,-3px -3px 8px rgba(255,255,255,.035);
+  --dk-inset:inset 4px 4px 9px #121520,inset -3px -3px 8px rgba(255,255,255,.03);
+  --dk-active:inset 3px 3px 8px #121520,inset -2px -2px 6px rgba(255,255,255,.03),0 0 0 1px rgba(184,158,208,.35);
+  --nm-bg:var(--dk-bg);--nm-lo:var(--dk-lo);--nm-hi:var(--dk-hi);
+}
+html.dark-theme body,html.dark-theme body .app{background:var(--dk-bg)!important}
+html.dark-theme body :is(.settings-card,.calm-panel,.calendar-card,.day-intro,.story-card,.sound-timer-card,.dev-age-card,.dev-fact-card,.ach,.qp-btn,.qp-wrap,.quick-choice,.last-feed-note,.empty,.empty-icon,.empty-state,.story-empty,.bottom-nav,.night-toggle,.calendar-today-btn,.pill-btn,.icon-btn,.action-btn,.calm-orb,.qp-gear,.qp-mic,.age-detail-link,.text-link,.story-transport button,.sound-mode-switch,.sound-timer-scale,.vol-bar,.week-card,.measurements-card,.toolbar,.filter,.calm-unified-panel,.story-panel,select,input:not([type=range]),textarea){
+  box-shadow:var(--dk-raised-sm)!important;border:0!important;
+}
+html.dark-theme body :is(.settings-card,.calm-panel,.calendar-card,.day-intro,.story-card,.dev-age-card,.bottom-nav,.calm-unified-panel,.story-panel){box-shadow:var(--dk-raised)!important}
+html.dark-theme body .bottom-nav{background:var(--dk-bg)!important}
+html.dark-theme body :is(.nav-btn,button.calm-melody,.calm-sound,.melody-card,.quick-choice,.qp-btn){box-shadow:var(--dk-raised-sm)!important;background:var(--dk-bg)!important}
+html.dark-theme body :is(input[type=range],select,input:not([type=range]),textarea){box-shadow:var(--dk-inset)!important;background:var(--dk-bg)!important}
+html.dark-theme body :is([aria-pressed="true"],.active,.is-active,.selected,.is-noise,.is-on,.is-current,.nav-btn.active,.filter.active,.sound-mode-thumb,.sound-mode-thumb.is-noise,.calendar-today-btn.active,.sound-timer-preset.active){
+  box-shadow:var(--dk-active)!important;color:var(--nm-accent)!important;
+}
+html.dark-theme body .nav-btn.active{background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;box-shadow:0 6px 16px rgba(0,0,0,.45)!important}
+html.dark-theme body .vol-bar i,html.dark-theme body .vol-bar span{box-shadow:none!important}
+html.dark-theme body .sound-mode-thumb{box-shadow:var(--dk-raised-sm)!important}
+html.dark-theme body :is(.settings-card,.calm-panel,.dev-age-card,.day-intro) :is(.sound-timer-card,.ach,.dev-fact-card,.empty,.last-feed-note,.quick-choice,.calm-melody,.calm-sound){box-shadow:var(--dk-inset)!important}
+</style>
+<style id="dark-nav-final">
+/* Night navigation: a single soft dark bar; buttons are raised dark tiles, the active one is pressed in with an accent dot. */
+html.dark-theme body nav.bottom-nav.bottom-nav{background:var(--dk-bg)!important;border:0!important;border-top:0!important;border-radius:28px!important;box-shadow:8px 8px 18px #101319,-5px -5px 14px rgba(255,255,255,.035)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.dark-theme body nav.bottom-nav .nav-btn.nav-btn{background:var(--dk-bg)!important;border:0!important;color:#aeb6c4!important;box-shadow:5px 5px 11px #101319,-4px -4px 9px rgba(255,255,255,.03)!important;border-radius:18px!important}
+html.dark-theme body nav.bottom-nav .nav-btn.nav-btn.active{background:var(--dk-bg)!important;color:#d6c3f0!important;box-shadow:inset 4px 4px 9px #101319,inset -3px -3px 7px rgba(255,255,255,.03),0 0 0 1px rgba(184,158,208,.45)!important}
+html.dark-theme body nav.bottom-nav .nav-btn.nav-btn.active::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--nm-accent)}
+html.dark-theme body nav.bottom-nav .nav-btn.nav-btn svg,html.dark-theme body nav.bottom-nav .nav-btn.nav-btn .gi{stroke:currentColor!important}
+/* Journal date switcher (night): a plain row with two round pressed-out arrows; no hard strip behind it */
+html.dark-theme body .history-nav,html.dark-theme body .day-switch,html.dark-theme body .date-switch,html.dark-theme body .journal-day-switch{background:transparent!important;box-shadow:none!important;border:0!important}
+html.dark-theme body :is(.history-nav,.day-switch,.date-switch,.journal-day-switch) button{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;background:var(--dk-bg)!important;color:#c7b3e6!important;border:0!important;box-shadow:var(--dk-raised-sm)!important;font-size:18px!important}
+</style>
+<style id="dark-nav-final-2">
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{background:var(--dk-bg)!important;border:0!important;color:#aeb6c4!important;box-shadow:5px 5px 11px #101319,-4px -4px 9px rgba(255,255,255,.03)!important}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{color:#d6c3f0!important;box-shadow:inset 4px 4px 9px #101319,inset -3px -3px 7px rgba(255,255,255,.03),0 0 0 1px rgba(184,158,208,.45)!important}
+html.dark-theme body nav.bottom-nav .nav-tabs{background:transparent!important;box-shadow:none!important}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{transition:none!important}
 </style>
 </body>
 </html>
