@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.19">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.20">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -1501,6 +1501,20 @@ html body #mainView .calm-melodies .calm-melody.melody-card>.melody-cover{
 .dev-check{font-size:10px;padding:8px 9px}
 @media(max-width:390px){.dev-milestone{grid-template-columns:27px minmax(0,1fr)}.dev-milestone .dev-check{grid-column:2;justify-self:start;margin-top:2px}}
 </style>
+<style id="development-accordion-2620">
+.dev-stage{margin:0!important;padding:0!important;border:0!important;border-radius:16px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;overflow:hidden}
+.dev-stage+.dev-stage{margin-top:9px!important}
+.dev-stage-head{list-style:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:54px!important;margin:0!important;padding:13px 15px!important;cursor:pointer!important;user-select:none!important}
+.dev-stage-head::-webkit-details-marker{display:none!important}
+.dev-stage-head::marker{content:""!important}
+.dev-stage-head b{font-size:13px!important;color:var(--nm-ink)!important;line-height:1.3!important}
+.dev-stage-head>span{display:flex!important;align-items:center!important;gap:9px!important;white-space:nowrap!important;font-size:10px!important;color:var(--nm-muted)!important;font-weight:800!important}
+.dev-stage-chevron{font-style:normal!important;font-size:17px!important;line-height:1!important;color:var(--nm-accent)!important;transition:transform .18s ease!important}
+.dev-stage[open] .dev-stage-chevron{transform:rotate(180deg)!important}
+.dev-stage-grid{padding:0 11px 11px!important;gap:9px!important}
+.dev-current-tag{display:inline-block!important;margin-left:6px!important;padding:3px 7px!important;border-radius:999px!important;background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;font-size:9px!important;font-style:normal!important;vertical-align:1px!important}
+html.dark-theme body .dev-stage{background:var(--nm-bg)!important}
+</style>
 </head>
 <body>
 <style id="app-splash">
@@ -1641,7 +1655,8 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.19';
+const APP_VERSION='2.6.20';
+let developmentOpenStages=new Set();
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1945,7 +1960,19 @@ const DEVELOPMENT_MILESTONES=[
 ["friend",0,60,"Ищет общения с другими детьми","Проявляет интерес к совместным играм и дружескому взаимодействию.","социальное"],
 ["storytell",0,60,"Рассказывает короткую историю","Может пересказать простую историю с несколькими связанными событиями.","речь"],
 ["letters",0,60,"Узнаёт некоторые буквы своего имени","Может узнавать или пытаться написать отдельные буквы.","познание"],
-["hop",0,60,"Прыгает на одной ноге","Может удержать равновесие и подпрыгнуть на одной ноге.","движение"]
+["hop",0,60,"Прыгает на одной ноге","Может удержать равновесие и подпрыгнуть на одной ноге.","движение"],
+["newbornface",0,0.25,"Рассматривает лицо на близком расстоянии","Новорождённый может ненадолго задерживать взгляд на лице, если оно находится близко. Устойчивого слежения пока не ожидаем.","зрение и общение"],
+["newbornvoice",0,0.25,"Реагирует на голос и звуки","Может вздрагивать, замирать или менять движения в ответ на звук. Реакции ещё непостоянны.","слух"],
+["newbornmove",0,0.25,"Активно двигает руками и ногами","Движения часто резкие и несогласованные; ручки и ножки обычно согнуты. Важна общая активность обеих сторон тела.","движение"],
+["newbornreflex",0,0.25,"Проявляются врождённые рефлексы","Можно замечать сосательный, поисковый и хватательный рефлексы. Это автоматические реакции, а не освоенные навыки.","рефлексы"],
+["weekface",0,0.75,"Кратко фиксирует взгляд на лице","Во время спокойного бодрствования может ненадолго смотреть на лицо взрослого с близкого расстояния.","зрение и общение"],
+["weekvoice",0,0.75,"Успокаивается от знакомого голоса или контакта","Иногда затихает, когда с ним мягко разговаривают, берут на руки или прижимают к себе.","социальное"],
+["weekturn",0,0.75,"Поворачивает голову к источнику звука","Может ненадолго повернуть голову или изменить выражение лица в ответ на голос; реакция ещё может быть непостоянной.","слух и движение"],
+["weektummy",0,0.75,"Пробует ненадолго приподнять голову","Во время короткого бодрствования на животе может пытаться приподнять или повернуть голову. Только под постоянным присмотром взрослого.","движение"],
+["monthhead",0,1,"Приподнимает голову на животе","К концу первого месяца некоторые дети ненадолго приподнимают голову. Выкладывайте на живот только во время бодрствования и под присмотром.","движение"],
+["monthhands",0,1,"Ручки постепенно чаще раскрываются","Кулаки могут ненадолго разжиматься, кисти становятся менее постоянно сжатыми.","движение"],
+["monthvoice",0,1,"Прислушивается к голосу и издаёт тихие звуки","Может затихать при знакомом голосе; иногда появляются тихие гортанные звуки помимо плача.","слух и речь"],
+["monthfocus",0,1,"Рассматривает лицо взрослого","Может ненадолго фокусироваться на лице на близком расстоянии; зрительное слежение ещё только развивается.","зрение и общение"],
 ];
 function clampedAgeMonthDate(birth,months){const monthStart=new Date(birth.getFullYear(),birth.getMonth()+months,1);const year=monthStart.getFullYear(),month=monthStart.getMonth(),last=new Date(year,month+1,0).getDate();return new Date(year,month,Math.min(birth.getDate(),last));}
 function developmentFactForToday(){
@@ -2032,9 +2059,13 @@ function achievementsHtml(){
 }
 function renderDevelopment(){
  const age=ageMonthsNow(),done=state.profile.completedMilestones||[];
+ const previouslyOpen=document.querySelectorAll('.dev-stage[open]');
+ previouslyOpen.forEach(el=>developmentOpenStages.add(Number(el.dataset.stage)));
  const checkpoints=[...new Set(DEVELOPMENT_MILESTONES.map(x=>x[2]))].sort((a,b)=>a-b);
- const firstStage=age===null?-1:checkpoints.findIndex(m=>m>=age);
- const visibleStages=firstStage<0?[]:checkpoints.slice(firstStage,Math.min(firstStage+2,checkpoints.length));
+ const birth=state.profile.birthDate?new Date(state.profile.birthDate+'T12:00:00'):null;
+ const ageDays=birth?Math.max(0,Math.floor((startOfDay(now())-startOfDay(birth))/86400000)):null;
+ const currentStage=age===null?null:age===0?(ageDays<=7?0.25:ageDays<=30?0.75:1):(checkpoints.find(m=>m>=age)||60);
+ const visibleStages=checkpoints;
  const items=DEVELOPMENT_MILESTONES.filter(x=>visibleStages.includes(x[2]));
  const f=forecastFor('feeding'),s=forecastFor('sleep'),since=new Date(now());since.setDate(since.getDate()-developmentRange);since.setHours(0,0,0,0);
  const ev=state.events.filter(e=>new Date(e.startAt)>=since),feeds=ev.filter(e=>e.type==='feeding'),sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt),sleepTotal=sleeps.reduce((n,e)=>n+mins(e.startAt,e.endAt),0);
@@ -2044,11 +2075,12 @@ function renderDevelopment(){
  else if(firstStage<0)mh='<div class="empty">Подборка ориентиров в приложении рассчитана до пяти лет.</div>';
  else visibleStages.forEach(stage=>{
   const stageItems=items.filter(x=>x[2]===stage),markedCount=stageItems.filter(x=>done.includes(x[0])).length;
-  const stageTitle=stage<12?'К '+stage+' месяцам':stage===12?'К году':stage%12===0?'К '+(stage/12)+' годам':'К '+Math.floor(stage/12)+' г. '+(stage%12)+' мес.';
-  mh+='<section class="dev-stage"><div class="dev-stage-head"><b>'+stageTitle+'</b><span>'+markedCount+' из '+stageItems.length+'</span></div><div class="dev-stage-grid">'+stageItems.map(x=>{
+  const stageTitle=stage===0.25?'Первые 7 дней':stage===0.75?'2–4 недели':stage===1?'Около 1 месяца':stage<12?'К '+stage+' месяцам':stage===12?'К году':stage%12===0?'К '+(stage/12)+' годам':'К '+Math.floor(stage/12)+' г. '+(stage%12)+' мес.';
+  const isCurrent=stage===currentStage,open=developmentOpenStages.has(stage);
+  mh+='<details class="dev-stage" data-stage="'+stage+'" '+(open?'open':'')+'><summary class="dev-stage-head"><b>'+stageTitle+(isCurrent?' <i class="dev-current-tag">Сейчас</i>':'')+'</b><span>'+markedCount+' из '+stageItems.length+' <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="dev-stage-grid">'+stageItems.map(x=>{
    const marked=done.includes(x[0]);
    return '<article class="dev-milestone '+(marked?'is-done':'')+'"><div class="dev-milestone-icon">'+(marked?'✓':'✦')+'</div><div class="dev-milestone-copy"><b>'+esc(x[3])+'</b><small>'+esc(x[4])+'</small><span>'+esc(x[5])+'</span></div><button class="dev-check" data-milestone-toggle="'+x[0]+'">'+(marked?'Отмечено':'Отметить')+'</button></article>';
-  }).join('')+'</div></section>';
+  }).join('')+'</div></details>';
  });
  const fc=(label,icon,x)=>'<div class="dev-forecast"><span>'+icon+'</span><div><small>'+label+'</small><b>'+(x?new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(x.at):'Пока мало данных')+'</b><em>'+(x?'По журналу: примерно каждые '+dur(x.interval)+' · '+(x.count+1)+' отметок':'Нужно не менее 4 отметок с интервалами')+'</em></div></div>';
  let bars='';growth.forEach(e=>{const w=Number(e.weight),h=max===min?55:Math.round(22+(w-min)/(max-min)*54);bars+='<div class="dev-growth-col"><div class="dev-growth-bar" style="height:'+h+'px"></div><b>'+w.toLocaleString('ru-RU')+' кг</b><small>'+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(new Date(e.startAt))+'</small></div>';});
