@@ -1489,6 +1489,15 @@ function qpGlyphPass(root){
 }
 new MutationObserver(muts=>{muts.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)qpGlyphPass(n);}));}).observe(document.body,{childList:true,subtree:true});
 qpGlyphPass(document);
+
+function tpSync(box){const name=box.dataset.tp;const d=box.querySelector('[data-tp-date]').value,t=box.querySelector('[data-tp-time]').value;const h=box.querySelector('input[name="'+name+'"]');if(h&&d&&t)h.value=d+'T'+t;const c=box.querySelector('[data-tp-chip]');if(c)c.textContent=tpDayLabel(d);}
+document.addEventListener('input',e=>{const t=e.target;if(t.matches&&(t.matches('[data-tp-time]')||t.matches('[data-tp-date]'))){const box=t.closest('[data-tp]');if(box)tpSync(box);}});
+document.addEventListener('click',e=>{
+  const now=e.target.closest&&e.target.closest('[data-tp-now]');
+  if(now){const box=now.closest('[data-tp]');const n=new Date();box.querySelector('[data-tp-time]').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');box.querySelector('[data-tp-date]').value=localInput(n).split('T')[0];tpSync(box);return;}
+  const edit=e.target.closest&&e.target.closest('[data-tp-edit]');
+  if(edit){const box=edit.closest('[data-tp]');const di=box.querySelector('[data-tp-date]');di.hidden=!di.hidden;if(!di.hidden){try{di.showPicker&&di.showPicker();}catch(err){}di.focus();}edit.textContent=di.hidden?'Другая дата':'Готово';return;}
+});
 function qpOpen(){qpDraft=qpList();qpSheet();}
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -1504,7 +1513,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.4';
+const APP_VERSION='2.6.5';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1825,7 +1834,10 @@ function field(label,name,value,type='text',extra=''){return `<div class="field"
  function dateTimeField(label,name,value){const id='dt_'+name;return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${name}" type="datetime-local" value="${localInput(value)}" autocomplete="off"></div>`;}
 function textarea(label,name,value='',placeholder=''){return `<div class="field"><label for="f_${name}">${label}</label><textarea id="f_${name}" name="${name}" placeholder="${placeholder}">${esc(value)}</textarea></div>`;}
 function timeFields(start,end){return `<div class="field-row"><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off"></div></div><div class="inline-help">Оставьте окончание пустым, если событие ещё продолжается.</div>`;}
-function completedTimeFields(start,end){return `<div class="settings-card"><div class="settings-title">Укажите время начала</div><div class="field"><label for="eventStartAt">Начало</label><input id="eventStartAt" name="startAt" type="datetime-local" value="${localInput(start)}" autocomplete="off" required></div><div class="settings-title" style="margin-top:10px">Укажите время окончания</div><div class="field"><label for="eventEndAt">Окончание</label><input id="eventEndAt" name="endAt" type="datetime-local" value="${localInput(end)}" autocomplete="off" required></div><p class="inline-help">Проверьте оба времени перед сохранением.</p></div>`;}
+function tpDayLabel(d){const today=localInput(new Date()).split('T')[0];const y=localInput(new Date(Date.now()-86400000)).split('T')[0];if(d===today)return 'Сегодня';if(d===y)return 'Вчера';const p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function tpField(name,label,val,id,required){const [d,t]=val.split('T');return `<div class="tp" data-tp="${name}"><div class="tp-head"><span class="tp-label">${label}</span><button type="button" class="tp-now" data-tp-now="${name}">Сейчас</button></div><input class="tp-time" type="time" step="60" value="${t.slice(0,5)}" data-tp-time="${name}" aria-label="${label}: время"><div class="tp-date-row"><span class="tp-date-chip" data-tp-chip="${name}">${tpDayLabel(d)}</span><button type="button" class="tp-date-edit" data-tp-edit="${name}">Другая дата</button></div><input class="tp-date" type="date" value="${d}" data-tp-date="${name}" hidden><input type="datetime-local" name="${name}" id="${id}" value="${val}" autocomplete="off"${required?' required':''} hidden></div>`;}
+function completedTimeFields(start,end){return `<div class="settings-card tp-card"><div class="settings-title">Время</div>${tpField('startAt','Начало',localInput(start),'eventStartAt',true)}${tpField('endAt','Окончание',localInput(end),'eventEndAt',false)}<p class="inline-help">Сначала укажите время, дату меняйте только если запись не за сегодня.</p></div>`;}
+
 let voiceRecognition=null,voiceIsRecording=false,voiceFinalText='',voiceRestartTimer=null,voiceRestartCount=0;
 const voiceIsAndroid=/Android/i.test(navigator.userAgent);
 function voiceSetStatus(message,isError=false){const el=document.getElementById('voiceStatus');if(el){el.textContent=message;el.classList.toggle('is-error',!!isError);}}
@@ -3134,6 +3146,22 @@ html:not(.dark-theme) body #mainView .filter .qp-svg,html:not(.dark-theme) body 
 <style id="journal-fix-3">
 html:not(.dark-theme) body #mainView .toolbar button.pill-btn{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;flex:0 0 40px!important;margin:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;border:0!important;background:#e8ebf0!important;box-shadow:4px 4px 9px rgba(120,130,150,.25),-3px -3px 7px rgba(255,255,255,.95)!important;font-size:0!important;line-height:0!important}
 html:not(.dark-theme) body #mainView .toolbar{padding:6px!important;height:auto!important}
+</style>
+<style id="time-first">
+html:not(.dark-theme) body .tp-card{padding:16px 16px 14px!important}
+html:not(.dark-theme) body .tp{margin:10px 0 16px}
+html:not(.dark-theme) body .tp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+html:not(.dark-theme) body .tp-label{font-size:14px;font-weight:800;color:#2b3340}
+html:not(.dark-theme) body .tp-now{border:0;border-radius:999px;padding:7px 14px;background:#e8ebf0;color:#6b4f88;font:inherit;font-size:13px;font-weight:700;box-shadow:5px 5px 10px rgba(120,130,150,.22),-3px -3px 8px rgba(255,255,255,.95)}
+html:not(.dark-theme) body .tp-time{display:block;width:100%;box-sizing:border-box;border:0;border-radius:22px;background:#e8ebf0;color:#2b3340;font:inherit;font-size:44px;font-weight:800;letter-spacing:1px;text-align:center;padding:14px 10px;box-shadow:inset 6px 6px 12px rgba(120,130,150,.3),inset -6px -6px 12px rgba(255,255,255,.95);outline:none;-webkit-appearance:none;appearance:none}
+html:not(.dark-theme) body .tp-date-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 4px}
+html:not(.dark-theme) body .tp-date-chip{font-size:13px;font-weight:700;color:#6b7383}
+html:not(.dark-theme) body .tp-date-edit{border:0;background:none;color:#8d7aa6;font:inherit;font-size:12px;font-weight:700;padding:4px 2px}
+html:not(.dark-theme) body .tp-date{display:block;width:100%;margin-top:10px;border:0;border-radius:16px;background:#e8ebf0;color:#2b3340;font:inherit;font-size:15px;padding:12px 14px;box-sizing:border-box;box-shadow:inset 4px 4px 8px rgba(120,130,150,.26),inset -4px -4px 8px rgba(255,255,255,.92)}
+html:not(.dark-theme) body .tp-card .inline-help{margin:4px 2px 0;font-size:12px}
+</style>
+<style id="time-first-fix">
+html body .tp input[hidden],html body .tp [hidden]{display:none!important}
 </style>
 </body>
 </html>
