@@ -2422,6 +2422,78 @@ body #storyCover .story-cover-copy b:after{content:"──  ✦  ──";display
 <script id="app-splash-hide">
 (function(){var el=document.getElementById('appSplash');if(!el)return;var start=Date.now();function hide(){var left=Math.max(0,1400-(Date.now()-start));setTimeout(function(){el.classList.add('is-hidden');setTimeout(function(){el.remove();},500);},left);}if(document.readyState==='complete')hide();else window.addEventListener('load',hide);setTimeout(hide,4000);})();
 </script>
+<style id="neumorphism-final">
+/* Soft UI (neumorphism): one surface colour, light from top-left.
+   Day and night use the same geometry; only the colours change. */
+:root{
+  --nm-bg:#ebe7e3; --nm-ink:#2e2a33; --nm-muted:#7d7681; --nm-accent:#7d6494;
+  --nm-hi:#fffdfb; --nm-lo:#cbc3bc;
+  --nm-raised:9px 9px 18px var(--nm-lo),-9px -9px 18px var(--nm-hi);
+  --nm-raised-sm:5px 5px 11px var(--nm-lo),-5px -5px 11px var(--nm-hi);
+  --nm-inset:inset 5px 5px 10px var(--nm-lo),inset -5px -5px 10px var(--nm-hi);
+  --nm-pressed:inset 3px 3px 7px var(--nm-lo),inset -3px -3px 7px var(--nm-hi);
+}
+html.dark-theme{
+  --nm-bg:#22252c; --nm-ink:#eee9f1; --nm-muted:#a9a1b1; --nm-accent:#b89ed0;
+  --nm-hi:#2f333c; --nm-lo:#15171b;
+  color-scheme:dark;
+}
+html,html body,body{background:var(--nm-bg)!important;color:var(--nm-ink)!important}
+html.dark-theme,html.dark-theme body{background:var(--nm-bg)!important}
+
+/* Raised surfaces */
+.day-intro,.last-feed-note,.quick,.voice-journal-quick,.empty,.profile-info,.event-row,.active-card,.calm-panel,.dev-age-card,.dev-forecast,.dev-stats>div,.lullaby-player,.story-player,.sound-timer-card,.note-action,.profile-card,.calendar-card,.week-bar-wrap{
+  background:var(--nm-bg)!important;border:0!important;border-radius:22px!important;
+  box-shadow:var(--nm-raised)!important;color:var(--nm-ink)!important;
+}
+.icon-btn,.cal-arrow,.secondary-actions button,.action-btn,.close-btn,.sheet-expand-btn,.calm-melody.melody-card,.calm-sound,.night-melody-card,.calm-stop,.night-toggle,.night-lullaby-controls button,.lullaby-controls button,.story-transport,.sound-timer-preset,.event-icon,.disclosure-icon,.qicon,.quick .qicon,.dev-profile-btn,.dev-check{
+  background:var(--nm-bg)!important;border:0!important;color:var(--nm-ink)!important;box-shadow:var(--nm-raised-sm)!important;
+}
+.day-cell:not(.selected){background:var(--nm-bg)!important;border:0!important;color:var(--nm-ink)!important;box-shadow:var(--nm-raised-sm)!important}
+.day-cell.selected,.save-btn,.action-btn.primary,.nav-btn.active,.calm-melody[aria-pressed=true],.calm-melody.melody-card[aria-pressed=true],.calm-sound[aria-pressed=true],.night-sound-row button[aria-pressed=true],.sound-timer-preset[aria-pressed=true],.story-card[aria-pressed=true]{
+  background:var(--nm-bg)!important;color:var(--nm-accent)!important;box-shadow:var(--nm-pressed)!important;border:0!important;
+}
+.bottom-nav{background:var(--nm-bg)!important;border:0!important;box-shadow:0 -6px 18px var(--nm-lo)!important}
+.nav-btn{background:transparent!important;box-shadow:none!important;color:var(--nm-muted)!important}
+.nav-btn.active{color:var(--nm-accent)!important}
+
+/* Inset fields */
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{
+  background:var(--nm-bg)!important;color:var(--nm-ink)!important;border:0!important;border-radius:16px!important;box-shadow:var(--nm-inset)!important;
+}
+input::placeholder,textarea::placeholder{color:var(--nm-muted)!important;opacity:1!important}
+
+/* Press feedback */
+.quick:active,.icon-btn:active,.action-btn:active,.calm-melody:active,.day-cell:active,.nav-btn:active{box-shadow:var(--nm-pressed)!important;transform:scale(.98)}
+
+/* Text tones */
+html.dark-theme .quick small,html.dark-theme .event-detail,html.dark-theme .day-kicker,html.dark-theme .weekday{color:var(--nm-muted)!important}
+html.dark-theme .quick b,html.dark-theme .event-title,html.dark-theme .profile-name{color:var(--nm-ink)!important}
+</style>
+<style id="neumorphism-specificity">
+/* Stronger selectors so older per-theme gradients do not win. */
+html body .day-intro.day-intro.day-intro,
+html body .last-feed-note.last-feed-note,
+html body .quick.quick.quick,
+html body .quick-grid .quick.quick.quick,
+html body .quick-grid.v2 .quick.quick.quick,
+html body .voice-journal-quick.voice-journal-quick,
+html body .empty.empty,
+html body .profile-info.profile-info,
+html body .event-row.event-row,
+html body .calm-panel.calm-panel,
+html body .icon-btn.icon-btn.icon-btn,
+html body .sheet.sheet{
+  background:var(--nm-bg)!important;border:0!important;border-radius:22px!important;
+  box-shadow:var(--nm-raised)!important;color:var(--nm-ink)!important;
+}
+html body .day-intro.day-intro.day-intro .day-metric b,
+html body .day-intro.day-intro.day-intro h2,
+html body .quick-grid .quick.quick.quick b{color:var(--nm-ink)!important}
+html body .day-intro.day-intro.day-intro .day-metric small,
+html body .quick-grid .quick.quick.quick small{color:var(--nm-muted)!important}
+html.dark-theme{--nm-hi:#353a44;--nm-lo:#15171b}
+</style>
 </body>
 </html>
 
