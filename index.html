@@ -1699,7 +1699,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.24';
+const APP_VERSION='2.6.25';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -2550,10 +2550,11 @@ let storyLastSavedAt=0,storyRestorePending=false;
 const STORY_FAVORITES_KEY='malysh_ryadom_story_favorites_v1';
 function storyFavoriteUrls(){try{const value=JSON.parse(localStorage.getItem(STORY_FAVORITES_KEY)||'[]');return Array.isArray(value)?value.filter(x=>typeof x==='string'):[];}catch(e){return [];}}
 function storyIsFavorite(index){const item=storyCatalog[index];return !!item&&storyFavoriteUrls().includes(item.url||'');}
-function storyVisibleIndices(){const favorites=new Set(storyFavoriteUrls());const liked=storyCatalog.map((item,index)=>({item,index})).filter(x=>favorites.has(x.item.url||'')).map(x=>x.index);return liked.length?liked:storyCatalog.map((item,index)=>index);}
+function storyVisibleIndices(){const favorites=new Set(storyFavoriteUrls());const liked=storyCatalog.map((item,index)=>({item,index})).filter(x=>favorites.has(x.item.url||'')).map(x=>x.index);return liked;}
+function storySetEmpty(empty){let box=document.getElementById('storyEmpty');const shelf=document.getElementById('storyShelf');if(!shelf)return;if(!box){box=document.createElement('div');box.id='storyEmpty';box.className='story-empty';box.innerHTML='<div class="story-empty-icon">'+qpIcon('heart')+'</div><b>Здесь будут ваши сказки</b><p>Откройте библиотеку и нажмите ♡ у тех, что хотите слушать перед сном.</p><button type="button" class="story-empty-btn" data-story-library-open>Открыть библиотеку</button>';shelf.parentNode.insertBefore(box,shelf);}box.hidden=!empty;shelf.hidden=empty;const tools=shelf.parentNode.querySelector('.story-shelf-tools');if(tools)tools.hidden=empty;}
 function storyToggleFavorite(index){const item=storyCatalog[index];if(!item)return;const urls=storyFavoriteUrls(),url=item.url||'';const next=urls.includes(url)?urls.filter(x=>x!==url):urls.concat(url);try{localStorage.setItem(STORY_FAVORITES_KEY,JSON.stringify(next));}catch(e){}storyRenderLibrary();storyRenderCover(activeStoryIndex,false);}
 function storyRenderCover(index,animate=true){
- const visible=storyVisibleIndices();if(!visible.length)return;
+ const visible=storyVisibleIndices();storySetEmpty(!visible.length);if(!visible.length)return;
  const i=visible.includes(index)?index:visible[0],item=storyCatalog[i];if(!item)return;
  const previous=activeStoryIndex,oldPosition=visible.indexOf(previous),newPosition=visible.indexOf(i);
  activeStoryIndex=i;
@@ -2561,7 +2562,7 @@ function storyRenderCover(index,animate=true){
  if(animate){const d=oldPosition>=0&&newPosition<oldPosition?-1:1;cover.animate([{opacity:0,transform:'translateX('+(70*d)+'%) rotateY('+(-35*d)+'deg) scale(.86)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});}
  cover.className='story-card story-cover '+item.theme;
  cover.dataset.storyIndex=String(i);cover.dataset.storyAudio=item.url||'';
- const art=document.getElementById('storyCoverArt');const isRedHood=item.theme==='redhood',showArt=isRedHood||item.artOverlay===true;art.textContent=showArt?item.art:'';Object.assign(art.style,{backgroundImage:isRedHood?'radial-gradient(circle at 50% 28%,rgba(255,244,218,.95) 0 12%,transparent 13%),linear-gradient(145deg,#8b1e2d 0%,#c94d4c 48%,#f0c98e 100%)':item.artOverlay?'none':'url("'+item.cover+'")',backgroundSize:'cover',backgroundPosition:'center',backgroundRepeat:'no-repeat'});
+ const art=document.getElementById('storyCoverArt');const isRedHood=item.theme==='redhood',showArt=isRedHood||item.artOverlay===true;art.textContent='';Object.assign(art.style,{backgroundImage:isRedHood?'radial-gradient(circle at 50% 28%,rgba(255,244,218,.95) 0 12%,transparent 13%),linear-gradient(145deg,#8b1e2d 0%,#c94d4c 48%,#f0c98e 100%)':item.artOverlay?'none':'url("'+item.cover+'")',backgroundSize:'cover',backgroundPosition:'center',backgroundRepeat:'no-repeat'});
  document.getElementById('storyCoverTitle').textContent=item.title;
  document.getElementById('storyShelfCount').textContent=(visible.indexOf(i)+1)+' / '+visible.length;
 }
@@ -2666,7 +2667,9 @@ function storyRenderLibrary(){
   const subtitle=document.createElement('small');subtitle.textContent=item.subtitle||'Аудиосказка';
   const duration=document.createElement('small');duration.className='story-library-duration';duration.textContent=item.durationLabel||'';
   copy.append(title,subtitle);play.append(copy,duration);
-  const like=document.createElement('button');like.type='button';like.className='story-library-like';like.dataset.storyLibraryLike=String(index);like.setAttribute('aria-pressed',String(storyIsFavorite(index)));like.setAttribute('aria-label',storyIsFavorite(index)?'Убрать из избранного':'Добавить в избранное');like.textContent=storyIsFavorite(index)?'♥':'♡';
+  const like=document.createElement('button');like.type='button';like.className='story-library-like';like.dataset.storyLibraryLike=String(index);like.setAttribute('aria-pressed',String(storyIsFavorite(index)));like.setAttribute('aria-label',storyIsFavorite(index)?'Убрать из избранного':'Добавить в избранное');like.innerHTML=qpIcon('heart');
+  const thumb=document.createElement('span');thumb.className='story-library-thumb '+(item.theme||'');if(item.cover&&!item.artOverlay)thumb.style.backgroundImage='url("'+item.cover+'")';
+  play.prepend(thumb);
   row.append(play,like);list.appendChild(row);
  });
 }
@@ -3790,6 +3793,123 @@ html:not(.dark-theme) body #mainView .cal-arrow[data-month="1"]::before{transfor
 </style>
 <style id="sheet-audit-2">
 html body .profile-photo-button::before,html body .profile-photo-button::after,html body #modalRoot .profile-photo-button::before,html body #modalRoot .profile-photo-button::after{display:none!important;content:none!important}
+</style>
+<style id="stories-v2">
+/* пустое состояние */
+html body .story-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 22px 26px;border-radius:26px;background:#e8ebf0;box-shadow:8px 8px 16px rgba(120,130,150,.24),-6px -6px 14px rgba(255,255,255,.95);margin:6px 0 4px}
+html body .story-empty[hidden],html body .story-empty[hidden] *{display:none!important}
+html body .story-empty-icon{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#e8ebf0;color:#6b4f88;box-shadow:inset 4px 4px 9px rgba(120,130,150,.3),inset -4px -4px 9px rgba(255,255,255,.92)}
+html body .story-empty-icon .qp-svg{width:26px;height:26px}
+html body .story-empty b{font-size:17px;color:#2b3340}
+html body .story-empty p{margin:0;font-size:14px;line-height:1.45;color:#7a8291;max-width:270px}
+html body .story-empty-btn{margin-top:6px;border:0;border-radius:999px;padding:14px 26px;background:linear-gradient(145deg,#8a77a0,#6b5a85);color:#fff;font:inherit;font-size:15px;font-weight:800;box-shadow:0 10px 20px rgba(107,90,133,.3)}
+/* карточка-обложка */
+html body #storyCover.story-cover{border-radius:26px!important;aspect-ratio:3/4!important;padding:0!important;border:0!important;background:#e8ebf0!important;box-shadow:9px 11px 22px rgba(120,130,150,.26),-5px -5px 12px rgba(255,255,255,.95)!important;overflow:hidden!important;width:100%!important;max-width:320px!important;margin:0 auto!important}
+html body #storyCover .story-cover-art{font-size:0!important;width:100%!important;height:100%!important;border-radius:0!important;aspect-ratio:auto!important}
+html body #storyCover .story-cover-copy{position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:56px 20px 18px!important;background:linear-gradient(180deg,rgba(24,20,34,0),rgba(24,20,34,.78))!important;text-align:left!important}
+html body #storyCover .story-cover-copy b{color:#fff!important;font-family:"Cormorant Garamond",Georgia,serif!important;font-style:italic!important;font-size:24px!important;line-height:1.1!important;text-shadow:0 2px 10px rgba(0,0,0,.35)!important}
+html body #storyCover .story-cover-copy b:after{content:none!important;display:none!important}
+/* стрелки карусели */
+html body .story-shelf-tools{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:14px 2px 0!important}
+html body .story-shelf-tools b{font-size:13px!important;color:#6b7383!important;font-weight:700!important}
+html body .story-shelf-arrows{display:flex!important;gap:10px!important}
+html body .story-shelf-arrow{width:42px!important;height:42px!important;min-width:42px!important;border:0!important;border-radius:50%!important;padding:0!important;background:#e8ebf0!important;color:#6b4f88!important;font-size:0!important;display:grid!important;place-items:center!important;box-shadow:5px 5px 10px rgba(120,130,150,.24),-3px -3px 8px rgba(255,255,255,.95)!important}
+html body .story-shelf-arrow::before{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-left:2px solid currentColor;transform:rotate(-45deg)}
+html body .story-shelf-arrow[data-story-shelf-scroll="1"]::before{transform:rotate(135deg)}
+html body .story-shelf-arrow[data-story-library-open]::before{content:none;display:none}
+html body .story-shelf-arrow[data-story-library-open]{width:auto!important;padding:0 16px!important;border-radius:999px!important;font-size:13px!important;font-weight:800!important;color:#6b4f88!important}
+html body .story-shelf-arrow[data-story-library-open]::after{content:"Библиотека"}
+/* библиотека — лист в стиле приложения */
+html body .story-library-backdrop{background:rgba(40,40,60,.32)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
+html body .story-library-dialog{background:#e8ebf0!important;border:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -10px 30px rgba(60,70,90,.18)!important;padding:14px 16px 22px!important;max-height:86vh!important}
+html body .story-library-head{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 4px 10px!important}
+html body .story-library-head h3{margin:0!important;font-size:20px!important;color:#2b3340!important;font-weight:800!important}
+html body .story-library-close{width:40px!important;height:40px!important;border:0!important;border-radius:50%!important;background:#e8ebf0!important;color:#4b5563!important;font-size:22px!important;box-shadow:5px 5px 10px rgba(120,130,150,.24),-3px -3px 8px rgba(255,255,255,.95)!important}
+html body .story-library-list{display:flex!important;flex-direction:column!important;gap:10px!important;overflow-y:auto!important;padding:6px 4px 10px!important}
+html body .story-library-row{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 8px 8px 8px!important;border-radius:22px!important;background:#e8ebf0!important;box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 10px rgba(255,255,255,.95)!important;border:0!important}
+html body .story-library-play{flex:1!important;min-width:0!important;display:flex!important;align-items:center!important;gap:12px!important;border:0!important;background:none!important;padding:0!important;text-align:left!important;font:inherit!important;color:#2b3340!important;cursor:pointer}
+html body .story-library-thumb{flex:0 0 52px!important;width:52px!important;height:52px!important;border-radius:16px!important;background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)!important}
+html body .story-library-thumb.emerald{background:linear-gradient(145deg,#2f8a6e,#a6dcc0)}
+html body .story-library-thumb.prostokvashino{background:linear-gradient(145deg,#7fb0d6,#f3d9a0)}
+html body .story-library-thumb.peppi{background:linear-gradient(145deg,#f0a07a,#f7e3a8)}
+html body .story-library-thumb.flower{background:linear-gradient(145deg,#8a6fc4,#f2b8d4)}
+html body .story-library-thumb.buratino{background:linear-gradient(145deg,#4a2e19,#c98a3d)}
+html body .story-library-thumb.snow{background:linear-gradient(145deg,#1d3a6b,#a9d8f0)}
+html body .story-library-thumb.gav{background:linear-gradient(145deg,#3a3550,#b08a6e)}
+html body .story-library-thumb.pooh{background:linear-gradient(145deg,#8fd0f2,#fff0c4)}
+html body .story-library-thumb.ole{background:linear-gradient(145deg,#141a45,#6a6fb0)}
+html body .story-library-thumb.rex{background:linear-gradient(145deg,#f3a56b,#ffe2b0)}
+html body .story-library-thumb.redhood{background:linear-gradient(145deg,#8b1e2d,#f0c98e)}
+html body .story-library-copy{display:flex!important;flex-direction:column!important;min-width:0!important}
+html body .story-library-copy b{font-size:15px!important;font-weight:800!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .story-library-copy small{font-size:12px!important;color:#7a8291!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body .story-library-duration{display:none!important}
+html body .story-library-like{flex:0 0 44px!important;width:44px!important;height:44px!important;border:0!important;border-radius:50%!important;background:#e8ebf0!important;color:#a7a2b8!important;display:grid!important;place-items:center!important;padding:0!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.26),inset -3px -3px 7px rgba(255,255,255,.92)!important;font-size:0!important}
+html body .story-library-like .qp-svg{width:22px!important;height:22px!important}
+html body .story-library-like[aria-pressed="true"]{color:#c5487a!important}
+html body .story-library-like[aria-pressed="true"] .qp-svg{fill:currentColor!important}
+/* тёмная тема для сказок */
+html.dark-theme body .story-empty,html.dark-theme body .story-library-row,html.dark-theme body .story-library-dialog,html.dark-theme body .story-library-close,html.dark-theme body .story-shelf-arrow,html.dark-theme body .story-empty-icon,html.dark-theme body .story-library-like{background:#2a303b!important;color:#e7eaf0!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important}
+html.dark-theme body .story-library-copy small,html.dark-theme body .story-empty p{color:#9aa3b2!important}
+html.dark-theme body .story-library-head h3,html.dark-theme body .story-empty b{color:#eef1f6!important}
+html.dark-theme body .story-library-like{color:#7f8799!important}
+html.dark-theme body .story-library-like[aria-pressed="true"]{color:#ff8fb8!important}
+html.dark-theme body .story-shelf-arrow{color:#c7b3e6!important}
+html.dark-theme body .story-shelf-tools b{color:#9aa3b2!important}
+</style>
+<style id="stories-v2-fix">
+html body #storyShelf[hidden],html body .story-shelf[hidden]{display:none!important}
+html body #modalRoot .story-library-play,html body .story-library-dialog .story-library-play{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;min-height:0!important;border-radius:0!important}
+html body #modalRoot .story-library-play:active{transform:none!important;box-shadow:none!important}
+html body #modalRoot .story-library-like{box-shadow:inset 3px 3px 7px rgba(120,130,150,.26),inset -3px -3px 7px rgba(255,255,255,.92)!important;background:#e8ebf0!important;border-radius:50%!important;padding:0!important}
+html body .story-shelf-arrow[data-story-library-open]{font-size:0!important}
+html body .story-shelf-arrow[data-story-library-open]::after{font-size:13px!important;font-weight:800!important;color:#6b4f88!important;content:"Библиотека"!important;display:block!important}
+html body #storyCover .story-cover-copy{display:block!important;visibility:visible!important;opacity:1!important}
+</style>
+<style id="stories-v2-fix-2">
+html body .story-library-dialog .story-library-play,html body .story-library-dialog .story-library-play:active{box-shadow:none!important;background:none!important;border:0!important;transform:none!important;padding:0!important;border-radius:0!important;min-height:0!important}
+html body .story-library-dialog .story-library-like{box-shadow:inset 3px 3px 7px rgba(120,130,150,.26),inset -3px -3px 7px rgba(255,255,255,.92)!important;background:#e8ebf0!important;border-radius:50%!important}
+html body #storyCover.story-cover{position:relative!important}
+html body #storyCover .story-cover-copy{position:absolute!important}
+</style>
+<style id="stories-v2-fix-3">
+html body #storyLibraryModal .story-library-play{box-shadow:none!important;background:none!important;border:0!important;transform:none!important;padding:0!important;border-radius:0!important}
+html body #storyLibraryModal .story-library-like{box-shadow:inset 3px 3px 7px rgba(120,130,150,.26),inset -3px -3px 7px rgba(255,255,255,.92)!important;background:#e8ebf0!important;border-radius:50%!important}
+html body #storyLibraryModal .story-library-row{box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 10px rgba(255,255,255,.95)!important;background:#e8ebf0!important}
+html body #storyCover.story-cover{height:auto!important;min-height:0!important}
+html body #storyCover .story-cover-copy{top:auto!important;bottom:0!important;left:0!important;right:0!important;margin:0!important;transform:none!important}
+html body #storyCover .story-cover-art{height:100%!important;min-height:0!important;position:absolute!important;inset:0!important}
+</style>
+<style id="stories-v2-fix-4">
+html body #storyLibraryModal #storyLibraryList button.story-library-play.story-library-play{box-shadow:none!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;transform:none!important}
+html body #storyLibraryModal #storyLibraryList button.story-library-like.story-library-like{box-shadow:inset 3px 3px 7px rgba(120,130,150,.26),inset -3px -3px 7px rgba(255,255,255,.92)!important;background:#e8ebf0!important;border-radius:50%!important;padding:0!important}
+html body #storyLibraryModal #storyLibraryList .story-library-row.story-library-row{box-shadow:6px 6px 12px rgba(120,130,150,.2),-4px -4px 10px rgba(255,255,255,.95)!important;background:#e8ebf0!important;border-radius:22px!important}
+html body #storyCover #storyCoverArt.story-cover-art{height:100%!important;position:absolute!important;inset:0!important}
+html body #storyCover .story-cover-copy.story-cover-copy{position:absolute!important;bottom:0!important;top:auto!important;padding:56px 20px 18px!important}
+</style>
+<style id="stories-v2-fix-5">
+html body #storyCover .story-cover-copy.story-cover-copy{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;height:auto!important;max-height:45%!important;box-sizing:border-box!important;padding:48px 20px 24px!important;bottom:0!important}
+html body #storyCover .story-cover-copy b{display:block!important;font-size:22px!important;line-height:1.15!important;margin:0!important}
+</style>
+<style id="stories-v2-fix-6">
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:42px!important;line-height:1!important;padding:0 18px!important}
+html body .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after{line-height:1!important;margin:0!important}
+html body .story-shelf-arrow{align-self:center!important}
+</style>
+<style id="stories-dark-fix">
+html.dark-theme body #storyLibraryModal #storyLibraryList .story-library-row.story-library-row{background:#2a303b!important;box-shadow:0 8px 18px rgba(0,0,0,.4)!important}
+html.dark-theme body #storyLibraryModal #storyLibraryList button.story-library-like.story-library-like{background:#232933!important;color:#7f8799!important;box-shadow:inset 3px 3px 6px rgba(0,0,0,.5),inset -2px -2px 5px rgba(255,255,255,.04)!important}
+html.dark-theme body #storyLibraryModal #storyLibraryList button.story-library-like[aria-pressed="true"].story-library-like{color:#ff8fb8!important}
+html.dark-theme body #storyLibraryModal .story-library-copy b{color:#eef1f6!important}
+html.dark-theme body #storyLibraryModal .story-library-copy small{color:#9aa3b2!important}
+html.dark-theme body #storyLibraryModal button.story-library-play.story-library-play{color:#eef1f6!important}
+html.dark-theme body #storyLibraryModal .story-library-close{background:#2a303b!important;color:#e7eaf0!important}
+html.dark-theme body #storyLibraryModal .story-library-dialog{background:#232830!important}
+</style>
+<style id="dark-sheet-heads">
+html.dark-theme body #modalRoot .sheet-head-actions button,html.dark-theme body #modalRoot .icon-btn,html.dark-theme body .story-library-dialog .icon-btn{background:#2a303b!important;color:#e7eaf0!important;border:0!important;box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html.dark-theme body #modalRoot .sheet-head-actions button:focus:not(:focus-visible),html.dark-theme body #modalRoot .icon-btn:focus:not(:focus-visible){box-shadow:0 6px 14px rgba(0,0,0,.45)!important;outline:none!important}
+html.dark-theme body #modalRoot .sheet-title,html.dark-theme body #modalRoot .sheet-title *{color:#eef1f6!important}
 </style>
 </body>
 </html>
