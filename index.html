@@ -2494,6 +2494,65 @@ html body .day-intro.day-intro.day-intro .day-metric small,
 html body .quick-grid .quick.quick.quick small{color:var(--nm-muted)!important}
 html.dark-theme{--nm-hi:#353a44;--nm-lo:#15171b}
 </style>
+<style id="neumorphism-rework">
+/* Rework pass: one button system, nested panels inset, even padding, one theme icon. */
+html:not(.dark-theme) .theme-toggle .theme-moon{display:inline-block!important}
+html:not(.dark-theme) .theme-toggle .theme-sun{display:none!important}
+html.dark-theme .theme-toggle .theme-sun{display:inline-block!important}
+html.dark-theme .theme-toggle .theme-moon{display:none!important}
+html:root{--nm-accent-ink:#ffffff}
+html.dark-theme{--nm-accent-ink:#1d1a23}
+
+/* One button system */
+html body .filter-row button,
+html body .today-btn,
+html body .cal-arrow,
+html body .secondary-actions button,
+html body .sound-timer-preset,
+html body .dev-profile-btn,
+html body .dev-check,
+html body .calm-stop,
+html body .night-toggle,
+html body .dev-range button{
+  min-height:44px!important;padding:0 16px!important;border:0!important;border-radius:16px!important;
+  background:var(--nm-bg)!important;color:var(--nm-ink)!important;box-shadow:var(--nm-raised-sm)!important;
+  font-size:13px!important;font-weight:750!important;line-height:1.1!important;white-space:nowrap!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+}
+html body .cal-arrow{width:44px!important;padding:0!important}
+html body .filter-row button{min-width:64px!important}
+html body .sound-timer-preset{min-width:64px!important}
+html body .save-btn,
+html body .action-btn.primary,
+html body .dev-profile-btn{
+  background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;
+  box-shadow:0 8px 18px rgba(125,100,148,.28),var(--nm-raised-sm)!important;
+}
+html body .filter-row button[aria-pressed=true],
+html body .filter-row button.active,
+html body .sound-timer-preset[aria-pressed=true],
+html body .today-btn.active,
+html body .dev-range button.active,
+html body .secondary-actions button[aria-pressed=true]{
+  box-shadow:var(--nm-pressed)!important;color:var(--nm-accent)!important;
+}
+html body button:disabled{opacity:.5!important}
+
+/* Nested items inside a raised panel sit inset, not raised again */
+html body :is(.day-intro,.calm-panel,.last-feed-note,.sheet,.profile-info,.empty,.dev-age-card) :is(.empty,.dev-forecast,.event-row,.sound-timer-card,.story-player,.lullaby-player,.dev-stats>div,.dev-age-card,.quick,.calm-melody,.calm-sound,.night-melody-card,.more-tile,.extra-tile){
+  box-shadow:var(--nm-inset)!important;
+}
+
+/* Even padding on every panel */
+html body .calm-panel,html body .day-intro,html body .sheet{padding:20px!important}
+html body .calm-section-head{margin-bottom:14px!important}
+html body .calm-kicker{margin-bottom:4px}
+</style>
+<style id="neumorphism-rework-2">
+html body .sound-timer-preset{min-width:0!important;flex:1 1 0!important;padding:0 6px!important;font-size:12px!important}
+html body .day-intro button:not(.icon-btn){background:var(--nm-bg)!important;color:var(--nm-ink)!important;box-shadow:var(--nm-raised-sm)!important;border:0!important}
+html.dark-theme body .day-intro button:not(.icon-btn){color:var(--nm-ink)!important}
+</style>
 </body>
 </html>
 
