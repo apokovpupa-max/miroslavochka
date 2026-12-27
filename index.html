@@ -1446,19 +1446,22 @@ html.dark-theme .day-intro .day-photo-home:after{
 'use strict';
 
 const QP_KEY='malyavochka_quick_panel_v1';
-const QP_ALL={feeding:['🍼','Кормление'],sleep:['🌙','Сон'],diaper:['🧷','Подгузник'],note:['✎','Заметка'],pumping:['🤍','Сцеживание'],health:['🌡️','Здоровье'],gas:['🫧','Газики'],activity:['🧸','Активность'],growth:['📏','Рост и вес'],milestone:['⭐','Достижение'],vaccinations:['💉','Прививки']};
+const QP_ALL={feeding:'Кормление',sleep:'Сон',diaper:'Подгузник',note:'Заметка',pumping:'Сцеживание',health:'Здоровье',gas:'Газики',activity:'Активность',growth:'Рост и вес',milestone:'Достижение',vaccinations:'Прививки'};
 const QP_DEFAULT=['feeding','sleep','diaper','note','pumping','gas'];
 function qpList(){try{const v=JSON.parse(localStorage.getItem(QP_KEY)||'null');if(Array.isArray(v)&&v.length)return v.filter(k=>QP_ALL[k]);}catch(e){}return QP_DEFAULT.slice();}
 function qpSave(l){try{localStorage.setItem(QP_KEY,JSON.stringify(l));}catch(e){}}
+const QP_PATHS={feeding:'<rect x="8.5" y="2.5" width="7" height="3.2" rx="1"/><path d="M9.5 5.7v1.6c-1.5.8-2.5 2.3-2.5 4.1V19a2.5 2.5 0 0 0 2.5 2.5h5a2.5 2.5 0 0 0 2.5-2.5v-7.6c0-1.8-1-3.3-2.5-4.1V5.7"/><path d="M9.5 13.5h5"/>',sleep:'<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>',diaper:'<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',note:'<path d="M4.5 19.5l1-4.2L16 4.8a2.1 2.1 0 0 1 3 3L8.5 18.3z"/><path d="M14 6.8l3 3"/>',pumping:'<path d="M12 3v5"/><path d="M8.5 8h7"/><path d="M7.5 21h9a2 2 0 0 0 2-2v-4.5h-13V19a2 2 0 0 0 2 2z"/>',health:'<path d="M10.5 14.2V5.2a1.5 1.5 0 0 1 3 0v9a3.5 3.5 0 1 1-3 0z"/><path d="M12 10v6"/>',gas:'<circle cx="8.5" cy="15" r="3"/><circle cx="15.5" cy="9.5" r="2.2"/><circle cx="14.5" cy="17" r="1.5"/>',activity:'<path d="M12 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/>',growth:'<path d="M4 16.5L16.5 4 20 7.5 7.5 20z"/><path d="M8 12.5l1.8 1.8M11 9.5l1.8 1.8M14 6.5l1.5 1.5"/>',milestone:'<path d="M12 3.8l2.5 5.1 5.6.8-4.1 4 1 5.6-5-2.6-5 2.6 1-5.6-4.1-4 5.6-.8z"/>',vaccinations:'<path d="M18.5 2.5l3 3-2.5 2.5-3-3z"/><path d="M15.5 5.5l-8 8"/><path d="M7.5 13.5l3 3"/><path d="M5 19l-2.5 2.5"/><path d="M9.5 12.5l2 2"/>',voice:'<rect x="9" y="2.8" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.2M9 21.2h6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+function qpIcon(k){return `<svg class="qp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QP_PATHS[k]||QP_PATHS.note}</svg>`;}
 function quickPanelHTML(ctx){
-  const btns=qpList().map(k=>{const [ic,lb]=QP_ALL[k];let l=lb;if(k==='feeding'&&ctx.activeFeed)l='Кормление идёт';if(k==='sleep')l=ctx.activeSleep?'Завершить сон':'Сон';return `<button type="button" class="qp-btn" data-action="${k}"><span class="qp-ic">${ic}</span><span class="qp-lb">${l}</span></button>`}).join('');
-  return `<div class="qp-wrap"><div class="qp-head"><div><h3>Добавить запись</h3><p>Нажмите, чтобы записать</p></div><button type="button" class="qp-edit" data-qp-edit>Изменить</button></div><div class="qp-row">${btns}</div></div>`;
+  const rows=qpList().map(k=>{let l=QP_ALL[k];if(k==='feeding'&&ctx.activeFeed)l='Кормление идёт';if(k==='sleep')l=ctx.activeSleep?'Завершить сон':'Сон';return `<button type="button" class="qp-btn" data-action="${k}"><span class="qp-ic">${qpIcon(k)}</span><span class="qp-lb">${l}</span></button>`}).join('');
+  const voice=`<button type="button" class="qp-btn" data-voice-open><span class="qp-ic">${qpIcon('voice')}</span><span class="qp-lb">Записать голосом</span></button>`;
+  return `<div class="qp-wrap"><div class="qp-head"><div><h3>Добавить запись</h3><p>Нажмите, чтобы записать</p></div><button type="button" class="qp-gear" data-qp-edit aria-label="Настроить панель">${qpIcon('gear')}</button></div><div class="qp-list">${rows}${voice}</div></div>`;
 }
 let qpDraft=null;
 function qpSheet(){
   const d=qpDraft;
-  const on=d.map((k,i)=>`<div class="qp-item"><span class="qp-name">${QP_ALL[k][0]} ${QP_ALL[k][1]}</span><span class="qp-move"><button type="button" data-qp-up="${i}" ${i===0?'disabled':''} aria-label="Выше">↑</button><button type="button" data-qp-down="${i}" ${i===d.length-1?'disabled':''} aria-label="Ниже">↓</button><button type="button" data-qp-off="${i}" aria-label="Убрать">✕</button></span></div>`).join('');
-  const add=Object.keys(QP_ALL).filter(k=>!d.includes(k)).map(k=>`<button type="button" class="qp-chip" data-qp-on="${k}">${QP_ALL[k][0]} ${QP_ALL[k][1]}</button>`).join('');
+  const on=d.map((k,i)=>`<div class="qp-item"><span class="qp-name">${qpIcon(k)} ${QP_ALL[k]}</span><span class="qp-move"><button type="button" data-qp-up="${i}" ${i===0?'disabled':''} aria-label="Выше">↑</button><button type="button" data-qp-down="${i}" ${i===d.length-1?'disabled':''} aria-label="Ниже">↓</button><button type="button" data-qp-off="${i}" aria-label="Убрать">✕</button></span></div>`).join('');
+  const add=Object.keys(QP_ALL).filter(k=>!d.includes(k)).map(k=>`<button type="button" class="qp-chip" data-qp-on="${k}">${qpIcon(k)} ${QP_ALL[k]}</button>`).join('');
   openSheet('Быстрые записи',`<p class="inline-help">Что показывать на главном экране и в каком порядке.</p><div class="qp-list">${on||'<p class="inline-help">Ничего не выбрано</p>'}</div><p class="inline-help">Добавить</p><div class="qp-add">${add||'<span class="inline-help">Всё уже добавлено</span>'}</div><div class="qp-actions"><button type="button" data-qp-reset>Стандартные</button><button type="button" class="primary" data-qp-save>Готово</button></div>`);
 }
 function qpOpen(){qpDraft=qpList();qpSheet();}
@@ -1590,7 +1593,7 @@ function renderToday(){
  <section class="quick-section">
    
    ${quickPanelHTML({activeFeed,activeSleep})}
-   <button type="button" class="voice-journal-quick" data-voice-open><span class="voice-mic-icon">🎙️</span><span class="voice-copy"><b>Записать голосом</b><small>Расскажите, что произошло — запись заполнится сама</small></span><span class="voice-arrow">→</span></button>
+   
    
  </section>
  <section class="day-feed">
@@ -2861,6 +2864,24 @@ html:not(.dark-theme) body .nav-tabs .nav-btn svg{width:24px!important;height:24
 .qp-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 .qp-actions button{flex:1;border:0;border-radius:999px;padding:13px;background:#e8ebf0;color:#2b3340;font:inherit;font-weight:700;box-shadow:5px 5px 10px rgba(138,148,164,.38),-5px -5px 10px rgba(255,255,255,.95)}
 .qp-actions .primary{background:#78658e;color:#fff;box-shadow:4px 4px 10px rgba(91,70,113,.3)}
+</style>
+<style id="qp-final">
+.qp-head{margin:0 0 14px!important;align-items:center!important}
+.qp-gear{width:44px;height:44px;border:0;border-radius:50%;background:#e8ebf0;color:#6b4f88;display:grid;place-items:center;padding:0;box-shadow:5px 5px 10px rgba(120,130,150,.22),-4px -4px 8px rgba(255,255,255,.9)}
+.qp-gear .qp-svg{width:22px;height:22px}
+.qp-list{display:flex!important;flex-direction:column!important;gap:12px!important;margin:0 0 22px!important;overflow:visible!important;padding:0!important}
+.qp-btn{width:100%!important;min-width:0!important;height:64px!important;flex:none!important;border:0;border-radius:32px;background:#e8ebf0;display:flex;align-items:center;gap:14px;padding:0 22px 0 10px;color:#2b3340;font:inherit;text-align:left;box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;cursor:pointer;transition:box-shadow .18s ease,transform .12s ease;margin:0}
+.qp-btn:active{transform:scale(.985);box-shadow:inset 4px 4px 9px rgba(120,130,150,.32),inset -3px -3px 7px rgba(255,255,255,.9)!important}
+.qp-ic{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#6b4f88;background:#e8ebf0;box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)}
+.qp-svg{width:22px;height:22px;display:block}
+.qp-lb{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qp-voice-note{display:none}
+</style>
+<style id="qp-sheet-fix">
+.qp-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+.qp-name{display:flex!important;align-items:center!important;gap:12px!important;font-size:16px!important;font-weight:700!important}
+.qp-name .qp-svg{width:22px!important;height:22px!important;color:#6b4f88;flex:0 0 22px}
+.qp-btn .qp-svg{width:24px!important;height:24px!important}
 </style>
 </body>
 </html>
