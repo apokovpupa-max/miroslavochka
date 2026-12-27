@@ -1522,6 +1522,37 @@ html.dark-theme body .dev-stage{background:var(--nm-bg)!important}
 .story-cover.three-bears{background:radial-gradient(circle at 76% 20%,#f1d9ae,#aa8460 47%,#5b4b3d)}
 .story-cover.bremen{background:radial-gradient(circle at 76% 20%,#ffe39a,#bd8b42 47%,#4c5965)}
 </style>
+<style id="story-library-2622">
+.story-library-backdrop{position:fixed;inset:0;z-index:100;background:rgba(24,21,29,.58);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.story-library-backdrop[hidden]{display:none!important}
+.story-library-dialog{width:min(100%,560px);max-height:min(86dvh,760px);display:flex;flex-direction:column;overflow:hidden;border-radius:25px;background:var(--paper,#fff);color:var(--ink,#28252d);box-shadow:0 22px 70px rgba(0,0,0,.28);border:1px solid var(--line,#e9e5e1)}
+.story-library-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border-bottom:1px solid var(--line,#e9e5e1);flex:0 0 auto}
+.story-library-head h3{font-size:17px;font-weight:850;margin:0}
+.story-library-close{width:38px;height:38px;border:0;border-radius:13px;background:var(--paper2,#f5f1f7);color:var(--ink,#28252d);font-size:25px;line-height:1}
+.story-library-list{overflow:auto;padding:10px 12px 16px;overscroll-behavior:contain}
+.story-library-item{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:9px 10px;border:0;border-radius:17px;background:transparent;color:inherit;text-align:left}
+.story-library-item:active{background:var(--paper2,#f5f1f7);transform:scale(.99)}
+.story-library-art{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#d7c7e8,#8977a5);font-size:28px;box-shadow:0 4px 12px rgba(50,38,60,.12);background-size:cover;background-position:center}
+.story-library-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.story-library-copy b{font-size:12px;line-height:1.3;font-weight:800}
+.story-library-copy small{font-size:10px;color:var(--muted,#827d86);line-height:1.25}
+.story-library-duration{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted,#827d86);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dark-theme .story-library-dialog{background:#24212a;color:#eee9f3;border-color:#494151}
+.dark-theme .story-library-head{border-color:#494151}
+.dark-theme .story-library-close{background:#37313f;color:#eee9f3}
+.dark-theme .story-library-item:active{background:#35303c}
+.dark-theme .story-library-duration,.dark-theme .story-library-copy small{color:#b4aabb}
+.story-cover.teremok{background:radial-gradient(circle at 72% 20%,#f6e2a7,#8bb98a 48%,#426b58)}
+.story-cover.grey-cat{background:radial-gradient(circle at 72% 20%,#e7d6bf,#a98a78 48%,#5c5660)}
+.story-cover.firebird{background:radial-gradient(circle at 72% 20%,#ffd17d,#d46b3e 48%,#603d59)}
+.story-cover.thumbelina{background:radial-gradient(circle at 72% 20%,#f8d7d9,#c28db4 48%,#61527f)}
+.story-cover.nikita{background:radial-gradient(circle at 72% 20%,#d6c6a5,#8c9b83 48%,#465b54)}
+.story-cover.wolf-kids{background:radial-gradient(circle at 72% 20%,#e2d6c8,#8d9eaa 48%,#4b526a)}
+.story-cover.golden-rooster{background:radial-gradient(circle at 72% 20%,#ffe08a,#d89b42 48%,#79513d)}
+.story-cover.fly-tsokotuha{background:radial-gradient(circle at 72% 20%,#f9df9b,#d5a35e 48%,#795b75)}
+.story-cover.sivka{background:radial-gradient(circle at 72% 20%,#d8c7b1,#987e6d 48%,#514b50)}
+.story-cover.morozko{background:radial-gradient(circle at 72% 20%,#e4f5ff,#8cb6d6 48%,#465a80)}
+</style>
 </head>
 <body>
 <style id="app-splash">
@@ -1662,7 +1693,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.21';
+const APP_VERSION='2.6.22';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -1817,7 +1848,7 @@ function renderMore(){
 
 function renderSleep(){
  const mode=calmSoundMode==='noise'?'noise':'lullabies';
- const storyBlock="<section class=\"calm-panel story-panel\"><div class=\"calm-section-head\"><div><div class=\"calm-kicker\">ВРЕМЯ ИСТОРИЙ</div><h3>Аудиосказки</h3></div><span class=\"calm-orb\">📖</span></div><div class=\"story-shelf\" id=\"storyShelf\" aria-label=\"Карусель аудиосказок\">\n <button type=\"button\" class=\"story-card story-cover emerald\" id=\"storyCover\" data-story-audio data-story-index=\"0\" aria-label=\"Воспроизвести сказку\">\n  <span class=\"story-cover-art\" id=\"storyCoverArt\" aria-hidden=\"true\">🏰</span>\n  <span class=\"story-cover-copy\"><b id=\"storyCoverTitle\">Волшебник Изумрудного города</b></span>\n </button>\n</div>\n<div class=\"story-shelf-tools\"><b id=\"storyShelfCount\">1 / 16</b><div class=\"story-shelf-arrows\"><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"-1\" aria-label=\"Предыдущая сказка\">‹</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"1\" aria-label=\"Следующая сказка\">›</button></div></div><div class=\"story-player\" id=\"storyPlayer\" hidden><div class=\"story-player-head\"><div class=\"story-player-heading\"><b id=\"storyPlayerTitle\">Аудиосказка</b></div><button type=\"button\" class=\"story-player-close\" data-story-close aria-label=\"Закрыть плеер\">×</button></div><div class=\"story-player-controls\"><button type=\"button\" class=\"story-transport\" data-story-prev aria-label=\"Предыдущая сказка\">⏮</button><div class=\"story-main-control\"><button type=\"button\" class=\"story-transport main\" data-story-toggle aria-label=\"Воспроизвести или поставить на паузу\">▶</button></div><button type=\"button\" class=\"story-transport\" data-story-next aria-label=\"Следующая сказка\">⏭</button></div><div class=\"story-seek-wrap\"><input class=\"story-seek\" id=\"storySeek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\" aria-label=\"Позиция воспроизведения\"><div class=\"story-time-row\"><span id=\"storyCurrentTime\">0:00</span><span id=\"storyDuration\">0:00</span></div></div><audio id=\"storyAudio\" preload=\"none\" playsinline></audio><div class=\"story-player-status\" id=\"storyPlayerNote\" aria-live=\"polite\">Выбери сказку.</div></div></section>\n ";
+ const storyBlock="<section class=\"calm-panel story-panel\"><div class=\"calm-section-head\"><div><div class=\"calm-kicker\">ВРЕМЯ ИСТОРИЙ</div><h3>Аудиосказки</h3></div><span class=\"calm-orb\">📖</span></div><div class=\"story-shelf\" id=\"storyShelf\" aria-label=\"Карусель аудиосказок\">\n <button type=\"button\" class=\"story-card story-cover emerald\" id=\"storyCover\" data-story-audio data-story-index=\"0\" aria-label=\"Воспроизвести сказку\">\n  <span class=\"story-cover-art\" id=\"storyCoverArt\" aria-hidden=\"true\">🏰</span>\n  <span class=\"story-cover-copy\"><b id=\"storyCoverTitle\">Волшебник Изумрудного города</b></span>\n </button>\n</div>\n<div class=\"story-shelf-tools\"><b id=\"storyShelfCount\">1 / 26</b><div class=\"story-shelf-arrows\"><button type=\"button\" class=\"story-shelf-arrow\" data-story-library-open aria-label=\"Открыть библиотеку сказок\" title=\"Библиотека сказок\">▤</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"-1\" aria-label=\"Предыдущая сказка\">‹</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"1\" aria-label=\"Следующая сказка\">›</button></div></div><div class=\"story-library-backdrop\" id=\"storyLibraryModal\" hidden aria-hidden=\"true\"><section class=\"story-library-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"storyLibraryTitle\"><header class=\"story-library-head\"><h3 id=\"storyLibraryTitle\">Библиотека сказок</h3><button type=\"button\" class=\"story-library-close\" data-story-library-close aria-label=\"Закрыть библиотеку\">×</button></header><div class=\"story-library-list\" id=\"storyLibraryList\"></div></section></div><div class=\"story-player\" id=\"storyPlayer\" hidden><div class=\"story-player-head\"><div class=\"story-player-heading\"><b id=\"storyPlayerTitle\">Аудиосказка</b></div><button type=\"button\" class=\"story-player-close\" data-story-close aria-label=\"Закрыть плеер\">×</button></div><div class=\"story-player-controls\"><button type=\"button\" class=\"story-transport\" data-story-prev aria-label=\"Предыдущая сказка\">⏮</button><div class=\"story-main-control\"><button type=\"button\" class=\"story-transport main\" data-story-toggle aria-label=\"Воспроизвести или поставить на паузу\">▶</button></div><button type=\"button\" class=\"story-transport\" data-story-next aria-label=\"Следующая сказка\">⏭</button></div><div class=\"story-seek-wrap\"><input class=\"story-seek\" id=\"storySeek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\" aria-label=\"Позиция воспроизведения\"><div class=\"story-time-row\"><span id=\"storyCurrentTime\">0:00</span><span id=\"storyDuration\">0:00</span></div></div><audio id=\"storyAudio\" preload=\"none\" playsinline></audio><div class=\"story-player-status\" id=\"storyPlayerNote\" aria-live=\"polite\">Выбери сказку.</div></div></section>\n ";
  const nightAndFoot="<section class=\"calm-panel\"><div class=\"calm-section-head\"><div><div class=\"calm-kicker\">ПРИГЛУШЁННЫЙ СВЕТ</div><h3>Ночник</h3></div><span class=\"calm-orb\">☾</span></div><button class=\"night-toggle\" data-nightlight-toggle><svg class=\"gi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z\"/></svg> Открыть ночник</button></section>\n";
  const noiseCards=[
   ['white','〰','Белый шум',''],
@@ -2494,7 +2525,17 @@ const storyCatalog=[
  {title:'Репка',subtitle:'Русская народная сказка',art:'🌱',artOverlay:true,theme:'repka',cover:'',url:'https://narodstory.net/wp-content/uploads/2024/10/003.mp3'},
  {title:'Маша и медведь',subtitle:'Русская народная сказка',art:'🐻',artOverlay:true,theme:'masha-bear',cover:'',url:'https://narodstory.net/wp-content/uploads/2024/10/005.mp3'},
  {title:'Три медведя',subtitle:'Сказка Льва Толстого',art:'🐻',artOverlay:true,theme:'three-bears',cover:'',url:'https://narodstory.net/wp-content/uploads/2024/10/Tri-medvedya.mp3'},
- {title:'Бременские музыканты',subtitle:'Сказка братьев Гримм',art:'🎺',artOverlay:true,theme:'bremen',cover:'',url:'https://narodstory.net/wp-content/uploads/2024/10/027.mp3'}
+ {title:'Бременские музыканты',subtitle:'Сказка братьев Гримм',art:'🎺',artOverlay:true,theme:'bremen',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/027.mp3'},
+ {title:'Теремок',subtitle:'Русская народная сказка',art:'🏡',artOverlay:true,theme:'teremok',cover:'',durationLabel:'≈ 7 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/002.mp3'},
+ {title:'Кот серый лоб, козёл да баран',subtitle:'Русская народная сказка',art:'🐈',artOverlay:true,theme:'grey-cat',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/kot-seryj-lob-kozel-da-baran.mp3'},
+ {title:'Иван-царевич, жар-птица и серый волк',subtitle:'Русская народная сказка',art:'🦊',artOverlay:true,theme:'firebird',cover:'',durationLabel:'≈ 31 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/ob-ivane-careviche-zhar-ptice-i-o-serom-volke.mp3'},
+ {title:'Дюймовочка',subtitle:'Сказка Ганса Христиана Андерсена',art:'🌷',artOverlay:true,theme:'thumbelina',cover:'',durationLabel:'≈ 34 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/duymovochka.mp3'},
+ {title:'Никита Кожемяка',subtitle:'Русская народная сказка',art:'🛡️',artOverlay:true,theme:'nikita',cover:'',durationLabel:'≈ 9 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/nikita-kozhemyaka.mp3'},
+ {title:'Волк и семеро козлят',subtitle:'Сказка братьев Гримм',art:'🐺',artOverlay:true,theme:'wolf-kids',cover:'',durationLabel:'≈ 8 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/020.mp3'},
+ {title:'Сказка о золотом петушке',subtitle:'Александр Пушкин',art:'🐓',artOverlay:true,theme:'golden-rooster',cover:'',durationLabel:'≈ 12 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/zolotoy_petushok.mp3'},
+ {title:'Муха-Цокотуха',subtitle:'Корней Чуковский',art:'🪰',artOverlay:true,theme:'fly-tsokotuha',cover:'',durationLabel:'≈ 5 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/mucha-cokotucha.mp3'},
+ {title:'Сивка-бурка',subtitle:'Русская народная сказка',art:'🐎',artOverlay:true,theme:'sivka',cover:'',durationLabel:'≈ 17 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/sivka-burka.mp3'},
+ {title:'Морозко',subtitle:'Русская народная сказка',art:'❄️',artOverlay:true,theme:'morozko',cover:'',durationLabel:'≈ 6 мин',url:'https://narodstory.net/wp-content/uploads/2024/10/morozko.mp3'}
 ];
 let activeStoryIndex=-1,storyTouchStartX=0,storyTouchStartY=0;
 const STORY_PROGRESS_KEY='malysh_ryadom_story_progress_v1';
@@ -2602,6 +2643,31 @@ function storyPlayerSetup(){
  storySwipeSetup();
 }
 
+function storyRenderLibrary(){
+ const list=document.getElementById('storyLibraryList');if(!list)return;
+ list.textContent='';
+ const palettes=['linear-gradient(145deg,#c9dfc0,#688d78)','linear-gradient(145deg,#f1d6b7,#98766d)','linear-gradient(145deg,#f8d28a,#a94f4a)','linear-gradient(145deg,#f4d6e6,#9679a8)','linear-gradient(145deg,#d9d0b8,#708a7d)','linear-gradient(145deg,#d7e6ed,#657c92)','linear-gradient(145deg,#f8e1a1,#ad793a)','linear-gradient(145deg,#f6dfa1,#a67b65)','linear-gradient(145deg,#d8c8b6,#7f6c62)','linear-gradient(145deg,#d8edfa,#728eaf)'];
+ storyCatalog.forEach((item,index)=>{
+  const row=document.createElement('button');row.type='button';row.className='story-library-item';row.dataset.storyLibraryPlay=String(index);
+  const art=document.createElement('span');art.className='story-library-art';art.textContent=item.art||'📖';
+  art.style.backgroundImage=item.cover?'url("'+item.cover.replace(/"/g,'')+'")':palettes[index%palettes.length];
+  const copy=document.createElement('span');copy.className='story-library-copy';
+  const title=document.createElement('b');title.textContent=item.title;
+  const subtitle=document.createElement('small');subtitle.textContent=item.subtitle||'Аудиосказка';
+  copy.append(title,subtitle);
+  const duration=document.createElement('span');duration.className='story-library-duration';duration.textContent=item.durationLabel||'—';
+  row.append(art,copy,duration);list.appendChild(row);
+ });
+}
+function storyLibraryOpen(){const modal=document.getElementById('storyLibraryModal');if(!modal)return;storyRenderLibrary();modal.hidden=false;modal.setAttribute('aria-hidden','false');const close=modal.querySelector('[data-story-library-close]');if(close)close.focus();}
+function storyLibraryClose(){const modal=document.getElementById('storyLibraryModal');if(!modal)return;modal.hidden=true;modal.setAttribute('aria-hidden','true');const open=document.querySelector('[data-story-library-open]');if(open)open.focus();}
+document.addEventListener('click',e=>{
+ const open=e.target.closest('[data-story-library-open]');if(open){storyLibraryOpen();return;}
+ const close=e.target.closest('[data-story-library-close]');if(close){storyLibraryClose();return;}
+ const row=e.target.closest('[data-story-library-play]');if(row){const index=Number(row.dataset.storyLibraryPlay);storyLibraryClose();playStoryCard(index);return;}
+ const modal=document.getElementById('storyLibraryModal');if(modal&&e.target===modal)storyLibraryClose();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('storyLibraryModal')?.hidden)storyLibraryClose();});
 storyPlayerSetup();
 // Global interactions (event delegation keeps the one-file app easy to update).
 new MutationObserver(()=>{const s=document.getElementById('storyShelf');if(s&&!s.dataset.swipeReady)storyPlayerSetup();}).observe(document.body,{childList:true,subtree:true});
