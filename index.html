@@ -2773,9 +2773,16 @@ html body .quick.quick .qicon.qicon{border:0!important;outline:0!important;backg
 html body .quick.quick .qicon.qicon::before{width:22px!important;height:22px!important}
 </style>
 
-<style id="sleep-sound-raised">
-html body #mainView .calm-sound,html body #mainView .calm-melody,html body #mainView .calm-sound-grid .calm-sound,html body #mainView .calm-melodies .calm-melody{border:0!important;background:#e9edf2!important;box-shadow:8px 8px 16px rgba(111,126,145,.34),-8px -8px 16px rgba(255,255,255,.98)!important;border-radius:18px!important}
-html body #mainView .calm-sound[aria-pressed=true],html body #mainView .calm-melody[aria-pressed=true],html body #mainView .calm-sound-grid .calm-sound[aria-pressed=true],html body #mainView .calm-melodies .calm-melody[aria-pressed=true]{background:#dbe2ea!important;box-shadow:inset 6px 6px 12px rgba(100,115,135,.36),inset -6px -6px 12px rgba(255,255,255,.95)!important}
+
+<style id="nm-system">
+html:not(.dark-theme),html:not(.dark-theme) body{background:#e8ebf0!important;color:#2b3340!important}
+html:not(.dark-theme) body #mainView{--u:#e8ebf0}
+/* одна тень для всех выпуклых элементов */
+html:not(.dark-theme) body #mainView .calm-sound,html:not(.dark-theme) body #mainView .calm-melody,html:not(.dark-theme) body #mainView .nav-btn,html:not(.dark-theme) body #mainView .filter,html:not(.dark-theme) body #mainView .icon-btn,html:not(.dark-theme) body #mainView .action-btn,html:not(.dark-theme) body #mainView .quick,html:not(.dark-theme) body #mainView .settings-card,html:not(.dark-theme) body #mainView .insight-card,html:not(.dark-theme) body #mainView .calendar-card,html:not(.dark-theme) body #mainView .event-row,html:not(.dark-theme) body #mainView .active-card,html:not(.dark-theme) body #mainView .empty,html:not(.dark-theme) body #mainView .day-cell,html:not(.dark-theme) body #mainView .week-card,html:not(.dark-theme) body #mainView .extras-card,html:not(.dark-theme) body #mainView .calm-panel,html:not(.dark-theme) body #mainView .calm-sound-grid .calm-sound,html:not(.dark-theme) body #mainView .calm-melodies .calm-melody,html:not(.dark-theme) body .nav-tabs .nav-btn,html:not(.dark-theme) body .toolbar .icon-btn,html:not(.dark-theme) body .toolbar button{background:#e8ebf0!important;border:0!important;box-shadow:6px 6px 13px rgba(163,172,186,.5),-6px -6px 13px rgba(255,255,255,.95)!important;border-radius:18px!important;color:#2b3340!important}
+/* нажатое / активное — вдавленное */
+html:not(.dark-theme) body #mainView [aria-pressed=true],html:not(.dark-theme) body #mainView .filter.active,html:not(.dark-theme) body #mainView .day-cell.selected,html:not(.dark-theme) body .nav-tabs .nav-btn.active,html:not(.dark-theme) body .nav-tabs .nav-btn[aria-current=page]{background:#e2e6ec!important;box-shadow:inset 5px 5px 10px rgba(150,160,176,.55),inset -5px -5px 10px rgba(255,255,255,.92)!important}
+/* карточки без лишней обводки и белых заливок */
+html:not(.dark-theme) body #mainView [style*="background:#fff"],html:not(.dark-theme) body #mainView [style*="background: #fff"]{background:#e8ebf0!important}
 </style>
 </body>
 </html>
