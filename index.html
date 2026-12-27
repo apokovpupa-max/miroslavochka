@@ -1804,52 +1804,67 @@ let voiceRecognition=null,voiceIsRecording=false,voiceFinalText='',voiceRestartT
 const voiceIsAndroid=/Android/i.test(navigator.userAgent);
 function voiceSetStatus(message,isError=false){const el=document.getElementById('voiceStatus');if(el){el.textContent=message;el.classList.toggle('is-error',!!isError);}}
 function voiceButtonState(recording){const btn=document.getElementById('voiceHoldButton');if(btn){btn.classList.toggle('is-recording',!!recording);btn.textContent=recording?'⏹ Завершить диктовку':'🎙️ Начать диктовку';}}
+let voiceInterim='',voiceLastError='',voiceEmptyEnds=0,voiceFatal=false;
+const VOICE_ERRORS={'not-allowed':'Нет доступа к микрофону. Разрешите микрофон для сайта в настройках браузера и обновите страницу.','service-not-allowed':'Браузер запретил распознавание речи. Откройте приложение в Chrome.','audio-capture':'Не удалось получить звук с микрофона. Проверьте, что его не занимает другое приложение.','language-not-supported':'Русское распознавание речи недоступно на этом устройстве.','network':'Служба распознавания речи недоступна. Проверьте интернет.'};
+function voiceCommitInterim(){if(voiceInterim){voiceFinalText=(voiceFinalText+' '+voiceInterim).trim();voiceInterim='';}}
+function voiceShow(){const input=document.getElementById('voiceTranscript');if(input)input.value=[voiceFinalText,voiceInterim].filter(Boolean).join(' ').trim();}
+function voiceFail(message){voiceIsRecording=false;voiceFatal=true;if(voiceRestartTimer){clearTimeout(voiceRestartTimer);voiceRestartTimer=null;}voiceCommitInterim();voiceShow();voiceButtonState(false);voiceSetStatus(message,true);}
 function stopVoiceCapture(abort=false){
- voiceIsRecording=false;if(voiceRestartTimer){clearTimeout(voiceRestartTimer);voiceRestartTimer=null;}
- const rec=voiceRecognition;voiceRecognition=null;voiceButtonState(false);
- if(rec){try{if(abort)rec.abort();else rec.stop();}catch(e){}}
+  voiceIsRecording=false;
+  if(voiceRestartTimer){clearTimeout(voiceRestartTimer);voiceRestartTimer=null;}
+  const rec=voiceRecognition;voiceRecognition=null;
+  voiceCommitInterim();voiceShow();voiceButtonState(false);
+  if(rec){try{rec.onresult=rec.onerror=rec.onend=null;if(abort)rec.abort();else rec.stop();}catch(e){}}
 }
 function startVoiceRecognitionInstance(){
- if(!voiceIsRecording)return;
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition,input=document.getElementById('voiceTranscript');
- if(!Speech||!input){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Встроенное распознавание речи недоступно в этом браузере. Откройте дневник в Chrome и разрешите микрофон.',true);return;}
- let rec;try{rec=new Speech();}catch(e){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Не удалось запустить системное распознавание речи.',true);return;}
- voiceRecognition=rec;rec.lang='ru-RU';rec.continuous=!voiceIsAndroid;rec.interimResults=true;rec.maxAlternatives=1;
- rec.onspeechstart=()=>{if(voiceRecognition===rec)voiceRestartCount=0;};
- rec.onaudiostart=()=>{if(voiceRecognition===rec)voiceRestartCount=Math.min(voiceRestartCount,5);};
- rec.onstart=()=>{if(voiceRecognition===rec){voiceButtonState(true);voiceSetStatus('Слушаю. Говорите обычными словами; когда закончите, нажмите «Завершить диктовку».');}};
- rec.onresult=function(event){
-  if(voiceRecognition!==rec)return;voiceRestartCount=0;let freshFinal='',interim='';
-  for(let i=event.resultIndex;i<event.results.length;i++){const result=event.results[i],phrase=result[0]?.transcript?.trim()||'';if(!phrase)continue;if(result.isFinal)freshFinal+=(freshFinal?' ':'')+phrase;else interim+=(interim?' ':'')+phrase;}
-  if(freshFinal)voiceFinalText=(voiceFinalText+' '+freshFinal).trim();
-  input.value=[voiceFinalText,interim].filter(Boolean).join(' ').trim();
-  voiceSetStatus(interim?'Распознаю: '+interim:'Речь распознана. Продолжайте говорить или завершите запись.');
- };
- rec.onerror=function(event){
-  if(voiceRecognition!==rec)return;
-  const err=event.error||'unknown';
-  const messages={'not-allowed':'Нет разрешения на микрофон. Разрешите доступ для сайта в настройках браузера.','service-not-allowed':'Системная служба распознавания речи запретила запуск.','network':'Служба распознавания речи недоступна. Проверьте интернет.','no-speech':'Пока не услышал речь. Продолжаю слушать…','audio-capture':'Не удалось получить звук с микрофона.','language-not-supported':'Системное распознавание не поддерживает русский язык.','aborted':'Системное распознавание прервало сессию. Автоматически перезапускаю микрофон…'};
-  if(err==='aborted'||err==='no-speech'){voiceSetStatus(messages[err]);return;}
-  voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(messages[err]||('Не удалось распознать речь ('+err+'). Нажмите «Начать диктовку» и попробуйте ещё раз.'),true);
- };
- rec.onend=function(){
-  if(voiceRecognition!==rec)return;voiceRecognition=null;
-  if(!voiceIsRecording){voiceButtonState(false);if(input.value.trim())voiceSetStatus('Готово. Проверьте фразу и нажмите «Разобрать запись».');return;}
-  if(voiceIsAndroid){
-   voiceRestartCount++;
-   if(voiceRestartCount>30){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Распознавание остановилось. Текст сохранён — нажмите «Разобрать запись».':'Системная служба несколько раз прервала распознавание. Проверьте доступ к микрофону и службу Google для распознавания речи.',true);return;}
-   voiceRestartTimer=setTimeout(()=>{voiceRestartTimer=null;if(voiceIsRecording)startVoiceRecognitionInstance();},250);
-  }else{voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Готово. Проверьте фразу и нажмите «Разобрать запись».':'Речь не распознана. Попробуйте ещё раз.',!input.value.trim());}
- };
- try{rec.start();voiceButtonState(true);voiceSetStatus('Запускаю микрофон…');}
- catch(e){if(voiceRecognition===rec)voiceRecognition=null;voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Браузер не смог запустить системное распознавание. Проверьте разрешение на микрофон.',true);}
+  if(!voiceIsRecording)return;
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let rec;
+  try{rec=new Speech();}catch(e){voiceFail('Не удалось запустить распознавание речи в этом браузере.');return;}
+  voiceRecognition=rec;
+  rec.lang='ru-RU';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onstart=()=>{if(voiceRecognition!==rec)return;voiceButtonState(true);voiceSetStatus('Слушаю. Говорите; когда закончите, нажмите «Завершить диктовку».');};
+  rec.onspeechstart=()=>{if(voiceRecognition===rec){voiceEmptyEnds=0;voiceSetStatus('Слышу речь…');}};
+  rec.onresult=event=>{
+    if(voiceRecognition!==rec)return;
+    voiceEmptyEnds=0;voiceLastError='';
+    let interim='';
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const r=event.results[i];const text=(r[0]&&r[0].transcript||'').trim();if(!text)continue;
+      if(r.isFinal){voiceFinalText=(voiceFinalText+' '+text).trim();}else{interim+=(interim?' ':'')+text;}
+    }
+    voiceInterim=interim;voiceShow();
+    voiceSetStatus(interim?'Распознаю: '+interim:'Записано. Продолжайте или завершите диктовку.');
+  };
+  rec.onerror=event=>{
+    if(voiceRecognition!==rec)return;
+    const err=event.error||'unknown';voiceLastError=err;
+    if(err==='no-speech'||err==='aborted')return;
+    if(VOICE_ERRORS[err]){voiceFail(VOICE_ERRORS[err]);return;}
+    voiceSetStatus('Распознавание сообщило об ошибке «'+err+'». Пробую снова…',true);
+  };
+  rec.onend=()=>{
+    if(voiceRecognition!==rec)return;
+    voiceRecognition=null;voiceCommitInterim();voiceShow();
+    if(!voiceIsRecording){voiceButtonState(false);return;}
+    voiceEmptyEnds++;
+    if(voiceEmptyEnds>25){
+      voiceFail('Телефон не отдаёт речь распознаванию'+(voiceLastError?' (ошибка: '+voiceLastError+')':'')+'. Нажмите микрофон на клавиатуре телефона и говорите в поле ниже.');
+      return;
+    }
+    const delay=voiceLastError==='network'?1200:250;
+    voiceRestartTimer=setTimeout(()=>{voiceRestartTimer=null;if(voiceIsRecording)startVoiceRecognitionInstance();},delay);
+  };
+  try{rec.start();}
+  catch(e){voiceRecognition=null;voiceFail('Браузер не дал запустить микрофон. Попробуйте ещё раз.');}
 }
 function startVoiceCapture(){
- if(voiceIsRecording)return;const input=document.getElementById('voiceTranscript');if(!input)return;
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){voiceSetStatus('В этом браузере нет встроенного распознавания речи. Откройте приложение в Chrome и разрешите микрофон.',true);return;}
- voiceFinalText=input.value.trim();if(!voiceFinalText)input.value='';
- voiceRestartCount=0;voiceIsRecording=true;startVoiceRecognitionInstance();
+  if(voiceIsRecording)return;
+  const input=document.getElementById('voiceTranscript');if(!input)return;
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Speech){voiceSetStatus('В этом браузере нет встроенного распознавания речи. Откройте приложение в Chrome или нажмите микрофон на клавиатуре.',true);return;}
+  voiceFinalText=input.value.trim();voiceInterim='';voiceEmptyEnds=0;voiceLastError='';voiceFatal=false;
+  voiceIsRecording=true;startVoiceRecognitionInstance();
 }
 function voiceMonthNumber(name){
  const months={января:0,февраля:1,марта:2,апреля:3,мая:4,июня:5,июля:6,августа:7,сентября:8,октября:9,ноября:10,декабря:11};
@@ -2882,6 +2897,28 @@ html:not(.dark-theme) body .nav-tabs .nav-btn svg{width:24px!important;height:24
 .qp-name{display:flex!important;align-items:center!important;gap:12px!important;font-size:16px!important;font-weight:700!important}
 .qp-name .qp-svg{width:22px!important;height:22px!important;color:#6b4f88;flex:0 0 22px}
 .qp-btn .qp-svg{width:24px!important;height:24px!important}
+</style>
+<style id="dark-review">
+html.dark-theme .qp-head h3{color:#eef1f6!important}
+html.dark-theme .qp-head p{color:#9aa3b2!important}
+html.dark-theme .qp-gear{background:#2a303b!important;color:#c7b3e6!important;box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html.dark-theme .qp-btn{background:#2a303b!important;color:#e7eaf0!important;box-shadow:0 8px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html.dark-theme .qp-btn:active{box-shadow:inset 4px 4px 9px rgba(0,0,0,.5),inset -2px -2px 6px rgba(255,255,255,.04)!important}
+html.dark-theme .qp-ic{background:#232933!important;color:#c7b3e6!important;box-shadow:inset 3px 3px 6px rgba(0,0,0,.5),inset -2px -2px 5px rgba(255,255,255,.04)!important}
+html.dark-theme .qp-lb{color:#e7eaf0}
+html.dark-theme .qp-item{background:#2a303b!important;box-shadow:0 6px 14px rgba(0,0,0,.35)!important}
+html.dark-theme .qp-name{color:#e7eaf0}
+html.dark-theme .qp-move button{background:#2a303b!important;color:#c9d0db!important;box-shadow:0 4px 9px rgba(0,0,0,.35)!important}
+html.dark-theme .qp-chip,html.dark-theme .qp-actions button{background:#2a303b!important;color:#e7eaf0!important;box-shadow:0 5px 12px rgba(0,0,0,.35)!important}
+html.dark-theme .qp-actions .primary{background:#5d4a78!important;color:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.4)!important}
+html.dark-theme .nav-tabs{background:#262b33!important;box-shadow:inset 3px 3px 7px rgba(0,0,0,.45),inset -2px -2px 5px rgba(255,255,255,.03)!important}
+html.dark-theme .nav-tabs .nav-btn{font-size:0!important;gap:0!important;justify-content:center!important;background:#2a303b!important;color:#aeb6c4!important;box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)!important;border:0!important}
+html.dark-theme .nav-tabs .nav-btn svg{width:24px!important;height:24px!important;stroke:#aeb6c4!important}
+html.dark-theme .nav-tabs .nav-btn.active{background:#1e232b!important;color:#c7b3e6!important;box-shadow:inset 4px 4px 9px rgba(0,0,0,.6),inset -2px -2px 5px rgba(255,255,255,.04)!important}
+html.dark-theme .nav-tabs .nav-btn.active svg{stroke:#c7b3e6!important}
+</style>
+<style id="header-fit">
+html.dark-theme header h1,html.dark-theme .app-header h1,html:not(.dark-theme) header h1{white-space:nowrap!important;font-size:clamp(17px,4.6vw,21px)!important}
 </style>
 </body>
 </html>
