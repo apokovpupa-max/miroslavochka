@@ -1701,7 +1701,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.37';
+const APP_VERSION='2.6.38';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -4192,11 +4192,7 @@ html body .vol-bar span{pointer-events:none!important}
 })();
 </script>
 <style id="night-neu-2">
-html body .vol-steps .vol-btn{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4f88' stroke-width='2' stroke-linecap='round'><path d='M6 12h12'/></svg>") no-repeat center/18px 18px,#e8ebf0!important;color:transparent!important;font-size:0!important}
-html body .vol-steps .vol-btn[data-vol="1"]{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b4f88' stroke-width='2' stroke-linecap='round'><path d='M6 12h12M12 6v12'/></svg>") no-repeat center/18px 18px,#e8ebf0!important}
 html body .vol-steps .vol-btn::before,html body .vol-steps .vol-btn::after{content:none!important;display:none!important}
-html.dark-theme body .vol-steps .vol-btn{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7b3e6' stroke-width='2' stroke-linecap='round'><path d='M6 12h12'/></svg>") no-repeat center/18px 18px,linear-gradient(145deg,#2b313b,#232832)!important}
-html.dark-theme body .vol-steps .vol-btn[data-vol="1"]{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7b3e6' stroke-width='2' stroke-linecap='round'><path d='M6 12h12M12 6v12'/></svg>") no-repeat center/18px 18px,linear-gradient(145deg,#2b313b,#232832)!important}
 </style>
 <style id="night-neu-3">
 html body .night-screen .nl-panel,html body .night-screen .nl-list,html body .night-screen{overflow:visible!important;background-clip:border-box}
@@ -4210,6 +4206,50 @@ html body #mainView button.text-link:active{box-shadow:inset 4px 4px 9px rgba(12
 html.dark-theme body #mainView button.text-link{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important}
 html.dark-theme body #mainView button.text-link:active{box-shadow:inset 5px 5px 10px rgba(0,0,0,.6)!important}
 html body #mainView .compact-section-head{align-items:center!important;gap:12px!important}
+</style>
+<script id="soft-light">
+(function(){
+  // 1) громкость: плюс и минус — встроенные значки, видны в обеих темах
+  const ICON_MINUS='<svg class="vol-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>';
+  const ICON_PLUS='<svg class="vol-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>';
+  function fixVolButtons(){
+    document.querySelectorAll('.vol-btn').forEach(b=>{
+      const isPlus=b.dataset.vol==='1';
+      if(b.dataset.icon==='1')return;
+      b.innerHTML=isPlus?ICON_PLUS:ICON_MINUS;
+      b.dataset.icon='1';
+      b.setAttribute('aria-label',isPlus?'Громче':'Тише');
+    });
+  }
+  // 2) белые яркие внешние тени на светлой теме — смягчаем (внутренние не трогаем)
+  const WHITE=/rgba\(255, 255, 255, (0\.[5-9]\d*|1)\)/;
+  let scheduled=false;
+  function soften(){
+    scheduled=false;
+    if(document.documentElement.classList.contains('dark-theme'))return;
+    document.querySelectorAll('#mainView *,#modalRoot *,nav.bottom-nav,nav.bottom-nav *').forEach(el=>{
+      const bs=getComputedStyle(el).boxShadow;
+      if(!bs||bs==='none'||!WHITE.test(bs))return;
+      if(el.dataset.softened===bs)return;
+      const nb=bs.split(/,(?![^(]*\))/).map(p=>{
+        p=p.trim();
+        if(/inset/.test(p))return p;
+        return p.replace(/rgba\(255, 255, 255, (0\.[5-9]\d*|1)\)/,(m,a)=>'rgba(255, 255, 255, '+(parseFloat(a)*0.4).toFixed(2)+')');
+      }).join(', ');
+      el.style.setProperty('box-shadow',nb,'important');
+      el.dataset.softened=nb;
+    });
+  }
+  function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{fixVolButtons();soften();});}
+  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',schedule,true);
+  schedule();
+})();
+</script>
+<style id="vol-ic-css">
+html body .vol-btn{display:grid!important;place-items:center!important;font-size:0!important;color:#6b4f88!important;background:#e8ebf0!important}
+html body .vol-btn .vol-ic{width:20px!important;height:20px!important;display:block!important}
+html.dark-theme body .vol-btn{color:#c7b3e6!important;background:linear-gradient(145deg,#2b313b,#232832)!important}
 </style>
 </body>
 </html>
