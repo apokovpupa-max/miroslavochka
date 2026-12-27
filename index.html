@@ -1513,7 +1513,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.5';
+const APP_VERSION='2.6.6';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1653,7 +1653,7 @@ function renderMore(){
  document.getElementById('mainView').innerHTML=`
  <div class="view-title">Ещё</div><p class="view-sub">Дополнительные инструменты и настройки дневника.</p>
  <div class="settings-card extras-card"><div class="settings-title">Дополнительные записи</div><p class="settings-desc">Всё, что не нужно отмечать каждый день.</p><div class="quick-choices extra-choices"><button class="quick-choice" data-action="pumping"><span>🤍</span>Сцеживание</button><button class="quick-choice" data-action="activity"><span>🧸</span>Активность</button><button class="quick-choice" data-action="health"><span>🌡️</span>Здоровье</button><button class="quick-choice" data-action="growth"><span>📏</span>Рост и вес</button><button class="quick-choice" data-action="milestone"><span>⭐</span>Достижение</button></div></div>
- <div class="settings-card extras-card"><div class="settings-title">Карта прививок</div><p class="settings-desc">История вакцинации, следующие даты и сканы документов.</p><button class="quick-choice" data-action="vaccinations" style="width:100%"><span>💉</span>Прививки · ${state.vaccinations?.length||0} записей</button></div><div class="settings-card week-card"><div class="settings-title">Недельная статистика</div><p class="settings-desc">Последние 7 дней · текущий сон учитывается до настоящего момента.</p><div class="week-bars" role="img" aria-label="Количество кормлений по дням за последние семь дней">${week.map(x=>`<div class="week-col" aria-label="${fmtFull(x.d)}: ${x.feeds} кормлений, сон ${dur(x.sleep)}"><div class="week-bar-wrap"><i style="height:${x.feeds?Math.max(6,Math.round(x.feeds/maxFeeds*100)):0}%"></i></div><b>${x.feeds}</b><small>${new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(x.d)}</small><small class="week-sleep">${x.sleep?dur(x.sleep):'—'}</small></div>`).join('')}</div><div class="week-caption">Столбцы — кормления (масштаб по максимуму недели); под днями — учтённый сон.</div><div class="week-totals"><span>Кормлений: <b>${week.reduce((n,x)=>n+x.feeds,0)}</b></span><span>Сон: <b>${dur(week.reduce((n,x)=>n+x.sleep,0))}</b></span></div></div>
+ <div class="settings-card extras-card"><div class="settings-title">Карта прививок</div><p class="settings-desc">История вакцинации, следующие даты и сканы документов.</p><button class="quick-choice" data-action="vaccinations" style="width:100%"><span>💉</span>Прививки · ${state.vaccinations?.length||0} записей</button></div><div class="settings-card extras-card share-card"><div class="settings-title">Поделиться приложением</div><p class="settings-desc">Если хотите облегчить жизнь молодым родителям, поделитесь приложением.</p><button type="button" class="action-btn primary full-action" data-share-app>Поделиться</button></div><div class="settings-card week-card"><div class="settings-title">Недельная статистика</div><p class="settings-desc">Последние 7 дней · текущий сон учитывается до настоящего момента.</p><div class="week-bars" role="img" aria-label="Количество кормлений по дням за последние семь дней">${week.map(x=>`<div class="week-col" aria-label="${fmtFull(x.d)}: ${x.feeds} кормлений, сон ${dur(x.sleep)}"><div class="week-bar-wrap"><i style="height:${x.feeds?Math.max(6,Math.round(x.feeds/maxFeeds*100)):0}%"></i></div><b>${x.feeds}</b><small>${new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(x.d)}</small><small class="week-sleep">${x.sleep?dur(x.sleep):'—'}</small></div>`).join('')}</div><div class="week-caption">Столбцы — кормления (масштаб по максимуму недели); под днями — учтённый сон.</div><div class="week-totals"><span>Кормлений: <b>${week.reduce((n,x)=>n+x.feeds,0)}</b></span><span>Сон: <b>${dur(week.reduce((n,x)=>n+x.sleep,0))}</b></span></div></div>
  <div class="settings-card measurements-card"><div class="settings-title">Последние измерения</div><div class="profile-grid"><div class="profile-info"><span>Вес</span><b>${last?.weight?`${last.weight} кг`:'Пока нет данных'}</b></div><div class="profile-info"><span>Рост</span><b>${last?.height?`${last.height} см`:'Пока нет данных'}</b></div></div></div>
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">👨‍👩‍👧</span><span class="disclosure-title-wrap"><b>Участники дневника</b><small>Кто сейчас добавляет записи</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Отметки подписываются именем выбранного взрослого.</p><div class="field"><label>Сейчас отмечает</label><select id="caregiverSelect">${state.profile.caregivers.map(n=>`<option ${n===state.profile.activeCaregiver?'selected':''}>${esc(n)}</option>`).join('')}</select></div><div class="field"><label>Имена взрослых через запятую</label><input id="caregiverNames" value="${esc(state.profile.caregivers.join(', '))}" placeholder="Мама, Папа, Бабушка"></div><button class="action-btn primary full-action" data-caregivers-save>Сохранить участников</button></div></details>
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">⏰</span><span class="disclosure-title-wrap"><b>Напоминание о кормлении</b><small>Мягкое уведомление по интервалу</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Срабатывает, пока приложение открыто и браузер разрешает уведомления. После закрытия HTML фоновые напоминания не гарантируются.</p><div class="field"><label>Интервал, минут</label><input id="feedReminderMinutes" type="number" min="30" max="720" step="15" value="${state.profile.feedReminderMinutes||180}"></div><div class="setting-actions"><button class="action-btn primary" data-reminder-save>Сохранить интервал</button><button class="action-btn" data-reminder-test>Проверить уведомления</button></div><div class="inline-help" id="reminderStatus">${state.events.some(e=>e.type==='feeding')?'Отсчёт ведётся от последнего кормления.':'Напоминание начнёт отсчёт после первой записи о кормлении.'}</div></div></details>
@@ -1678,7 +1678,7 @@ function renderSleep(){document.getElementById('mainView').innerHTML=`
  </button>
 </div>
 <div class="story-shelf-tools"><b id="storyShelfCount">1 / 10</b><div class="story-shelf-arrows"><button type="button" class="story-shelf-arrow" data-story-shelf-scroll="-1" aria-label="Предыдущая сказка">‹</button><button type="button" class="story-shelf-arrow" data-story-shelf-scroll="1" aria-label="Следующая сказка">›</button></div></div><div class="story-player" id="storyPlayer" hidden><div class="story-player-head"><div class="story-player-heading"><b id="storyPlayerTitle">Аудиосказка</b></div><button type="button" class="story-player-close" data-story-close aria-label="Закрыть плеер">×</button></div><div class="story-player-controls"><button type="button" class="story-transport" data-story-prev aria-label="Предыдущая сказка">⏮</button><div class="story-main-control"><button type="button" class="story-transport main" data-story-toggle aria-label="Воспроизвести или поставить на паузу">▶</button></div><button type="button" class="story-transport" data-story-next aria-label="Следующая сказка">⏭</button></div><div class="story-seek-wrap"><input class="story-seek" id="storySeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция воспроизведения"><div class="story-time-row"><span id="storyCurrentTime">0:00</span><span id="storyDuration">0:00</span></div></div><audio id="storyAudio" preload="none" playsinline></audio><div class="story-player-status" id="storyPlayerNote" aria-live="polite">Выбери сказку.</div></div></section>
- <section class="calm-panel"><div class="calm-section-head"><div><div class="calm-kicker">ПРИГЛУШЁННЫЙ СВЕТ</div><h3>Ночник</h3></div><span class="calm-orb">☾</span></div><p class="calm-copy">Отдельный полноэкранный режим: здесь можно менять оттенок и яркость, включать шум и колыбельные.</p><button class="night-toggle" data-nightlight-toggle>☾ Открыть ночник</button></section>
+ <section class="calm-panel"><div class="calm-section-head"><div><div class="calm-kicker">ПРИГЛУШЁННЫЙ СВЕТ</div><h3>Ночник</h3></div><span class="calm-orb">☾</span></div><p class="calm-copy">Отдельный полноэкранный режим: здесь можно менять оттенок и яркость, включать шум и колыбельные.</p><button class="night-toggle" data-nightlight-toggle><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg> Открыть ночник</button></section>
  <p class="calm-footnote">Семь мелодичных колыбельных в MP3, каждая около трёх минут. После первой загрузки они доступны офлайн. Воспроизведение запускается нажатием. Работа при заблокированном экране зависит от браузера и устройства. Не размещайте телефон в кроватке и не ставьте звук слишком громко.</p>`;}
 function applyNightLight(){const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen');if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));}el.style.setProperty('--night-color',nightLightColor);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));const meta=document.querySelector('meta[name=\"theme-color\"]');if(meta)meta.content=nightLightOn?nightLightColor:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));}
 function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearInterval(soundTimer);soundTimer=null;soundTimerDeadline=0;updateSoundTimerUI();if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;activeNoiseKind=null;document.querySelectorAll('[data-sound]').forEach(card=>card.setAttribute('aria-pressed','false'));if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
@@ -3289,6 +3289,98 @@ html body .day-intro .day-photo-home .photo-placeholder{font-size:30px!important
 html body .day-intro .day-photo-home img{object-fit:cover!important}
 html body .ach:not(.is-earned) .ach-arc[stroke-dasharray^="0.0"]{display:none!important}
 </style>
+<style id="pressed-share-glyphs">
+/* Night theme: a selected sound, lullaby or timer is pressed in, as in the day theme */
+html.dark-theme body #mainView [data-sound][aria-pressed="true"],
+html.dark-theme body #mainView [data-melody][aria-pressed="true"],
+html.dark-theme body #mainView .sound-timer-preset[aria-pressed="true"],
+html.dark-theme body #mainView .sound-timer-preset.active{
+  box-shadow:inset 5px 5px 11px #111317,inset -4px -4px 9px #333844!important;
+  background:#1d2026!important;border:1px solid rgba(184,158,208,.45)!important;transform:none!important;color:var(--nm-accent)!important;
+}
+.gi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+html body span > .gi:only-child,html body i > .gi:only-child{color:var(--nm-accent)}
+html body .calm-sound .sound-cover .gi,html body .calm-melody .melody-cover .gi,html body .story-cover-art .gi,html body .nav-btn.active .gi,html body .save-btn .gi{color:inherit}
+.share-card .action-btn{margin-top:4px}
+</style>
+<style id="extras-dark-match">
+/* "More" tab: night theme uses the same list rows as the day theme */
+html.dark-theme body #mainView .extra-choices{display:flex!important;flex-direction:column!important;gap:14px!important}
+html.dark-theme body #mainView .extras-card .quick-choice[data-action]{display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:68px!important;padding:12px 16px!important;border:0!important;border-radius:22px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;text-align:left!important}
+html.dark-theme body #mainView .extras-card .quick-choice[data-action] > span:first-child{display:grid!important;place-items:center!important;width:44px!important;height:44px!important;flex:0 0 44px!important;margin:0!important;border-radius:50%!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;color:var(--nm-accent)!important;font-size:20px!important}
+html.dark-theme body #mainView .extras-card .quick-choice[data-action]::after{content:"›";margin-left:auto;font-size:22px;color:var(--nm-muted);position:static;transform:none}
+</style>
+<script id="glyphs-and-share">
+(function(){
+  /* One line-icon set instead of emoji. Only elements whose whole text is a single emoji are swapped,
+     so text typed by the user is never changed. */
+  var P={
+    moon:'<path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/>',
+    bottle:'<path d="M10 3V1.8h4V3"/><path d="M9 3h6v2.2H9z"/><path d="M8.2 5.2h7.6l.9 3.1V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8.3z"/><path d="M9.5 12.5h5"/>',
+    drop:'<path d="M12 3.2c3.2 4.2 5.6 7.3 5.6 10.4a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.2 5.6-10.4z"/>',
+    heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.500 15.4 12 20 12 20z"/>',
+    star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/>',
+    bear:'<circle cx="6.5" cy="6.5" r="2.6"/><circle cx="17.5" cy="6.5" r="2.6"/><circle cx="12" cy="13" r="7.5"/><path d="M9.5 11.5h.01M14.5 11.5h.01M10.5 15.5q1.5 1 3 0"/>',
+    thermo:'<path d="M10 13.5V5a2 2 0 0 1 4 0v8.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+    ruler:'<path d="M3.5 16.5l13-13 4 4-13 13z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>',
+    syringe:'<path d="M14 4l6 6M17 7l-2 2M15.500 8.5l-8 8H5v-2.5l8-8zM5 19l-2 2M10 11.5l2.5 2.5"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
+    wave:'<path d="M3 12q3-5 6 0t6 0 6 0"/>',
+    flower:'<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-3-7 3-7 0 0M14.4 12c7-3 7 3 0 0M12 14.4c3 7-3 7 0 0M9.6 12c-7 3-7-3 0 0"/>',
+    sea:'<path d="M3 9q3-3 6 0t6 0 6 0M3 15q3-3 6 0t6 0 6 0"/>',
+    rain:'<path d="M7 14a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.500 1.5A3.3 3.3 0 0 1 17 14z"/><path d="M8 17l-1 3M12.5 17l-1 3M17 17l-1 3"/>',
+    fan:'<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C9 4 17 2.5 15 9M13.8 12.8c6.800.5 4.200 8.200-.8 3.500M10.3 12.8C6.500 18.500 1.500 12 8 11"/>',
+    clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    cloud:'<path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.500 1.5A3.3 3.3 0 0 1 17 18z"/>',
+    bed:'<path d="M3 6v13M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+    note:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+    people:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.500 5.500 0 0 1 11 0"/><circle cx="17" cy="10" r="2.3"/><path d="M15.500 15.500a4 4 0 0 1 5.500 4"/>',
+    save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
+    book:'<path d="M12 6c-2-1.500-5-2-8-1.500v14c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-14c-3-.5-6 0-8 1.500zM12 6v14"/>',
+    leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 14-12 14zM5 20c3-5 6-7 10-9"/>',
+    spark:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+    paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 11.500c3 0 5.500 3.500 4.500 6.500-.8 2-3 1-4.500 1s-3.700 1-4.500-1c-1-3 1.500-6.500 4.500-6.500z"/>',
+    snow:'<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>',
+    camera:'<path d="M4 8h3.500L9 6h6l1.500 2H20v11H4z"/><circle cx="12" cy="13" r="3.3"/>',
+    castle:'<path d="M4 21V8h3v3h3V5h4v6h3V8h3v13zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+    key:'<circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16 16l2-2M18.500 18.500l2-2"/>',
+    umbrella:'<path d="M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 0 4 0"/>',
+    music:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',
+    prev:'<path d="M17 6l-8 6 8 6zM7 6v12"/>',next:'<path d="M7 6l8 6-8 6zM17 6v12"/>',
+    play:'<path d="M8 5l11 7-11 7z"/>',pause:'<path d="M9 5v14M15 5v14"/>',stop:'<rect x="6.500" y="6.500" width="11" height="11" rx="2"/>'
+  };
+  var M={'🌙':'moon','☾':'moon','☽':'moon','🌌':'moon','💤':'moon','🍼':'bottle','🧴':'bottle','🍯':'bottle','🧷':'drop','💧':'drop','💩':'drop','🚽':'drop',
+    '🤍':'heart','💛':'heart','🧡':'heart','⭐':'star','🧸':'bear','🌡':'thermo','📏':'ruler','💉':'syringe','🎙':'mic','〰':'wave','🌸':'flower','🍓':'flower',
+    '🌊':'sea','🌧':'rain','🌀':'fan','🫧':'spark','✨':'spark','✺':'spark','❋':'spark','🕓':'clock','⏰':'clock','🧺':'bear','☁':'cloud','🛏':'bed','📝':'note','✎':'note',
+    '👨👩👧':'people','💾':'save','📖':'book','🌿':'leaf','🌳':'leaf','♧':'leaf','🐱':'paw','🐾':'paw','🐕':'paw','❄':'snow','📷':'camera','🏰':'castle','🗝':'key','☂':'umbrella',
+    '♪':'music','♫':'music','⏮':'prev','⏭':'next','▶':'play','Ⅱ':'pause','⏹':'stop'};
+  var SKIP={SCRIPT:1,STYLE:1,OPTION:1,TEXTAREA:1,INPUT:1,SELECT:1};
+  function swap(el){
+    if(!el||el.nodeType!==1||SKIP[el.tagName]||el.children.length||el.namespaceURI!=='http://www.w3.org/1999/xhtml')return;
+    var t=el.textContent.trim();if(!t||t.length>12)return;
+    var k=M[t.replace(/[\uFE0F\u200D]/g,'')];if(!k)return;
+    el.innerHTML='<svg class="gi" viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>';
+  }
+  function scan(root){if(root.nodeType!==1)return;swap(root);var all=root.querySelectorAll('*');for(var i=0;i<all.length;i++)swap(all[i]);}
+  scan(document.body);
+  new MutationObserver(function(list){
+    for(var i=0;i<list.length;i++){var m=list[i];swap(m.target.nodeType===1?m.target:m.target.parentElement);for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType===1)scan(n);}}
+  }).observe(document.body,{childList:true,characterData:true,subtree:true});
+
+  /* Share the app link only: no diary data is sent. */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-share-app]');if(!b)return;
+    var url=location.origin+location.pathname.replace(/index\.html$/,'');
+    var data={title:'Малыш рядом',text:'«Малыш рядом» — дневник заботы о малыше.',url:url};
+    function copy(){
+      var done=function(){b.textContent='Ссылка скопирована';setTimeout(function(){b.textContent='Поделиться';},2500);};
+      var fail=function(){var p=b.previousElementSibling;if(p)p.textContent='Скопируйте ссылку: '+url;};
+      if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,fail);else fail();
+    }
+    if(navigator.share)navigator.share(data).catch(function(err){if(!err||err.name!=='AbortError')copy();});else copy();
+  });
+})();
+</script>
 </body>
 </html>
 
