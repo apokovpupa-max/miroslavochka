@@ -1524,7 +1524,7 @@ html body #mainView .calm-melodies .calm-melody.melody-card>.melody-cover{
 <div class="nl-list" data-no-swipe><button class="nl-track" data-melody="1" aria-pressed="false" aria-label="Включить: Колыбельная Брамса"><i aria-hidden="true">☾</i><span>Колыбельная Брамса</span></button><button class="nl-track" data-melody="2" aria-pressed="false" aria-label="Включить: Rock-a-bye Baby"><i aria-hidden="true">♧</i><span>Rock-a-bye Baby</span></button><button class="nl-track" data-melody="3" aria-pressed="false" aria-label="Включить: Мерцай, звёздочка"><i aria-hidden="true">✦</i><span>Мерцай, звёздочка</span></button><button class="nl-track" data-melody="4" aria-pressed="false" aria-label="Включить: Hush Little Baby"><i aria-hidden="true">♡</i><span>Hush Little Baby</span></button><button class="nl-track" data-melody="5" aria-pressed="false" aria-label="Включить: All Through the Night"><i aria-hidden="true">☽</i><span>All Through the Night</span></button><button class="nl-track" data-melody="6" aria-pressed="false" aria-label="Включить: Лунный сад"><i aria-hidden="true">❋</i><span>Лунный сад</span></button><button class="nl-track" data-melody="7" aria-pressed="false" aria-label="Включить: Тихие облака"><i aria-hidden="true">☁</i><span>Тихие облака</span></button></div>
 </section>
 </div>
-<div class="nl-bottom"><button data-sound-stop>Остановить звук</button><button data-nightlight-close>Выключить ночник</button></div>
+<div class="nl-bottom"><button data-nightlight-close>Выключить ночник</button></div>
 </div></div>
 <div class="app">
   <header class="topbar">
@@ -1627,7 +1627,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.15';
+const APP_VERSION='2.6.16';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1805,7 +1805,7 @@ function renderSleep(){
    '<div class="sound-timer-card"><div class="sound-timer-top"><label for="soundTimerScale">Таймер отключения</label><span class="sound-timer-count" id="soundTimerCountdown"></span></div>'+
    '<div class="sound-timer-presets"><button type="button" class="sound-timer-preset" data-sound-timer="5">5 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="10">10 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="15">15 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="30">30 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="60">1 час</button></div>'+
    '<input id="soundTimerScale" class="sound-timer-scale" type="range" min="0" max="120" step="5" value="'+soundTimerMinutes+'" aria-label="Длительность таймера отключения"><div class="sound-timer-scale-labels"><span>Выкл.</span><span>30 мин</span><span>1 час</span><span>2 часа</span></div><p class="sound-timer-caption" id="soundTimerCaption"></p></div>'+
-   '<button class="calm-stop" data-sound-stop>Остановить звук</button></section>'+
+   '</section>'+
    storyBlock+nightAndFoot;
  updateSoundTimerUI();updateLullabyPlayer();
 }
@@ -1826,6 +1826,7 @@ const lullabies={
   7:{title:'Тихие облака',subtitle:'Авторская мелодия',icon:'☁️',duration:180}
 };
 async function startMelody(which,preserveTimer=false){
+ if(!preserveTimer&&melodyPlaying&&Number(which)===melodyCurrent){stopCalmSound();return;}
  if(preserveTimer){clearInterval(melodyTimer);melodyTimer=null;if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}melodyPlaying=false;}
  else stopCalmSound();
  melodyCurrent=((Number(which)||1)-1+7)%7+1;const track=lullabies[melodyCurrent];
@@ -1851,7 +1852,7 @@ function timeLabel(seconds){const n=Math.max(0,Math.floor(seconds||0));return Ma
 function updateLullabyPlayer(){
  const track=lullabies[melodyCurrent],status=document.getElementById('lullabyPlayer');
  document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.textContent=melodyPlaying?'Ⅱ':'▶';b.setAttribute('aria-label',melodyPlaying?'Пауза':'Продолжить');});
- document.querySelectorAll('[data-melody]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.melody)===melodyCurrent)));
+ document.querySelectorAll('[data-melody]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.melody)===melodyCurrent&&melodyPlaying)));
  let label='Выберите колыбельную или фоновый звук';
  if(soundSource&&activeNoiseKind){const names={white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'};label='Сейчас звучит: '+names[activeNoiseKind];}
  else if(track)label=(melodyPlaying?'Сейчас звучит: ':'На паузе: ')+track.title;
