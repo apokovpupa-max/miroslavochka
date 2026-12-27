@@ -1700,7 +1700,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.34';
+const APP_VERSION='2.6.35';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -4084,6 +4084,35 @@ html,body{-webkit-user-select:none!important;user-select:none!important;-webkit-
 input,textarea,select,[contenteditable="true"],.allow-select{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 img,svg{-webkit-user-drag:none!important;user-drag:none!important}
 ::selection{background:transparent}
+</style>
+<style id="dark-fix-phone">
+/* строки «Ещё» и выбор записей: значок слева, текст справа — в обеих темах */
+html body .quick-choice{justify-content:flex-start!important;text-align:left!important;flex-direction:row!important}
+html body .quick-choice .qp-glyph{margin:0!important}
+/* тёмная тема: поля ввода и кнопки окон без белого свечения */
+html.dark-theme body #modalRoot input:not([type=range]):not([type=checkbox]),html.dark-theme body #modalRoot textarea,html.dark-theme body #modalRoot select{background:#1e232b!important;color:#eef1f6!important;border:0!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -4px -4px 10px rgba(255,255,255,.035)!important}
+html.dark-theme body #modalRoot select{background-color:#1e232b!important}
+html.dark-theme body #modalRoot input::placeholder,html.dark-theme body #modalRoot textarea::placeholder{color:#6f7787!important}
+html.dark-theme body #modalRoot button:not(.save-btn):not(.quick-choice):not(.qp-move button):not(.qp-chip):not(.qp-actions button):not(.story-library-play):not(.story-library-like){background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;border:0!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;outline:none!important}
+html.dark-theme body #modalRoot button:not(.save-btn):focus,html.dark-theme body #modalRoot button:not(.save-btn):focus-visible{outline:none!important}
+html.dark-theme body #modalRoot .icon-btn,html.dark-theme body #modalRoot .sheet-head-actions button{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important}
+html.dark-theme body #modalRoot .icon-btn:active,html.dark-theme body #modalRoot .sheet-head-actions button:active{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
+html.dark-theme body #modalRoot .quick-choice{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#e7eaf0!important;box-shadow:9px 9px 18px rgba(0,0,0,.55),-5px -5px 12px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #modalRoot .quick-choice span{background:linear-gradient(145deg,#1f242c,#272d37)!important;color:#c7b3e6!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6)!important}
+html.dark-theme body #modalRoot .tp-now,html.dark-theme body #modalRoot .tp-date-edit{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
+html.dark-theme body #modalRoot .tp-time{background:#1e232b!important;color:#f1f4f9!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -4px -4px 10px rgba(255,255,255,.035)!important}
+html.dark-theme body #modalRoot .tp-date{background:#1e232b!important;color:#eef1f6!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6)!important}
+html.dark-theme body #modalRoot .settings-card,html.dark-theme body #modalRoot .tp-card{background:linear-gradient(145deg,#2b313b,#232832)!important;box-shadow:9px 9px 18px rgba(0,0,0,.55),-5px -5px 12px rgba(255,255,255,.04)!important;color:#e7eaf0!important}
+html.dark-theme body #modalRoot label{color:#9aa3b2!important}
+html.dark-theme body #modalRoot .inline-help,html.dark-theme body #modalRoot .settings-desc,html.dark-theme body #modalRoot p{color:#9aa3b2!important}
+html.dark-theme body #modalRoot .sheet-title{color:#f3f5f9!important}
+html.dark-theme body #modalRoot .sheet{background:linear-gradient(180deg,#2a303a,#20242c)!important}
+</style>
+<style id="dark-fix-phone-2">
+html.dark-theme body #modalRoot .sheet input:not([type=range]):not([type=checkbox]),html.dark-theme body #modalRoot .sheet textarea,html.dark-theme body #modalRoot .sheet select{background:#1e232b!important;color:#eef1f6!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -4px -4px 10px rgba(255,255,255,.035)!important;border:0!important}
+html.dark-theme body #modalRoot .sheet .tp-now,html.dark-theme body #modalRoot .sheet .tp-date-edit,html.dark-theme body #modalRoot .sheet .sheet-head-actions button,html.dark-theme body #modalRoot .sheet .icon-btn{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:7px 7px 14px rgba(0,0,0,.5),-4px -4px 10px rgba(255,255,255,.04)!important;border:0!important}
+html.dark-theme body #modalRoot .sheet .tp-date{background:#1e232b!important;color:#eef1f6!important;box-shadow:inset 5px 5px 10px rgba(0,0,0,.6)!important}
+html.dark-theme body #modalRoot .sheet .tp-time{background:#1e232b!important;color:#f1f4f9!important}
 </style>
 </body>
 </html>
