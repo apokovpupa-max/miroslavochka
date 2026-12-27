@@ -1760,6 +1760,36 @@ const DEVELOPMENT_MILESTONES=[
 function ageMonthsNow(){const b=state.profile.birthDate;if(!b)return null;const d=new Date(b+'T12:00:00'),n=now();if(d>n)return null;let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.max(0,m);}
 function median(v){const a=v.slice().sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 function forecastFor(type){const a=state.events.filter(e=>e.type===type&&e.startAt).sort((x,y)=>new Date(x.startAt)-new Date(y.startAt)).slice(-8);if(a.length<4)return null;const gaps=[];for(let i=1;i<a.length;i++){const n=(new Date(a[i].startAt)-new Date(a[i-1].startAt))/60000;if(n>=(type==='feeding'?45:60)&&n<=(type==='feeding'?720:900))gaps.push(n);}if(gaps.length<3)return null;const interval=median(gaps),last=new Date(a[a.length-1].startAt);return {at:new Date(last.getTime()+interval*60000),interval:interval,count:gaps.length};}
+function achievementsHtml(){
+  const ev=state.events||[];
+  const days=new Set(ev.map(e=>new Date(e.startAt).toDateString())).size;
+  const feeds=ev.filter(e=>e.type==='feeding').length;
+  const sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt).length;
+  const weighed=ev.filter(e=>e.type==='growth'&&e.weight).length;
+  const skills=(state.profile.completedMilestones||[]).length;
+  const icon={
+    start:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    sleep:'<path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/>',
+    feed:'<path d="M10 3V1.8h4V3"/><path d="M9 3h6v2.2H9z"/><path d="M8.2 5.2h7.6l.9 3.1V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8.3z"/>',
+    scale:'<path d="M12 4v16"/><path d="M5 8h14"/><path d="M7 8l-3 6h6z"/><path d="M17 8l-3 6h6z"/>',
+    days:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    skill:'<path d="M5 12.5l4.2 4.2L19 7"/>'
+  };
+  const items=[
+    {k:'start',t:'Первая запись',d:'Начали вести дневник',v:ev.length,g:1},
+    {k:'sleep',t:'Спокойные ночи',d:'10 отмеченных снов',v:sleeps,g:10},
+    {k:'feed',t:'Сытый малыш',d:'50 кормлений',v:feeds,g:50},
+    {k:'scale',t:'Растём',d:'3 измерения веса',v:weighed,g:3},
+    {k:'days',t:'Постоянство',d:'7 дней с записями',v:days,g:7},
+    {k:'skill',t:'Первые навыки',d:'3 отмеченных ориентира',v:skills,g:3}
+  ];
+  const earned=items.filter(x=>x.v>=x.g).length;
+  const cards=items.map(x=>{
+    const p=Math.min(1,x.v/x.g), C=2*Math.PI*18, done=x.v>=x.g;
+    return '<article class="ach '+(done?'is-earned':'')+'"><div class="ach-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ach-track" cx="22" cy="22" r="18"/><circle class="ach-arc" cx="22" cy="22" r="18" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'"/></svg><svg class="ach-ic" viewBox="0 0 24 24" aria-hidden="true">'+icon[x.k]+'</svg></div><b>'+x.t+'</b><small>'+(done?'Получено':x.d)+'</small><em>'+Math.min(x.v,x.g)+' / '+x.g+'</em></article>';
+  }).join('');
+  return '<section class="settings-card dev-achv"><div class="dev-achv-head"><div><div class="settings-title">Достижения</div><p class="settings-desc">Отмечаются автоматически по записям дневника</p></div><div class="dev-achv-score"><b>'+earned+'</b><small>из '+items.length+'</small></div></div><div class="ach-grid">'+cards+'</div></section>';
+}
 function renderDevelopment(){
  const age=ageMonthsNow(),done=state.profile.completedMilestones||[],items=age===null?[]:DEVELOPMENT_MILESTONES.filter(x=>x[1]<=age&&age<x[2]).concat(DEVELOPMENT_MILESTONES.filter(x=>x[1]>age).slice(0,2)).slice(0,6);
  const f=forecastFor('feeding'),s=forecastFor('sleep'),since=new Date(now());since.setDate(since.getDate()-developmentRange);since.setHours(0,0,0,0);
@@ -1771,6 +1801,7 @@ function renderDevelopment(){
  let bars='';growth.forEach(e=>{const w=Number(e.weight),h=max===min?55:Math.round(22+(w-min)/(max-min)*54);bars+='<div class="dev-growth-col"><div class="dev-growth-bar" style="height:'+h+'px"></div><b>'+w.toLocaleString('ru-RU')+' кг</b><small>'+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(new Date(e.startAt))+'</small></div>';});
  let html='<div class="view-title">Развитие и прогнозы</div><p class="view-sub">Возраст, навыки и подсказки на основе вашего дневника.</p>';
  html+='<section class="dev-age-card"><div class="dev-age-kicker">ТЕКУЩИЙ ВОЗРАСТ</div><div class="dev-age-number">'+esc(ageDisplay(state.profile.birthDate))+'</div><div class="dev-age-note">Возраст обновляется автоматически каждый день.</div><button class="dev-profile-btn" data-profile-open>Профиль ребёнка →</button></section>';
+ html+=achievementsHtml();
  html+='<section class="settings-card"><div class="settings-title">Возрастные ориентиры</div><p class="settings-desc">Что можно наблюдать сейчас и в ближайшие месяцы. Это не обязательные сроки.</p><div class="dev-milestones">'+mh+'</div></section>';
  html+='<section class="settings-card"><div class="settings-title">Прогноз режима</div><p class="settings-desc">Расчёт по времени последних записей. Это ориентир, а не расписание.</p><div class="dev-forecasts">'+fc('Следующее кормление','🍼',f)+fc('Следующий сон','🌙',s)+'</div>'+(sleeps.length?'<div class="dev-average">Средняя длительность отмеченного сна: <b>'+dur(sleepTotal/sleeps.length)+'</b></div>':'')+'</section>';
  html+='<section class="settings-card"><div class="dev-range-head"><div><div class="settings-title">Личная статистика</div><p class="settings-desc">Сводка по записям дневника</p></div><div class="dev-range"><button data-dev-range="7" class="'+(developmentRange===7?'active':'')+'">7 дн.</button><button data-dev-range="30" class="'+(developmentRange===30?'active':'')+'">30 дн.</button></div></div><div class="dev-stats"><div><b>'+feeds.length+'</b><small>кормлений</small></div><div><b>'+sleeps.length+'</b><small>сеансов сна</small></div><div><b>'+dur(sleepTotal)+'</b><small>учтённый сон</small></div></div><p class="dev-insight">'+(ev.length?'За '+developmentRange+' дней добавлено '+ev.length+' записей. '+(feeds.length>=4?'В среднем '+(feeds.length/developmentRange).toFixed(1).replace('.',',')+' кормления в день.':'Для устойчивых выводов продолжайте вести дневник.'):'Пока нет записей за этот период. Добавляйте события — здесь появится статистика.')+'</p></section>';
@@ -3173,6 +3204,90 @@ html body .top-actions .icon-btn,html body .top-actions button{width:40px!import
 /* Day summary: exactly one line icon per metric, no emoji behind it */
 html body .day-summary .day-metric span.dm-ico{font-size:0!important;line-height:0!important;color:transparent!important;width:22px!important;height:22px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
 html body .day-summary .day-metric span.dm-ico::before{content:""!important;display:block!important;width:18px!important;height:18px!important;background:var(--nm-accent)!important;-webkit-mask:var(--mic,none) center/contain no-repeat!important;mask:var(--mic,none) center/contain no-repeat!important}
+</style>
+<style id="choice-icons">
+/* Start/finish chooser: one neumorphic disc in both themes, the built-in line icon centred in it. */
+html body .quick-choice[data-event-mode] > span:first-child{
+  display:grid!important;place-items:center!important;width:46px!important;height:46px!important;flex:0 0 46px!important;
+  margin:0 0 10px!important;padding:0!important;border-radius:50%!important;border:0!important;
+  background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;color:var(--nm-accent)!important;
+  font-size:0!important;line-height:0!important;position:relative!important;
+}
+html body .quick-choice[data-event-mode] > span:first-child::before,html body .quick-choice[data-event-mode] > span:first-child::after{content:none!important;display:none!important}
+html body .quick-choice[data-event-mode] .qp-inline-ic{position:static!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important}
+html body .quick-choice[data-event-mode] .qp-svg{width:22px!important;height:22px!important;color:var(--nm-accent)!important;stroke:currentColor!important}
+html body .quick-choice[data-event-mode]{background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;border:0!important;color:var(--nm-ink)!important}
+html body .quick-choice[data-event-mode]::after{color:var(--nm-muted)!important}
+</style>
+<style id="child-avatar">
+/* Child profile photo: a clean rounded tile, full picture, no darkening, no fade, one soft shadow. */
+html body .day-intro .day-flower.day-photo-home,
+html.dark-theme body .day-intro .day-flower.day-photo-home{
+  width:96px!important;height:96px!important;min-width:96px!important;flex:0 0 96px!important;
+  border-radius:30px!important;padding:0!important;margin:0!important;
+  background:var(--nm-bg)!important;border:0!important;outline:0!important;
+  box-shadow:var(--nm-raised-sm)!important;overflow:visible!important;position:relative!important;
+  filter:none!important;opacity:1!important;
+}
+html body .day-intro .day-photo-home:before,html body .day-intro .day-photo-home:after,
+html.dark-theme body .day-intro .day-photo-home:before,html.dark-theme body .day-intro .day-photo-home:after,
+html.dark-theme body .day-intro.gender-male .day-photo-home:before,html.dark-theme body .day-intro.gender-female .day-photo-home:before{display:none!important;content:none!important;background:none!important}
+html body .day-intro .day-photo-home img,
+html.dark-theme body .day-intro .day-photo-home img{
+  -webkit-mask-image:none!important;mask-image:none!important;filter:none!important;opacity:1!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%!important;
+  border-radius:30px!important;border:3px solid var(--nm-bg)!important;box-sizing:border-box!important;background:transparent!important;
+}
+html body .day-intro .day-photo-home .photo-placeholder{-webkit-mask-image:none!important;mask-image:none!important;display:grid!important;place-items:center!important;width:100%!important;height:100%!important;border-radius:30px!important;box-shadow:var(--nm-inset)!important;font-size:30px!important;color:var(--nm-accent)!important}
+html body .day-intro .day-photo-home [class*="camera"],html body .day-intro .day-photo-home .photo-edit{position:absolute!important;right:-6px!important;bottom:-6px!important;width:30px!important;height:30px!important;border-radius:50%!important;border:3px solid var(--nm-bg)!important;background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;display:grid!important;place-items:center!important;font-size:13px!important;box-shadow:var(--nm-raised-sm)!important}
+</style>
+<style id="child-avatar-2">
+html body .day-intro .day-flower.day-photo-home{align-self:start!important;justify-self:end!important;height:96px!important;max-height:96px!important;min-height:96px!important;align-self:center!important}
+</style>
+<style id="dev-redesign">
+/* Development tab: same neumorphic system as the rest of the app. */
+html body .dev-achv{padding:20px!important}
+html body .dev-achv-head{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;margin-bottom:14px!important}
+html body .dev-achv-score{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:64px!important;height:56px!important;border-radius:18px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;padding:0 10px!important}
+html body .dev-achv-score b{font-size:20px!important;line-height:1!important;color:var(--nm-accent)!important}
+html body .dev-achv-score small{font-size:10px!important;color:var(--nm-muted)!important;margin-top:3px!important}
+html body .ach-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+html body .ach{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:14px 6px 12px!important;border-radius:20px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;min-width:0!important}
+html body .ach-ring{position:relative!important;width:58px!important;height:58px!important;margin-bottom:8px!important;border-radius:50%!important;box-shadow:var(--nm-inset)!important;display:grid!important;place-items:center!important}
+html body .ach-ring svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html body .ach-track{fill:none!important;stroke:var(--nm-lo)!important;stroke-width:3.5!important;opacity:.55}
+html body .ach-arc{fill:none!important;stroke:var(--nm-accent)!important;stroke-width:3.5!important;stroke-linecap:round!important;transform:rotate(-90deg)!important;transform-origin:22px 22px!important}
+html body .ach-ic{position:relative!important;width:22px!important;height:22px!important;fill:none!important;stroke:var(--nm-accent)!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;inset:auto!important}
+html body .ach b{font-size:12.5px!important;font-weight:800!important;line-height:1.2!important;color:var(--nm-ink)!important;margin-bottom:3px!important}
+html body .ach small{font-size:10.5px!important;color:var(--nm-muted)!important;line-height:1.3!important;display:block!important;min-height:2.6em!important}
+html body .ach em{font-style:normal!important;font-size:10.5px!important;font-weight:800!important;color:var(--nm-accent)!important;margin-top:4px!important;font-variant-numeric:tabular-nums!important}
+html body .ach.is-earned .ach-ring{background:var(--nm-accent)!important;box-shadow:0 6px 14px rgba(125,100,148,.3)!important}
+html body .ach.is-earned .ach-arc{stroke:#fff!important}
+html body .ach.is-earned .ach-track{stroke:rgba(255,255,255,.35)!important}
+html body .ach.is-earned .ach-ic{stroke:#fff!important}
+html body .ach.is-earned em{color:var(--nm-accent)!important}
+html body .dev-age-card{padding:22px!important;border-radius:24px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised)!important}
+html body .dev-milestone{border-radius:18px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;padding:14px!important;margin-bottom:12px!important;display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;gap:12px!important;align-items:center!important}
+html body .dev-milestone-icon{width:40px!important;height:40px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;color:var(--nm-accent)!important;font-weight:800!important}
+html body .dev-milestone.is-done .dev-milestone-icon{background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;box-shadow:none!important}
+html body .dev-check{min-height:36px!important;padding:0 12px!important;border-radius:12px!important;border:0!important;background:var(--nm-bg)!important;color:var(--nm-accent)!important;box-shadow:var(--nm-raised-sm)!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important}
+html body .dev-forecast{border-radius:18px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;padding:14px!important;display:flex!important;gap:12px!important;align-items:center!important}
+html body .dev-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+html body .dev-stats>div{border-radius:18px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;padding:14px 8px!important;text-align:center!important}
+html body .dev-stats>div b{font-size:20px!important;color:var(--nm-accent)!important;display:block!important}
+html body .dev-stats>div small{font-size:10.5px!important;color:var(--nm-muted)!important}
+html body .dev-range button{min-height:34px!important;padding:0 12px!important;border-radius:12px!important;font-size:12px!important}
+</style>
+<style id="dev-redesign-2">
+html body .ach-ring svg.ach-ic{position:relative!important;inset:auto!important;width:22px!important;height:22px!important;z-index:1!important}
+html body .ach-ring svg.ach-ring-track,html body .ach-ring svg:not(.ach-ic){position:absolute!important}
+</style>
+<style id="avatar-camera">
+html body .day-intro .day-photo-home .photo-camera{font-size:0!important;line-height:0!important;color:transparent!important;position:absolute!important;right:-6px!important;bottom:-6px!important;width:32px!important;height:32px!important;border-radius:50%!important;border:3px solid var(--nm-bg)!important;background:var(--nm-accent)!important;display:grid!important;place-items:center!important;box-shadow:var(--nm-raised-sm)!important;z-index:2!important}
+html body .day-intro .day-photo-home .photo-camera::before{content:"";display:block;width:16px;height:16px;background:var(--nm-accent-ink);-webkit-mask:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z%22/%3E%3Ccircle cx=%2212%22 cy=%2212.5%22 r=%223.4%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z%22/%3E%3Ccircle cx=%2212%22 cy=%2212.5%22 r=%223.4%22/%3E%3C/svg%3E") center/contain no-repeat}
+html body .day-intro .day-photo-home .photo-placeholder{font-size:30px!important;color:var(--nm-accent)!important}
+html body .day-intro .day-photo-home img{object-fit:cover!important}
+html body .ach:not(.is-earned) .ach-arc[stroke-dasharray^="0.0"]{display:none!important}
 </style>
 </body>
 </html>
