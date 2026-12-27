@@ -1405,6 +1405,74 @@ html.dark-theme body #mainView .calm-melody.active{
 }
 </style>
 
+
+<style id="feeding-time-dark-layout-268">
+/* Match the light-theme time form geometry in dark mode; override global button styles. */
+html.dark-theme body #modalRoot .tp-card{
+  padding:16px 16px 14px!important;
+  background:#28313d!important;
+  border:1px solid rgba(196,207,224,.08)!important;
+  border-radius:22px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.24)!important;
+}
+html.dark-theme body #modalRoot .tp{display:block!important;margin:10px 0 16px!important;min-width:0!important}
+html.dark-theme body #modalRoot .tp-head{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+  align-items:center!important;gap:12px!important;margin:0 0 8px!important;
+}
+html.dark-theme body #modalRoot .tp-label{
+  display:block!important;flex:1 1 auto!important;font-size:14px!important;
+  font-weight:800!important;color:#e8eaf0!important;line-height:1.3!important;
+}
+html.dark-theme body #modalRoot button.tp-now{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;min-height:42px!important;height:42px!important;
+  margin:0!important;padding:0 18px!important;border:0!important;border-radius:999px!important;
+  background:#28313d!important;color:#e4e7ef!important;font:inherit!important;
+  font-size:13px!important;font-weight:750!important;line-height:1!important;
+  box-shadow:6px 6px 12px rgba(0,0,0,.32),-4px -4px 9px rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #modalRoot .tp-time{
+  display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  min-height:68px!important;margin:0!important;padding:12px 14px!important;
+  border:0!important;border-radius:22px!important;background:#202630!important;color:#f0edf4!important;
+  font:inherit!important;font-size:28px!important;font-weight:800!important;letter-spacing:.4px!important;
+  text-align:center!important;box-shadow:inset 6px 6px 12px rgba(0,0,0,.42),inset -4px -4px 9px rgba(255,255,255,.035)!important;
+  -webkit-appearance:none!important;appearance:none!important;
+}
+html.dark-theme body #modalRoot .tp-date-row{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+  align-items:center!important;gap:12px!important;margin:10px 0 0!important;padding:0 4px!important;
+  min-height:40px!important;
+}
+html.dark-theme body #modalRoot .tp-date-chip{
+  display:block!important;flex:1 1 auto!important;min-width:0!important;
+  font-size:13px!important;font-weight:700!important;color:#b8c0cc!important;line-height:1.3!important;
+}
+html.dark-theme body #modalRoot button.tp-date-edit{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;min-height:40px!important;height:40px!important;
+  margin:0!important;padding:0 16px!important;border:0!important;border-radius:999px!important;
+  background:#28313d!important;color:#d4c1e5!important;font:inherit!important;
+  font-size:12px!important;font-weight:750!important;line-height:1!important;
+  box-shadow:6px 6px 12px rgba(0,0,0,.32),-4px -4px 9px rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #modalRoot .tp-date{
+  display:block!important;width:100%!important;box-sizing:border-box!important;margin-top:10px!important;
+  padding:12px 14px!important;border:0!important;border-radius:16px!important;
+  background:#202630!important;color:#f0edf4!important;font:inherit!important;font-size:15px!important;
+  box-shadow:inset 4px 4px 8px rgba(0,0,0,.4),inset -3px -3px 7px rgba(255,255,255,.03)!important;
+}
+html.dark-theme body #modalRoot .tp-card .inline-help{
+  margin:4px 2px 0!important;font-size:12px!important;line-height:1.55!important;color:#b8c0cc!important;
+}
+@media(max-width:380px){
+ html.dark-theme body #modalRoot .tp-card{padding:14px 12px 12px!important}
+ html.dark-theme body #modalRoot button.tp-now{padding:0 14px!important}
+ html.dark-theme body #modalRoot button.tp-date-edit{padding:0 12px!important}
+}
+</style>
+
 </head>
 <body>
 <style id="app-splash">
@@ -1549,7 +1617,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.7';
+const APP_VERSION='2.6.8';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
