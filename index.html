@@ -1812,6 +1812,8 @@ function startVoiceRecognitionInstance(){
  if(!Speech||!input){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Встроенное распознавание речи недоступно в этом браузере. Откройте дневник в Chrome и разрешите микрофон.',true);return;}
  let rec;try{rec=new Speech();}catch(e){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus('Не удалось запустить системное распознавание речи.',true);return;}
  voiceRecognition=rec;rec.lang='ru-RU';rec.continuous=!voiceIsAndroid;rec.interimResults=true;rec.maxAlternatives=1;
+ rec.onspeechstart=()=>{if(voiceRecognition===rec)voiceRestartCount=0;};
+ rec.onaudiostart=()=>{if(voiceRecognition===rec)voiceRestartCount=Math.min(voiceRestartCount,5);};
  rec.onstart=()=>{if(voiceRecognition===rec){voiceButtonState(true);voiceSetStatus('Слушаю. Говорите обычными словами; когда закончите, нажмите «Завершить диктовку».');}};
  rec.onresult=function(event){
   if(voiceRecognition!==rec)return;voiceRestartCount=0;let freshFinal='',interim='';
@@ -1832,8 +1834,8 @@ function startVoiceRecognitionInstance(){
   if(!voiceIsRecording){voiceButtonState(false);if(input.value.trim())voiceSetStatus('Готово. Проверьте фразу и нажмите «Разобрать запись».');return;}
   if(voiceIsAndroid){
    voiceRestartCount++;
-   if(voiceRestartCount>8){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Распознавание остановилось. Текст сохранён — нажмите «Разобрать запись».':'Системная служба несколько раз прервала распознавание. Проверьте доступ к микрофону и службу Google для распознавания речи.',true);return;}
-   voiceRestartTimer=setTimeout(()=>{voiceRestartTimer=null;if(voiceIsRecording)startVoiceRecognitionInstance();},400);
+   if(voiceRestartCount>30){voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Распознавание остановилось. Текст сохранён — нажмите «Разобрать запись».':'Системная служба несколько раз прервала распознавание. Проверьте доступ к микрофону и службу Google для распознавания речи.',true);return;}
+   voiceRestartTimer=setTimeout(()=>{voiceRestartTimer=null;if(voiceIsRecording)startVoiceRecognitionInstance();},250);
   }else{voiceIsRecording=false;voiceButtonState(false);voiceSetStatus(input.value.trim()?'Готово. Проверьте фразу и нажмите «Разобрать запись».':'Речь не распознана. Попробуйте ещё раз.',!input.value.trim());}
  };
  try{rec.start();voiceButtonState(true);voiceSetStatus('Запускаю микрофон…');}
