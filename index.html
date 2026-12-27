@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.17">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.18">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -1628,7 +1628,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.17';
+const APP_VERSION='2.6.18';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1921,14 +1921,64 @@ function developmentFactForToday(){
  }
  return item?{...item,period,position}:null;
 }
+function developmentFactHtml(){
+ const f=developmentFactForToday();
+ if(!f)return '<section class="dev-fact-card"><div class="dev-fact-head"><span class="dev-fact-kicker">ФАКТ ДНЯ</span></div><h3>Возрастная заметка</h3><p>Добавьте корректную дату рождения в профиле — появится факт, соответствующий возрасту ребёнка.</p></section>';
+ const lib=window.MALYAVOCHKA_DEVELOPMENT_FACTS;
+ const sourceKeys=Array.isArray(f.sources)?f.sources:['CDC'];
+ const links=sourceKeys.map(key=>{const x=lib.sources[key];return x?'<a href="'+x.url+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.label)+'">'+x.short+'</a>':'';}).filter(Boolean).join(' · ');
+ return '<section class="dev-fact-card"><div class="dev-fact-head"><span class="dev-fact-kicker">ФАКТ ДНЯ</span><span class="dev-fact-period">'+esc(f.position||f.period)+'</span></div><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p><div class="dev-fact-meta">'+esc(f.period)+' · '+links+'</div></section>';
+}
 function ageMonthsNow(){const b=state.profile.birthDate;if(!b)return null;const d=new Date(b+'T12:00:00'),n=now();if(d>n)return null;let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return Math.max(0,m);}
 function median(v){const a=v.slice().sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 function forecastFor(type){const a=state.events.filter(e=>e.type===type&&e.startAt).sort((x,y)=>new Date(x.startAt)-new Date(y.startAt)).slice(-8);if(a.length<4)return null;const gaps=[];for(let i=1;i<a.length;i++){const n=(new Date(a[i].startAt)-new Date(a[i-1].startAt))/60000;if(n>=(type==='feeding'?45:60)&&n<=(type==='feeding'?720:900))gaps.push(n);}if(gaps.length<3)return null;const interval=median(gaps),last=new Date(a[a.length-1].startAt);return {at:new Date(last.getTime()+interval*60000),interval:interval,count:gaps.length};}
+function achievementsHtml(){
+  const ev=state.events||[];
+  const days=new Set(ev.map(e=>new Date(e.startAt).toDateString())).size;
+  const feeds=ev.filter(e=>e.type==='feeding').length;
+  const sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt).length;
+  const weighed=ev.filter(e=>e.type==='growth'&&e.weight).length;
+  const skills=(state.profile.completedMilestones||[]).length;
+  const icon={
+    start:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    sleep:'<path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/>',
+    feed:'<path d="M10 3V1.8h4V3"/><path d="M9 3h6v2.2H9z"/><path d="M8.2 5.2h7.6l.9 3.1V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8.3z"/>',
+    scale:'<path d="M12 4v16"/><path d="M5 8h14"/><path d="M7 8l-3 6h6z"/><path d="M17 8l-3 6h6z"/>',
+    days:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    skill:'<path d="M5 12.5l4.2 4.2L19 7"/>'
+  };
+  const items=[
+    {k:'start',t:'Первая запись',d:'Начали вести дневник',v:ev.length,g:1},
+    {k:'sleep',t:'Спокойные ночи',d:'10 отмеченных снов',v:sleeps,g:10},
+    {k:'feed',t:'Сытый малыш',d:'50 кормлений',v:feeds,g:50},
+    {k:'scale',t:'Растём',d:'3 измерения веса',v:weighed,g:3},
+    {k:'days',t:'Постоянство',d:'7 дней с записями',v:days,g:7},
+    {k:'skill',t:'Первые навыки',d:'3 отмеченных ориентира',v:skills,g:3}
+  ];
+  const earned=items.filter(x=>x.v>=x.g).length;
+  const cards=items.map(x=>{
+    const p=Math.min(1,x.v/x.g), C=2*Math.PI*18, done=x.v>=x.g;
+    return '<article class="ach '+(done?'is-earned':'')+'"><div class="ach-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ach-track" cx="22" cy="22" r="18"/><circle class="ach-arc" cx="22" cy="22" r="18" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'"/></svg><svg class="ach-ic" viewBox="0 0 24 24" aria-hidden="true">'+icon[x.k]+'</svg></div><b>'+x.t+'</b><small>'+(done?'Получено':x.d)+'</small><em>'+Math.min(x.v,x.g)+' / '+x.g+'</em></article>';
+  }).join('');
+  return '<section class="settings-card dev-achv"><div class="dev-achv-head"><div><div class="settings-title">Достижения</div></div><div class="dev-achv-score"><b>'+earned+'</b><small>из '+items.length+'</small></div></div><div class="ach-grid">'+cards+'</div></section>';
+}
 function renderDevelopment(){
- const since=new Date(now());since.setDate(since.getDate()-developmentRange);since.setHours(0,0,0,0);
+ const age=ageMonthsNow(),done=state.profile.completedMilestones||[],items=age===null?[]:DEVELOPMENT_MILESTONES.filter(x=>x[1]<=age&&age<x[2]).concat(DEVELOPMENT_MILESTONES.filter(x=>x[1]>age).slice(0,2)).slice(0,6);
+ const f=forecastFor('feeding'),s=forecastFor('sleep'),since=new Date(now());since.setDate(since.getDate()-developmentRange);since.setHours(0,0,0,0);
  const ev=state.events.filter(e=>new Date(e.startAt)>=since),feeds=ev.filter(e=>e.type==='feeding'),sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt),sleepTotal=sleeps.reduce((n,e)=>n+mins(e.startAt,e.endAt),0);
- let html='<div class="development-view"><div class="view-title">Развитие и прогнозы</div>';
- html+='<section class="settings-card"><div class="dev-range-head"><div><div class="settings-title">Личная статистика</div></div><div class="dev-range"><button data-dev-range="7" class="'+(developmentRange===7?'active':'')+'">7 дн.</button><button data-dev-range="30" class="'+(developmentRange===30?'active':'')+'">30 дн.</button></div></div><div class="dev-stats"><div><b>'+feeds.length+'</b><small>кормлений</small></div><div><b>'+sleeps.length+'</b><small>сеансов сна</small></div><div><b>'+dur(sleepTotal)+'</b><small>учтённый сон</small></div></div><p class="dev-insight">'+(ev.length?'За '+developmentRange+' дней добавлено '+ev.length+' записей. '+(feeds.length>=4?'В среднем '+(feeds.length/developmentRange).toFixed(1).replace('.',',')+' кормления в день.':'Для устойчивых выводов продолжайте вести дневник.'):'Пока нет записей за этот период. Добавляйте события — здесь появится статистика.')+'</p></section></div>';
+ const growth=state.events.filter(e=>e.type==='growth'&&e.weight).sort((a,b)=>new Date(a.startAt)-new Date(b.startAt)).slice(-6),weights=growth.map(e=>Number(e.weight)),min=weights.length?Math.min(...weights):0,max=weights.length?Math.max(...weights):0;
+ let mh='';items.forEach(x=>{const marked=done.includes(x[0]);mh+='<article class="dev-milestone '+(marked?'is-done':'')+'"><div class="dev-milestone-icon">'+(marked?'✓':'✦')+'</div><div class="dev-milestone-copy"><b>'+esc(x[3])+'</b><small>'+esc(x[4])+'</small><span>'+x[1]+'–'+x[2]+' мес. · ориентир</span></div><button class="dev-check" data-milestone-toggle="'+x[0]+'">'+(marked?'Отмечено':'Умеет?')+'</button></article>';});
+ if(!mh)mh='<div class="empty">Добавьте дату рождения в профиле — появятся возрастные ориентиры.</div>';
+ const fc=(label,icon,x)=>'<div class="dev-forecast"><span>'+icon+'</span><div><small>'+label+'</small><b>'+(x?new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(x.at):'Пока мало данных')+'</b><em>'+(x?'По журналу: примерно каждые '+dur(x.interval)+' · '+(x.count+1)+' отметок':'Нужно не менее 4 отметок с интервалами')+'</em></div></div>';
+ let bars='';growth.forEach(e=>{const w=Number(e.weight),h=max===min?55:Math.round(22+(w-min)/(max-min)*54);bars+='<div class="dev-growth-col"><div class="dev-growth-bar" style="height:'+h+'px"></div><b>'+w.toLocaleString('ru-RU')+' кг</b><small>'+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(new Date(e.startAt))+'</small></div>';});
+ let html='<div class="view-title">Развитие и прогнозы</div>';
+ html+='<section class="dev-age-card"><div class="dev-age-kicker">ТЕКУЩИЙ ВОЗРАСТ</div><div class="dev-age-number">'+esc(ageDisplay(state.profile.birthDate))+'</div></section>'+developmentFactHtml();
+ html+=achievementsHtml();
+ html+='<section class="settings-card"><div class="settings-title">Возрастные ориентиры</div><div class="dev-milestones">'+mh+'</div></section>';
+ html+='<section class="settings-card"><div class="settings-title">Прогноз режима</div><div class="dev-forecasts">'+fc('Следующее кормление','🍼',f)+fc('Следующий сон','🌙',s)+'</div>'+(sleeps.length?'<div class="dev-average">Средняя длительность отмеченного сна: <b>'+dur(sleepTotal/sleeps.length)+'</b></div>':'')+'</section>';
+ html+='<section class="settings-card"><div class="dev-range-head"><div><div class="settings-title">Личная статистика</div></div><div class="dev-range"><button data-dev-range="7" class="'+(developmentRange===7?'active':'')+'">7 дн.</button><button data-dev-range="30" class="'+(developmentRange===30?'active':'')+'">30 дн.</button></div></div><div class="dev-stats"><div><b>'+feeds.length+'</b><small>кормлений</small></div><div><b>'+sleeps.length+'</b><small>сеансов сна</small></div><div><b>'+dur(sleepTotal)+'</b><small>учтённый сон</small></div></div><p class="dev-insight">'+(ev.length?'За '+developmentRange+' дней добавлено '+ev.length+' записей. '+(feeds.length>=4?'В среднем '+(feeds.length/developmentRange).toFixed(1).replace('.',',')+' кормления в день.':'Для устойчивых выводов продолжайте вести дневник.'):'Пока нет записей за этот период. Добавляйте события — здесь появится статистика.')+'</p></section>';
+ html+='';
+ html+='';
  document.getElementById('mainView').innerHTML=html;
 }
 
