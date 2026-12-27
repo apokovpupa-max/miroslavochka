@@ -1548,9 +1548,9 @@ function renderToday(){
  <section class="day-intro${state.profile.gender==='female'?' gender-female':state.profile.gender==='male'?' gender-male':''}">
    <div class="day-intro-top"><div class="day-intro-copy"><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div><button class="age-detail-link" data-goto="development">Развитие и прогнозы →</button></div><div class="day-flower day-photo-home" data-profile-photo-button role="img" aria-label="Фотография ребёнка">${profilePhotoButtonContent()}</div></div>
    <div class="day-summary">
-     <div class="day-metric"><span>🍼</span><b>${feeds}</b><small>кормлений</small></div>
-     <div class="day-metric"><span>🌙</span><b>${sleep?dur(sleep):'—'}</b><small>сна сегодня</small></div>
-     <div class="day-metric"><span>🧷</span><b>${diapers}</b><small>подгузников</small></div>
+     <div class="day-metric"><span class="dm-ico">🍼</span><b>${feeds}</b><small>кормлений</small></div>
+     <div class="day-metric"><span class="dm-ico">🌙</span><b>${sleep?dur(sleep):'—'}</b><small>сна сегодня</small></div>
+     <div class="day-metric"><span class="dm-ico">🧷</span><b>${diapers}</b><small>подгузников</small></div>
    </div>
  </section>
  ${lastFeed?`<div class="last-feed-note"><span class="last-feed-icon">🍼</span><span><b>Последнее кормление</b><small>${elapsedText(lastFeed.startAt)} назад · ${fmtTime(lastFeed.startAt)}</small></span><span class="last-feed-caption">по журналу</span></div>`:`<div class="last-feed-note is-empty"><span class="last-feed-icon">🍼</span><span><b>Кормлений пока нет</b><small>Первая отметка появится в сводке дня</small></span></div>`}
@@ -2720,6 +2720,25 @@ html.dark-theme body .bottom-nav{background:var(--nm-bg)!important;border:1px so
 html.dark-theme body .nav-btn{background:var(--nm-bg)!important;color:var(--nm-muted)!important;border:0!important;box-shadow:var(--nm-raised-sm)!important}
 html.dark-theme body .nav-btn.active{background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;border:0!important;box-shadow:0 6px 14px rgba(0,0,0,.35)!important}
 html.dark-theme body .nav-btn:not(.active){color:var(--nm-ink)!important;opacity:.82}
+</style>
+<style id="icon-pass">
+/* Line icons instead of emoji in the quick-add tiles and the day summary. One accent colour, one weight. */
+:root{--ic-bottle:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 3V1.8h4V3%22/%3E%3Cpath d=%22M9 3h6v2.2H9z%22/%3E%3Cpath d=%22M8.2 5.2h7.6l.9 3.1V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8.3z%22/%3E%3Cpath d=%22M9.5 12.5h5%22/%3E%3C/svg%3E");--ic-moon:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z%22/%3E%3C/svg%3E");--ic-drop:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.2c3.2 4.2 5.6 7.3 5.6 10.4a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.2 5.6-10.4z%22/%3E%3Cpath d=%22M9.3 14.2a2.8 2.8 0 0 0 2.7 2.6%22/%3E%3C/svg%3E");--ic-pencil:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4.5 19.5l4.2-1 9.9-9.9a2.1 2.1 0 0 0-3-3L5.7 15.5z%22/%3E%3Cpath d=%22M13.8 7.4l2.8 2.8%22/%3E%3C/svg%3E")}
+html body .quick.quick .qicon.qicon{font-size:0!important;line-height:0!important;color:transparent!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important;border-radius:14px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important}
+html body .quick.quick .qicon.qicon::before{content:"";display:block;width:20px;height:20px;background:var(--nm-accent);-webkit-mask:var(--qic,var(--ic-pencil)) center/contain no-repeat;mask:var(--qic,var(--ic-pencil)) center/contain no-repeat}
+html body .quick.quick.feed .qicon.qicon{--qic:var(--ic-bottle)}
+html body .quick.quick.sleep .qicon.qicon{--qic:var(--ic-moon)}
+html body .quick.quick.diaper .qicon.qicon{--qic:var(--ic-drop)}
+html body .quick.quick.note .qicon.qicon{--qic:var(--ic-pencil)}
+html body .day-summary .day-metric span.dm-ico{font-size:0!important;line-height:0!important;display:inline-flex!important;width:22px!important;height:22px!important;align-items:center!important;justify-content:center!important}
+html body .day-summary .day-metric span.dm-ico::before{content:"";display:block;width:18px;height:18px;background:var(--nm-accent);-webkit-mask:var(--mic,none) center/contain no-repeat;mask:var(--mic,none) center/contain no-repeat}
+html body .day-summary .day-metric:nth-child(1) span.dm-ico::before{--mic:var(--ic-bottle)}
+html body .day-summary .day-metric:nth-child(2) span.dm-ico::before{--mic:var(--ic-moon)}
+html body .day-summary .day-metric:nth-child(3) span.dm-ico::before{--mic:var(--ic-drop)}
+</style>
+<style id="icon-pass-2">
+html body .quick.quick .qicon.qicon{border:0!important;outline:0!important;background:var(--nm-bg)!important;box-shadow:var(--nm-inset)!important}
+html body .quick.quick .qicon.qicon::before{width:22px!important;height:22px!important}
 </style>
 </body>
 </html>

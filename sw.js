@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.6.0-icons';
+const CACHE_NAME = 'miroslavochka-pwa-2.6.1-offline';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -16,31 +16,24 @@ async function cacheShell() {
     await cache.put(scopeWithoutSlash, indexResponse.clone());
   }
 
-  const optionalFiles = [
-    'images/stories/prostokvashino.jpg?v=u3',
-    'images/stories/flower.jpg?v=u3',
-    'images/stories/buratino.jpg?v=u3',
-    'images/stories/rex.jpg?v=u3',
-    'images/stories/emerald.jpg?v=u3',
-    'images/stories/peppi.jpg?v=u3',
-    'images/stories/ole.jpg?v=u3',
-    'images/stories/snow.jpg?v=u3',
-    'images/stories/gav.jpg?v=u3',
-    'images/stories/pooh.jpg?v=u3',
+  // Shell-level assets fetched during install: small, needed for the first offline launch.
+  const optionalFiles = ['images/stories/emerald.jpg?v=u2',
+    'images/stories/prostokvashino.jpg?v=u4',
     'images/stories/peppi.jpg?v=u2',
-    'images/stories/ole.jpg?v=u2',
-    'images/stories/emerald.jpg?v=u2',
+    'images/stories/flower.jpg?v=u4',
+    'images/stories/buratino.jpg?v=u4',
     'images/stories/snow.jpg?v=u2',
     'images/stories/gav.jpg?v=u2',
     'images/stories/pooh.jpg?v=u2',
+    'images/stories/ole.jpg?v=u2',
+    'images/stories/rex.jpg?v=u4',
     'icons/app-icon.jpg?v=2.6.0',
-    'manifest.webmanifest?v=2.5.99',
     'icons/app-icon.svg?v=2.6.0',
-    'recover.html',
     'icons/apple-touch-icon.png?v=2.6.0',
     'icons/icon-192.png?v=2.6.0',
-    'icons/icon-512.png?v=2.6.0'
-  ];
+    'icons/icon-512.png?v=2.6.0',
+    'manifest.webmanifest?v=2.6.0',
+    'recover.html'];
   await Promise.allSettled(optionalFiles.map(async path => {
     const url = new URL(path, APP_SCOPE_URL).href;
     const request = new Request(url, { cache: 'no-store' });
@@ -138,8 +131,24 @@ self.addEventListener('activate', event => {
     // Do not navigate clients here: the app itself decides when a reload is safe.
     await preservePreviousCacheEntries();
     await self.clients.claim();
+    // Bundled lullabies (about 18 MB) are cached in the background so they play offline.
+    event.waitUntil(precacheLullabies());
   })());
 });
+
+async function precacheLullabies() {
+  const cache = await caches.open(CACHE_NAME);
+  for (let i = 1; i <= 7; i++) {
+    const request = new Request(new URL('audio/lullaby-' + i + '.mp3', APP_SCOPE_URL).href);
+    try {
+      if (await cache.match(request)) continue;
+      const response = await fetch(new Request(request.url, { cache: 'no-cache' }));
+      if (response.ok && response.status === 200) await cache.put(request, response.clone());
+    } catch (error) {
+      // Offline or slow: try again on the next launch.
+    }
+  }
+}
 
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -147,28 +156,27 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      try {
-        const response = await fetch(request, { cache: 'no-store' });
+      const cache = await caches.open(CACHE_NAME);
+      const scopeWithoutSlash = APP_SCOPE_URL.replace(/\/$/, '');
+      const cached = await cache.match(INDEX_URL)
+        || await cache.match(APP_SCOPE_URL)
+        || (scopeWithoutSlash ? await cache.match(scopeWithoutSlash) : null);
+      const refresh = fetch(new Request(INDEX_URL, { cache: 'no-cache' })).then(async response => {
         if (response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          try { await cache.put(request, response.clone()); } catch (cacheError) {}
-          try { await cache.put(INDEX_URL, response.clone()); } catch (cacheError) {}
-          try { await cache.put(APP_SCOPE_URL, response.clone()); } catch (cacheError) {}
+          await cache.put(INDEX_URL, response.clone());
+          await cache.put(APP_SCOPE_URL, response.clone());
         }
         return response;
-      } catch (error) {
-        const cache = await caches.open(CACHE_NAME);
-        const scopeWithoutSlash = APP_SCOPE_URL.replace(/\/$/, '');
-        const cached = await cache.match(request, { ignoreSearch: true })
-          || await cache.match(APP_SCOPE_URL)
-          || (scopeWithoutSlash ? await cache.match(scopeWithoutSlash) : null)
-          || await cache.match(INDEX_URL)
-          || await caches.match(request, { ignoreSearch: true });
-        if (cached) return cached;
-        const recovery = await caches.match(new URL('recover.html', APP_SCOPE_URL).href);
-        if (recovery) return recovery;
-        throw error;
+      }).catch(() => null);
+      if (cached) {
+        event.waitUntil(refresh);
+        return cached;
       }
+      const fresh = await refresh;
+      if (fresh) return fresh;
+      const recovery = await caches.match(new URL('recover.html', APP_SCOPE_URL).href);
+      if (recovery) return recovery;
+      return Response.error();
     })());
     return;
   }
@@ -178,19 +186,21 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Static files (story covers, icons, styles, scripts): show the cached copy immediately,
+  // then refresh it in the background. Images never wait on the network once cached.
   event.respondWith((async () => {
-    try {
-      const response = await fetch(request, { cache: 'no-cache' });
-      if (response.ok && response.status === 200) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
-      }
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    const refresh = fetch(request, { cache: 'no-cache' }).then(async response => {
+      if (response.ok && response.status === 200) await cache.put(request, response.clone());
       return response;
-    } catch (error) {
-      const cached = await caches.match(request);
-      if (cached) return cached;
-      throw error;
+    }).catch(() => null);
+    if (cached) {
+      event.waitUntil(refresh);
+      return cached;
     }
+    const fresh = await refresh;
+    return fresh || Response.error();
   })());
 });
 
