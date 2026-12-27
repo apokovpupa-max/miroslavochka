@@ -2094,7 +2094,7 @@ function storyRenderCover(index,animate=true){
  if(animate){const d=index<activeStoryIndexBefore?-1:1;cover.animate([{opacity:0,transform:'translateX('+(70*d)+'%) rotateY('+(-35*d)+'deg) scale(.86)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});}
  cover.className='story-card story-cover '+item.theme;
  cover.dataset.storyIndex=String(i);cover.dataset.storyAudio=item.url||'';
- const art=document.getElementById('storyCoverArt');art.textContent='';Object.assign(art.style,{backgroundImage:'url("'+item.cover+'")',backgroundSize:'cover',backgroundPosition:'center',backgroundRepeat:'no-repeat'});
+ const art=document.getElementById('storyCoverArt');const isRedHood=item.theme==='redhood';art.textContent=isRedHood?item.art:'';Object.assign(art.style,{backgroundImage:isRedHood?'radial-gradient(circle at 50% 28%,rgba(255,244,218,.95) 0 12%,transparent 13%),linear-gradient(145deg,#8b1e2d 0%,#c94d4c 48%,#f0c98e 100%)':'url("'+item.cover+'")',backgroundSize:'cover',backgroundPosition:'center',backgroundRepeat:'no-repeat'});
  document.getElementById('storyCoverTitle').textContent=item.title;
  document.getElementById('storyShelfCount').textContent=(i+1)+' / '+storyCatalog.length;
 }
