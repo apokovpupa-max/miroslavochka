@@ -1414,7 +1414,7 @@ html.dark-theme .day-intro .day-photo-home:after{
 </div></div>
 <div class="app">
   <header class="topbar">
-    <div class="brand"><div class="brand-mark"><img src="icons/app-icon.svg?v=2.6.0" alt="" aria-hidden="true"></div><div><p class="eyebrow">МАЛЕНЬКИЕ МОМЕНТЫ · БОЛЬШАЯ ЛЮБОВЬ</p><h1>Малыш рядом</h1></div></div>
+    <div class="brand"><div class="brand-mark"><img src="icons/app-icon.jpg?v=2.6.0" alt="" aria-hidden="true"></div><div><p class="eyebrow">МАЛЕНЬКИЕ МОМЕНТЫ · БОЛЬШАЯ ЛЮБОВЬ</p><h1>Малыш рядом</h1></div></div>
     <div class="top-actions">
       <button class="icon-btn update-app-btn" id="updateAppBtn" aria-label="Обновить приложение" title="Проверить и установить обновления"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg><span>Обновить</span></button>
       <button class="icon-btn fullscreen-btn" id="fullscreenBtn" aria-label="Открыть на весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2693,6 +2693,33 @@ html body #storyCover .story-cover-copy b{display:-webkit-box!important;-webkit-
 html body #storyCover .story-cover-copy b:after{content:"──  ✦  ──";display:block;margin-top:6px;font-size:11px;font-style:normal;letter-spacing:2px;color:#b8a0cf;text-align:center}
 html.dark-theme body #storyCover.story-card{background:var(--nm-bg)!important;border-color:var(--nm-bg)!important}
 html.dark-theme body #storyCover .story-cover-copy b{color:#e9dcf2!important}
+</style>
+<style id="chrome-pass">
+/* Header: square logo tile that matches the buttons, symmetric 16px edges */
+html body .topbar{padding-left:0!important;padding-right:0!important}
+html body .brand{margin-left:0!important}
+html body .brand-mark{position:relative!important;width:46px!important;height:46px!important;min-width:46px!important;flex:0 0 46px!important;border-radius:15px!important;overflow:hidden!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised-sm)!important;padding:0!important;margin:0!important}
+html body .brand-mark img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+html body .brand-mark:after{display:none!important;content:none!important}
+html body .top-actions{gap:10px!important;margin-right:0!important}
+
+/* Bottom navigation: floating raised bar inset to the 16px grid, same buttons as everywhere */
+html body .bottom-nav{position:fixed!important;left:16px!important;right:16px!important;width:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;border-radius:28px!important;padding:8px!important;background:var(--nm-bg)!important;box-shadow:var(--nm-raised)!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:var(--layer-navigation)!important}
+html body .bottom-nav .nav-tabs,html body .bottom-nav > div{gap:6px!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important}
+html body .nav-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:56px!important;padding:6px 2px!important;min-width:0!important;border:0!important;border-radius:18px!important;background:var(--nm-bg)!important;color:var(--nm-muted)!important;box-shadow:var(--nm-raised-sm)!important;font-size:10.5px!important;font-weight:750!important;letter-spacing:0!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
+html body .nav-btn svg{width:21px!important;height:21px!important;flex:none!important}
+html body .nav-btn.active{background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;box-shadow:0 6px 14px rgba(125,100,148,.3)!important}
+html body .nav-btn:active{box-shadow:var(--nm-pressed)!important;transform:scale(.97)}
+</style>
+<style id="chrome-pass-2">
+html body .bottom-nav .nav-tabs,html body .bottom-nav > div{grid-template-columns:1.2fr 1.25fr 1fr 1.35fr 1fr 1fr!important;gap:5px!important}
+html body .nav-btn{font-size:10px!important;letter-spacing:-.1px!important;padding:6px 0!important}
+</style>
+<style id="chrome-pass-3">
+html.dark-theme body .bottom-nav{background:var(--nm-bg)!important;border:1px solid rgba(255,255,255,.03)!important;box-shadow:var(--nm-raised)!important}
+html.dark-theme body .nav-btn{background:var(--nm-bg)!important;color:var(--nm-muted)!important;border:0!important;box-shadow:var(--nm-raised-sm)!important}
+html.dark-theme body .nav-btn.active{background:var(--nm-accent)!important;color:var(--nm-accent-ink)!important;border:0!important;box-shadow:0 6px 14px rgba(0,0,0,.35)!important}
+html.dark-theme body .nav-btn:not(.active){color:var(--nm-ink)!important;opacity:.82}
 </style>
 </body>
 </html>
