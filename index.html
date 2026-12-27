@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.18">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.19">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -1488,6 +1488,19 @@ html body #mainView .calm-melodies .calm-melody.melody-card>.melody-cover{
 }
 </style>
 <style id="clean-ui-2617">.development-view{padding-bottom:2px}.development-view .view-title{margin-bottom:16px}.development-view .settings-card{margin-top:0}.development-view .dev-range-head{align-items:center}.calm-unified-panel{margin-top:14px}.calm-unified-panel .calm-section-head{margin-bottom:12px}.calm-sound b,.calm-melody b{line-height:1.25}.calendar-title-row{align-items:center;margin-bottom:14px}</style>
+<style id="development-milestones-2619">
+.dev-stage{margin-top:15px}.dev-stage:first-child{margin-top:0}
+.dev-stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px;padding:0 2px}
+.dev-stage-head b{font-size:13px;color:var(--text,#403746)}
+.dev-stage-head span{font-size:10px;color:var(--muted,#89808d);font-weight:800}
+.dev-stage-grid{display:grid;gap:9px}
+.dev-stage-note{margin-top:6px;color:var(--muted,#89808d);font-size:10px;line-height:1.45}
+.dev-milestone{grid-template-columns:29px minmax(0,1fr) auto;gap:8px;padding:11px}
+.dev-milestone-copy b{font-size:12px}.dev-milestone-copy small{font-size:10px;line-height:1.45}
+.dev-milestone-copy span{font-size:9px;text-transform:capitalize}
+.dev-check{font-size:10px;padding:8px 9px}
+@media(max-width:390px){.dev-milestone{grid-template-columns:27px minmax(0,1fr)}.dev-milestone .dev-check{grid-column:2;justify-self:start;margin-top:2px}}
+</style>
 </head>
 <body>
 <style id="app-splash">
@@ -1628,7 +1641,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.18';
+const APP_VERSION='2.6.19';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1864,20 +1877,66 @@ function updateNightLight(v){nightLightLevel=Math.max(.05,Math.min(.7,Number(v)/
 
 
 const DEVELOPMENT_MILESTONES=[
-['look',0,2,'Рассматривает лица и реагирует на голос','Замечайте зрительный контакт и реакцию на знакомый голос.'],
-['head',0,2,'Постепенно увереннее удерживает голову','Наблюдайте за изменениями во время бодрствования.'],
-['smile',2,4,'Появляется социальная улыбка и гуление','Общайтесь лицом к лицу, отвечайте на звуки малыша.'],
-['follow',2,4,'Следит глазами за движущимся предметом','Медленно перемещайте безопасную игрушку.'],
-['roll',4,6,'Пробует переворачиваться','Отмечайте попытки движения на безопасной поверхности.'],
-['reach',4,6,'Тянется к игрушкам и удерживает их','Предлагайте лёгкие безопасные предметы.'],
-['sit',6,9,'Осваивает сидение с поддержкой или самостоятельно','Навык развивается постепенно и в разном темпе.'],
-['food',6,9,'Знакомится с прикормом при готовности','Учитывайте признаки готовности и советы педиатра.'],
-['move',9,12,'Активно перемещается удобным способом','Ползание — не обязательный этап для каждого ребёнка.'],
-['gesture',9,12,'Использует жесты и откликается на общение','Замечайте жесты и совместное внимание.'],
-['steps',12,18,'Пробует вставать и делать шаги','Дети начинают ходить в разном возрасте.'],
-['words',12,18,'Появляются осмысленные слова и звуки','Разговаривайте и поддерживайте попытки общения.'],
-['talk',18,24,'Активно расширяет словарь','Читайте книги и называйте предметы вокруг.'],
-['play',18,24,'Появляются простые сюжетные игры','Повторяйте бытовые действия в безопасной игре.']
+["look",0,2,"Смотрит на лицо взрослого","Во время спокойного общения задерживает взгляд на лице близкого человека.","социальное"],
+["head",0,2,"Приподнимает голову на животе","В положении на животе пытается поднять голову; только во время бодрствования и под присмотром.","движение"],
+["sound",0,2,"Издаёт звуки помимо плача","Появляются отдельные звуки; ребёнок реагирует на громкие звуки.","речь"],
+["watch",0,2,"Следит взглядом за движением","Наблюдает за движущимся взрослым или несколько секунд смотрит на игрушку.","познание"],
+["soothe",0,2,"Успокаивается от голоса или контакта","Может успокоиться, когда с ним говорят, берут на руки или мягко утешают.","социальное"],
+["smile",0,4,"Сам улыбается, чтобы привлечь внимание","Улыбается в ответ на общение и может сам начать улыбаться взрослому.","социальное"],
+["follow",0,4,"Следит за предметом, который перемещают","Плавно переводит взгляд за игрушкой или лицом взрослого.","познание"],
+["coo",0,4,"Гулит: «а-а», «у-у»","Появляются протяжные гласные звуки; ребёнок может отвечать звуками на речь.","речь"],
+["hold",0,4,"Увереннее удерживает голову","На руках взрослого держит голову более устойчиво, без постоянной поддержки.","движение"],
+["push",0,4,"Приподнимается на предплечьях","На животе опирается на предплечья и приподнимает верхнюю часть тела.","движение"],
+["recognize",0,6,"Узнаёт близких людей","Ярче реагирует на знакомых взрослых, чаще улыбается им.","социальное"],
+["turnsounds",0,6,"Обменивается звуками по очереди","Издаёт звук, делает паузу и снова отвечает взрослому.","речь"],
+["reach",0,6,"Тянется к заинтересовавшей игрушке","Замечает предмет и целенаправленно пытается до него дотянуться.","познание"],
+["roll",0,6,"Переворачивается с живота на спину","Одна из возможных двигательных вех этого периода; навыки могут появляться в разном порядке.","движение"],
+["food",0,6,"Знакомится с прикормом при готовности","Учитывайте признаки готовности и рекомендации педиатра; молоко остаётся важной частью питания.","питание"],
+["stranger",0,9,"По-разному реагирует на знакомых и незнакомых","Может настороженно относиться к незнакомцам или сильнее тянуться к близким.","социальное"],
+["gesture",0,9,"Использует жесты, чтобы попросить","Может поднимать руки, показывать или тянуться к желаемому.","речь"],
+["babble",0,9,"Лепечет повторяющиеся слоги","Появляются цепочки звуков вроде «ма-ма-ма» или «ба-ба-ба»; это ещё не обязательно слова.","речь"],
+["object",0,9,"Ищет упавший или исчезнувший предмет","Может посмотреть туда, где только что была игрушка, или искать её после падения.","познание"],
+["sit",0,9,"Самостоятельно садится","Может перейти в положение сидя без того, чтобы взрослый усаживал его.","движение"],
+["games",0,12,"Играет в простые игры со взрослым","Например, хлопает в ладоши в знакомой игре или повторяет простое действие.","социальное"],
+["wave",0,12,"Машет рукой «пока-пока»","Может использовать жест приветствия или прощания.","речь"],
+["mama",0,12,"Использует особое слово для близкого взрослого","Может говорить «мама», «папа» или другое устойчивое обозначение близкого человека.","речь"],
+["container",0,12,"Кладёт предмет в ёмкость","Например, опускает кубик в коробку и может повторить действие.","познание"],
+["move",0,12,"Перемещается удобным для себя способом","Может ползать, передвигаться на животе, на ягодицах или иначе; ползание на четвереньках не обязательно.","движение"],
+["imitatechild",0,15,"Подражает действиям других детей","Повторяет простое действие с игрушкой, увиденное у другого ребёнка.","социальное"],
+["words",0,15,"Пробует произносить одно-два новых слова","Появляются попытки слов помимо «мама»/«папа»; произношение может быть приближённым.","речь"],
+["understand",0,15,"Находит знакомый предмет по названию","Может посмотреть на знакомую вещь, когда взрослый называет её.","речь"],
+["useobject",0,15,"Пробует использовать предмет по назначению","Например, подносит чашку ко рту, листает книгу или прикладывает игрушечный телефон.","познание"],
+["steps",0,15,"Делает несколько самостоятельных шагов","Некоторые дети уже ходят, другие пока перемещаются с опорой; диапазон индивидуален.","движение"],
+["affection",0,18,"Проявляет привязанность","Обнимает, прижимается или иным способом ищет близости.","социальное"],
+["pointshare",0,18,"Показывает пальцем что-то интересное","Использует указательный жест, чтобы поделиться впечатлением.","социальное"],
+["words3",0,18,"Пробует произносить несколько слов","Может использовать не менее трёх слов помимо названий родителей; произношение необязательно чёткое.","речь"],
+["copy",0,18,"Подражает бытовым действиям","Пробует повторять знакомые действия взрослых, например вытирать или подметать.","познание"],
+["play",0,18,"Играет с игрушками простым способом","Катает машинку, кормит куклу или использует игрушку по понятному сценарию.","познание"],
+["lookreact",0,24,"Сверяется с реакцией взрослого","Может смотреть на выражение лица близкого человека в новой или непонятной ситуации.","социальное"],
+["talk",0,24,"Соединяет два слова","Появляются короткие сочетания вроде «ещё сок» или «мама иди».","речь"],
+["pointbody",0,24,"Показывает знакомые предметы или части тела","Может указать на знакомый предмет или часть тела по просьбе.","речь"],
+["switches",0,24,"Пробует кнопки и переключатели игрушек","Исследует, как собственные действия влияют на результат.","познание"],
+["run",0,24,"Бегает и пинает мяч","Передвигается быстрее ходьбы и пробует направленно толкнуть мяч ногой.","движение"],
+["peerplay",0,30,"Играет рядом с детьми и иногда вместе с ними","Появляются короткие эпизоды взаимодействия и обмена игрушками.","социальное"],
+["proud",0,30,"Показывает, что умеет","Привлекает внимание к своему действию или результату: «смотри!».","социальное"],
+["words50",0,30,"Использует много разных слов","Словарь может достигать примерно 50 слов; важны также попытки общения и понимание речи.","речь"],
+["phrases",0,30,"Соединяет два и более слова, включая действие","Например, «папа иди» или «собака бежит».","речь"],
+["pretend2",0,30,"Использует предметы в воображаемой игре","Например, делает вид, что кормит куклу кубиком.","познание"],
+["joinplay",0,36,"Замечает других детей и присоединяется к игре","Может подойти к детям и включиться в общую активность.","социальное"],
+["conversation",0,36,"Поддерживает короткий разговор","Обменивается репликами со взрослым хотя бы в несколько ходов.","речь"],
+["questions",0,36,"Задаёт вопросы «кто?», «что?», «где?» или «почему?»","Начинает спрашивать о людях, предметах и происходящем.","речь"],
+["circle",0,36,"Пробует нарисовать круг по показу","Копирует простую круговую линию.","познание"],
+["dress",0,36,"Самостоятельно надевает простую одежду","Пробует надеть свободные брюки, куртку или другую простую вещь.","движение"],
+["comfort",0,48,"Замечает чувства других людей","Может проявить сочувствие или попытаться утешить расстроенного человека.","социальное"],
+["story",0,48,"Рассказывает о событии из своего дня","Может сообщить хотя бы одну простую деталь о том, что происходило.","речь"],
+["colors",0,48,"Называет несколько цветов","Может назвать цвет знакомого предмета.","познание"],
+["pretendrole",0,48,"Играет в ролевые игры","Изображает знакомые роли и бытовые ситуации.","познание"],
+["catch",0,48,"Ловит большой мяч","Пробует поймать мяч, брошенный с небольшого расстояния.","движение"],
+["rules",0,60,"Соблюдает простые правила игры и ждёт очередь","Может следовать знакомым правилам и по очереди играть с другими детьми.","социальное"],
+["friend",0,60,"Ищет общения с другими детьми","Проявляет интерес к совместным играм и дружескому взаимодействию.","социальное"],
+["storytell",0,60,"Рассказывает короткую историю","Может пересказать простую историю с несколькими связанными событиями.","речь"],
+["letters",0,60,"Узнаёт некоторые буквы своего имени","Может узнавать или пытаться написать отдельные буквы.","познание"],
+["hop",0,60,"Прыгает на одной ноге","Может удержать равновесие и подпрыгнуть на одной ноге.","движение"]
 ];
 function clampedAgeMonthDate(birth,months){const monthStart=new Date(birth.getFullYear(),birth.getMonth()+months,1);const year=monthStart.getFullYear(),month=monthStart.getMonth(),last=new Date(year,month+1,0).getDate();return new Date(year,month,Math.min(birth.getDate(),last));}
 function developmentFactForToday(){
@@ -1963,12 +2022,25 @@ function achievementsHtml(){
   return '<section class="settings-card dev-achv"><div class="dev-achv-head"><div><div class="settings-title">Достижения</div></div><div class="dev-achv-score"><b>'+earned+'</b><small>из '+items.length+'</small></div></div><div class="ach-grid">'+cards+'</div></section>';
 }
 function renderDevelopment(){
- const age=ageMonthsNow(),done=state.profile.completedMilestones||[],items=age===null?[]:DEVELOPMENT_MILESTONES.filter(x=>x[1]<=age&&age<x[2]).concat(DEVELOPMENT_MILESTONES.filter(x=>x[1]>age).slice(0,2)).slice(0,6);
+ const age=ageMonthsNow(),done=state.profile.completedMilestones||[];
+ const checkpoints=[...new Set(DEVELOPMENT_MILESTONES.map(x=>x[2]))].sort((a,b)=>a-b);
+ const firstStage=age===null?-1:checkpoints.findIndex(m=>m>=age);
+ const visibleStages=firstStage<0?[]:checkpoints.slice(firstStage,Math.min(firstStage+2,checkpoints.length));
+ const items=DEVELOPMENT_MILESTONES.filter(x=>visibleStages.includes(x[2]));
  const f=forecastFor('feeding'),s=forecastFor('sleep'),since=new Date(now());since.setDate(since.getDate()-developmentRange);since.setHours(0,0,0,0);
  const ev=state.events.filter(e=>new Date(e.startAt)>=since),feeds=ev.filter(e=>e.type==='feeding'),sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt),sleepTotal=sleeps.reduce((n,e)=>n+mins(e.startAt,e.endAt),0);
  const growth=state.events.filter(e=>e.type==='growth'&&e.weight).sort((a,b)=>new Date(a.startAt)-new Date(b.startAt)).slice(-6),weights=growth.map(e=>Number(e.weight)),min=weights.length?Math.min(...weights):0,max=weights.length?Math.max(...weights):0;
- let mh='';items.forEach(x=>{const marked=done.includes(x[0]);mh+='<article class="dev-milestone '+(marked?'is-done':'')+'"><div class="dev-milestone-icon">'+(marked?'✓':'✦')+'</div><div class="dev-milestone-copy"><b>'+esc(x[3])+'</b><small>'+esc(x[4])+'</small><span>'+x[1]+'–'+x[2]+' мес. · ориентир</span></div><button class="dev-check" data-milestone-toggle="'+x[0]+'">'+(marked?'Отмечено':'Умеет?')+'</button></article>';});
- if(!mh)mh='<div class="empty">Добавьте дату рождения в профиле — появятся возрастные ориентиры.</div>';
+ let mh='';
+ if(age===null)mh='<div class="empty">Добавьте дату рождения в профиле — появятся ориентиры по возрасту.</div>';
+ else if(firstStage<0)mh='<div class="empty">Подборка ориентиров в приложении рассчитана до пяти лет.</div>';
+ else visibleStages.forEach(stage=>{
+  const stageItems=items.filter(x=>x[2]===stage),markedCount=stageItems.filter(x=>done.includes(x[0])).length;
+  const stageTitle=stage<12?'К '+stage+' месяцам':stage===12?'К году':stage%12===0?'К '+(stage/12)+' годам':'К '+Math.floor(stage/12)+' г. '+(stage%12)+' мес.';
+  mh+='<section class="dev-stage"><div class="dev-stage-head"><b>'+stageTitle+'</b><span>'+markedCount+' из '+stageItems.length+'</span></div><div class="dev-stage-grid">'+stageItems.map(x=>{
+   const marked=done.includes(x[0]);
+   return '<article class="dev-milestone '+(marked?'is-done':'')+'"><div class="dev-milestone-icon">'+(marked?'✓':'✦')+'</div><div class="dev-milestone-copy"><b>'+esc(x[3])+'</b><small>'+esc(x[4])+'</small><span>'+esc(x[5])+'</span></div><button class="dev-check" data-milestone-toggle="'+x[0]+'">'+(marked?'Отмечено':'Отметить')+'</button></article>';
+  }).join('')+'</div></section>';
+ });
  const fc=(label,icon,x)=>'<div class="dev-forecast"><span>'+icon+'</span><div><small>'+label+'</small><b>'+(x?new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(x.at):'Пока мало данных')+'</b><em>'+(x?'По журналу: примерно каждые '+dur(x.interval)+' · '+(x.count+1)+' отметок':'Нужно не менее 4 отметок с интервалами')+'</em></div></div>';
  let bars='';growth.forEach(e=>{const w=Number(e.weight),h=max===min?55:Math.round(22+(w-min)/(max-min)*54);bars+='<div class="dev-growth-col"><div class="dev-growth-bar" style="height:'+h+'px"></div><b>'+w.toLocaleString('ru-RU')+' кг</b><small>'+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(new Date(e.startAt))+'</small></div>';});
  let html='<div class="view-title">Развитие и прогнозы</div>';
