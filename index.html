@@ -1444,6 +1444,38 @@ html.dark-theme .day-intro .day-photo-home:after{
 <script>
 (()=>{
 'use strict';
+
+const QP_KEY='malyavochka_quick_panel_v1';
+const QP_ALL={feeding:['🍼','Кормление'],sleep:['🌙','Сон'],diaper:['🧷','Подгузник'],note:['✎','Заметка'],pumping:['🤍','Сцеживание'],health:['🌡️','Здоровье'],gas:['🫧','Газики'],activity:['🧸','Активность'],growth:['📏','Рост и вес'],milestone:['⭐','Достижение'],vaccinations:['💉','Прививки']};
+const QP_DEFAULT=['feeding','sleep','diaper','note','pumping','gas'];
+function qpList(){try{const v=JSON.parse(localStorage.getItem(QP_KEY)||'null');if(Array.isArray(v)&&v.length)return v.filter(k=>QP_ALL[k]);}catch(e){}return QP_DEFAULT.slice();}
+function qpSave(l){try{localStorage.setItem(QP_KEY,JSON.stringify(l));}catch(e){}}
+function quickPanelHTML(ctx){
+  const btns=qpList().map(k=>{const [ic,lb]=QP_ALL[k];let l=lb;if(k==='feeding'&&ctx.activeFeed)l='Кормление идёт';if(k==='sleep')l=ctx.activeSleep?'Завершить сон':'Сон';return `<button type="button" class="qp-btn" data-action="${k}"><span class="qp-ic">${ic}</span><span class="qp-lb">${l}</span></button>`}).join('');
+  return `<div class="qp-wrap"><div class="qp-head"><div><h3>Добавить запись</h3><p>Нажмите, чтобы записать</p></div><button type="button" class="qp-edit" data-qp-edit>Изменить</button></div><div class="qp-row">${btns}</div></div>`;
+}
+let qpDraft=null;
+function qpSheet(){
+  const d=qpDraft;
+  const on=d.map((k,i)=>`<div class="qp-item"><span class="qp-name">${QP_ALL[k][0]} ${QP_ALL[k][1]}</span><span class="qp-move"><button type="button" data-qp-up="${i}" ${i===0?'disabled':''} aria-label="Выше">↑</button><button type="button" data-qp-down="${i}" ${i===d.length-1?'disabled':''} aria-label="Ниже">↓</button><button type="button" data-qp-off="${i}" aria-label="Убрать">✕</button></span></div>`).join('');
+  const add=Object.keys(QP_ALL).filter(k=>!d.includes(k)).map(k=>`<button type="button" class="qp-chip" data-qp-on="${k}">${QP_ALL[k][0]} ${QP_ALL[k][1]}</button>`).join('');
+  openSheet('Быстрые записи',`<p class="inline-help">Что показывать на главном экране и в каком порядке.</p><div class="qp-list">${on||'<p class="inline-help">Ничего не выбрано</p>'}</div><p class="inline-help">Добавить</p><div class="qp-add">${add||'<span class="inline-help">Всё уже добавлено</span>'}</div><div class="qp-actions"><button type="button" data-qp-reset>Стандартные</button><button type="button" class="primary" data-qp-save>Готово</button></div>`);
+}
+function qpOpen(){qpDraft=qpList();qpSheet();}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const edit=t.closest('[data-qp-edit]');if(edit){qpOpen();return;}
+  if(!qpDraft)return;
+  const b=t.closest('button[data-qp-up],button[data-qp-down],button[data-qp-off],button[data-qp-on],button[data-qp-save],button[data-qp-reset]');
+  if(!b)return;
+  if(b.dataset.qpUp!==undefined){const i=+b.dataset.qpUp;if(i>0)[qpDraft[i-1],qpDraft[i]]=[qpDraft[i],qpDraft[i-1]];}
+  else if(b.dataset.qpDown!==undefined){const i=+b.dataset.qpDown;if(i<qpDraft.length-1)[qpDraft[i+1],qpDraft[i]]=[qpDraft[i],qpDraft[i+1]];}
+  else if(b.dataset.qpOff!==undefined){qpDraft.splice(+b.dataset.qpOff,1);}
+  else if(b.dataset.qpOn!==undefined){qpDraft.push(b.dataset.qpOn);}
+  else if(b.hasAttribute('data-qp-reset')){qpDraft=QP_DEFAULT.slice();}
+  else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
+  qpSheet();
+});
 const APP_VERSION='2.5.102';
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
@@ -1556,15 +1588,10 @@ function renderToday(){
  ${lastFeed?`<div class="last-feed-note"><span class="last-feed-icon">🍼</span><span><b>Последнее кормление</b><small>${elapsedText(lastFeed.startAt)} назад · ${fmtTime(lastFeed.startAt)}</small></span><span class="last-feed-caption">по журналу</span></div>`:`<div class="last-feed-note is-empty"><span class="last-feed-icon">🍼</span><span><b>Кормлений пока нет</b><small>Первая отметка появится в сводке дня</small></span></div>`}
  ${activeHTML()}
  <section class="quick-section">
-   <div class="compact-section-head"><div><h3>Добавить запись</h3><p>Самое нужное — в одно касание</p></div></div>
-   <div class="quick-grid v2">
-    <button class="quick feed" data-action="feeding"><span class="qicon">🍼</span><span class="quick-copy"><b>Кормление</b><small>${activeFeed?'Кормление идёт':'Грудь · смесь · прикорм'}</small></span><span class="quick-arrow">＋</span></button>
-    <button class="quick sleep" data-action="sleep"><span class="qicon">🌙</span><span class="quick-copy"><b>${activeSleep?'Завершить сон':'Сон'}</b><small>${activeSleep?'Таймер уже идёт':'Начать или добавить'}</small></span><span class="quick-arrow">${activeSleep?'Ⅱ':'＋'}</span></button>
-    <button class="quick diaper" data-action="diaper"><span class="qicon">🧷</span><span class="quick-copy"><b>Подгузник</b><small>Мокрый · грязный · сухой</small></span><span class="quick-arrow">＋</span></button>
-    <button class="quick note" data-action="note"><span class="qicon">✎</span><span class="quick-copy"><b>Заметка</b><small>Сохранить важный момент</small></span><span class="quick-arrow">＋</span></button>
-   </div>
+   
+   ${quickPanelHTML({activeFeed,activeSleep})}
    <button type="button" class="voice-journal-quick" data-voice-open><span class="voice-mic-icon">🎙️</span><span class="voice-copy"><b>Записать голосом</b><small>Расскажите, что произошло — запись заполнится сама</small></span><span class="voice-arrow">→</span></button>
-   <div class="secondary-actions"><button data-action="gas">🫧 Газики</button><button data-action="pumping">🤍 Сцеживание</button><button data-action="activity">🧸 Активность</button><button data-action="moreActions">＋ Ещё записи</button></div>
+   
  </section>
  <section class="day-feed">
    <div class="compact-section-head"><div><h3>Сегодня</h3><p>${recent.length?`${ev.length} ${ev.length===1?'событие':ev.length<5?'события':'событий'} за день`:'История дня начнётся с первой записи'}</p></div><button class="text-link" data-goto="history">Весь журнал →</button></div>
@@ -2809,6 +2836,29 @@ html:not(.dark-theme) body #mainView .quick-grid.v2 .quick-copy,html:not(.dark-t
 html:not(.dark-theme) body #mainView .quick-grid.v2 .qicon{margin:0!important;width:46px!important;height:46px!important;border-radius:50%!important}
 html:not(.dark-theme) body .nav-tabs .nav-btn{font-size:0!important;gap:0!important;justify-content:center!important}
 html:not(.dark-theme) body .nav-tabs .nav-btn svg{width:24px!important;height:24px!important;margin:0!important}
+</style>
+<style id="quick-panel-css">
+.qp-wrap{margin:0 0 20px}
+.qp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 12px}
+.qp-head h3{margin:0;font-size:18px;font-weight:800;color:#2b3340}
+.qp-head p{margin:3px 0 0;font-size:13px;color:#8a92a0}
+.qp-edit{border:0;border-radius:999px;padding:9px 16px;background:#e8ebf0;color:#6b4f88;font:inherit;font-size:14px;font-weight:700;box-shadow:6px 6px 12px rgba(138,148,164,.42),-6px -6px 12px rgba(255,255,255,.95)}
+.qp-row{display:flex;gap:12px;overflow-x:auto;padding:8px 6px 18px 2px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qp-row::-webkit-scrollbar{display:none}
+.qp-btn{flex:0 0 auto;min-width:172px;height:66px;border:0;border-radius:33px;background:linear-gradient(145deg,#eff2f6,#e1e5eb);box-shadow:8px 8px 16px rgba(138,148,164,.45),-8px -8px 16px rgba(255,255,255,.98);display:flex;align-items:center;gap:12px;padding:0 22px 0 9px;color:#2b3340;font:inherit;scroll-snap-align:start;cursor:pointer;transition:box-shadow .18s ease,transform .12s ease}
+.qp-btn:active{transform:scale(.97);box-shadow:inset 6px 6px 12px rgba(138,148,164,.55),inset -6px -6px 12px rgba(255,255,255,.95)}
+.qp-ic{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:#e8ebf0;box-shadow:inset 4px 4px 8px rgba(138,148,164,.45),inset -4px -4px 8px rgba(255,255,255,.95)}
+.qp-lb{font-size:16px;font-weight:700;white-space:nowrap}
+.qp-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 12px 12px 16px;margin:8px 0;border-radius:18px;background:linear-gradient(145deg,#eff2f6,#e1e5eb);box-shadow:6px 6px 12px rgba(138,148,164,.35),-6px -6px 12px rgba(255,255,255,.95)}
+.qp-name{font-size:15px;font-weight:700}
+.qp-move{display:flex;gap:6px}
+.qp-move button{width:36px;height:36px;border:0;border-radius:50%;background:#e8ebf0;color:#4b5563;font-size:15px;box-shadow:4px 4px 8px rgba(138,148,164,.35),-4px -4px 8px rgba(255,255,255,.95)}
+.qp-move button:disabled{opacity:.35}
+.qp-add{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}
+.qp-chip{border:0;border-radius:999px;padding:10px 14px;background:#e8ebf0;color:#2b3340;font:inherit;font-size:14px;font-weight:600;box-shadow:5px 5px 10px rgba(138,148,164,.38),-5px -5px 10px rgba(255,255,255,.95)}
+.qp-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.qp-actions button{flex:1;border:0;border-radius:999px;padding:13px;background:#e8ebf0;color:#2b3340;font:inherit;font-weight:700;box-shadow:5px 5px 10px rgba(138,148,164,.38),-5px -5px 10px rgba(255,255,255,.95)}
+.qp-actions .primary{background:#78658e;color:#fff;box-shadow:4px 4px 10px rgba(91,70,113,.3)}
 </style>
 </body>
 </html>
