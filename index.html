@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="styles.css?v=2.6.43">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.51">
-<link rel="stylesheet" href="styles.tiles.css?v=2.6.54">
+<link rel="stylesheet" href="styles.tiles.css?v=2.6.56">
 
 
 
@@ -197,7 +197,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.54';
+const APP_VERSION='2.6.56';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -422,7 +422,7 @@ function seekMelody(value){
 function timeLabel(seconds){const n=Math.max(0,Math.floor(seconds||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function updateLullabyPlayer(){
  const track=lullabies[melodyCurrent],status=document.getElementById('lullabyPlayer');
- document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.textContent=melodyPlaying?'Ⅱ':'▶';b.setAttribute('aria-label',melodyPlaying?'Пауза':'Продолжить');});
+ document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.textContent=melodyPlaying?'Ⅱ':'▶';b.setAttribute('aria-label',melodyPlaying?'Пауза':'Продолжить');b.setAttribute('aria-pressed',String(!!melodyPlaying));});
  document.querySelectorAll('[data-melody]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.melody)===melodyCurrent&&melodyPlaying)));
  let label='';
  if(soundSource&&activeNoiseKind){const names={white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'};label='Сейчас звучит: '+names[activeNoiseKind];}
@@ -1500,6 +1500,7 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
     var els=root.querySelectorAll('button,a');
     for(var i=0;i<els.length;i++)fix(els[i]);
   }
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-story-shelf-scroll]');if(!b)return;b.classList.add('key-flash');setTimeout(function(){b.classList.remove('key-flash');},260);},true);
   scan(document.body);
   new MutationObserver(function(list){
     for(var i=0;i<list.length;i++){var m=list[i];var t=m.target.nodeType===1?m.target:m.target.parentElement;if(t){var b=t.closest&&t.closest('button,a');if(b)fix(b);}

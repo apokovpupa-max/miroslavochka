@@ -196,3 +196,32 @@ html body #mainView :is(.filter.active,.sound-timer-preset.active,.calm-melody[a
 }
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{transform:none!important}
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{transform:translateY(2px)!important}
+
+/* Play/pause key of the lullaby player: stays sunk while the music plays */
+html body #mainView [data-lullaby-toggle][aria-pressed="true"],
+html body #mainView .story-transport[data-lullaby-toggle][aria-pressed="true"]{
+  box-shadow:var(--tile-sunk)!important;color:var(--tile-accent)!important;transform:translateY(3px)!important;
+}
+/* Story arrows: a short press, then back up. No sticky sunk state. */
+html body #mainView .story-shelf-tools .story-shelf-arrow:active,
+html body #mainView .story-shelf-tools .story-shelf-arrow.key-flash{
+  transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow:not(:active):not(.key-flash){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+/* Focus after a tap is not a pressed state: keys return to their raised tile */
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+/* Playing noise or lullaby card stays sunk after release (strongest selector, both themes) */
+html body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound,
+html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound:not(:active),
+html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody:not(:active){
+  box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
+}
+html.dark-theme body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound,
+html.dark-theme body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody{
+  box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
+}
