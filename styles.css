@@ -3063,3 +3063,51 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 #nightLightOverlay .nl-chip[aria-pressed=true],#nightLightOverlay .nl-track[aria-pressed=true]{background:color-mix(in srgb,var(--night-color,#ffb45c) 26%,rgba(255,255,255,.08))!important;border-color:color-mix(in srgb,var(--night-color,#ffb45c) 55%,rgba(255,255,255,.15))!important}
 @media(max-height:740px){#nightLightOverlay .nl-dial{width:min(64vw,236px)!important;height:min(64vw,236px)!important}}
 @media(max-width:370px){#nightLightOverlay .nl-dial{width:72vw!important;height:72vw!important}}
+
+
+/* 2.6.97 — tactile unified nightlight control surface */
+#nightLightOverlay{background:var(--night-color,#ffb45c)!important;transition:background .25s ease}
+#nightLightOverlay .night-screen{background:var(--night-color,#ffb45c)!important;transition:background .25s ease}
+#nightLightOverlay .night-screen::before{background:var(--night-color,#ffb45c)!important;opacity:var(--night-scene-opacity,0)!important;transition:opacity .25s ease,background .25s ease}
+#nightLightOverlay .nl-control-stage{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"hue hue" "light timer";align-items:center;gap:8px 14px;min-height:0;margin:4px 0 10px}
+#nightLightOverlay .nl-hue-control{grid-area:hue;position:relative;padding:2px 10px 10px;text-align:center}
+#nightLightOverlay .nl-control-caption{font-size:9px;letter-spacing:2px;font-weight:850;opacity:.58}
+#nightLightOverlay #nightHueScale{display:block;width:100%;height:20px;margin:7px 0 0;appearance:none;background:linear-gradient(90deg,#e58c83,#e8b17e,#e5d58c,#a9c89d,#91b8c6,#a8a0ce,#d39bb8);border:5px solid rgba(255,255,255,.23);border-radius:30px;box-shadow:inset 3px 3px 7px rgba(75,48,28,.22),inset -2px -2px 5px rgba(255,255,255,.65),4px 5px 12px rgba(78,49,29,.14);touch-action:pan-x}
+#nightLightOverlay #nightHueScale::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:#e9dfd1;border:1px solid rgba(255,255,255,.8);box-shadow:5px 5px 10px rgba(79,52,33,.23),-4px -4px 9px rgba(255,255,255,.9)}
+#nightLightOverlay .nl-dial-wrap{grid-area:light;padding:0}
+#nightLightOverlay .nl-dial{width:clamp(145px,42vw,178px);height:clamp(145px,42vw,178px);background:var(--night-color);border-radius:50%;box-shadow:12px 12px 25px rgba(70,43,24,.22),-10px -10px 24px rgba(255,255,255,.58),inset 2px 2px 5px rgba(255,255,255,.34)}
+#nightLightOverlay .nl-dial::before{background:conic-gradient(from 240deg,#b9a99a 0deg,var(--night-color) var(--dial-angle),rgba(90,67,48,.14) var(--dial-angle),rgba(90,67,48,.14) 300deg,transparent 300deg);filter:none}
+#nightLightOverlay .nl-dial::after{background:var(--night-color);box-shadow:inset 6px 6px 12px rgba(80,52,31,.16),inset -6px -6px 12px rgba(255,255,255,.58)}
+#nightLightOverlay .nl-dial-power{background:var(--night-color);box-shadow:7px 7px 14px rgba(70,43,24,.2),-6px -6px 13px rgba(255,255,255,.62),inset 1px 1px 2px rgba(255,255,255,.3);border:0}
+#nightLightOverlay .nl-dial-thumb{background:#e9dfd1;box-shadow:5px 5px 10px rgba(70,43,24,.25),-4px -4px 8px rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.7)}
+#nightLightOverlay .nl-timer-wheel{grid-area:timer;align-self:center;padding:8px 4px;text-align:center;background:transparent!important;box-shadow:none!important;border:0!important}
+#nightLightOverlay .nl-timer-top{display:flex;flex-direction:column;gap:4px;align-items:center}
+#nightLightOverlay .nl-timer-top output{font-size:12px;font-weight:850;letter-spacing:1px}
+#nightLightOverlay .nl-timer-arc{--timer-progress:1;position:relative;width:clamp(132px,38vw,160px);height:clamp(132px,38vw,160px);margin:7px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -135deg,var(--night-color) calc(var(--timer-progress)*270deg),rgba(93,68,47,.18) 0deg 270deg,transparent 270deg);box-shadow:inset 6px 6px 12px rgba(70,43,24,.18),inset -5px -5px 10px rgba(255,255,255,.56),7px 7px 15px rgba(70,43,24,.12),-6px -6px 14px rgba(255,255,255,.48)}
+#nightLightOverlay .nl-timer-arc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;touch-action:none}
+#nightLightOverlay .nl-timer-center{width:68%;height:68%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--night-color);box-shadow:inset 5px 5px 10px rgba(70,43,24,.16),inset -5px -5px 10px rgba(255,255,255,.6)}
+#nightLightOverlay .nl-timer-center strong{font-size:28px;font-weight:850;font-variant-numeric:tabular-nums}
+#nightLightOverlay .nl-timer-center small{font-size:8px;letter-spacing:2px;opacity:.6}
+#nightLightOverlay .nl-timer-cancel{border:0!important;background:var(--night-color)!important;border-radius:20px!important;padding:7px 15px!important;box-shadow:4px 4px 8px rgba(70,43,24,.17),-4px -4px 8px rgba(255,255,255,.58)!important;font-size:10px!important}
+#nightLightOverlay .nl-panel{gap:8px!important;overflow-y:auto;min-height:0}
+#nightLightOverlay .nl-card{background:var(--night-color)!important;border:0!important;border-radius:22px!important;box-shadow:7px 7px 15px rgba(70,43,24,.17),-7px -7px 15px rgba(255,255,255,.52),inset 1px 1px 2px rgba(255,255,255,.24)!important;padding:12px!important}
+#nightLightOverlay .nl-disclosure summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:34px;cursor:pointer}
+#nightLightOverlay .nl-disclosure summary::-webkit-details-marker{display:none}
+#nightLightOverlay .nl-disclosure summary>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:2px}
+#nightLightOverlay .nl-disclosure summary strong{font-size:13px}
+#nightLightOverlay .nl-disclosure summary small{font-size:10px;opacity:.62}
+#nightLightOverlay .nl-chevron{font-size:20px;opacity:.65;transition:transform .2s}
+#nightLightOverlay details[open] .nl-chevron{transform:rotate(180deg)}
+#nightLightOverlay .nl-sound-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+#nightLightOverlay .nl-chip{min-height:38px;border:0!important;border-radius:13px!important;background:var(--night-color)!important;box-shadow:inset 3px 3px 6px rgba(70,43,24,.16),inset -3px -3px 6px rgba(255,255,255,.56)!important;font-size:10px!important}
+#nightLightOverlay .nl-chip[aria-pressed=true]{box-shadow:inset 4px 4px 8px rgba(70,43,24,.22),inset -3px -3px 6px rgba(255,255,255,.45)!important}
+#nightLightOverlay .nl-music-card .nl-section-heading{margin:0 0 8px}
+#nightLightOverlay .nl-now-playing{background:var(--night-color)!important;border:0!important;border-radius:16px!important;box-shadow:inset 4px 4px 8px rgba(70,43,24,.14),inset -4px -4px 8px rgba(255,255,255,.52)!important}
+#nightLightOverlay .nl-now-playing>button{background:var(--night-color)!important;border:0!important;box-shadow:4px 4px 8px rgba(70,43,24,.17),-4px -4px 8px rgba(255,255,255,.58)!important}
+#nightLightOverlay .nl-track-disclosure{margin-top:8px}
+#nightLightOverlay .nl-list{margin-top:8px}
+#nightLightOverlay .nl-volume-control{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:11px;font-weight:750}
+#nightLightOverlay .nl-volume-ends{display:flex;align-items:center;gap:7px;flex:1}
+#nightLightOverlay .nl-volume-ends small{font-size:9px;opacity:.58}
+#nightLightOverlay #nlVolumeSlider{flex:1;min-width:0;accent-color:#9c8068}
+@media(max-height:740px){#nightLightOverlay .nl-control-stage{gap:3px 8px;margin:0 0 5px}#nightLightOverlay .nl-dial{width:132px;height:132px}#nightLightOverlay .nl-timer-arc{width:122px;height:122px}#nightLightOverlay .nl-panel{gap:6px!important}#nightLightOverlay .nl-card{padding:9px!important}}
