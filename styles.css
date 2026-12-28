@@ -2723,3 +2723,17 @@ html.dark-theme .day-intro .day-photo-home{border-color:rgba(255,255,255,.14)!im
  .day-intro .day-photo-home{flex-basis:88px!important;width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;max-width:88px!important}
  .day-intro-copy h2{font-size:20px!important}
 }
+
+
+/* 2.6.69 — crisp navigation glyphs in light/day theme.
+   Keep the raised key shadows; remove only the blur applied to the SVG artwork. */
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn svg{
+  filter:none!important;
+  opacity:1!important;
+  stroke-width:1.9!important;
+  shape-rendering:geometricPrecision!important;
+}
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.active svg{
+  filter:none!important;
+  stroke-width:1.9!important;
+}
