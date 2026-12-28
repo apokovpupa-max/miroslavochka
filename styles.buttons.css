@@ -127,3 +127,102 @@ html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-ope
 html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open])::before{background-color:var(--btn-ink)!important}
 html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after{color:var(--btn-accent-ink)!important}
 html body #mainView .story-shelf-tools #storyShelfCount,html body #mainView .story-shelf-tools > b{white-space:nowrap!important;flex:none!important}
+
+/* ==========================================================
+   Round 3: flat, sharp top edge; depth from long, soft shadows;
+   pressed-in state while a lullaby or noise is playing.
+   ========================================================== */
+:root{
+  --btn-flat-radius:6px 6px 20px 20px;
+  --btn-long:
+    0 16px 24px -10px rgba(96,104,126,.42),
+    0 6px 12px -4px rgba(96,104,126,.22),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -2px 3px rgba(96,104,126,.18);
+  --btn-long-press:
+    inset 0 6px 12px -2px rgba(96,104,126,.42),
+    inset 0 -1px 0 rgba(255,255,255,.85);
+  --btn-long-press-accent:
+    inset 0 6px 14px -2px rgba(78,53,112,.40),
+    inset 0 -1px 0 rgba(255,255,255,.8);
+}
+html.dark-theme{
+  --btn-long:
+    0 16px 26px -10px #05070a,
+    0 6px 12px -4px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 0 -2px 3px rgba(0,0,0,.35);
+  --btn-long-press:
+    inset 0 7px 14px -2px #05070a,
+    inset 0 -1px 0 rgba(255,255,255,.04);
+  --btn-long-press-accent:
+    inset 0 7px 14px -2px #05070a,
+    inset 0 -1px 0 rgba(184,158,208,.2);
+}
+
+/* Flat top, rounded bottom, long soft shadow */
+html body #mainView :is(.calm-melody,.filter,.sound-timer-preset,.pill-btn,.action-btn,.save-btn,.night-toggle,.calm-stop,.today-btn,.dev-check),
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]{
+  border-radius:var(--btn-flat-radius)!important;
+  box-shadow:var(--btn-long)!important;
+}
+
+/* Pressed while playing: lullaby and noise stay sunk for as long as they play */
+html body #mainView button.calm-melody[aria-pressed="true"],
+html body #mainView button.calm-sound[aria-pressed="true"],
+html body #mainView button.calm-sound.is-active,
+html body #mainView button.calm-sound.is-playing{
+  box-shadow:var(--btn-long-press-accent)!important;
+  background:var(--btn-accent-face)!important;
+  color:var(--btn-accent-ink)!important;
+  transform:none!important;
+  border-radius:var(--btn-flat-radius)!important;
+}
+html body #mainView button.calm-melody:not([aria-pressed="true"]),
+html body #mainView button.calm-sound:not([aria-pressed="true"]):not(.is-active):not(.is-playing){
+  box-shadow:var(--btn-long)!important;
+}
+html.dark-theme body #mainView button.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound.is-active,
+html.dark-theme body #mainView button.calm-sound.is-playing{
+  box-shadow:var(--btn-long-press-accent)!important;
+  background:var(--btn-accent-face)!important;
+}
+
+/* Hidden scrollbars on horizontal shelves and rows (same behaviour everywhere) */
+html body :is(.story-shelf,.story-carousel,.filter-row,.calm-sound-grid,.qp-row,.history-filters,.chip-row,.toolbar){
+  scrollbar-width:none!important;
+}
+html body :is(.story-shelf,.story-carousel,.filter-row,.calm-sound-grid,.qp-row,.history-filters,.chip-row,.toolbar)::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* Text arrows replaced by one drawn chevron style (markup stays, glyph is hidden) */
+html body #mainView [data-arrow]{position:relative}
+html body #mainView [data-arrow] .arrow-glyph{display:none!important}
+html body #mainView [data-arrow]::after{
+  content:""!important;display:inline-block!important;width:7px!important;height:7px!important;margin:0 2px!important;
+  border-top:2px solid currentColor!important;border-right:2px solid currentColor!important;vertical-align:middle!important;
+}
+html body #mainView [data-arrow="r"]::after{transform:rotate(45deg)!important}
+html body #mainView [data-arrow="l"]::after{transform:rotate(-135deg)!important}
+
+/* Strongest selector for the pressed state (wins over older light and dark rules) */
+html body #mainView button.calm-melody.melody-card.calm-melody[aria-pressed="true"],
+html body #mainView button.calm-sound.calm-sound[aria-pressed="true"]{
+  box-shadow:var(--btn-long-press-accent)!important;
+  background:var(--btn-accent-face)!important;
+  color:var(--btn-accent-ink)!important;
+  transform:none!important;
+}
+html.dark-theme body #mainView button.calm-melody.melody-card.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound.calm-sound[aria-pressed="true"]{
+  box-shadow:var(--btn-long-press-accent)!important;
+  background:var(--btn-accent-face)!important;
+}
+
+/* Journal prev/next: one chevron, centred (removes the old stacked ::before chevron) */
+html body #mainView [data-arrow]{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;line-height:1!important}
+html body #mainView [data-arrow]::before{content:none!important;display:none!important}
+html body #mainView [data-arrow]::after{margin:0!important;width:8px!important;height:8px!important;border-width:2px 2px 0 0!important}
+html body #mainView .toolbar [data-arrow],html body #mainView .history-nav [data-arrow],html body #mainView [data-arrow].pill-btn{height:46px!important;min-height:46px!important;max-height:46px!important;padding:0 16px!important;align-items:center!important}
+html body #mainView [data-arrow]::after{position:relative!important;top:-6px!important;vertical-align:baseline!important}

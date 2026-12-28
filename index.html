@@ -14,7 +14,7 @@
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
 <link rel="stylesheet" href="styles.css?v=2.6.43">
-<link rel="stylesheet" href="styles.buttons.css?v=2.6.44">
+<link rel="stylesheet" href="styles.buttons.css?v=2.6.45">
 
 
 
@@ -195,7 +195,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.44';
+const APP_VERSION='2.6.45';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -1476,6 +1476,35 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
 
 
 
+<script id="arrow-normalizer">
+(function(){
+  var L=/^[\s]*[←‹]\s*/, R=/\s*[→›]\s*$/;
+  function fix(el){
+    if(!el||el.nodeType!==1||el.tagName==='SCRIPT'||el.tagName==='STYLE')return;
+    if(el.dataset.arrowDone&&el.dataset.arrowDone===el.textContent)return;
+    var mode=null;
+    var nodes=[];var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode())nodes.push(n);
+    if(!nodes.length)return;
+    var first=nodes[0], last=nodes[nodes.length-1];
+    if(L.test(first.textContent)){first.textContent=first.textContent.replace(L,'');mode='l';}
+    if(R.test(last.textContent)){last.textContent=last.textContent.replace(R,'');mode=mode||'r';}
+    if(mode){
+      if(el.dataset.arrow!==mode)el.dataset.arrow=mode;
+      el.dataset.arrowDone=el.textContent;
+    }
+  }
+  function scan(root){
+    if(!root||root.nodeType!==1)return;
+    var els=root.querySelectorAll('button,a');
+    for(var i=0;i<els.length;i++)fix(els[i]);
+  }
+  scan(document.body);
+  new MutationObserver(function(list){
+    for(var i=0;i<list.length;i++){var m=list[i];var t=m.target.nodeType===1?m.target:m.target.parentElement;if(t){var b=t.closest&&t.closest('button,a');if(b)fix(b);}
+      for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType===1)scan(n);}}
+  }).observe(document.body,{childList:true,characterData:true,subtree:true});
+})();
+</script>
 <script id="glyphs-and-share">
 (function(){
   /* One line-icon set instead of emoji. Only elements whose whole text is a single emoji are swapped,
