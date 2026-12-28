@@ -531,3 +531,72 @@ html body #mainView .day-feed .compact-section-head>button.text-link::after{
   margin:0 2px 0 0!important;
   filter:none!important;
 }
+
+
+/* 2.6.78 — normalize event chooser cards in both themes. */
+/* Feeding/sleep/pumping mode: one clean horizontal action row, no icon offset. */
+html body #modalRoot .quick-choices:has(.quick-choice[data-event-mode]){
+  display:flex!important;flex-direction:column!important;gap:14px!important;
+}
+html body #modalRoot .quick-choice[data-event-mode]{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:88px!important;height:auto!important;padding:16px 20px!important;
+  gap:16px!important;border:0!important;border-radius:24px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;text-align:left!important;
+  font-size:17px!important;font-weight:750!important;line-height:1.3!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  display:grid!important;place-items:center!important;flex:0 0 54px!important;
+  width:54px!important;height:54px!important;margin:0!important;padding:0!important;
+  border-radius:50%!important;background:var(--tile-bg)!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.22),inset -3px -3px 6px rgba(255,255,255,.78)!important;
+  color:var(--tile-accent)!important;font-size:22px!important;line-height:1!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] .qp-inline-ic{width:100%!important;height:100%!important;margin:0!important;background:transparent!important;box-shadow:none!important}
+html body #modalRoot .quick-choice[data-event-mode] .qp-svg{width:25px!important;height:25px!important;stroke:currentColor!important}
+html body #modalRoot .quick-choice[data-event-mode]:active{transform:translateY(2px)!important;box-shadow:var(--tile-sunk)!important}
+
+/* Diaper chooser: consistent two-column cards and circular icon wells. */
+html body #modalRoot .quick-choice[data-diaper]{
+  display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;
+  gap:12px!important;min-height:104px!important;height:auto!important;padding:16px 14px!important;
+  border:0!important;border-radius:22px!important;background:var(--tile-bg)!important;
+  color:var(--tile-ink)!important;box-shadow:var(--tile-shadow)!important;
+  font-size:15px!important;font-weight:750!important;line-height:1.25!important;
+}
+html body #modalRoot .quick-choice[data-diaper] > span:first-child{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;margin:0!important;padding:0!important;
+  border-radius:50%!important;background:var(--tile-bg)!important;
+  box-shadow:inset 2px 2px 5px rgba(120,130,150,.22),inset -2px -2px 5px rgba(255,255,255,.78)!important;
+  color:var(--tile-accent)!important;font-size:22px!important;line-height:1!important;
+}
+html body #modalRoot .quick-choice[data-diaper]:active{transform:translateY(2px)!important;box-shadow:var(--tile-sunk)!important}
+
+/* Night palette: visible separation between sheet, choice tiles and icon wells.
+   Emoji/icon spans must never inherit the old square gradient treatment. */
+html.dark-theme body #modalRoot .sheet{
+  background:#252c36!important;color:#edf1f7!important;
+  box-shadow:0 -14px 38px rgba(0,0,0,.42)!important;
+}
+html.dark-theme body #modalRoot .sheet-handle{background:#596575!important}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode],
+html.dark-theme body #modalRoot .quick-choice[data-diaper]{
+  background:#303a48!important;color:#edf1f7!important;border:1px solid rgba(196,207,224,.08)!important;
+  box-shadow:0 7px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-child,
+html.dark-theme body #modalRoot .quick-choice[data-diaper] > span:first-child{
+  background:#252c36!important;color:#cbb5e6!important;
+  box-shadow:inset 3px 3px 6px rgba(0,0,0,.32),inset -2px -2px 5px rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode]:active,
+html.dark-theme body #modalRoot .quick-choice[data-diaper]:active{
+  background:#2a3340!important;box-shadow:inset 3px 3px 7px rgba(0,0,0,.34),inset -2px -2px 5px rgba(255,255,255,.035)!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .quick-choice[data-event-mode]{min-height:82px!important;padding:14px 16px!important;font-size:16px!important}
+ html body #modalRoot .quick-choice[data-diaper]{min-height:98px!important;padding:13px 11px!important;font-size:14px!important;gap:9px!important}
+ html body #modalRoot .quick-choice[data-diaper] > span:first-child{flex-basis:40px!important;width:40px!important;height:40px!important}
+}
