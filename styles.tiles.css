@@ -772,3 +772,20 @@ html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.
  html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
  html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{transition:none!important}
 }
+
+
+/* Animal sound tiles: match the raised/sunken lullaby interaction */
+html body #mainView button[data-animal-sound][aria-pressed="true"]{
+  background:var(--tile-bg)!important;
+  color:var(--tile-accent)!important;
+  box-shadow:var(--tile-sunk)!important;
+  transform:translateY(3px)!important;
+}
+html.dark-theme body #mainView button[data-animal-sound][aria-pressed="true"]{
+  box-shadow:var(--tile-sunk)!important;
+  transform:translateY(3px)!important;
+}
+html body #mainView button[data-animal-sound][aria-pressed="false"]{
+  box-shadow:var(--tile-shadow)!important;
+  transform:none!important;
+}
