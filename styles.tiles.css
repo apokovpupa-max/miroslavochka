@@ -230,3 +230,32 @@ html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-
 html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
   transform:none!important;box-shadow:var(--tile-shadow)!important;
 }
+
+/* Light and night alike: press feedback comes from the timed .key-flash class, not from :active */
+html body #mainView :is(.story-shelf-arrow,.calm-sound,.calm-melody):active:not(.key-flash):not([aria-pressed="true"]){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+html body #mainView :is(.story-shelf-arrow,.calm-sound,.calm-melody).key-flash:not([aria-pressed="true"]){
+  transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+/* No box-shadow transitions on keys: shadows switch at once, so a key can never freeze halfway */
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic,.toolbar .pill-btn[data-arrow]),
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn,
+html body #modalRoot :is(.action-btn,.quick-choice,.save-btn,.calm-stop,.close-btn,.sheet-expand-btn,.story-library-close,.story-player-close){
+  transition:transform .08s ease!important;
+}
+/* Strongest rule: keys never animate their shadow (a frozen shadow was the "stuck halfway" the owner saw) */
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow,
+html body #mainView .calm-sound.calm-sound.calm-sound,
+html body #mainView .calm-melody.calm-melody.calm-melody,
+html body #mainView .cal-arrow.cal-arrow.cal-arrow,
+html body #mainView .icon-btn.icon-btn.icon-btn,
+html body #mainView .pill-btn.pill-btn.pill-btn,
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset,
+html body #mainView .filter.filter.filter,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn{
+  transition-property:transform!important;transition-duration:.08s!important;transition-timing-function:ease!important;transition-delay:0s!important;
+}
+html body #mainView :is(.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow,.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound,.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody,.cal-arrow.cal-arrow.cal-arrow.cal-arrow.cal-arrow.cal-arrow,.icon-btn.icon-btn.icon-btn.icon-btn.icon-btn.icon-btn,.pill-btn.pill-btn.pill-btn.pill-btn.pill-btn.pill-btn,.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset,.filter.filter.filter.filter.filter.filter){
+  transition:transform .08s ease!important;
+}
