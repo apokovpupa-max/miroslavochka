@@ -8,16 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.92">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.93">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.92">
+<link rel="stylesheet" href="styles.css?v=2.6.93">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
-<link rel="stylesheet" href="styles.tiles.css?v=2.6.92">
-<link rel="stylesheet" href="styles.sound-library.css?v=2.6.92">
+<link rel="stylesheet" href="styles.tiles.css?v=2.6.93">
+<link rel="stylesheet" href="styles.sound-library.css?v=2.6.93">
 
 
 
@@ -79,6 +79,20 @@
 <button data-night-color="#e86b62" class="nl-dot red" aria-label="Красноватый свет" aria-pressed="false"></button>
 </div>
 <label class="nl-slider"><span>Яркость</span><input id="nightLightLevel" type="range" min="5" max="70" value="28"><output id="nightLightValue">28%</output></label>
+</section>
+<section class="nl-card nl-timer-card" aria-label="Таймер ночника">
+<div class="nl-label">Таймер отключения</div>
+<div class="nl-timer-readout" id="nightTimerCountdown" aria-live="off">Не установлен</div>
+<div class="nl-timer-presets">
+<button type="button" data-night-timer="5">5 мин</button>
+<button type="button" data-night-timer="10">10 мин</button>
+<button type="button" data-night-timer="15">15 мин</button>
+<button type="button" data-night-timer="30">30 мин</button>
+<button type="button" data-night-timer="60">1 час</button>
+</div>
+<label class="nl-timer-slider"><span>Другое время</span><input id="nightTimerScale" type="range" min="0" max="120" step="5" value="0" aria-label="Время до отключения ночника"><output id="nightTimerValue">Выкл.</output></label>
+<p class="nl-timer-caption" id="nightTimerCaption">Выберите интервал — отсчёт начнётся сразу.</p>
+<button type="button" class="nl-timer-cancel" data-night-timer="0">Отменить таймер</button>
 </section>
 <section class="nl-card">
 <div class="nl-label">Шум</div>
@@ -193,7 +207,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.92';
+const APP_VERSION='2.6.93';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -265,7 +279,7 @@ function applyProfilePhotoPosition(){if(!pendingProfilePhoto)return;state.profil
 function removeProfilePhoto(){if(!state.profile.photoData)return;state.profile.photoData='';state.profile.photoPositionX=50;state.profile.photoPositionY=28;persist(true);document.querySelectorAll('[data-profile-photo-button]').forEach(b=>b.innerHTML=profilePhotoButtonContent());document.querySelectorAll('[data-profile-photo-remove]').forEach(b=>b.hidden=true);notify('Фотография удалена');}
 const defaults=()=>({version:1,appVersion:APP_VERSION,savedAt:Date.now(),profile:{name:'Ребёнок',gender:'',birthDate:'',notes:'',photoPositionX:50,photoPositionY:28,caregivers:['Мама','Папа'],activeCaregiver:'Мама',feedReminderMinutes:180},events:[],active:{sleep:null,feeding:null,pumping:null},reminders:[],vaccinations:[],calendarNotes:[]});
 let appSwRegistration=null,appUpdateBusy=false;
-let state=defaults(),tab='today',calmSoundMode='noise',audioCtx=null,soundSource=null,activeNoiseKind=null,soundGain=null,melodyTimer=null,soundTimer=null,soundTimerDeadline=0,soundTimerMinutes=0,soundVolume=.18,nightLightOn=false,nightLightLevel=.28,nightLightColor='#ffb45c',historyDate=dateKey(now()),calendarMonth=new Date(now().getFullYear(),now().getMonth(),1),calendarDate=dateKey(now()),historyFilter='all',historyQuery='',toastTimer=null,clockTimer=null;
+let state=defaults(),tab='today',calmSoundMode='noise',audioCtx=null,soundSource=null,activeNoiseKind=null,soundGain=null,melodyTimer=null,soundTimer=null,soundTimerDeadline=0,soundTimerMinutes=0,soundVolume=.18,nightLightOn=false,nightLightLevel=.28,nightLightColor='#ffb45c',nightTimerInterval=null,nightTimerDeadline=0,nightTimerMinutes=0,historyDate=dateKey(now()),calendarMonth=new Date(now().getFullYear(),now().getMonth(),1),calendarDate=dateKey(now()),historyFilter='all',historyQuery='',toastTimer=null,clockTimer=null;
 let melodyCurrent=0,melodyPlaying=false,melodyDuration=0,melodyOffset=0,lullabyAudio=null;
 let animalAudio=null,animalCurrent='',animalPlaying=false;
 let db=null,saveChain=Promise.resolve(),lastDeletedEvent=null,modalReturnFocus=null,developmentRange=7;
@@ -395,6 +409,29 @@ function animalSoundCards(){return ANIMAL_SOUNDS.map(x=>'<button type="button" c
 function resetAnimalSoundButton(audio){if(audio&&animalAudio!==audio)return;animalAudio=null;animalCurrent='';animalPlaying=false;document.querySelectorAll('[data-animal-sound]').forEach(b=>b.setAttribute('aria-pressed','false'));}
 function stopAnimalSound(){const audio=animalAudio;if(audio){try{audio.pause();audio.removeAttribute('src');audio.load();}catch(e){}}resetAnimalSoundButton();}
 async function playAnimalSound(id){const track=ANIMAL_SOUNDS.find(x=>x.id===id);if(!track)return;stopAnimalSound();animalCurrent=id;const audio=new Audio();audio.preload='none';audio.volume=soundVolume;animalAudio=audio;const reset=()=>resetAnimalSoundButton(audio);audio.addEventListener('ended',reset);audio.addEventListener('error',()=>{if(animalAudio===audio){reset();notify('Эта запись сейчас недоступна. Попробуйте другую.');}});audio.addEventListener('pause',()=>{if(animalAudio===audio&&(audio.ended||(Number.isFinite(audio.duration)&&audio.duration>0&&audio.currentTime>=audio.duration-0.15)))reset();});try{const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&titles='+encodeURIComponent('File:'+track.file);const response=await fetch(api);if(!response.ok)throw new Error('audio metadata unavailable');const data=await response.json();const page=Object.values(data.query.pages)[0];const url=page&&page.imageinfo&&page.imageinfo[0]&&page.imageinfo[0].url;if(!url)throw new Error('audio file missing');if(animalAudio!==audio)return;audio.src=url;await audio.play();if(animalAudio===audio){animalPlaying=true;document.querySelectorAll('[data-animal-sound]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animalSound===id)));}}catch(e){if(animalAudio===audio){reset();notify('Эта запись сейчас недоступна. Попробуйте другую.');}}}
+function updateNightTimerUI(){
+ const remain=nightTimerDeadline?Math.max(0,Math.ceil((nightTimerDeadline-Date.now())/1000)):0;
+ const out=document.getElementById('nightTimerCountdown'),scale=document.getElementById('nightTimerScale'),value=document.getElementById('nightTimerValue'),caption=document.getElementById('nightTimerCaption');
+ if(out)out.textContent=nightTimerDeadline?String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0'):'Не установлен';
+ if(scale&&!nightTimerDeadline)scale.value=String(nightTimerMinutes);
+ if(value)value.textContent=nightTimerMinutes?nightTimerMinutes+' мин':'Выкл.';
+ if(caption)caption.textContent=nightTimerDeadline?'По окончании выключатся ночник и все звуки.':nightTimerMinutes?'Таймер готов к запуску.':'Выберите интервал — отсчёт начнётся сразу.';
+ document.querySelectorAll('[data-night-timer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.nightTimer)===nightTimerMinutes&&nightTimerMinutes>0)));
+}
+function setNightTimer(minutes){
+ nightTimerMinutes=Math.max(0,Math.min(120,Number(minutes)||0));
+ clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=nightTimerMinutes?Date.now()+nightTimerMinutes*60000:0;
+ updateNightTimerUI();
+ if(nightTimerDeadline)nightTimerInterval=setInterval(()=>{
+  if(Date.now()>=nightTimerDeadline){
+   clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=0;nightTimerMinutes=0;
+   stopCalmSound();stopAnimalSound();nightLightOn=false;applyNightLight();updateNightTimerUI();
+   notify('Таймер завершён — ночник и все звуки выключены');
+  }else updateNightTimerUI();
+ },250);
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-night-timer]');if(b)setNightTimer(b.dataset.nightTimer);});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='nightTimerScale')setNightTimer(e.target.value);});
 function applyNightLight(){const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen');if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));}el.style.setProperty('--night-color',nightLightColor);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));const meta=document.querySelector('meta[name=\"theme-color\"]');if(meta)meta.content=nightLightOn?nightLightColor:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));}
 function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearInterval(soundTimer);soundTimer=null;soundTimerDeadline=0;updateSoundTimerUI();if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;activeNoiseKind=null;document.querySelectorAll('[data-sound]').forEach(card=>card.setAttribute('aria-pressed','false'));if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
 function updateSoundTimerUI(){const remain=soundTimerDeadline?Math.max(0,Math.ceil((soundTimerDeadline-Date.now())/1000)):0;const value=soundTimerDeadline?String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0'):(soundTimerMinutes?'Ожидает':'Выкл.');const out=document.getElementById('soundTimerCountdown'),cap=document.getElementById('soundTimerCaption'),scale=document.getElementById('soundTimerScale');if(out)out.textContent=value;if(cap)cap.textContent=soundTimerDeadline?'Звук выключится автоматически по окончании отсчёта.':soundTimerMinutes?'Отсчёт начнётся вместе со звуком.':'Выберите время — отсчёт начнётся вместе со звуком.';if(scale&&!soundTimerDeadline)scale.value=String(soundTimerMinutes);document.querySelectorAll('[data-sound-timer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.soundTimer)===soundTimerMinutes)));}
