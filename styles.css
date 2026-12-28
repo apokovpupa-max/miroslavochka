@@ -2909,3 +2909,13 @@ html.dark-theme body #mainView .day-intro .day-summary{border-top-color:rgba(220
   html body #mainView .day-intro .day-photo-home{width:84px!important;height:84px!important;min-width:84px!important;min-height:84px!important;max-width:84px!important;max-height:84px!important}
   html body #mainView .day-intro .day-intro-copy h2{font-size:19px!important}
 }
+
+
+/* 2.6.71 — tighten vertical spacing around the child card. */
+html body #mainView .day-intro.day-intro{margin-top:0!important;margin-bottom:7px!important}
+html body #mainView .last-feed-note{margin-top:0!important;margin-bottom:8px!important}
+html body #mainView .quick-section{margin-top:0!important}
+@media(max-width:390px){
+ html body #mainView .day-intro.day-intro{margin-top:0!important;margin-bottom:6px!important}
+ html body #mainView .last-feed-note{margin-bottom:7px!important}
+}
