@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#edf0f5">
+<meta name="theme-color" content="#f4f1ed">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.52">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.20">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
 <link rel="stylesheet" href="styles.css?v=2.6.43">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
-<link rel="stylesheet" href="styles.neomorphic.css?v=2.6.52">
 
 
 
@@ -196,7 +195,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.52';
+const APP_VERSION='2.6.50';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -379,7 +378,7 @@ function renderSleep(){
    storyBlock+nightAndFoot;
  updateSoundTimerUI();updateLullabyPlayer();
 }
-function applyNightLight(){const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen');if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));}el.style.setProperty('--night-color',nightLightColor);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));const meta=document.querySelector('meta[name=\"theme-color\"]');if(meta)meta.content=nightLightOn?nightLightColor:(document.documentElement.classList.contains('dark-theme')?'#252a33':'#edf0f5');const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));}
+function applyNightLight(){const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen');if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));}el.style.setProperty('--night-color',nightLightColor);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));const meta=document.querySelector('meta[name=\"theme-color\"]');if(meta)meta.content=nightLightOn?nightLightColor:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));}
 function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearInterval(soundTimer);soundTimer=null;soundTimerDeadline=0;updateSoundTimerUI();if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;activeNoiseKind=null;document.querySelectorAll('[data-sound]').forEach(card=>card.setAttribute('aria-pressed','false'));if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
 function updateSoundTimerUI(){const remain=soundTimerDeadline?Math.max(0,Math.ceil((soundTimerDeadline-Date.now())/1000)):0;const value=soundTimerDeadline?String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0'):(soundTimerMinutes?'Ожидает':'Выкл.');const out=document.getElementById('soundTimerCountdown'),cap=document.getElementById('soundTimerCaption'),scale=document.getElementById('soundTimerScale');if(out)out.textContent=value;if(cap)cap.textContent=soundTimerDeadline?'Звук выключится автоматически по окончании отсчёта.':soundTimerMinutes?'Отсчёт начнётся вместе со звуком.':'Выберите время — отсчёт начнётся вместе со звуком.';if(scale&&!soundTimerDeadline)scale.value=String(soundTimerMinutes);document.querySelectorAll('[data-sound-timer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.soundTimer)===soundTimerMinutes)));}
  function setSoundTimer(minutes){soundTimerMinutes=Math.max(0,Math.min(120,Number(minutes)||0));const scale=document.getElementById('soundTimerScale');if(scale)scale.value=String(soundTimerMinutes);if(soundSource||melodyPlaying)scheduleSoundTimer();else{clearInterval(soundTimer);soundTimer=null;soundTimerDeadline=0;updateSoundTimerUI();}}
@@ -1242,7 +1241,7 @@ document.addEventListener('fullscreenchange',syncFullscreenButton);
 // Browsers require a user gesture for fullscreen. Try on the very first touch/click, without an extra step.
 document.addEventListener('pointerdown',()=>{if(!standaloneMode()&&!document.fullscreenElement)requestAppFullscreen(false);},{once:true,passive:true});
 const THEME_KEY='malyavochka_theme_v1';
-function applyTheme(mode,save=true){const dark=mode==='dark';document.documentElement.classList.toggle('dark-theme',dark);const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить ночную тему');b.title=dark?'Светлая тема':'Ночная тема';}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#252a33':'#edf0f5';if(save){try{localStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}}
+function applyTheme(mode,save=true){const dark=mode==='dark';document.documentElement.classList.toggle('dark-theme',dark);const b=document.getElementById('themeToggle');if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Включить светлую тему':'Включить ночную тему');b.title=dark?'Светлая тема':'Ночная тема';}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?'#1d1b23':'#eeeae7';if(save){try{localStorage.setItem(THEME_KEY,dark?'dark':'light')}catch(e){}}}
 function initTheme(){let mode='light';try{mode=localStorage.getItem(THEME_KEY)||'light'}catch(e){}applyTheme(mode,false);const b=document.getElementById('themeToggle');if(b&&!b.dataset.themeBound){b.dataset.themeBound='1';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();applyTheme(document.documentElement.classList.contains('dark-theme')?'light':'dark')});}}
 
 async function getControlledWorkerVersion(timeout=1200){
