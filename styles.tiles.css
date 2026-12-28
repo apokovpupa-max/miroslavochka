@@ -789,3 +789,14 @@ html body #mainView button[data-animal-sound][aria-pressed="false"]{
   box-shadow:var(--tile-shadow)!important;
   transform:none!important;
 }
+
+
+/* 2.6.90 — animal keys reliably return to their raised state after playback. */
+html body #mainView button[data-animal-sound][aria-pressed="false"]{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;transform:none!important;
+}
+html.dark-theme body #mainView button[data-animal-sound][aria-pressed="false"]{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;transform:none!important;
+}
