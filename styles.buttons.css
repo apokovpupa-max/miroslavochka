@@ -1,0 +1,83 @@
+/* ==========================================================
+   Buttons: volumetric, with a clear press effect.
+   Loaded after styles.css. Selectors are deliberately specific so they
+   win over the older per-screen overrides. Remove the <link> to revert.
+   ========================================================== */
+:root{
+  --btn-face:linear-gradient(145deg,#ffffff 0%,#f4f6fa 42%,#d9dee8 100%);
+  --btn-accent-face:linear-gradient(145deg,#f7f0fe 0%,#dcc9f3 48%,#bd9ee3 100%);
+  --btn-ink:#3e3649;
+  --btn-accent-ink:#4c3570;
+  --btn-raise:
+    12px 13px 26px rgba(96,104,126,.46),
+    -9px -9px 20px #ffffff,
+    inset 2px 2px 2px rgba(255,255,255,.98),
+    inset -3px -4px 6px rgba(96,104,126,.28);
+  --btn-raise-sm:
+    8px 9px 17px rgba(96,104,126,.40),
+    -6px -6px 14px #ffffff,
+    inset 1px 1px 2px rgba(255,255,255,.98),
+    inset -2px -3px 4px rgba(96,104,126,.24);
+  --btn-press:
+    inset 7px 8px 16px rgba(96,104,126,.52),
+    inset -5px -5px 10px rgba(255,255,255,.9);
+  --btn-press-accent:
+    inset 7px 8px 16px rgba(78,53,112,.42),
+    inset -5px -5px 10px rgba(255,255,255,.85);
+  --btn-ease:transform .12s ease,box-shadow .12s ease,background .12s ease;
+}
+html.dark-theme{
+  --btn-face:linear-gradient(145deg,#373e4b 0%,#283039 48%,#1b1f27 100%);
+  --btn-accent-face:linear-gradient(145deg,#4b3e66 0%,#352b4d 48%,#241d36 100%);
+  --btn-ink:#ebe3f4;
+  --btn-accent-ink:#dcc8f5;
+  --btn-raise:
+    12px 13px 26px #07090d,
+    -7px -7px 18px rgba(255,255,255,.07),
+    inset 2px 2px 2px rgba(255,255,255,.07),
+    inset -2px -3px 4px rgba(0,0,0,.35);
+  --btn-raise-sm:
+    8px 9px 18px #07090d,
+    -5px -5px 13px rgba(255,255,255,.065),
+    inset 1px 1px 1px rgba(255,255,255,.06);
+  --btn-press:
+    inset 7px 8px 16px #07090d,
+    inset -4px -4px 9px rgba(255,255,255,.045);
+  --btn-press-accent:
+    inset 7px 8px 16px #07090d,
+    inset -3px -3px 8px rgba(184,158,208,.16),
+    0 0 0 1px rgba(184,158,208,.42);
+}
+
+/* Shared shape: raised face; press-in and scale on :active */
+html body #mainView :is(.quick,.quick-choice,.action-btn,.save-btn,.pill-btn,.cal-arrow,.calm-sound,.calm-melody,.sound-timer-preset,.dev-check,.dev-profile-btn,.night-toggle,.calm-stop,.filter,.today-btn,.icon-btn),
+html body .topbar .icon-btn,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:var(--btn-face)!important;color:var(--btn-ink)!important;border:0!important;
+  box-shadow:var(--btn-raise)!important;transition:var(--btn-ease);
+}
+html body #mainView :is(.icon-btn,.cal-arrow,.calm-sound,.calm-melody,.sound-timer-preset,.dev-check,.filter,.today-btn),
+html body .topbar .icon-btn,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  box-shadow:var(--btn-raise-sm)!important;
+}
+html body #mainView :is(.quick,.quick-choice,.action-btn,.save-btn,.pill-btn,.cal-arrow,.calm-sound,.calm-melody,.sound-timer-preset,.dev-check,.dev-profile-btn,.night-toggle,.calm-stop,.filter,.today-btn,.icon-btn):active,
+html body .topbar .icon-btn:active,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  transform:scale(.955);box-shadow:var(--btn-press)!important;
+}
+
+/* Accent: current tab, primary action, selected option */
+html body #mainView :is(.save-btn,.action-btn.primary,.dev-profile-btn,.today-btn),
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  background:var(--btn-accent-face)!important;color:var(--btn-accent-ink)!important;
+}
+html body #mainView :is(.filter.active,.sound-timer-preset.active,.calm-melody[aria-pressed="true"],.calm-sound[aria-pressed="true"]),
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  box-shadow:var(--btn-press-accent)!important;
+}
+html body #mainView :is(.save-btn,.action-btn.primary,.today-btn):active{box-shadow:var(--btn-press-accent)!important}
+
+/* Night theme: the same selectors, dark faces; the shared rules above already cover it via tokens */
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{color:#b9c0cf!important}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{color:var(--btn-accent-ink)!important}

@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.42">
+<link rel="stylesheet" href="styles.css?v=2.6.43">
+<link rel="stylesheet" href="styles.buttons.css?v=2.6.43">
 
 
 
@@ -194,7 +195,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.42';
+const APP_VERSION='2.6.43';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -1654,6 +1655,7 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
   }
   // 2) белые яркие внешние тени на светлой теме — смягчаем (внутренние не трогаем)
   const WHITE=/rgba\(255, 255, 255, (0\.[5-9]\d*|1)\)/;
+  const BTN_SEL='.nav-btn,.icon-btn,.quick,.quick-choice,.action-btn,.save-btn,.pill-btn,.cal-arrow,.calm-sound,.calm-melody,.sound-timer-preset,.dev-check,.dev-profile-btn,.night-toggle,.calm-stop,.filter,.today-btn,.secondary-actions button,.extras-card .quick-choice';
   let scheduled=false;
   function clearSoftened(){
     document.querySelectorAll('[data-softened]').forEach(el=>{
@@ -1665,6 +1667,7 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
     scheduled=false;
     if(document.documentElement.classList.contains('dark-theme')){clearSoftened();return;}
     document.querySelectorAll('#mainView *,#modalRoot *,nav.bottom-nav,nav.bottom-nav *').forEach(el=>{
+      if(el.matches(BTN_SEL)){ if(el.dataset.softened){el.style.removeProperty('box-shadow');delete el.dataset.softened;} return; }
       const bs=getComputedStyle(el).boxShadow;
       if(!bs||bs==='none'||!WHITE.test(bs))return;
       if(el.dataset.softened===bs)return;
