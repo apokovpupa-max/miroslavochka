@@ -195,7 +195,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.49';
+const APP_VERSION='2.6.50';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -1720,6 +1720,59 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
 
 
 
+<style id="milestones-collapse-css">
+html body .settings-card[data-collapsible="1"]{padding:0!important;overflow:hidden!important}
+html body .ms-head{width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:64px!important;padding:14px 16px 14px 20px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;text-align:left!important;cursor:pointer!important;color:inherit!important;-webkit-tap-highlight-color:transparent!important}
+html body .ms-title{font-size:16px!important;font-weight:800!important;line-height:1.2!important;color:#2b3340!important;flex:1!important;min-width:0!important}
+html body .ms-chev{flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#e8ebf0!important;color:#6b4f88!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
+html body .ms-chev svg{width:18px!important;height:18px!important;display:block!important;margin:0!important;transition:none!important}
+html body .settings-card.is-open .ms-chev{transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important}
+html body .ms-head:active .ms-chev{transform:scale(.94)!important}
+html body .settings-card.is-open .ms-chev{transform:rotate(180deg) scale(1)!important}
+html body .ms-body{display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)!important}
+html body .settings-card.is-open .ms-body{grid-template-rows:1fr!important}
+html body .ms-inner{min-height:0!important;overflow:hidden!important}
+html body .ms-inner .dev-milestones{padding:0 16px 18px!important}
+html.dark-theme body .ms-title{color:#eef1f6!important}
+html.dark-theme body .ms-chev{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
+html.dark-theme body .settings-card.is-open .ms-chev{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
+@media (prefers-reduced-motion:reduce){html body .ms-body,html body .ms-chev{transition:none!important}}
+</style>
+<script id="milestones-collapse">
+(function(){
+  const KEY='dev_milestones_open';
+  const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+  function isOpen(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function setOpen(v){try{localStorage.setItem(KEY,v?'1':'0');}catch(e){}}
+  function enhance(){
+    document.querySelectorAll('.settings-card').forEach(card=>{
+      const title=card.querySelector(':scope > .settings-title');
+      if(!title||!/Возрастные ориентиры/.test(title.textContent)||card.dataset.collapsible==='1')return;
+      const body=card.querySelector(':scope > .dev-milestones');
+      if(!body)return;
+      card.dataset.collapsible='1';
+      const open=isOpen();
+      const head=document.createElement('button');
+      head.type='button';head.className='ms-head';
+      head.setAttribute('aria-expanded',String(open));
+      head.innerHTML='<span class="ms-title">'+title.textContent+'</span><span class="ms-chev">'+CHEV+'</span>';
+      const wrap=document.createElement('div');wrap.className='ms-body';
+      const inner=document.createElement('div');inner.className='ms-inner';
+      body.parentNode.insertBefore(wrap,body);wrap.appendChild(inner);inner.appendChild(body);
+      title.replaceWith(head);
+      card.classList.toggle('is-open',open);
+    });
+  }
+  document.addEventListener('click',e=>{
+    const h=e.target.closest&&e.target.closest('.ms-head');
+    if(!h)return;
+    const card=h.closest('.settings-card');const open=!card.classList.contains('is-open');
+    card.classList.toggle('is-open',open);h.setAttribute('aria-expanded',String(open));setOpen(open);
+  });
+  new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
+  enhance();
+})();
+</script>
 </body>
 </html>
 
