@@ -2737,3 +2737,175 @@ html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.active svg{
   filter:none!important;
   stroke-width:1.9!important;
 }
+
+
+/* 2.6.70 — child hero refinement: balanced grid, feathered portrait, measured vertical rhythm. */
+html body #mainView .day-intro.day-intro{
+  box-sizing:border-box!important;
+  margin:7px 0 12px!important;
+  padding:17px 18px 14px!important;
+  border-radius:24px!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+html body #mainView .day-intro .day-intro-top{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 108px!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:12px!important;
+  min-height:108px!important;
+  height:auto!important;
+}
+html body #mainView .day-intro .day-intro-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  padding:0!important;
+}
+html body #mainView .day-intro .day-kicker{
+  margin:0 0 7px!important;
+  font-size:10px!important;
+  line-height:1.3!important;
+  letter-spacing:.3px!important;
+  font-weight:750!important;
+}
+html body #mainView .day-intro .day-intro-copy h2{
+  margin:0 0 8px!important;
+  max-width:100%!important;
+  font-size:clamp(21px,5.7vw,27px)!important;
+  line-height:1.08!important;
+  letter-spacing:-.65px!important;
+  font-weight:820!important;
+  overflow-wrap:anywhere!important;
+  text-wrap:balance!important;
+}
+html body #mainView .day-intro .day-age{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:29px!important;
+  margin:0!important;
+  padding:5px 10px!important;
+  border-radius:10px!important;
+  font-size:12px!important;
+  line-height:1.15!important;
+  font-weight:750!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+}
+html body #mainView .day-intro .day-photo-home{
+  position:relative!important;
+  inset:auto!important;
+  display:grid!important;
+  place-items:center!important;
+  justify-self:end!important;
+  flex:none!important;
+  width:108px!important;
+  height:108px!important;
+  min-width:108px!important;
+  min-height:108px!important;
+  max-width:108px!important;
+  max-height:108px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+html body #mainView .day-intro .day-photo-home img,
+html body #mainView .day-intro .day-photo-home .photo-placeholder{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:none!important;
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 56%, rgba(0,0,0,.94) 70%, rgba(0,0,0,.58) 86%, transparent 100%)!important;
+  mask-image:radial-gradient(ellipse at center, #000 56%, rgba(0,0,0,.94) 70%, rgba(0,0,0,.58) 86%, transparent 100%)!important;
+}
+html body #mainView .day-intro .day-photo-home:before,
+html body #mainView .day-intro .day-photo-home:after,
+html body #mainView .day-intro .day-photo-home .photo-camera{display:none!important;content:none!important}
+html body #mainView .day-intro .day-summary{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  margin:13px 0 0!important;
+  padding:12px 0 0!important;
+  border-top:1px solid rgba(110,120,130,.17)!important;
+}
+html body #mainView .day-intro .day-metric{
+  display:grid!important;
+  grid-template-columns:20px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-content:center!important;
+  align-items:center!important;
+  column-gap:5px!important;
+  row-gap:3px!important;
+  min-width:0!important;
+}
+html body #mainView .day-intro .day-metric>span{
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+  align-self:center!important;
+  justify-self:center!important;
+  font-size:14px!important;
+  line-height:1!important;
+}
+html body #mainView .day-intro .day-metric b{
+  grid-column:2!important;
+  grid-row:1!important;
+  font-size:17px!important;
+  line-height:1.05!important;
+  font-weight:800!important;
+  white-space:nowrap!important;
+}
+html body #mainView .day-intro .day-metric small{
+  grid-column:2!important;
+  grid-row:2!important;
+  margin:0!important;
+  font-size:9px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+html body #mainView .last-feed-note{
+  margin-top:0!important;
+  margin-bottom:12px!important;
+}
+html body #mainView .quick-section{
+  margin-top:0!important;
+}
+html body #mainView .day-intro.gender-female .day-age{background:rgba(255,255,255,.48)!important}
+html body #mainView .day-intro.gender-male .day-age{background:rgba(255,255,255,.52)!important}
+html.dark-theme body #mainView .day-intro .day-age{background:rgba(255,255,255,.08)!important}
+html.dark-theme body #mainView .day-intro .day-summary{border-top-color:rgba(220,205,228,.16)!important}
+@media(max-width:390px){
+  html body #mainView .day-intro.day-intro{padding:15px 15px 13px!important;margin-bottom:10px!important}
+  html body #mainView .day-intro .day-intro-top{grid-template-columns:minmax(0,1fr) 96px!important;min-height:96px!important;gap:9px!important}
+  html body #mainView .day-intro .day-photo-home{width:96px!important;height:96px!important;min-width:96px!important;min-height:96px!important;max-width:96px!important;max-height:96px!important}
+  html body #mainView .day-intro .day-intro-copy h2{font-size:clamp(20px,5.6vw,24px)!important;letter-spacing:-.55px!important}
+  html body #mainView .day-intro .day-summary{gap:5px!important;margin-top:11px!important;padding-top:10px!important}
+  html body #mainView .day-intro .day-metric{grid-template-columns:18px minmax(0,1fr)!important;column-gap:4px!important}
+  html body #mainView .day-intro .day-metric>span{font-size:13px!important}
+  html body #mainView .day-intro .day-metric b{font-size:16px!important}
+  html body #mainView .day-intro .day-metric small{font-size:8px!important}
+  html body #mainView .last-feed-note{margin-bottom:10px!important}
+}
+@media(max-width:340px){
+  html body #mainView .day-intro .day-intro-top{grid-template-columns:minmax(0,1fr) 84px!important;min-height:84px!important}
+  html body #mainView .day-intro .day-photo-home{width:84px!important;height:84px!important;min-width:84px!important;min-height:84px!important;max-width:84px!important;max-height:84px!important}
+  html body #mainView .day-intro .day-intro-copy h2{font-size:19px!important}
+}
