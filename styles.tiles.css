@@ -104,3 +104,73 @@ html body #mainView .calendar-card .day-cell.weekday-male.weekday-male{
   background:var(--tile-bg)!important;color:var(--tile-ink)!important;border:0!important;box-shadow:var(--tile-shadow)!important;
 }
 html body #mainView .calendar-card .day-cell.weekend.weekend{color:var(--tile-accent)!important}
+
+/* ==========================================================
+   Round 9: engraved glyphs and a clean icon-only navigation bar.
+   Glyphs are pressed into the surface: same tone as the surface,
+   a light edge below-right and a dark edge above-left. No coloured strokes on top.
+   ========================================================== */
+:root{
+  --glyph-face:#9aa2b1;
+  --glyph-light:rgba(255,255,255,.95);
+  --glyph-dark:rgba(104,114,134,.42);
+}
+html.dark-theme{
+  --glyph-face:#6e7689;
+  --glyph-light:rgba(255,255,255,.06);
+  --glyph-dark:rgba(0,0,0,.6);
+}
+/* engraving filter for svg glyphs and mask glyphs */
+html body #mainView :is(.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.qp-gear,.qp-mic,.toolbar .pill-btn[data-arrow],.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.calendar-today-btn,.night-toggle,.quick-choice,.today-btn,.save-btn,.dev-check,.qp-btn,.qp-ic) svg{
+  color:var(--glyph-face)!important;stroke:var(--glyph-face)!important;
+  filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
+}
+html body #mainView :is(.cal-arrow,.story-shelf-arrow:not([data-story-library-open]),.toolbar .pill-btn[data-arrow])::before,
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::before{
+  background-color:var(--glyph-face)!important;
+  filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
+}
+/* the purple engraved labels inside the pill keys: no coloured strokes on top */
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after,
+html body #mainView .action-btn,html body #mainView .save-btn{
+  color:var(--tile-ink)!important;text-shadow:0 1px 0 var(--glyph-light),0 -1px 0 var(--glyph-dark)!important;
+}
+html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after,
+html.dark-theme body #mainView .action-btn,html.dark-theme body #mainView .save-btn{text-shadow:0 1px 0 var(--glyph-light),0 -1px 0 var(--glyph-dark)!important}
+
+/* Bottom navigation: a recessed tray; each key is a raised tile with the icon centred and no label */
+html body nav.bottom-nav.bottom-nav{
+  background:#e8ebf0!important;border:0!important;border-radius:30px!important;padding:8px!important;
+  box-shadow:inset 3px 4px 8px rgba(120,130,150,.22),inset -3px -3px 6px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.7)!important;
+}
+html body nav.bottom-nav .nav-tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  display:grid!important;place-items:center!important;align-content:center!important;justify-items:center!important;
+  height:58px!important;min-height:58px!important;padding:0!important;margin:0!important;border:0!important;border-radius:20px!important;
+  font-size:0!important;line-height:0!important;color:transparent!important;letter-spacing:0!important;
+  background:#e8ebf0!important;
+  box-shadow:0 6px 0 #c9cfda,0 11px 14px -5px rgba(90,98,118,.38),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transform:none!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn svg{
+  width:26px!important;height:26px!important;margin:0!important;display:block!important;
+  color:var(--glyph-face)!important;stroke:var(--glyph-face)!important;
+  filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
+}
+/* the current tab is pressed into the tray, its glyph stays engraved */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #cfd4de!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #cfd4de!important;
+}
+html.dark-theme body nav.bottom-nav.bottom-nav{background:#22252c!important;box-shadow:inset 3px 4px 8px #111318,inset -2px -2px 5px rgba(255,255,255,.03)!important}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:#22252c!important;box-shadow:0 6px 0 #0b0d12,0 11px 14px -5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active,
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  box-shadow:inset 0 4px 8px #05070a,inset 0 -1px 0 rgba(255,255,255,.04)!important;transform:translateY(3px)!important;
+}
