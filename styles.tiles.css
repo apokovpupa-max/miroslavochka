@@ -426,3 +426,36 @@ html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.weekend.w
   color:#d8b66f!important;
   text-shadow:none!important;
 }
+
+
+/* 2.6.75 — calendar action buttons share one tactile key style in both themes. */
+html body #mainView .calendar-title-row .calendar-today-btn,
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;height:44px!important;min-height:44px!important;
+  margin:0!important;padding:0 16px!important;
+  border:0!important;border-radius:18px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;
+  font-family:inherit!important;font-size:13px!important;font-weight:750!important;
+  line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;
+  -webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important;
+  transition:transform .08s ease!important;
+}
+html body #mainView .calendar-title-row .calendar-today-btn:active,
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]:active{
+  transform:translateY(3px)!important;background:var(--tile-bg)!important;
+  color:var(--tile-accent)!important;box-shadow:var(--tile-sunk)!important;
+}
+html body #mainView .calendar-title-row .calendar-today-btn:hover:not(:active),
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]:hover:not(:active),
+html body #mainView .calendar-title-row .calendar-today-btn:focus:not(:active),
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]:focus:not(:active){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+@media(max-width:390px){
+  html body #mainView .calendar-title-row .calendar-today-btn,
+  html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]{
+    padding:0 13px!important;font-size:12px!important;
+  }
+}
