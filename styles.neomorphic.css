@@ -501,7 +501,7 @@ html.dark-theme body #mainView .vol-btn.vol-btn.vol-btn{
     0 2px 0 var(--key-wall-2),
     0 3px 0 var(--key-wall-3),
     0 4px 0 var(--key-wall-4),
-    0 5px 0 color-mix(in srgb,var(--key-wall-4) 72%,var(--neo-bg)),
+    0 5px 0 var(--key-wall-4),
     0 12px 17px -5px var(--key-shadow)!important;
   transform:translateY(0)!important;
   transition:transform .11s ease,box-shadow .11s ease,background .11s ease!important;
@@ -533,6 +533,7 @@ html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]:active,
 html body #mainView .story-transport.story-transport:active,
 html body #mainView .story-transport.story-transport[aria-pressed="true"],
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active,
 html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset:active,
 html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset[aria-pressed="true"],
 html body #mainView .vol-btn.vol-btn.vol-btn:active,
@@ -542,6 +543,7 @@ html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]:
 html.dark-theme body #mainView .story-transport.story-transport:active,
 html.dark-theme body #mainView .story-transport.story-transport[aria-pressed="true"],
 html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active,
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active,
 html.dark-theme body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset:active,
 html.dark-theme body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset[aria-pressed="true"],
 html.dark-theme body #mainView .vol-btn.vol-btn.vol-btn:active{
