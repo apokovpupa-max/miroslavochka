@@ -427,12 +427,12 @@ function updateNightTimerUI(){
 function setNightTimer(minutes){
  nightTimerMinutes=Math.max(0,Math.min(60,Math.round(Number(minutes)||0)));
  clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=nightTimerMinutes?Date.now()+nightTimerMinutes*60000:0;updateNightTimerUI();
- if(nightTimerDeadline)nightTimerInterval=setInterval(()=>{if(Date.now()>=nightTimerDeadline){clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=0;nightTimerMinutes=0;stopCalmSound();stopAnimalSound();nightLightOn=false;nightLightPowerOn=false;applyNightLight();notify('Таймер завершён — ночник и все звуки выключены');}else updateNightTimerUI();},250);
+ if(nightTimerDeadline)nightTimerInterval=setInterval(()=>{if(Date.now()>=nightTimerDeadline){clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=0;nightTimerMinutes=0;stopCalmSound();stopAnimalSound();nightLightPowerOn=false;applyNightLight();notify('Таймер завершён — ночник и все звуки выключены');}else updateNightTimerUI();},250);
 }
 function applyNightLight(){
  const el=document.getElementById('nightLightOverlay');if(!el)return;
  const hueMatch=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i),hue=hueMatch?Number(hueMatch[1]):34,level=Math.max(0,Math.min(1,nightLightLevel));
- const saturation=Math.round(28+level*38),lightness=Math.round(98-level*22),scene='hsl('+hue+' '+saturation+'% '+lightness+'%)',glow=nightLightPowerOn?level:0;
+ const saturation=Math.round(16+level*38),lightness=Math.round(94+level*5),scene='hsl('+hue+' '+saturation+'% '+lightness+'%)',glow=nightLightPowerOn?level:0;
  el.style.setProperty('--night-scene',scene);el.style.setProperty('--night-hue',String(hue));el.style.setProperty('--night-hue-color','hsl('+hue+' 82% 68%)');el.style.setProperty('--night-brightness',String(level));el.style.setProperty('--night-glow',String(glow));
  el.classList.toggle('is-open',nightLightOn);el.classList.toggle('light-powered',nightLightPowerOn);el.setAttribute('aria-hidden',String(!nightLightOn));document.documentElement.classList.toggle('nightlight-open',nightLightOn);
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=nightLightOn?scene:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');
@@ -1844,7 +1844,7 @@ html.dark-theme body .settings-card.is-open .ms-chev{box-shadow:inset 4px 4px 9p
 
 <script>
 document.addEventListener('click',function(e){
- const option=e.target.closest&&e.target.closest('.nl-menu-popover button');
+ const option=e.target.closest&&e.target.closest('.nl-audio-popover button');
  if(option){const details=option.closest('details');if(details)details.open=false;}
 });
 </script>
