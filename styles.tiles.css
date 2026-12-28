@@ -299,3 +299,37 @@ html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav
   box-shadow:0 0 4px rgba(189,139,216,.75),0 0 9px rgba(189,139,216,.48)!important;
   pointer-events:none!important;
 }
+
+
+/* Round 13 — calendar keys: raised day caps, clear press feedback, glowing selected numeral. */
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell{
+  position:relative!important;min-height:42px!important;height:42px!important;border:0!important;border-radius:13px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:0 4px 0 #c9cfda,0 7px 10px -4px rgba(90,98,118,.30),inset 0 1px 0 rgba(255,255,255,.92)!important;
+  transform:translateY(0)!important;transition:transform .08s ease!important;-webkit-tap-highlight-color:transparent!important;
+}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell:active{
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.38),inset 0 -1px 0 rgba(255,255,255,.88),0 1px 0 #cfd4de!important;
+}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  transform:translateY(3px)!important;background:var(--tile-bg)!important;color:#8d63ad!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.38),inset 0 -1px 0 rgba(255,255,255,.88),0 1px 0 #cfd4de!important;
+  text-shadow:0 0 3px rgba(173,126,207,.72),0 0 8px rgba(173,126,207,.48)!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell{
+  background:linear-gradient(180deg,#303642 0%,#252a34 100%)!important;color:#d9dce5!important;
+  box-shadow:0 4px 0 #11141b,0 8px 12px -4px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell:active,
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  transform:translateY(3px)!important;background:linear-gradient(180deg,#292432 0%,#211d29 100%)!important;color:#f4eaff!important;
+  box-shadow:inset 0 5px 8px -2px #090a0f,inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 #17141d!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  text-shadow:0 0 3px rgba(221,184,255,.95),0 0 8px rgba(190,137,235,.78),0 0 13px rgba(160,112,208,.42)!important;
+}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.today:not(.selected){outline:1px solid rgba(150,112,177,.62)!important;outline-offset:-3px!important}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.muted{opacity:.42!important}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell .dots{pointer-events:none!important}
+html body #mainView .calendar-card .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important}
