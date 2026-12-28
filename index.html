@@ -8,16 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.87">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.88">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.87">
+<link rel="stylesheet" href="styles.css?v=2.6.88">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.6.86">
-<link rel="stylesheet" href="styles.sound-library.css?v=2.6.87">
+<link rel="stylesheet" href="styles.sound-library.css?v=2.6.88">
 
 
 
@@ -198,7 +198,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.87';
+const APP_VERSION='2.6.88';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -379,7 +379,7 @@ function renderSleep(){
    '<div class="sound-timer-presets"><button type="button" class="sound-timer-preset" data-sound-timer="5">5 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="10">10 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="15">15 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="30">30 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="60">1 час</button></div>'+
    '<input id="soundTimerScale" class="sound-timer-scale" type="range" min="0" max="120" step="5" value="'+soundTimerMinutes+'" aria-label="Длительность таймера отключения"><div class="sound-timer-scale-labels"><span>Выкл.</span><span>30 мин</span><span>1 час</span><span>2 часа</span></div><p class="sound-timer-caption" id="soundTimerCaption"></p></div>'+
    '</section>'+
-   '<section class="calm-panel animal-panel"><div class="calm-section-head"><h3>Звуки животных</h3></div><div class="animal-grid" data-no-swipe>'+animalSoundCards()+'</div></section>'+
+   '<section class="calm-panel animal-panel"><div class="calm-section-head"><h3>Звуки животных</h3></div><div class="animal-grid" data-no-swipe>'+animalSoundCards()+'</div><div class="calm-control animal-volume"><label for="animalSoundVolume">Громкость</label><input id="animalSoundVolume" type="range" min="0" max="40" value="18" aria-label="Громкость звуков животных"></div></section>'+
    storyBlock+nightAndFoot;
  updateSoundTimerUI();updateLullabyPlayer();
 }
@@ -388,7 +388,7 @@ const ANIMAL_SOUNDS=[
 {id:'dog',name:'Собака',emoji:'🐕',file:'Barking of a dog.ogg'},
 {id:'cow',name:'Корова',emoji:'🐄',file:'Mudchute cow 1.ogg'},
 {id:'horse',name:'Лошадь',emoji:'🐎',file:'Wiehern.ogg'},
-{id:'sheep',name:'Овечка',emoji:'🐑',file:'Mudchute lamb 1.ogg'},
+{id:'sheep',name:'Овечка',emoji:'🐑',file:'Sheep bleating.ogg'},
 {id:'rooster',name:'Петушок',emoji:'🐓',file:'Medium rooster crowing.ogg'},
 {id:'duck',name:'Утки',emoji:'🦆',file:'Ducks landing in water.ogg'},
 {id:'bird',name:'Птичка',emoji:'🐦',file:'Goldfinch.ogg'},
@@ -1205,7 +1205,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='calendarNoteForm')retur
 document.addEventListener('click',e=>{const del=e.target.closest('[data-calendar-note-delete]');if(del){state.calendarNotes=(state.calendarNotes||[]).filter(n=>n.id!==del.dataset.calendarNoteDelete);persist(true);render();notify('Заметка удалена');return;}const edit=e.target.closest('[data-calendar-note-edit]');if(edit){const n=(state.calendarNotes||[]).find(x=>x.id===edit.dataset.calendarNoteEdit);if(!n)return;const value=prompt('Изменить заметку',n.text);if(value===null)return;const text=value.trim();if(!text){notify('Текст заметки не может быть пустым');return;}n.text=text;persist(true);render();notify('Заметка обновлена');}});
 document.addEventListener('keydown',e=>{const item=e.target.closest?.('[data-event]');if(item&&(e.key==='Enter'||e.key===' ')){e.preventDefault();item.click();}});
 document.addEventListener('submit',e=>{if(e.target.id==='vaccinationForm'){e.preventDefault();const form=e.target,fd=new FormData(form),file=form.querySelector('[name="file"]')?.files?.[0];const save=file=>{const typedName=String(fd.get('name')||'').trim();if(!file&&!typedName){notify('Укажите название вакцины или прикрепите файл сертификата');return;}const v={id:uid(),name:typedName||(file?'Скан сертификата':'Прививка'),disease:String(fd.get('disease')||'').trim(),date:String(fd.get('date')||''),dose:String(fd.get('dose')||'').trim(),series:String(fd.get('series')||'').trim(),nextDate:String(fd.get('nextDate')||''),clinic:String(fd.get('clinic')||'').trim(),notes:String(fd.get('notes')||'').trim(),createdAt:iso(),createdBy:state.profile.activeCaregiver||'Не указано'};if(file){v.fileName=file.name;v.fileType=file.type||'application/octet-stream';v.fileData=file.data;}state.vaccinations=state.vaccinations||[];state.vaccinations.push(v);persist(true);openVaccinations();notify('Запись о прививке сохранена');};if(file){if(file.size>4*1024*1024){notify('Файл больше 4 МБ. Уменьшите его или выберите другой.');return;}if(!(file.type.startsWith('image/')||file.type==='application/pdf'||/\.pdf$/i.test(file.name))){notify('Можно прикрепить изображение или PDF');return;}const reader=new FileReader();reader.onerror=()=>notify('Не удалось прочитать файл');reader.onload=()=>save({name:file.name,type:file.type,data:String(reader.result)});reader.readAsDataURL(file);}else save(null);return;}if(e.target.id==='eventForm'||e.target.id==='profileForm'){if(e.target.id==='eventForm'&&(e.target.dataset.editId||e.target.querySelector('[name="id"]')))return;e.preventDefault();handleForm(e.target);}});
-document.addEventListener('input',e=>{if(e.target.id==='storySeek'){const a=document.getElementById('storyAudio');if(a&&Number.isFinite(a.duration)&&a.duration>0){a.currentTime=(Number(e.target.value)/1000)*a.duration;storySyncUI();}return;}if(e.target.id==='photoPosX'||e.target.id==='photoPosY'){updatePhotoPositionPreview();return;}if(e.target.id==='soundVolume'){updateCalmVolume(e.target.value);return;}if(e.target.id==='soundTimerScale'){setSoundTimer(e.target.value);return;}if(e.target.id==='lullabySeek')return;if(e.target.id==='nightLightLevel'){updateNightLight(e.target.value);return;}if(e.target.id!=='historySearch')return;historyQuery=e.target.value;const list=document.getElementById('historyResults'),count=document.getElementById('historyCount');if(!list||!count)return;const found=historySearchResults();count.textContent=(historyQuery.trim()?'Найдено':'Записей за день')+': '+found.length;list.innerHTML=found.length?found.map(x=>eventCard(x,!!historyQuery.trim())).join(''):`<div class="empty"><div class="empty-icon">🧸</div>${historyQuery.trim()?'Ничего не найдено. Попробуйте другое слово.':'За этот день записей нет.'}</div>`;});
+document.addEventListener('input',e=>{if(e.target.id==='storySeek'){const a=document.getElementById('storyAudio');if(a&&Number.isFinite(a.duration)&&a.duration>0){a.currentTime=(Number(e.target.value)/1000)*a.duration;storySyncUI();}return;}if(e.target.id==='photoPosX'||e.target.id==='photoPosY'){updatePhotoPositionPreview();return;}if(e.target.id==='soundVolume'){updateCalmVolume(e.target.value);return;}if(e.target.id==='animalSoundVolume'){soundVolume=Math.max(0,Math.min(.4,Number(e.target.value)/100));if(animalAudio)animalAudio.volume=soundVolume;return;}if(e.target.id==='soundTimerScale'){setSoundTimer(e.target.value);return;}if(e.target.id==='lullabySeek')return;if(e.target.id==='nightLightLevel'){updateNightLight(e.target.value);return;}if(e.target.id!=='historySearch')return;historyQuery=e.target.value;const list=document.getElementById('historyResults'),count=document.getElementById('historyCount');if(!list||!count)return;const found=historySearchResults();count.textContent=(historyQuery.trim()?'Найдено':'Записей за день')+': '+found.length;list.innerHTML=found.length?found.map(x=>eventCard(x,!!historyQuery.trim())).join(''):`<div class="empty"><div class="empty-icon">🧸</div>${historyQuery.trim()?'Ничего не найдено. Попробуйте другое слово.':'За этот день записей нет.'}</div>`;});
 document.addEventListener('change',e=>{if(e.target.id==='lullabySeek'){seekMelody(e.target.value);return;}if(e.target.id==='caregiverSelect'){state.profile.activeCaregiver=e.target.value;persist(true);notify('Теперь отмечает: '+e.target.value);return;}if(e.target.id==='backupFile'&&e.target.files?.[0]){importBackup(e.target.files[0]);e.target.value='';}});
 function openEventDetails(e){const t=TYPES[e.type]||TYPES.note;openSheet(`${t.icon} ${eventTitle(e)}`,`<div class="profile-info" style="margin-bottom:10px"><span>Дата и время</span><b>${fmtFull(e.startAt)} · ${fmtTime(e.startAt)}${e.endAt?' — '+fmtTime(e.endAt):''}</b></div><p class="settings-desc">${esc(eventDetail(e))}</p>${e.note||e.text?`<div class="settings-card"><div class="settings-title">Заметка</div><p class="settings-desc">${esc(e.note||e.text)}</p></div>`:''}<div class="setting-actions"><button class="action-btn primary" data-edit-event="${esc(e.id)}">Изменить</button><button class="action-btn danger" data-delete-event="${esc(e.id)}">Удалить запись</button></div>`);}
 document.addEventListener('click',e=>{const diaperSave=e.target.closest('[data-save-diaper-edit]');if(diaperSave){const form=diaperSave.closest('#diaperEditForm');const id=form?.dataset.editId;const startAt=fromLocal(form?.querySelector('[name="startAt"]')?.value);if(!id||!startAt){notify('Укажите корректные дату и время');return;}const old=state.events.find(x=>x.id===id);if(!old)return;const note=form.querySelector('[name="note"]')?.value||'';if(updateEvent({...old,startAt,note})){closeModal();}return;}const sleepSave=e.target.closest('[data-save-sleep-edit]');if(sleepSave){const form=sleepSave.closest('#sleepEditForm');const id=form?.dataset.editId;const startAt=fromLocal(form?.querySelector('[name="startAt"]')?.value);const endAt=fromLocal(form?.querySelector('[name="endAt"]')?.value);if(!id||!startAt||!endAt){notify('Укажите начало и окончание сна');return;}if(new Date(endAt)<new Date(startAt)){notify('Окончание не может быть раньше начала');return;}const old=state.events.find(x=>x.id===id);if(!old)return;const sleepKind=form.querySelector('[name="sleepKind"]')?.value||old.sleepKind||'nap';const note=form.querySelector('[name="note"]')?.value||'';if(updateEvent({...old,startAt,endAt,sleepKind,note})){closeModal();}return;}if(e.target.closest('[data-photo-position-save]')){applyProfilePhotoPosition();return;}if(e.target.closest('[data-photo-position-cancel]')){pendingProfilePhoto='';closeModal();return;}if(e.target.closest('[data-profile-photo-open]')){chooseProfilePhoto();return;}if(e.target.closest('[data-profile-photo-remove]')){removeProfilePhoto();return;}const del=e.target.closest('[data-delete-event]');if(del){deleteEvent(del.dataset.deleteEvent);return;}const edit=e.target.closest('[data-edit-event]');if(edit){const ev=state.events.find(x=>x.id===edit.dataset.editEvent);if(!ev)return;if(ev.type==='feeding'){openFeeding(ev);const f=document.querySelector('#eventForm');f.dataset.editId=ev.id;f.querySelector('[name="startAt"]').value=localInput(new Date(ev.startAt));f.querySelector('[name="endAt"]').value=ev.endAt?localInput(new Date(ev.endAt)):'';}else if(ev.type==='pumping'){openPumping('completed',ev);const f=document.querySelector('#eventForm');f.dataset.editId=ev.id;}else if(ev.type==='note'){openNote(ev);document.querySelector('#eventForm').dataset.editId=ev.id;}else if(ev.type==='diaper'){openSheet('Изменить событие',`<form id="diaperEditForm"><input type="hidden" name="type" value="diaper">${dateTimeField('Дата и время','startAt',new Date(ev.startAt))}${textarea('Комментарий (необязательно)','note',ev.note||'','Например, цвет, консистенция или особенность…')}<div class="sheet-actions"><button class="save-btn" type="button" data-save-diaper-edit>Сохранить</button></div></form>`);document.querySelector('#diaperEditForm').dataset.editId=ev.id;}else if(ev.type==='sleep'){const sleepKind=ev.sleepKind||'nap';openSheet('Изменить дневной сон',`<form id="sleepEditForm"><input type="hidden" name="type" value="sleep"><div class="field"><label>Какой сон?</label><select name="sleepKind"><option value="nap" ${sleepKind==='nap'?'selected':''}>Дневной сон</option><option value="night" ${sleepKind==='night'?'selected':''}>Ночной сон</option></select></div><div class="field"><label for="sleepEditStart">Начало</label><input id="sleepEditStart" name="startAt" type="datetime-local" value="${localInput(new Date(ev.startAt))}" autocomplete="off" required></div><div class="field"><label for="sleepEditEnd">Окончание</label><input id="sleepEditEnd" name="endAt" type="datetime-local" value="${localInput(new Date(ev.endAt||ev.startAt))}" autocomplete="off" required></div>${textarea('Заметка','note',ev.note||'')}<div class="sheet-actions"><button class="save-btn" type="button" data-save-sleep-edit>Сохранить</button></div></form>`);document.querySelector('#sleepEditForm').dataset.editId=ev.id;}else{openSheet('Изменить событие',`<form id="eventForm"><input type="hidden" name="type" value="${esc(ev.type)}"><input type="hidden" name="id" value="${esc(ev.id)}">${field('Название','title',ev.title||eventTitle(ev))}${field('Дата и время','startAt',localInput(new Date(ev.startAt)),'datetime-local')}${textarea('Заметка','note',ev.note||ev.text||'')}<div class="sheet-actions"><button class="save-btn" type="submit">Сохранить</button></div></form>`); }return;}});
@@ -1621,35 +1621,14 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
 
 <script id="volume-steps">
 (function(){
-  const STEPS=10;
-  function build(root){
-    const range=root.querySelector('#soundVolume'); if(!range||root.querySelector('.vol-steps'))return;
-    range.hidden=true; range.setAttribute('aria-hidden','true'); range.tabIndex=-1;
-    const wrap=document.createElement('div'); wrap.className='vol-steps';
-    wrap.innerHTML='<button type="button" class="vol-btn" data-vol="-1" aria-label="Тише">&minus;</button><div class="vol-bar" role="slider" aria-label="Громкость" aria-valuemin="0" aria-valuemax="40">'+Array.from({length:STEPS},(_,i)=>'<span data-seg="'+i+'"></span>').join('')+'</div><button type="button" class="vol-btn" data-vol="1" aria-label="Громче">+</button>';
-    range.parentNode.insertBefore(wrap,range.nextSibling);
-    paint();
-  }
-  function paint(){
-    const range=document.getElementById('soundVolume'); if(!range)return;
-    const v=Number(range.value)||0, on=Math.round(v/40*10);
-    document.querySelectorAll('.vol-bar').forEach(bar=>{bar.setAttribute('aria-valuenow',String(v));bar.querySelectorAll('span').forEach((sp,i)=>sp.classList.toggle('on',i<on));});
-  }
-  function setVol(v){
-    const range=document.getElementById('soundVolume'); if(!range)return;
-    range.value=String(Math.max(0,Math.min(40,v)));
-    range.dispatchEvent(new Event('input',{bubbles:true}));
-    paint();
-  }
-  document.addEventListener('click',e=>{
-    const btn=e.target.closest&&e.target.closest('.vol-btn');
-    if(btn){const range=document.getElementById('soundVolume');setVol(Number(range.value)+Number(btn.dataset.vol)*4);return;}
-    const seg=e.target.closest&&e.target.closest('.vol-bar span');
-    if(seg){setVol((Number(seg.dataset.seg)+1)*4);}
-  });
-  document.addEventListener('input',e=>{if(e.target&&e.target.id==='soundVolume')paint();});
-  new MutationObserver(()=>{const c=document.querySelector('.calm-control');if(c&&!c.querySelector('.vol-steps'))build(c.parentNode||document);}).observe(document.body,{childList:true,subtree:true});
-  const c0=document.querySelector('.calm-control'); if(c0)build(c0.parentNode||document);
+ const N=10,IDS=['soundVolume','animalSoundVolume'];
+ function getRange(el){const w=el&&el.closest('.vol-steps');return w&&w.previousElementSibling&&w.previousElementSibling.matches('input[type=range]')?w.previousElementSibling:null;}
+ function paint(){document.querySelectorAll('.vol-steps').forEach(w=>{const r=getRange(w.querySelector('.vol-bar'));if(!r)return;const v=+r.value||0,n=Math.round(v/40*N),bar=w.querySelector('.vol-bar');bar.setAttribute('aria-valuenow',String(v));bar.querySelectorAll('span').forEach((x,i)=>x.classList.toggle('on',i<n));});}
+ function build(){IDS.forEach(id=>{const r=document.getElementById(id);if(!r||r.parentNode.querySelector('.vol-steps'))return;r.hidden=true;r.setAttribute('aria-hidden','true');r.tabIndex=-1;const w=document.createElement('div');w.className='vol-steps';w.innerHTML='<button type="button" class="vol-btn" data-vol="-1" aria-label="Тише">&minus;</button><div class="vol-bar" role="slider" tabindex="0" aria-label="Громкость" aria-valuemin="0" aria-valuemax="40">'+Array.from({length:N},(_,i)=>'<span data-seg="'+i+'"></span>').join('')+'</div><button type="button" class="vol-btn" data-vol="1" aria-label="Громче">+</button>';r.parentNode.insertBefore(w,r.nextSibling);});paint();}
+ function set(r,v){if(!r)return;r.value=String(Math.max(0,Math.min(40,v)));r.dispatchEvent(new Event('input',{bubbles:true}));paint();}
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.vol-btn');if(b){const r=getRange(b);set(r,(+r.value||0)+(+b.dataset.vol)*4);return;}const seg=e.target.closest&&e.target.closest('.vol-bar span');if(seg){const r=getRange(seg);set(r,(+seg.dataset.seg+1)*4);}});
+ document.addEventListener('input',e=>{if(IDS.includes(e.target&&e.target.id))paint();});
+ new MutationObserver(build).observe(document.body,{childList:true,subtree:true});build();
 })();
 </script>
 
@@ -1669,9 +1648,9 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
   // swipe on the volume bar
   const SEL='.vol-bar';let drag=null;
   function valFrom(bar,clientX){const r=bar.getBoundingClientRect();const pct=Math.max(0,Math.min(1,(clientX-r.left-6)/(r.width-12)));return Math.round(pct*40);}
-  function apply(v){const range=document.getElementById('soundVolume');if(!range)return;range.value=String(v);range.dispatchEvent(new Event('input',{bubbles:true}));}
-  document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest(SEL);if(!bar)return;drag={bar,id:e.pointerId};bar.setPointerCapture&&bar.setPointerCapture(e.pointerId);apply(valFrom(bar,e.clientX));e.preventDefault();},{passive:false});
-  document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;apply(valFrom(drag.bar,e.clientX));});
+  function apply(bar,v){const wrap=bar&&bar.closest('.vol-steps'),range=wrap&&wrap.previousElementSibling;if(!range)return;range.value=String(v);range.dispatchEvent(new Event('input',{bubbles:true}));}
+  document.addEventListener('pointerdown',e=>{const bar=e.target.closest&&e.target.closest(SEL);if(!bar)return;drag={bar,id:e.pointerId};bar.setPointerCapture&&bar.setPointerCapture(e.pointerId);apply(bar,valFrom(bar,e.clientX));e.preventDefault();},{passive:false});
+  document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;apply(drag.bar,valFrom(drag.bar,e.clientX));});
   const end=e=>{if(drag&&e.pointerId===drag.id)drag=null;};
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
   // glyph arrows/close -> same line icons everywhere
