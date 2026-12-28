@@ -8,15 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.82">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.83">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.82">
+<link rel="stylesheet" href="styles.css?v=2.6.83">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
-<link rel="stylesheet" href="styles.tiles.css?v=2.6.82">
+<link rel="stylesheet" href="styles.tiles.css?v=2.6.83">
 
 
 
@@ -197,7 +197,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.82';
+const APP_VERSION='2.6.83';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -910,7 +910,7 @@ function openAction(action,id=null){if(action==='moreActions'){openSheet('Дру
 function openEventModeChooser(kind){
  const config={feeding:{title:'Кормление',icon:'🍼',start:'Начать кормление сейчас',done:'Кормление уже завершилось',hint:'Если вы только начали, включите таймер. Если кормление уже было — внесите его время вручную.'},sleep:{title:'Сон',icon:'🌙',start:'Начать сон сейчас',done:'Сон уже завершился',hint:'Можно запустить таймер или записать сон, который уже был.'},pumping:{title:'Сцеживание',icon:'🤍',start:'Начать сцеживание сейчас',done:'Сцеживание уже завершилось',hint:'Таймер сам посчитает длительность. Прошедшее сцеживание можно внести вручную.'}}[kind];
  if(!config)return;
- openSheet(config.title,`<p class="settings-desc">${config.hint}</p><div class="quick-choices"><button type="button" class="quick-choice" data-event-mode="${kind}:start"><span>${config.icon}</span>${config.start}</button><button type="button" class="quick-choice" data-event-mode="${kind}:completed"><span>🕓</span>${config.done}</button></div>`);
+ openSheet(config.title,`<p class="settings-desc">${config.hint}</p><div class="quick-choices"><button type="button" class="quick-choice" data-event-mode="${kind}:start"><span>${qpIcon(kind)}</span><span class="chooser-label">${config.start}</span></button><button type="button" class="quick-choice" data-event-mode="${kind}:completed"><span>${qpIcon('clock')}</span><span class="chooser-label">${config.done}</span></button></div>`);
 }
 function openSleep(mode='completed'){
  openSheet('Сон',`<form id="eventForm"><input type="hidden" name="type" value="sleep"><div class="field"><label>Какой сон?</label><select name="sleepKind"><option value="nap">Дневной сон</option><option value="night">Ночной сон</option></select></div>${mode==='start'?'<p class="inline-help">Когда малыш проснётся, нажмите «Завершить сон» — длительность сохранится автоматически.</p>':completedTimeFields(new Date(Date.now()-45*60000),now())}<div class="sheet-actions">${mode==='start'?'<button class="wide-btn" type="button" data-start="sleep">Начать сон сейчас 🌙</button>':'<button class="save-btn" type="submit">Сохранить сон</button>'}</div></form>`);
