@@ -2618,3 +2618,108 @@ html.dark-theme .day-intro .day-age{background:rgba(12,14,20,.24)!important}
  .day-intro .day-metric b{font-size:15px!important}
  .day-intro .day-metric small{font-size:8px!important}
 }
+
+
+/* 2.6.68 — child profile card: balanced portrait and precise spacing. */
+.day-intro{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:18px 18px 15px!important;margin:8px 0 16px!important;
+  border-radius:25px!important;min-height:0!important;
+}
+.day-intro:after{display:none!important;content:none!important}
+.day-intro-top{
+  display:flex!important;position:relative!important;z-index:1!important;
+  min-height:112px!important;height:auto!important;align-items:center!important;
+  justify-content:space-between!important;gap:14px!important;
+}
+.day-intro-copy{
+  position:relative!important;z-index:3!important;flex:1 1 0!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  padding:0!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;
+}
+.day-intro-copy .day-kicker{
+  margin:0 0 7px!important;font-size:10px!important;line-height:1.35!important;
+  font-weight:750!important;letter-spacing:.35px!important;
+}
+.day-intro-copy h2{
+  margin:0 0 9px!important;max-width:100%!important;
+  font-size:clamp(21px,5.8vw,28px)!important;line-height:1.08!important;
+  letter-spacing:-.75px!important;font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+.day-intro-copy .day-age{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:30px!important;margin:0!important;padding:5px 11px!important;
+  border-radius:11px!important;font-size:13px!important;line-height:1.15!important;
+  font-weight:750!important;white-space:normal!important;
+}
+.day-intro .day-photo-home{
+  position:relative!important;inset:auto!important;z-index:2!important;
+  flex:0 0 112px!important;width:112px!important;height:112px!important;
+  min-width:112px!important;min-height:112px!important;max-width:112px!important;
+  margin:0!important;padding:0!important;border:3px solid rgba(255,255,255,.82)!important;
+  border-radius:23px!important;overflow:hidden!important;background:rgba(255,255,255,.25)!important;
+  box-shadow:0 7px 18px rgba(40,48,58,.13)!important;transform:none!important;
+}
+.day-intro .day-photo-home img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;border:0!important;border-radius:19px!important;
+}
+.day-intro .day-photo-home:before{display:none!important;content:none!important}
+.day-intro .day-photo-home:not(:has(img)){display:grid!important;place-items:center!important}
+.day-intro .day-photo-home .photo-placeholder{font-size:38px!important}
+.day-intro .day-photo-home .photo-camera{display:none!important}
+.day-intro .day-summary{
+  position:relative!important;z-index:1!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;margin:15px 0 0!important;padding:13px 0 0!important;
+  border-top:1px solid rgba(110,120,130,.18)!important;
+}
+.day-intro .day-metric{
+  display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;align-items:center!important;
+  column-gap:6px!important;row-gap:2px!important;min-width:0!important;
+}
+.day-intro .day-metric>span{
+  grid-column:1!important;grid-row:1 / span 2!important;
+  align-self:center!important;font-size:15px!important;line-height:1!important;
+}
+.day-intro .day-metric b{
+  grid-column:2!important;grid-row:1!important;font-size:17px!important;
+  line-height:1.05!important;font-weight:800!important;
+}
+.day-intro .day-metric small{
+  grid-column:2!important;grid-row:2!important;margin:2px 0 0!important;
+  font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+.day-intro.gender-female .day-photo-home{border-color:rgba(255,255,255,.88)!important}
+.day-intro.gender-male .day-photo-home{border-color:rgba(255,255,255,.9)!important}
+html.dark-theme .day-intro{
+  background:linear-gradient(145deg,#302c38,#292631)!important;
+  border:1px solid rgba(202,184,211,.1)!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html.dark-theme .day-intro .day-kicker{color:#b9adbf!important}
+html.dark-theme .day-intro h2{color:#f2edf4!important}
+html.dark-theme .day-intro .day-age{color:#d2c4d6!important;background:rgba(255,255,255,.08)!important}
+html.dark-theme .day-intro .day-summary{border-top-color:rgba(220,205,228,.16)!important}
+html.dark-theme .day-intro .day-metric b{color:#f1eaf3!important}
+html.dark-theme .day-intro .day-metric small{color:#b8acbd!important}
+html.dark-theme .day-intro .day-photo-home{border-color:rgba(255,255,255,.14)!important;box-shadow:0 7px 18px rgba(0,0,0,.28)!important}
+@media(max-width:390px){
+ .day-intro{padding:16px 15px 14px!important}
+ .day-intro-top{min-height:100px!important;gap:10px!important}
+ .day-intro .day-photo-home{flex-basis:100px!important;width:100px!important;height:100px!important;min-width:100px!important;min-height:100px!important;max-width:100px!important}
+ .day-intro-copy h2{font-size:clamp(20px,5.6vw,24px)!important;letter-spacing:-.6px!important}
+ .day-intro .day-summary{gap:5px!important;margin-top:13px!important;padding-top:11px!important}
+ .day-intro .day-metric{grid-template-columns:19px minmax(0,1fr)!important;column-gap:4px!important}
+ .day-intro .day-metric>span{font-size:13px!important}
+ .day-intro .day-metric b{font-size:16px!important}
+ .day-intro .day-metric small{font-size:8px!important}
+}
+@media(max-width:340px){
+ .day-intro .day-photo-home{flex-basis:88px!important;width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;max-width:88px!important}
+ .day-intro-copy h2{font-size:20px!important}
+}
