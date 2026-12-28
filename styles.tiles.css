@@ -47,7 +47,7 @@ html body #modalRoot :is(.action-btn,.quick-choice,.save-btn,.calm-stop,.close-b
 }
 
 /* Selected / playing: sunk, accent ink */
-html body #mainView :is(.filter.active,.sound-timer-preset.active,.calm-melody[aria-pressed="true"],.calm-sound[aria-pressed="true"],.sound-timer-preset[aria-pressed="true"],.filter[aria-pressed="true"],.calendar-today-btn.active),
+html body #mainView :is(.filter.active,.sound-timer-preset.active,.calm-melody[aria-pressed="true"],.calm-sound[aria-pressed="true"],.animal-card[aria-pressed="true"],.sound-timer-preset[aria-pressed="true"],.filter[aria-pressed="true"],.calendar-today-btn.active),
 html body #mainView :is(.calm-melody,.calm-sound)[aria-pressed="true"]{
   background:var(--tile-bg)!important;color:var(--tile-accent)!important;box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
 }
@@ -211,18 +211,21 @@ html body #mainView .story-shelf-tools .story-shelf-arrow:not(:active):not(.key-
   transform:none!important;box-shadow:var(--tile-shadow)!important;
 }
 /* Focus after a tap is not a pressed state: keys return to their raised tile */
-html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.animal-card,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
   transform:none!important;box-shadow:var(--tile-shadow)!important;
 }
 /* Playing noise or lullaby card stays sunk after release (strongest selector, both themes) */
 html body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound,
 html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-animal-sound][aria-pressed="true"].animal-card.animal-card.animal-card.animal-card,
 html body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound:not(:active),
-html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody:not(:active){
+html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-animal-sound][aria-pressed="true"].animal-card.animal-card.animal-card.animal-card:not(:active){
   box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
 }
 html.dark-theme body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound,
-html.dark-theme body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody{
+html.dark-theme body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-animal-sound][aria-pressed="true"].animal-card.animal-card.animal-card.animal-card{
   box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
 }
 /* Touch screens keep :hover after a tap. Hover must not sink a key; only pressed, playing or selected state does. */
