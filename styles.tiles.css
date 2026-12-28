@@ -672,3 +672,42 @@ html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-chil
  html body #modalRoot .quick-choice[data-event-mode]{min-height:96px!important;padding:16px 20px!important;gap:16px!important}
  html body #modalRoot .quick-choice[data-event-mode] > span:first-child{flex-basis:38px!important;width:38px!important;height:38px!important;font-size:28px!important}
 }
+
+
+/* 2.6.83 — replace emoji flex items with balanced vector icons in event chooser. */
+html body #modalRoot .quick-choice[data-event-mode]{
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:18px!important;
+  text-align:left!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:48px!important;height:48px!important;min-width:48px!important;
+  margin:0!important;padding:0!important;flex:none!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;line-height:0!important;font-size:0!important;
+  transform:none!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child svg{
+  display:block!important;width:28px!important;height:28px!important;
+  min-width:28px!important;max-width:28px!important;
+  margin:0!important;padding:0!important;
+  position:static!important;transform:none!important;
+  filter:none!important;-webkit-filter:none!important;
+  stroke:currentColor!important;stroke-width:1.8!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > .chooser-label{
+  display:block!important;min-width:0!important;width:100%!important;
+  margin:0!important;padding:0!important;text-align:left!important;
+  line-height:1.28!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  color:#cbb5e6!important;background:transparent!important;box-shadow:none!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .quick-choice[data-event-mode]{grid-template-columns:44px minmax(0,1fr)!important;column-gap:14px!important;padding:16px 18px!important}
+ html body #modalRoot .quick-choice[data-event-mode] > span:first-child{width:44px!important;height:44px!important;min-width:44px!important}
+}
