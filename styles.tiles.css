@@ -121,7 +121,7 @@ html.dark-theme{
   --glyph-dark:rgba(0,0,0,.6);
 }
 /* engraving filter for svg glyphs and mask glyphs */
-html body #mainView :is(.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.qp-gear,.qp-mic,.toolbar .pill-btn[data-arrow],.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.calendar-today-btn,.night-toggle,.quick-choice,.today-btn,.save-btn,.dev-check,.qp-btn,.qp-ic) svg{
+html body #mainView :is(.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.toolbar .pill-btn[data-arrow],.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.calendar-today-btn,.night-toggle,.quick-choice,.today-btn,.save-btn,.dev-check) svg{
   color:var(--glyph-face)!important;stroke:var(--glyph-face)!important;
   filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
 }
@@ -633,4 +633,13 @@ html body #mainView .qp-gear svg *{
   -webkit-filter:none!important;
   -webkit-text-shadow:none!important;
   text-shadow:none!important;
+}
+
+
+/* 2.6.81 — main action icons are flat artwork; engrave only the button wells. */
+html body #mainView .qp-btn .qp-ic svg,
+html body #mainView .qp-mic svg,
+html body #mainView .qp-gear svg{
+  filter:none!important;-webkit-filter:none!important;
+  text-shadow:none!important;-webkit-text-shadow:none!important;
 }
