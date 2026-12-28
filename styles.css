@@ -3596,4 +3596,3 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 
 /* Hue selector proportions tuned to the full-width reference arc */
 #nightLightOverlay .nl-hue-control{width:min(100%,440px)!important}
-#nightLightOverlay .nl-hue-svg{preserveAspectRatio:none!important}
