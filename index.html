@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.7.0">
+<link rel="manifest" href="manifest.webmanifest?v=2.7.1">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.7.0">
+<link rel="stylesheet" href="styles.css?v=2.7.1">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
@@ -80,7 +80,7 @@
 <defs><linearGradient id="nlBrightGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1bd82"/><stop offset=".55" stop-color="#f5d68e"/><stop offset="1" stop-color="#e9b5a1"/></linearGradient><linearGradient id="nlTimerGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#caa68c"/><stop offset="1" stop-color="#b89b8a"/></linearGradient></defs>
 <circle class="nl-dial-face" cx="260" cy="260" r="244"/><circle class="nl-dial-inner" cx="260" cy="260" r="220"/>
 <g id="nightLightDial" role="slider" tabindex="0" aria-label="Яркость света" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28"><path id="nlBrightnessHit" class="nl-arc-hit" d="M78 260 A182 182 0 0 1 442 260"/><path id="nlBrightnessPath" class="nl-arc-track" d="M78 260 A182 182 0 0 1 442 260"/><path id="nlBrightnessFill" class="nl-arc-fill" d="M78 260 A182 182 0 0 1 442 260"/><g id="nlBrightnessDots"></g><circle id="nightLightDialThumb" class="nl-dial-knob" r="24"/></g>
-<g id="nightTimerArc" role="slider" tabindex="0" aria-label="Таймер отключения" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><path id="nlTimerHit" class="nl-arc-hit" d="M78 260 A182 182 0 0 0 442 260"/><path id="nlTimerPath" class="nl-arc-track nl-timer-track" d="M78 260 A182 182 0 0 0 442 260"/><path id="nlTimerProgress" class="nl-arc-fill nl-timer-fill" d="M78 260 A182 182 0 0 1 442 260"/><g id="nlTimerTicks"></g><circle id="nlTimerThumb" class="nl-dial-knob" r="22"/><text class="nl-timer-label"><textPath href="#nlTimerPath" startOffset="57%">15 · 30 · 45 · 60</textPath></text></g>
+<g id="nightTimerArc" role="slider" tabindex="0" aria-label="Таймер отключения" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><path id="nlTimerHit" class="nl-arc-hit" d="M78 260 A182 182 0 0 0 442 260"/><path id="nlTimerPath" class="nl-arc-track nl-timer-track" d="M78 260 A182 182 0 0 0 442 260"/><path id="nlTimerProgress" class="nl-arc-fill nl-timer-fill" d="M78 260 A182 182 0 0 0 442 260"/><g id="nlTimerTicks"></g><circle id="nlTimerThumb" class="nl-dial-knob" r="22"/><text class="nl-timer-label"><textPath href="#nlTimerPath" startOffset="57%">15 · 30 · 45 · 60</textPath></text></g>
 <g class="nl-dial-icons" aria-hidden="true"><g transform="translate(78 308)"><circle r="8"/><path d="M0-17v-5M0 17v5M-17 0h-5M17 0h5M-12-12l-4-4M12 12l4 4M12-12l4-4M-12 12l-4 4"/></g><g transform="translate(442 308)"><circle r="8"/><path d="M0-17v-5M0 17v5M-17 0h-5M17 0h5M-12-12l-4-4M12 12l4 4M12-12l4-4M-12 12l-4 4"/></g><g transform="translate(78 366)"><circle r="12"/><path d="M0-7v8l5 3M-5-17h10"/></g><g transform="translate(442 366)"><circle r="12"/><path d="M0-7v8l5 3M-5-17h10"/></g></g>
 </svg>
 <input id="nightLightLevelInput" type="range" min="0" max="100" value="28" step="1" aria-label="Яркость света"><button type="button" id="nightLightPower" class="nl-orb" aria-label="Выключить свет" aria-pressed="true"><span class="nl-orb-glow"></span></button>
@@ -501,7 +501,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='nlTrackSeek')s
 function timeLabel(seconds){const n=Math.max(0,Math.floor(seconds||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function updateLullabyPlayer(){
  const track=lullabies[melodyCurrent],status=document.getElementById('lullabyPlayer');
- document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.textContent=melodyPlaying?'Ⅱ':'▶';b.setAttribute('aria-label',melodyPlaying?'Пауза':'Продолжить');b.setAttribute('aria-pressed',String(!!melodyPlaying));});
+ document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.setAttribute('aria-label',melodyPlaying?'Пауза':'Воспроизвести колыбельную');b.setAttribute('aria-pressed',String(!!melodyPlaying));});
  document.querySelectorAll('[data-melody]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.melody)===melodyCurrent&&melodyPlaying)));
  let label='';if(soundSource&&activeNoiseKind){const names={white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'};label='Сейчас звучит: '+names[activeNoiseKind];}else if(track)label=(melodyPlaying?'Сейчас звучит: ':'На паузе: ')+track.title;
  if(status){status.textContent=label;status.dataset.playing=String(!!((soundSource&&activeNoiseKind)||melodyPlaying));}
@@ -512,6 +512,7 @@ function updateLullabyPlayer(){
 }
 function updateCalmVolume(v){soundVolume=Math.max(0,Math.min(.4,Number(v)/100));if(soundGain&&audioCtx)soundGain.gain.setTargetAtTime(soundVolume,audioCtx.currentTime,.05);if(lullabyAudio)lullabyAudio.volume=Math.min(1,soundVolume);const o=document.getElementById('soundVolumeValue');if(o)o.textContent=Math.round(soundVolume*100)+'%';}
 function updateNightLight(v){nightLightLevel=Math.max(0,Math.min(1,Number(v)/100));applyNightLight();}
+document.addEventListener('click',e=>{const choice=e.target.closest?.('#nightLightOverlay [data-melody],#nightLightOverlay [data-sound]');if(choice)choice.closest('details')?.removeAttribute('open');});
 
 
 const DEVELOPMENT_MILESTONES=[
