@@ -8,15 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.83">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.84">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.83">
+<link rel="stylesheet" href="styles.css?v=2.6.84">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
-<link rel="stylesheet" href="styles.tiles.css?v=2.6.83">
+<link rel="stylesheet" href="styles.tiles.css?v=2.6.84">
 
 
 
@@ -197,7 +197,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.83';
+const APP_VERSION='2.6.84';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -653,12 +653,12 @@ function setSheetExpanded(sheet,expanded){
  if(!sheet?.isConnected)return;
  sheet.classList.toggle('sheet-expanded',!!expanded);
  const button=sheet.querySelector('[data-sheet-expand]');
- if(button){button.setAttribute('aria-expanded',String(!!expanded));button.setAttribute('aria-label',expanded?'Свернуть окно':'Развернуть окно');button.innerHTML=expanded?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M4 4l6 6M20 9V4h-5M20 4l-6 6M4 15v5h5M4 20l6-6M20 15v5h-5M20 20l-6-6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M3 3l7 7M15 3h6v6M21 3l-7 7M3 15v6h6M3 21l7-7M15 21h6v-6M21 21l-7-7"/></svg>';}
+ if(button){button.setAttribute('aria-expanded',String(!!expanded));button.setAttribute('aria-label',expanded?'Свернуть окно':'Развернуть окно');button.innerHTML=expanded?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v4H4.5M16 4.5v4h3.5M8 19.5v-4H4.5M16 19.5v-4h3.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8V5.5A1 1 0 0 1 5.5 4.5H8M16 4.5h2.5a1 1 0 0 1 1 1V8M19.5 16v2.5a1 1 0 0 1-1 1H16M8 19.5H5.5a1 1 0 0 1-1-1V16"/></svg>';}
 }
 function toggleSheetExpanded(sheet){setSheetExpanded(sheet,!sheet?.classList.contains('sheet-expanded'));}
 function openSheet(title,body){body=qpIconize(body);title=qpIconize(title);
  modalReturnFocus=document.activeElement;
- document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><div class="sheet-head-actions"><button class="sheet-expand-btn" type="button" data-sheet-expand aria-label="Развернуть окно" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M4 4l6 6M15 20h5v-5m0 5-6-6"/></svg></button><button class="close-btn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>${body}</section></div>`;
+ document.getElementById('modalRoot').innerHTML=`<div class="modal-backdrop" data-dismiss="1"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-head"><div class="sheet-title" id="sheetTitle">${title}</div><div class="sheet-head-actions"><button class="sheet-expand-btn" type="button" data-sheet-expand aria-label="Развернуть окно" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M4 4l6 6M15 20h5v-5m0 5-6-6"/></svg></button><button class="close-btn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8z"/><path d="M8 4.5v15"/><circle cx="14" cy="12" r=".8" fill="currentColor" stroke="none"/></svg></button></div></div>${body}</section></div>`;
  const backdrop=document.querySelector('#modalRoot .modal-backdrop');
  const sheet=backdrop?.querySelector('.sheet');
  backdrop?.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
