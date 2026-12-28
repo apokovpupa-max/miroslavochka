@@ -267,3 +267,40 @@ html.dark-theme body #mainView button.calm-melody.calm-melody[aria-pressed="true
 html.dark-theme body #mainView button.calm-sound.calm-sound[aria-pressed="true"]{
   box-shadow:var(--key-pressed-accent)!important;
 }
+
+/* Round 5: keys win by specificity over the older per-screen rules.
+   Matte key: square-ish radius, visible side wall, sinks on press. */
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html body #mainView .calm-melody.calm-melody.calm-melody, html body #mainView .calm-sound.calm-sound.calm-sound, html body #mainView .filter.filter.filter, html body #mainView .pill-btn.pill-btn.pill-btn, html body #mainView .action-btn.action-btn.action-btn, html body #mainView .save-btn.save-btn.save-btn, html body #mainView .today-btn.today-btn.today-btn, html body #mainView .icon-btn.icon-btn.icon-btn, html body #mainView .cal-arrow.cal-arrow.cal-arrow, html body #mainView .night-toggle.night-toggle.night-toggle, html body #mainView .calm-stop.calm-stop.calm-stop, html body #mainView .dev-check.dev-check.dev-check,
+html:not(.dark-theme) body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html:not(.dark-theme) body #mainView .calm-melody.calm-melody.calm-melody, html:not(.dark-theme) body #mainView .calm-sound.calm-sound.calm-sound, html:not(.dark-theme) body #mainView .filter.filter.filter, html:not(.dark-theme) body #mainView .pill-btn.pill-btn.pill-btn, html:not(.dark-theme) body #mainView .action-btn.action-btn.action-btn, html:not(.dark-theme) body #mainView .save-btn.save-btn.save-btn, html:not(.dark-theme) body #mainView .today-btn.today-btn.today-btn, html:not(.dark-theme) body #mainView .icon-btn.icon-btn.icon-btn, html:not(.dark-theme) body #mainView .cal-arrow.cal-arrow.cal-arrow, html:not(.dark-theme) body #mainView .night-toggle.night-toggle.night-toggle, html:not(.dark-theme) body #mainView .calm-stop.calm-stop.calm-stop, html:not(.dark-theme) body #mainView .dev-check.dev-check.dev-check{
+  border-radius:14px!important;
+  border:0!important;
+  background:linear-gradient(180deg,#fbfcfe 0%,#eef1f6 100%)!important;
+  color:#3b4150!important;
+  box-shadow:0 5px 0 #c4cad6,0 11px 14px -5px rgba(90,98,118,.42),inset 0 1px 0 #ffffff!important;
+  transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html.dark-theme body #mainView :is(.sound-timer-preset,.calm-melody,.calm-sound,.filter,.pill-btn,.action-btn,.save-btn,.today-btn,.icon-btn,.cal-arrow,.night-toggle,.calm-stop,.dev-check){
+  background:linear-gradient(180deg,#333946 0%,#242933 100%)!important;
+  color:#e7e0f0!important;
+  box-shadow:0 5px 0 #0b0d12,0 11px 14px -5px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset:active, html body #mainView .calm-melody.calm-melody.calm-melody:active, html body #mainView .calm-sound.calm-sound.calm-sound:active, html body #mainView .filter.filter.filter:active, html body #mainView .pill-btn.pill-btn.pill-btn:active, html body #mainView .action-btn.action-btn.action-btn:active, html body #mainView .save-btn.save-btn.save-btn:active, html body #mainView .today-btn.today-btn.today-btn:active, html body #mainView .icon-btn.icon-btn.icon-btn:active, html body #mainView .cal-arrow.cal-arrow.cal-arrow:active, html body #mainView .night-toggle.night-toggle.night-toggle:active, html body #mainView .calm-stop.calm-stop.calm-stop:active, html body #mainView .dev-check.dev-check.dev-check:active{
+  transform:translateY(4px)!important;
+  box-shadow:0 1px 0 #c4cad6,inset 0 4px 8px -2px rgba(90,98,118,.45),inset 0 -1px 0 #ffffff!important;
+}
+html.dark-theme body #mainView :is(.sound-timer-preset,.calm-melody,.calm-sound,.filter,.pill-btn,.action-btn,.save-btn,.today-btn,.icon-btn,.cal-arrow,.night-toggle,.calm-stop,.dev-check):active{
+  box-shadow:0 1px 0 #0b0d12,inset 0 4px 9px -2px #05070a!important;
+}
+html body #mainView button.calm-melody.calm-melody.calm-melody[aria-pressed="true"],
+html body #mainView button.calm-sound.calm-sound.calm-sound[aria-pressed="true"]{
+  transform:translateY(4px)!important;
+  box-shadow:0 1px 0 #c4cad6,inset 0 4px 9px -2px rgba(78,53,112,.42),inset 0 -1px 0 #ffffff!important;
+  background:linear-gradient(180deg,#e9dcf7 0%,#cdb6e8 100%)!important;
+  color:#4c3570!important;
+}
+html.dark-theme body #mainView button.calm-melody.calm-melody.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound.calm-sound.calm-sound[aria-pressed="true"]{
+  transform:translateY(4px)!important;
+  box-shadow:0 1px 0 #0b0d12,inset 0 4px 9px -2px #05070a!important;
+  background:linear-gradient(180deg,#463a5e 0%,#2a2140 100%)!important;
+}
