@@ -2938,3 +2938,18 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 #nightLightOverlay .nl-chip,#nightLightOverlay .nl-track{box-shadow:0 2px 8px rgba(35,20,8,.12)!important}
 #nightLightOverlay .nl-close{flex:none!important}
 #nightLightOverlay .nl-bottom{display:none!important}
+
+
+/* 2.6.93 — compact night-light shutdown timer. */
+#nightLightOverlay .nl-timer-card{padding:12px!important}
+#nightLightOverlay .nl-timer-readout{font-size:25px;font-weight:850;line-height:1.15;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.5px;margin:0 0 10px;color:var(--c71)}
+#nightLightOverlay .nl-timer-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#nightLightOverlay .nl-timer-presets button,#nightLightOverlay .nl-timer-cancel{min-width:0;min-height:38px;padding:6px 4px;border:1px solid rgba(255,240,220,.17);border-radius:12px;background:rgba(255,240,220,.07);font-size:11px;font-weight:750}
+#nightLightOverlay .nl-timer-presets button[aria-pressed=true]{background:rgba(255,240,220,.3);border-color:rgba(255,240,220,.62)}
+#nightLightOverlay .nl-timer-slider{display:grid;grid-template-columns:100px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:10px;font-size:11px;font-weight:700}
+#nightLightOverlay .nl-timer-slider output{text-align:right;font-variant-numeric:tabular-nums}
+#nightLightOverlay .nl-timer-slider input{width:100%;min-width:0;accent-color:#ffd9a3;touch-action:pan-x}
+#nightLightOverlay .nl-timer-caption{font-size:10px;line-height:1.35;opacity:.68;text-align:center;margin:8px 0 0}
+#nightLightOverlay .nl-timer-cancel{display:block;width:100%;min-height:34px;margin-top:8px;background:rgba(255,240,220,.1)}
+#nightLightOverlay .nl-timer-presets button:active,#nightLightOverlay .nl-timer-cancel:active{transform:scale(.97)}
+@media(max-width:360px){#nightLightOverlay .nl-timer-slider{grid-template-columns:88px minmax(0,1fr) 44px;gap:6px}#nightLightOverlay .nl-timer-presets{gap:4px}#nightLightOverlay .nl-timer-presets button{font-size:10px}}
