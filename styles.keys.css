@@ -128,3 +128,41 @@ html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
 }
 /* Bottom navigation labels stay visible under the icons */
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{font-size:10.5px!important;font-weight:750!important;line-height:1.1!important;gap:4px!important}
+
+
+/* 2.6.74 — unified calendar month keys: balanced relief in both themes. */
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#eef0f4 0%,#dfe3e9 100%)!important;
+  color:#687184!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 2px 0 rgba(174,181,194,.72),0 4px 8px rgba(76,86,105,.16)!important;
+  transition:transform .13s cubic-bezier(.2,.8,.2,1),box-shadow .13s ease,background .13s ease!important;
+  -webkit-tap-highlight-color:transparent!important;
+  touch-action:manipulation!important;
+}
+html.dark-theme body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow{
+  background:linear-gradient(145deg,#414653 0%,#303540 100%)!important;
+  color:#d2d7e1!important;
+  border:1px solid rgba(255,255,255,.07)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 rgba(13,16,22,.8),0 4px 9px rgba(0,0,0,.28)!important;
+}
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow::before{
+  width:17px!important;height:17px!important;
+  background-color:currentColor!important;
+  filter:none!important;
+}
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{
+  transform:translateY(2px) scale(.96)!important;
+  box-shadow:inset 0 2px 5px rgba(74,83,101,.22),0 1px 0 rgba(174,181,194,.45)!important;
+}
+html.dark-theme body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.48),0 1px 0 rgba(255,255,255,.04)!important;
+}
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow:focus-visible{
+  outline:2px solid rgba(143,116,170,.55)!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow{transition:none!important}
+}
