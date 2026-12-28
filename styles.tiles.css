@@ -600,3 +600,22 @@ html.dark-theme body #modalRoot .quick-choice[data-diaper]:active{
  html body #modalRoot .quick-choice[data-diaper]{min-height:98px!important;padding:13px 11px!important;font-size:14px!important;gap:9px!important}
  html body #modalRoot .quick-choice[data-diaper] > span:first-child{flex-basis:40px!important;width:40px!important;height:40px!important}
 }
+
+
+/* 2.6.79 — remove engraved double-shadows from main action glyphs only.
+   Keep the raised/recessed shadows on the button tiles themselves. */
+html body #mainView .qp-btn .qp-ic svg,
+html body #mainView .qp-mic svg,
+html body #mainView .qp-gear svg,
+html body #mainView .qp-btn svg{
+  filter:none!important;
+  -webkit-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+html body #mainView .qp-btn .qp-ic,
+html body #mainView .qp-mic,
+html body #mainView .qp-gear{
+  text-shadow:none!important;
+}
