@@ -3007,3 +3007,28 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 #nightLightOverlay .nl-play[aria-pressed="true"]::after{content:"Ⅱ"!important;font-size:24px!important;font-weight:850!important}
 @media(max-height:760px){#nightLightOverlay .nl-hue-control{top:16vh!important;height:17vh!important}#nightLightOverlay .nl-dial{top:27vh!important;width:min(88vw,41vh,420px)!important}#nightLightOverlay .nl-audio-shortcuts{top:68vh!important}#nightLightOverlay .nl-player{top:75vh!important;height:11vh!important;min-height:78px!important}#nightLightOverlay .nl-play{top:88vh!important;width:11vw!important}}
 @media(max-width:360px){#nightLightOverlay .nl-dial{width:min(88vw,48vh)!important}#nightLightOverlay .nl-audio-menu,#nightLightOverlay .nl-audio-menu>summary{width:54px!important;height:54px!important}#nightLightOverlay .nl-player{width:84vw!important;padding:7px 10px!important}}
+
+
+/* 2.7.1 — night-light layout tuned to the supplied portrait render */
+#nightLightOverlay .nl-back{left:5vw!important}
+#nightLightOverlay .nl-hue-control{top:14vh!important}
+#nightLightOverlay .nl-dial{top:27vh!important}
+#nightLightOverlay .nl-audio-shortcuts{top:61.5vh!important}
+#nightLightOverlay .nl-player{top:70.5vh!important;height:10.5vh!important}
+#nightLightOverlay .nl-play{top:85.5vh!important}
+#nightLightOverlay .nl-audio-popover{background:color-mix(in srgb,var(--night-scene,#fbefd9) 96%,#fff 4%)!important}
+#nightLightOverlay .nl-audio-popover button:focus-visible{outline:2px solid rgba(151,117,78,.68)!important;outline-offset:2px!important}
+@media(max-height:760px){
+ #nightLightOverlay .nl-hue-control{top:13vh!important;height:17vh!important}
+ #nightLightOverlay .nl-dial{top:26vh!important;width:min(88vw,41vh,420px)!important}
+ #nightLightOverlay .nl-audio-shortcuts{top:60.5vh!important}
+ #nightLightOverlay .nl-player{top:69vh!important;height:10.5vh!important;min-height:78px!important}
+ #nightLightOverlay .nl-play{top:84vh!important;width:11vw!important}
+}
+@media(max-height:640px){
+ #nightLightOverlay .nl-hue-control{top:11vh!important;height:15vh!important}
+ #nightLightOverlay .nl-dial{top:23vh!important;width:min(82vw,38vh,340px)!important}
+ #nightLightOverlay .nl-audio-shortcuts{top:59vh!important}
+ #nightLightOverlay .nl-player{top:67vh!important;height:10vh!important;min-height:70px!important}
+ #nightLightOverlay .nl-play{top:82vh!important;min-width:54px!important}
+}
