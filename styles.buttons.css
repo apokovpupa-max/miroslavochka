@@ -381,3 +381,78 @@ html.dark-theme body #mainView button.calm-sound.calm-sound.calm-sound[aria-pres
   box-shadow:inset 0 5px 9px -2px #07090d,inset 0 -1px 0 rgba(255,255,255,.04)!important;
   transform:translateY(6px)!important;
 }
+
+/* ==========================================================
+   Round 7: every arrow control is a key, with its chevron engraved inside it.
+   Calendar ‹ ›, story shelf ‹ ›, journal "← Предыдущий" / "Следующий →".
+   The text arrows are hidden; the chevron is drawn by the key itself.
+   ========================================================== */
+:root{
+  --arrow-chev-l:var(--chev-l);
+  --arrow-chev-r:var(--chev-r);
+}
+/* round keys: calendar and story shelf arrows */
+html body #mainView .cal-arrow.cal-arrow.cal-arrow,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open]){
+  width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border:0!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;
+  background:linear-gradient(180deg,#fcfcfd 0%,#f3f4f7 100%)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -2px 2px rgba(120,128,146,.16),0 1px 0 #d3d8e0,0 2px 0 #cdd2dc,0 3px 0 #c7ccd7,0 4px 0 #c1c7d2,0 14px 18px -6px rgba(70,78,96,.36)!important;
+  transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body #mainView .cal-arrow.cal-arrow.cal-arrow::after,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::after{content:none!important;display:none!important}
+html body #mainView .cal-arrow.cal-arrow.cal-arrow::before,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before{
+  content:""!important;display:block!important;width:18px!important;height:18px!important;border:0!important;transform:none!important;
+  background:none!important;background-color:#8d94a3!important;
+  -webkit-mask:var(--chev-l) center/contain no-repeat;mask:var(--chev-l) center/contain no-repeat;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(120,128,146,.35))!important;
+}
+html body #mainView .cal-arrow.cal-arrow.cal-arrow[data-month="1"]::before,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow[data-story-shelf-scroll="1"]::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
+}
+html body #mainView .cal-arrow.cal-arrow.cal-arrow:active,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open]):active{
+  transform:translateY(5px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #d3d8e0!important;
+}
+/* dark night variants of the same arrow keys */
+html.dark-theme body #mainView .cal-arrow.cal-arrow.cal-arrow,
+html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open]),
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{
+  background:linear-gradient(180deg,#363c48 0%,#262b35 100%)!important;
+  color:#c9cfdb!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 #0c0e13,0 2px 0 #0b0d12,0 3px 0 #0a0c11,0 4px 0 #090b10,0 14px 20px -6px rgba(0,0,0,.6)!important;
+}
+html.dark-theme body #mainView .cal-arrow.cal-arrow.cal-arrow::before,
+html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before,
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before,
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{background-color:#7e8697!important}
+
+/* Journal day-shift: the same round arrow key as the calendar (chevron engraved inside the key) */
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{
+  width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border:0!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;
+  background:linear-gradient(180deg,#fcfcfd 0%,#f3f4f7 100%)!important;color:transparent!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -2px 2px rgba(120,128,146,.16),0 1px 0 #d3d8e0,0 2px 0 #cdd2dc,0 3px 0 #c7ccd7,0 4px 0 #c1c7d2,0 14px 18px -6px rgba(70,78,96,.36)!important;
+  text-shadow:none!important;
+}
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{content:none!important;display:none!important}
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{
+  content:""!important;display:block!important;width:18px!important;height:18px!important;border:0!important;transform:none!important;
+  background:none!important;background-color:#8d94a3!important;
+  -webkit-mask:var(--chev-l) center/contain no-repeat;mask:var(--chev-l) center/contain no-repeat;
+}
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow="r"]::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
+}
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{
+  background:linear-gradient(180deg,#363c48 0%,#262b35 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 #0c0e13,0 2px 0 #0b0d12,0 3px 0 #0a0c11,0 4px 0 #090b10,0 14px 20px -6px rgba(0,0,0,.6)!important;
+}
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{background-color:#7e8697!important}
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]:active{transform:translateY(5px)!important;box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #d3d8e0!important}
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border-radius:50%!important;margin:0!important;align-self:center!important}
+html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{display:block!important;position:static!important;inset:auto!important;transform:none!important;margin:0!important}
