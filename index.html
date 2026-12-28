@@ -8,16 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.95">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.96">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.95">
+<link rel="stylesheet" href="styles.css?v=2.6.96">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
-<link rel="stylesheet" href="styles.tiles.css?v=2.6.95">
-<link rel="stylesheet" href="styles.sound-library.css?v=2.6.95">
+<link rel="stylesheet" href="styles.tiles.css?v=2.6.96">
+<link rel="stylesheet" href="styles.sound-library.css?v=2.6.96">
 
 
 
@@ -74,12 +74,12 @@
 </header>
 <section class="nl-scene nl-scene-dial" aria-label="Главное управление ночником">
 <div class="nl-dial-wrap">
-<div class="nl-dial" id="nightLightDial" role="slider" tabindex="0" aria-label="Яркость ночника" aria-valuemin="5" aria-valuemax="70" aria-valuenow="28" aria-valuetext="28 процентов">
+<div class="nl-dial" id="nightLightDial" role="slider" tabindex="0" aria-label="Яркость ночника" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" aria-valuetext="28 процентов">
 <div class="nl-dial-track"><div class="nl-dial-progress" id="nightLightDialProgress"></div></div>
-<button type="button" class="nl-dial-power" id="nightLightPower" aria-label="Выключить ночник" aria-pressed="true"><span class="nl-dial-value" id="nightLightDialValue">28</span><span class="nl-dial-unit">ЯРКОСТЬ · %</span><span class="nl-dial-hint" id="nightLightDialHint">Проведите по кругу</span></button>
+<div class="nl-dial-thumb" id="nightLightDialThumb" aria-hidden="true"></div>
+<button type="button" class="nl-dial-power" id="nightLightPower" aria-label="Выключить ночник" aria-pressed="true"><span class="nl-dial-value" id="nightLightDialValue">28</span><span class="nl-dial-unit">%</span></button>
 </div>
 </div>
-<div class="nl-scene-copy"><span class="nl-scene-eyebrow">ВАША АТМОСФЕРА</span><strong id="nightLightSceneTitle">Спокойной ночи</strong><small id="nightLightSceneHint">Поверните кольцо, чтобы настроить свет</small></div>
 </section>
 <div class="nl-panel">
 <section class="nl-card nl-light-card">
@@ -228,7 +228,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.95';
+const APP_VERSION='2.6.96';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -454,30 +454,41 @@ function setNightTimer(minutes){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-night-timer]');if(b)setNightTimer(b.dataset.nightTimer);});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='nightTimerScale')setNightTimer(e.target.value);});
 function updateNightLightDial(){
- const dial=document.getElementById('nightLightDial'),progress=document.getElementById('nightLightDialProgress'),value=Math.round(nightLightLevel*100);
- const valueEl=document.getElementById('nightLightDialValue'),power=document.getElementById('nightLightPower'),hint=document.getElementById('nightLightDialHint'),title=document.getElementById('nightLightSceneTitle'),sceneHint=document.getElementById('nightLightSceneHint');
- const pct=Math.max(0,Math.min(1,(value-5)/65));
- if(dial){dial.style.setProperty('--dial-angle',(pct*270)+'deg');dial.setAttribute('aria-valuenow',String(value));dial.setAttribute('aria-valuetext',value+' процентов');}
- if(progress)progress.style.setProperty('--dial-angle',(pct*270)+'deg');
+ const dial=document.getElementById('nightLightDial'),progress=document.getElementById('nightLightDialProgress'),thumb=document.getElementById('nightLightDialThumb'),value=Math.round(nightLightLevel*100);
+ const valueEl=document.getElementById('nightLightDialValue'),power=document.getElementById('nightLightPower');
+ const pct=Math.max(0,Math.min(1,value/100)),angle=(-120+pct*300)*Math.PI/180,radius=dial?dial.clientWidth/2-11:0;
+ if(dial){dial.style.setProperty('--dial-angle',(pct*300)+'deg');dial.style.setProperty('--dial-x',(Math.cos(angle)*radius)+'px');dial.style.setProperty('--dial-y',(Math.sin(angle)*radius)+'px');dial.setAttribute('aria-valuenow',String(value));dial.setAttribute('aria-valuetext',value+' процентов');}
+ if(progress)progress.style.setProperty('--dial-angle',(pct*300)+'deg');
+ if(thumb){thumb.style.setProperty('--dial-x',(Math.cos(angle)*radius)+'px');thumb.style.setProperty('--dial-y',(Math.sin(angle)*radius)+'px');}
  if(valueEl)valueEl.textContent=String(value);
  if(power){power.setAttribute('aria-pressed',String(nightLightOn));power.setAttribute('aria-label',nightLightOn?'Выключить ночник':'Включить ночник');}
- if(hint)hint.textContent=nightLightOn?'Коснитесь центра, чтобы выключить':'Коснитесь центра, чтобы включить';
- if(title)title.textContent=nightLightOn?'Спокойной ночи':'Ночник выключен';
- if(sceneHint)sceneHint.textContent=nightLightOn?'Поверните кольцо, чтобы настроить свет':'Свет выключен · настройки можно изменить';
 }
 function setNightLightFromDial(clientX,clientY){
  const dial=document.getElementById('nightLightDial');if(!dial)return;
  const r=dial.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
- let deg=Math.atan2(clientY-cy,clientX-cx)*180/Math.PI;
- let rel=(deg+135+360)%360;rel=Math.max(0,Math.min(270,rel));
- nightLightLevel=(5+65*rel/270)/100;applyNightLight();
+ const deg=Math.atan2(clientY-cy,clientX-cx)*180/Math.PI;
+ let rel=(deg+120+360)%360;
+ rel=Math.max(0,Math.min(300,rel));
+ nightLightLevel=rel/300;applyNightLight();
 }
 (function bindNightLightDial(){
- let dragging=false;
- document.addEventListener('pointerdown',e=>{const dial=e.target.closest&&e.target.closest('#nightLightDial');if(!dial||e.target.closest('#nightLightPower'))return;dragging=true;dial.setPointerCapture?.(e.pointerId);setNightLightFromDial(e.clientX,e.clientY);e.preventDefault();});
- document.addEventListener('pointermove',e=>{if(!dragging)return;setNightLightFromDial(e.clientX,e.clientY);});
- const end=()=>{dragging=false;};document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
- document.addEventListener('keydown',e=>{const dial=e.target.closest&&e.target.closest('#nightLightDial');if(!dial)return;let v=Math.round(nightLightLevel*100);if(e.key==='ArrowRight'||e.key==='ArrowUp')v+=2;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v-=2;else if(e.key==='Home')v=5;else if(e.key==='End')v=70;else return;e.preventDefault();nightLightLevel=Math.max(5,Math.min(70,v))/100;applyNightLight();});
+ let dragging=false,pointerId=null;
+ document.addEventListener('pointerdown',e=>{
+  const dial=e.target.closest&&e.target.closest('#nightLightDial');
+  if(!dial||e.target.closest('#nightLightPower'))return;
+  dragging=true;pointerId=e.pointerId;
+  try{dial.setPointerCapture(e.pointerId);}catch(_){}
+  setNightLightFromDial(e.clientX,e.clientY);e.preventDefault();
+ });
+ document.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==pointerId)return;setNightLightFromDial(e.clientX,e.clientY);});
+ const end=e=>{if(pointerId!==null&&e&&e.pointerId!==pointerId)return;dragging=false;pointerId=null;};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('keydown',e=>{
+  const dial=e.target.closest&&e.target.closest('#nightLightDial');if(!dial)return;
+  let v=Math.round(nightLightLevel*100);
+  if(e.key==='ArrowRight'||e.key==='ArrowUp')v+=1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v-=1;else if(e.key==='Home')v=0;else if(e.key==='End')v=100;else return;
+  e.preventDefault();nightLightLevel=Math.max(0,Math.min(100,v))/100;applyNightLight();
+ });
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nightLightPower')){nightLightOn=!nightLightOn;applyNightLight();}});
 })();
 function applyNightLight(){const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen');if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));}el.style.setProperty('--night-color',nightLightColor);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));const meta=document.querySelector('meta[name=\"theme-color\"]');if(meta)meta.content=nightLightOn?nightLightColor:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';const sliderValue=document.getElementById('nightLightSliderValue');if(sliderValue)sliderValue.textContent=Math.round(nightLightLevel*100)+'%';updateNightLightDial();document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));}
