@@ -203,6 +203,20 @@ html.dark-theme body #nightLightOverlay :is(.nl-moon,.nl-chip i,.nl-track i){
 #mainView .story-cover-art,#mainView .story-card img,#mainView .profile-photo,
 #mainView .day-photo-home img{filter:none!important}
 
+/* Small pictograms sit in a recessed seat, as if pressed into the same material. */
+#mainView :is(.event-icon,.dm-ico,.quick-choice>span,.qp-btn .qp-icon,.disclosure-icon,.calm-orb,.sound-cover,.melody-cover){
+  background:var(--neo-bg)!important;color:var(--neo-icon)!important;
+  border:1px solid var(--neo-line)!important;box-shadow:var(--neo-inset)!important;
+}
+#mainView :is(.event-icon,.dm-ico,.quick-choice>span,.qp-btn .qp-icon,.disclosure-icon){
+  display:grid!important;place-items:center!important;
+}
+#mainView .quick-choice>span{width:36px!important;height:36px!important;border-radius:12px!important}
+#mainView .event-icon{border-radius:12px!important}
+#mainView .dm-ico{border-radius:10px!important}
+#mainView .disclosure-icon{border-radius:11px!important;min-width:34px!important;min-height:34px!important}
+#mainView .empty-icon{background:var(--neo-bg)!important;box-shadow:var(--neo-inset)!important;border-radius:12px!important}
+
 /* Filters, segmented controls, calendars, carousels and disclosure rows. */
 #mainView :is(.filter-row,.sound-mode-switch,.dev-range,.sound-timer-presets,.quick-choices,.setting-actions,.backup-actions,.toolbar,.story-shelf-arrows){
   gap:9px!important;
@@ -377,7 +391,7 @@ html body #modalRoot .inline-help,html.dark-theme body #modalRoot .inline-help{c
   background:var(--neo-bg)!important;box-shadow:var(--neo-pressed)!important;
 }
 #nightLightOverlay .nl-dot{box-shadow:var(--neo-key)!important;border:2px solid rgba(255,255,255,.28)!important}
-#nightLightOverlay .nl-slider input::-webkit-slider-runnable-track{background:var(--neo-track)!important}
+#nightLightOverlay .nl-slider input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--neo-accent) 0 var(--p,50%),var(--neo-track) var(--p,50%) 100%)!important}
 #nightLightOverlay .nl-slider input::-webkit-slider-thumb{background:linear-gradient(145deg,var(--neo-thumb-hi),var(--neo-thumb-low))!important;box-shadow:var(--neo-key)!important}
 #nightLightOverlay .nl-slider input::-moz-range-track{background:var(--neo-track)!important}
 #nightLightOverlay .nl-slider input::-moz-range-thumb{background:linear-gradient(145deg,var(--neo-thumb-hi),var(--neo-thumb-low))!important;box-shadow:var(--neo-key)!important}
@@ -389,7 +403,7 @@ html body nav.bottom-nav,html.dark-theme body nav.bottom-nav{
   background:var(--neo-bg)!important;border:0!important;border-top:1px solid var(--neo-line)!important;
   box-shadow:0 -5px 18px rgba(100,112,132,.08)!important;
   backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
-  border-radius:22px 22px 0 0!important;
+  border-radius:22px!important;
   padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;
 }
 html body nav.bottom-nav .nav-tabs,html.dark-theme body nav.bottom-nav .nav-tabs{
