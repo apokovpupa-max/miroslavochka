@@ -459,3 +459,44 @@ html body #mainView .calendar-notes-card .calendar-note-form button[type="submit
     padding:0 13px!important;font-size:12px!important;
   }
 }
+
+
+/* 2.6.76 — main screen: align the "Весь журнал" action with the Today heading. */
+html body #mainView .day-feed .compact-section-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;min-width:0!important;
+}
+html body #mainView .day-feed .compact-section-head>div:first-child{
+  flex:1 1 auto!important;min-width:0!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link{
+  display:inline-flex!important;flex:0 0 auto!important;align-self:center!important;
+  align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:auto!important;min-width:0!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  margin:0!important;padding:0 12px!important;
+  border:0!important;border-radius:13px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;
+  font-family:inherit!important;font-size:11px!important;font-weight:750!important;
+  line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;
+  text-align:center!important;vertical-align:middle!important;
+  transform:none!important;rotate:none!important;skew:none!important;
+  transition:transform .1s ease,box-shadow .1s ease!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link:active{
+  transform:translateY(2px)!important;
+  background:var(--tile-bg)!important;color:var(--tile-accent)!important;
+  box-shadow:var(--tile-sunk)!important;
+}
+html.dark-theme body #mainView .day-feed .compact-section-head>button.text-link{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;
+}
+@media(max-width:380px){
+  html body #mainView .day-feed .compact-section-head{gap:7px!important}
+  html body #mainView .day-feed .compact-section-head>button.text-link{
+    height:32px!important;min-height:32px!important;max-height:32px!important;
+    padding:0 10px!important;font-size:10px!important;
+  }
+}
