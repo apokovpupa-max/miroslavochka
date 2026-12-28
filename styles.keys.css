@@ -92,3 +92,37 @@ html body #mainView .calm-sound.calm-sound.calm-sound{
 html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{
   max-width:46px!important;max-height:46px!important;justify-self:center!important;align-self:center!important;margin:0 auto!important;
 }
+
+/* Right-hand story arrow: the chevron points right (the left rule has the same weight, so this must be stated again) */
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow[data-story-shelf-scroll="1"]:not([data-story-library-open])::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
+}
+
+/* Bottom navigation: the same soft tiles as the home quick-add buttons; the current tab is pressed in */
+html body nav.bottom-nav.bottom-nav{
+  background:#e8ebf0!important;border:0!important;border-radius:28px!important;
+  box-shadow:0 12px 26px rgba(120,130,150,.2),0 2px 6px rgba(120,130,150,.1)!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:#e8ebf0!important;border:0!important;border-radius:22px!important;color:#6b4f88!important;
+  box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;
+  transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  background:#e8ebf0!important;color:#6b4f88!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  transform:translateY(3px)!important;box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;
+}
+html.dark-theme body nav.bottom-nav.bottom-nav{
+  background:#22252c!important;box-shadow:0 12px 26px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)!important;
+}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:#22252c!important;color:#d6c3f0!important;box-shadow:0 8px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35)!important;
+}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  background:#22252c!important;box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.04)!important;
+}
+/* Bottom navigation labels stay visible under the icons */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{font-size:10.5px!important;font-weight:750!important;line-height:1.1!important;gap:4px!important}

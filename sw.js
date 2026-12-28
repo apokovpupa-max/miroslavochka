@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.6.50-offline';
+const CACHE_NAME = 'miroslavochka-pwa-2.6.51-offline';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -17,7 +17,7 @@ async function cacheShell() {
   }
 
   // Shell-level assets fetched during install: small, needed for the first offline launch.
-  const optionalFiles = ['styles.keys.css?v=2.6.50','styles.css?v=2.6.43','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
+  const optionalFiles = ['styles.keys.css?v=2.6.51','styles.css?v=2.6.43','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
     'images/stories/prostokvashino.jpg?v=u4',
     'images/stories/peppi.jpg?v=u2',
     'images/stories/flower.jpg?v=u4',
