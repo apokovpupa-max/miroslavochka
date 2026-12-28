@@ -3513,3 +3513,8 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
  #nightLightOverlay .nl-control-ring{width:min(84vw,310px)!important}
  #nightLightOverlay .nl-player-heading{letter-spacing:.8px!important}
 }
+
+/* Compact-screen sizing: preserve a true circular dial on short phones. */
+@media(max-height:740px){
+ #nightLightOverlay .nl-control-ring{width:auto!important;height:min(78vw,315px,calc(100dvh - 360px))!important;max-height:none!important;aspect-ratio:1!important}
+}
