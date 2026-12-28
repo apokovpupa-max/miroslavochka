@@ -98,22 +98,24 @@ html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.stor
   -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
 }
 
-/* Bottom navigation: the same soft tiles as the home quick-add buttons; the current tab is pressed in */
+/* Bottom navigation — light theme mirrors the dark theme's relief and depth.
+   Only the palette differs; geometry, elevation and pressed state stay identical. */
 html body nav.bottom-nav.bottom-nav{
   background:#e8ebf0!important;border:0!important;border-radius:28px!important;
-  box-shadow:0 12px 26px rgba(120,130,150,.2),0 2px 6px rgba(120,130,150,.1)!important;
+  box-shadow:0 12px 26px rgba(120,130,150,.28),0 3px 7px rgba(95,106,124,.18),inset 1px 1px 1px rgba(255,255,255,.9)!important;
 }
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
   background:#e8ebf0!important;border:0!important;border-radius:22px!important;color:#6b4f88!important;
-  box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;
+  box-shadow:0 8px 16px rgba(120,130,150,.28),0 2px 4px rgba(95,106,124,.16),inset 1px 1px 1px rgba(255,255,255,.95)!important;
   transition:transform .08s ease,box-shadow .08s ease!important;
 }
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
   background:#e8ebf0!important;color:#6b4f88!important;
-  box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.34),inset -2px -2px 5px rgba(255,255,255,.96)!important;
 }
 html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
-  transform:translateY(3px)!important;box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;
+  transform:translateY(1px)!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.34),inset -2px -2px 5px rgba(255,255,255,.96)!important;
 }
 html.dark-theme body nav.bottom-nav.bottom-nav{
   background:#22252c!important;box-shadow:0 12px 26px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)!important;
