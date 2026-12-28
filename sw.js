@@ -17,7 +17,7 @@ async function cacheShell() {
   }
 
   // Shell-level assets fetched during install: small, needed for the first offline launch.
-  const optionalFiles = ['styles.css?v=2.6.43','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
+  const optionalFiles = ['styles.keys.css?v=2.6.50','styles.css?v=2.6.43','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
     'images/stories/prostokvashino.jpg?v=u4',
     'images/stories/peppi.jpg?v=u2',
     'images/stories/flower.jpg?v=u4',
