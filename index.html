@@ -67,138 +67,26 @@
 
 <div id="appSplash" aria-hidden="true"><div class="appSplash-center"><img src="icons/app-icon.jpg?v=2.6.1" alt=""></div><div class="appSplash-title">Малыш рядом</div></div>
 
-<div id="nightLightOverlay" aria-hidden="true">
-<div class="night-screen" data-no-swipe>
-  <button type="button" class="nl-back" data-nightlight-close aria-label="Назад">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg>
-  </button>
-
-  <main class="nl-layout">
-    <section class="nl-stage" aria-label="Настройки ночника">
-      <div class="nl-hue-control" id="nlHueArc" aria-label="Выбор цвета">
-        <svg class="nl-hue-svg" viewBox="0 0 320 150" role="img" aria-label="Цветовая дуга">
-          <defs>
-            <linearGradient id="nlHueGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#e99aa9"/><stop offset="18%" stop-color="#f0b486"/>
-              <stop offset="38%" stop-color="#e7d18d"/><stop offset="57%" stop-color="#a7c99b"/>
-              <stop offset="76%" stop-color="#8ebfd0"/><stop offset="100%" stop-color="#a99bd2"/>
-            </linearGradient>
-            <filter id="nlHueKnobShadow" x="-80%" y="-80%" width="260%" height="260%">
-              <feDropShadow dx="5" dy="6" stdDeviation="5" flood-color="#66536f" flood-opacity=".22"/>
-              <feDropShadow dx="-3" dy="-3" stdDeviation="4" flood-color="#fff" flood-opacity=".95"/>
-            </filter>
-          </defs>
-          <path class="nl-hue-shadow" d="M35 126 A125 125 0 0 1 285 126"/>
-          <path id="nlHuePath" class="nl-hue-track" d="M35 126 A125 125 0 0 1 285 126"/>
-          <path class="nl-hue-hit" d="M35 126 A125 125 0 0 1 285 126"/>
-          <circle id="nlHueThumb" class="nl-hue-knob" cx="0" cy="0" r="17" filter="url(#nlHueKnobShadow)"/>
-        </svg>
-        <input id="nightHueScale" class="nl-hidden-range" type="range" min="0" max="360" value="34" aria-label="Выбор оттенка света">
-      </div>
-
-      <div class="nl-control-ring" aria-label="Яркость и таймер">
-        <svg class="nl-ring-svg" viewBox="0 0 520 520" aria-label="Дуги управления">
-          <defs>
-            <filter id="nlArcGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="5"/>
-            </filter>
-            <filter id="nlArcKnobShadow" x="-80%" y="-80%" width="260%" height="260%">
-              <feDropShadow dx="5" dy="6" stdDeviation="6" flood-color="#66536f" flood-opacity=".22"/>
-              <feDropShadow dx="-4" dy="-4" stdDeviation="5" flood-color="#fff" flood-opacity=".95"/>
-            </filter>
-          </defs>
-          <circle class="nl-ring-edge" cx="260" cy="260" r="238"/>
-          <circle class="nl-ring-inner" cx="260" cy="260" r="215"/>
-          <path class="nl-arc-glow nl-brightness-glow" d="M92 260 A168 168 0 0 1 428 260"/>
-          <path class="nl-arc-track nl-brightness-track" d="M92 260 A168 168 0 0 1 428 260"/>
-          <path class="nl-arc-glow nl-timer-glow" d="M92 260 A168 168 0 0 0 428 260"/>
-          <path class="nl-arc-track nl-timer-track" d="M92 260 A168 168 0 0 0 428 260"/>
-          <g id="nlBrightnessTicks" class="nl-brightness-ticks"></g>
-          <g id="nlTimerTicks" class="nl-timer-ticks"></g>
-          <path id="nightLightDial" class="nl-arc-hit" d="M92 260 A168 168 0 0 1 428 260"
-            role="slider" tabindex="0" aria-label="Яркость ночника" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28"/>
-          <path id="nightTimerArc" class="nl-arc-hit" d="M92 260 A168 168 0 0 0 428 260"
-            role="slider" tabindex="0" aria-label="Таймер отключения" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"/>
-          <circle id="nlBrightnessThumb" class="nl-arc-thumb" cx="0" cy="0" r="15" filter="url(#nlArcKnobShadow)"/>
-          <circle id="nlTimerThumb" class="nl-arc-thumb nl-timer-thumb" cx="0" cy="0" r="14" filter="url(#nlArcKnobShadow)"/>
-          <g class="nl-timer-labels" aria-hidden="true">
-            <text x="139" y="397">15</text><text x="260" y="440">30</text>
-            <text x="381" y="397">45</text><text x="432" y="274">60</text>
-          </g>
-        </svg>
-
-        <button type="button" class="nl-orb" id="nightLightPower" aria-label="Включить ночник" aria-pressed="false">
-          <span class="nl-orb-core"></span><span class="nl-orb-halo"></span>
-        </button>
-
-        <div class="nl-timer-readout">
-          <output id="nightTimerCountdown">ВЫКЛ.</output>
-          <span><strong id="nightTimerValue">0</strong><small>МИН</small></span>
-          <button type="button" class="nl-timer-reset" data-night-timer="0" aria-label="Сбросить таймер">×</button>
-        </div>
-        <input id="nightTimerScale" class="nl-hidden-range" type="range" min="0" max="60" step="15" value="0" aria-label="Продолжительность таймера">
-      </div>
-    </section>
-
-    <section class="nl-choices" aria-label="Звуки и музыка">
-      <details class="nl-menu nl-melody-menu">
-        <summary aria-label="Выбрать мелодию">
-          <span class="nl-choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2M5.5 21a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5Zm12-2a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5Z"/></svg></span>
-          <span>Мелодии</span>
-        </summary>
-        <div class="nl-menu-popover nl-melody-options">
-          <button type="button" data-melody="1">Колыбельная Брамса</button>
-          <button type="button" data-melody="2">Rock-a-bye Baby</button>
-          <button type="button" data-melody="3">Мерцай, звёздочка</button>
-          <button type="button" data-melody="4">Hush Little Baby</button>
-          <button type="button" data-melody="5">All Through the Night</button>
-          <button type="button" data-melody="6">Лунный сад</button>
-          <button type="button" data-melody="7">Тихие облака</button>
-        </div>
-      </details>
-
-      <details class="nl-menu nl-sound-menu">
-        <summary aria-label="Выбрать белый шум">
-          <span class="nl-choice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m4-15v18m4-14v10m4-7v4m3-3v2"/></svg></span>
-          <span>Белый шум</span>
-        </summary>
-        <div class="nl-menu-popover nl-sound-options">
-          <button type="button" data-sound="white">Белый шум</button>
-          <button type="button" data-sound="pink">Розовый шум</button>
-          <button type="button" data-sound="brown">Коричневый шум</button>
-          <button type="button" data-sound="rain">Дождь</button>
-          <button type="button" data-sound="fan">Вентилятор</button>
-          <div class="nl-volume-row">
-            <svg class="nl-volume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/></svg>
-            <input id="nlVolumeSlider" type="range" min="0" max="100" value="45" aria-label="Громкость звука">
-            <svg class="nl-volume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 9.5a4 4 0 0 1 0 5m3-8a9 9 0 0 1 0 11"/></svg>
-          </div>
-        </div>
-      </details>
-    </section>
-
-    <section class="nl-player" aria-label="Плеер колыбельных">
-      <div class="nl-player-heading">КОЛЫБЕЛЬНАЯ <span>•</span> СОННЫЕ ОБЛАКА</div>
-      <div class="nl-player-main">
-        <button type="button" class="nl-player-skip" data-lullaby-prev aria-label="Предыдущая мелодия">‹</button>
-        <div class="nl-player-copy">
-          <strong id="nlNowTitle">Колыбельная</strong>
-          <small id="nlNowSubtitle">Сонные облака</small>
-        </div>
-        <button type="button" class="nl-player-skip" data-lullaby-next aria-label="Следующая мелодия">›</button>
-      </div>
-      <div class="nl-progress-row">
-        <span id="nlTrackElapsed">0:00</span>
-        <input id="nlTrackSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиция воспроизведения">
-        <span id="nlTrackDuration">0:00</span>
-      </div>
-    </section>
-
-    <button type="button" class="nl-play" data-lullaby-toggle aria-label="Воспроизвести колыбельную" aria-pressed="false">▶</button>
-  </main>
-</div>
-</div>
-<div class="app">
+<div id="nightLightOverlay" aria-hidden="true"><div class="night-screen" data-no-swipe>
+<button type="button" class="nl-back" data-nightlight-close aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button>
+<main class="nl-layout">
+<div class="nl-hue-control" id="nlHueArc" aria-label="Выбор цвета"><svg class="nl-hue-svg" viewBox="0 0 320 150" aria-hidden="true">
+<defs><linearGradient id="nlHueGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#df7895"/><stop offset="18%" stop-color="#f29a79"/><stop offset="38%" stop-color="#f3ce78"/><stop offset="58%" stop-color="#a6c68d"/><stop offset="78%" stop-color="#83b9cf"/><stop offset="100%" stop-color="#aa8dc9"/></linearGradient><filter id="nlHueKnobShadow" x="-80%" y="-80%" width="260%" height="260%"><feDropShadow dx="5" dy="7" stdDeviation="6" flood-color="#896d73" flood-opacity=".22"/><feDropShadow dx="-3" dy="-3" stdDeviation="4" flood-color="#fff" flood-opacity=".9"/></filter></defs>
+<path class="nl-hue-shadow" d="M35 126 A125 125 0 0 1 285 126"/><path id="nlHuePath" class="nl-hue-track" d="M35 126 A125 125 0 0 1 285 126"/><circle id="nlHueThumbSvg" cx="0" cy="0" r="22" filter="url(#nlHueKnobShadow)"/></svg><input id="nightHueScale" type="range" min="0" max="360" value="34" aria-label="Оттенок света"></div>
+<section class="nl-stage" aria-label="Ночник"><div class="nl-ring-shell">
+<svg id="nlControlSvg" class="nl-control-svg" viewBox="0 0 520 520" role="group" aria-label="Кольцевые настройки">
+<defs><linearGradient id="nlArcLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d18d"/><stop offset=".55" stop-color="#efb77f"/><stop offset="1" stop-color="#dba4ad"/></linearGradient><linearGradient id="nlTimerLight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d3aa91"/><stop offset="1" stop-color="#b99bad"/></linearGradient><filter id="nlDotGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<circle class="nl-ring-surface" cx="260" cy="260" r="244"/><circle class="nl-ring-inset" cx="260" cy="260" r="219"/><circle class="nl-ring-hairline" cx="260" cy="260" r="207"/>
+<g id="nightLightDial" role="slider" tabindex="0" aria-label="Яркость" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28"><path id="nlBrightnessHit" d="M83 257 A177 177 0 0 1 437 257" class="nl-hit-arc"/><path id="nlBrightnessPath" d="M83 257 A177 177 0 0 1 437 257" class="nl-arc-track"/><path id="nlBrightnessFill" d="M83 257 A177 177 0 0 1 437 257" class="nl-arc-fill"/><g id="nlBrightnessDots"></g><circle id="nightLightDialThumb" r="24" class="nl-arc-thumb"/></g>
+<g id="nightTimerArc" role="slider" tabindex="0" aria-label="Таймер отключения" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><path id="nlTimerHit" d="M83 272 A177 177 0 0 0 437 272" class="nl-hit-arc"/><path id="nlTimerPath" d="M83 272 A177 177 0 0 0 437 272" class="nl-arc-track nl-timer-track"/><path id="nlTimerProgress" d="M83 272 A177 177 0 0 0 437 272" class="nl-arc-fill nl-timer-fill"/><g id="nlTimerTicks"></g><circle id="nlTimerThumb" r="23" class="nl-arc-thumb"/></g>
+<g class="nl-ring-markers" aria-hidden="true"><g transform="translate(83 303)" class="nl-sun-mark"><circle r="8"/><path d="M0-15v-4M0 15v4M-15 0h-4M15 0h4M-11-11l-3-3M11 11l3 3M11-11l3-3M-11 11l-3 3"/></g><g transform="translate(437 303)" class="nl-sun-mark"><circle r="8"/><path d="M0-15v-4M0 15v4M-15 0h-4M15 0h4M-11-11l-3-3M11 11l3 3M11-11l3-3M-11 11l-3 3"/></g><g transform="translate(83 350)" class="nl-clock-mark"><circle r="12"/><path d="M0-7v8l5 3M-5-16h10"/></g><g transform="translate(437 350)" class="nl-clock-mark"><circle r="12"/><path d="M0-7v8l5 3M-5-16h10"/></g><text x="348" y="384" class="nl-timer-labels">15 · 30 · 45 · 60</text></g>
+</svg><button type="button" class="nl-orb" id="nightLightPower" aria-label="Включить ночник" aria-pressed="false"><span class="nl-orb-core"></span><span class="nl-orb-halo"></span></button></div>
+<output class="nl-timer-countdown" id="nightTimerCountdown">ВЫКЛ.</output><input id="nightTimerScale" type="range" min="0" max="60" step="15" value="0" aria-label="Продолжительность таймера"><output class="nl-timer-selected"><strong id="nightTimerValue">0</strong><small>МИН</small></output><button type="button" class="nl-timer-reset" data-night-timer="0" aria-label="Сбросить таймер">×</button></section>
+<section class="nl-choices" aria-label="Музыка и звуки">
+<details class="nl-menu nl-melody-menu"><summary aria-label="Выбрать мелодию"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 8l12-2M5.5 21a3.5 2.5 0 1 0 0-5 3.5 2.5 0 0 0 0 5Zm12-2a3.5 2.5 0 1 0 0-5 3.5 3.5 0 0 0 0 5Z"/></svg><span class="nl-sr-only">Мелодии</span></summary><div class="nl-menu-popover nl-melody-options"><button type="button" data-melody="1">Колыбельная Брамса</button><button type="button" data-melody="2">Rock-a-bye Baby</button><button type="button" data-melody="3">Мерцай, звёздочка</button><button type="button" data-melody="4">Hush Little Baby</button><button type="button" data-melody="5">All Through the Night</button><button type="button" data-melody="6">Лунный сад</button><button type="button" data-melody="7">Тихие облака</button></div></details>
+<details class="nl-menu nl-sound-menu"><summary aria-label="Выбрать белый шум"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m4-15v18m4-14v10m4-7v4m3-3v2"/></svg><span class="nl-sr-only">Белый шум</span></summary><div class="nl-menu-popover nl-sound-options"><button type="button" data-sound="white">Белый шум</button><button type="button" data-sound="pink">Розовый шум</button><button type="button" data-sound="brown">Коричневый шум</button><button type="button" data-sound="rain">Дождь</button><button type="button" data-sound="fan">Вентилятор</button><label class="nl-volume-setting"><span>ГРОМКОСТЬ</span><input id="nlVolumeSlider" type="range" min="0" max="100" value="45" aria-label="Громкость звука"></label></div></details></section>
+<section class="nl-player" aria-label="Плеер колыбельных"><div class="nl-player-heading"><button type="button" class="nl-player-skip" data-lullaby-prev aria-label="Предыдущая мелодия"><svg viewBox="0 0 24 24"><path d="M18 5 7 12l11 7zM5 5v14"/></svg></button><div class="nl-player-copy"><strong id="nlNowTitle">Колыбельная</strong><small id="nlNowSubtitle">Сонные облака</small></div><button type="button" class="nl-player-skip" data-lullaby-next aria-label="Следующая мелодия"><svg viewBox="0 0 24 24"><path d="m6 5 11 7-11 7zM19 5v14"/></svg></button></div><input id="nlTrackSeek" class="nl-track-seek" type="range" min="0" max="100" value="0" aria-label="Позиция колыбельной"></section>
+<button type="button" class="nl-play" data-lullaby-toggle aria-label="Воспроизвести колыбельную" aria-pressed="false">▶</button></main></div></div><div class="app"><div class="app">
   <header class="topbar">
     <div class="brand"><div class="brand-mark"><img src="icons/app-icon.jpg?v=2.6.0" alt="" aria-hidden="true"></div><p class="eyebrow">МАЛЕНЬКИЕ МОМЕНТЫ · БОЛЬШАЯ ЛЮБОВЬ</p></div>
     <div class="top-actions">
@@ -507,13 +395,12 @@ function updateNightTimerUI(){
  const remain=nightTimerDeadline?Math.max(0,Math.ceil((nightTimerDeadline-Date.now())/1000)):0;
  const out=document.getElementById('nightTimerCountdown'),scale=document.getElementById('nightTimerScale'),value=document.getElementById('nightTimerValue');
  if(out)out.textContent=nightTimerDeadline?String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0'):'ВЫКЛ.';
- if(scale)scale.value=String(nightTimerMinutes);
- if(value)value.textContent=nightTimerMinutes?String(nightTimerMinutes):'0';
- const arc=document.getElementById('nightTimerArc'),thumb=document.getElementById('nlTimerThumb');
- const pct=Math.max(0,Math.min(1,nightTimerMinutes/60));
- if(arc){arc.setAttribute('aria-valuenow',String(nightTimerMinutes));arc.setAttribute('aria-valuetext',nightTimerMinutes+' минут');}
- if(thumb&&arc){const p=arc.getPointAtLength(arc.getTotalLength()*pct);thumb.setAttribute('cx',p.x);thumb.setAttribute('cy',p.y);}
- document.querySelectorAll('[data-night-timer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.nightTimer)===nightTimerMinutes&&nightTimerMinutes>0)));
+ if(scale)scale.value=String(nightTimerMinutes);if(value)value.textContent=nightTimerMinutes?String(nightTimerMinutes):'0';
+ const arc=document.getElementById('nightTimerArc'),path=document.getElementById('nlTimerPath'),fill=document.getElementById('nlTimerProgress'),thumb=document.getElementById('nlTimerThumb'),pct=Math.max(0,Math.min(1,nightTimerMinutes/60));
+ if(arc){arc.setAttribute('aria-valuenow',String(nightTimerMinutes));arc.setAttribute('aria-valuetext',nightTimerMinutes?nightTimerMinutes+' минут':'выключен');}
+ if(path&&fill){const len=path.getTotalLength();fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
+ if(path&&thumb){const p=path.getPointAtLength(path.getTotalLength()*pct);thumb.setAttribute('cx',p.x);thumb.setAttribute('cy',p.y);}
+ document.querySelectorAll('[data-night-timer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.nightTimer)===nightTimerMinutes)));
 }
 function setNightTimer(minutes){
  nightTimerMinutes=Math.max(0,Math.min(60,Number(minutes)||0));
@@ -565,90 +452,63 @@ function updateHueThumb(){
  const p=path.getPointAtLength(path.getTotalLength()*pct);
  thumb.setAttribute('cx',p.x);thumb.setAttribute('cy',p.y);
 }
+function svgPointFromEvent(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function closestPathRatio(path,e){if(!path)return 0;const svg=path.ownerSVGElement,pt=svgPointFromEvent(svg,e),len=path.getTotalLength();let best=Infinity,bestAt=0;for(let i=0;i<=180;i++){const at=len*i/180,p=path.getPointAtLength(at),dx=p.x-pt.x,dy=p.y-pt.y,d=dx*dx+dy*dy;if(d<best){best=d;bestAt=at;}}return len?bestAt/len:0;}
+(function buildNightArcMarks(){
+ const NS='http://www.w3.org/2000/svg',dots=document.getElementById('nlBrightnessDots'),ticks=document.getElementById('nlTimerTicks'),bp=document.getElementById('nlBrightnessPath'),tp=document.getElementById('nlTimerPath');if(!dots||!ticks||!bp||!tp)return;
+ const add=(tag,attrs,parent)=>{const el=document.createElementNS(NS,tag);Object.keys(attrs).forEach(k=>el.setAttribute(k,String(attrs[k])));parent.appendChild(el);return el;};
+ for(let i=0;i<=26;i++){const p=bp.getPointAtLength(bp.getTotalLength()*i/26);add('circle',{cx:p.x,cy:p.y,r:i%2===0?4.3:3.1,class:'nl-brightness-dot'},dots);}
+ for(let i=0;i<=24;i++){const t=i/24,len=tp.getTotalLength(),p=tp.getPointAtLength(len*t),a=tp.getPointAtLength(Math.max(0,len*t-1)),b=tp.getPointAtLength(Math.min(len,len*t+1)),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1,nx=-dy/n,ny=dx/n,L=i%6===0?15:8;
+ add('line',{x1:p.x-nx*3,y1:p.y-ny*3,x2:p.x+nx*L,y2:p.y+ny*L,class:i%6===0?'nl-timer-tick major':'nl-timer-tick'},ticks);}
+})();
 function updateNightLightDial(){
- const dial=document.getElementById('nightLightDial'),value=Math.round(nightLightLevel*100),pct=Math.max(0,Math.min(1,nightLightLevel));
- if(dial){dial.setAttribute('aria-valuenow',String(value));dial.setAttribute('aria-valuetext',value+' процентов');}
- moveSvgThumb('nightLightDial','nlBrightnessThumb',pct);
- const power=document.getElementById('nightLightPower');
- if(power){power.setAttribute('aria-pressed',String(nightLightOn));power.setAttribute('aria-label',nightLightOn?'Выключить ночник':'Включить ночник');}
+ const dial=document.getElementById('nightLightDial'),path=document.getElementById('nlBrightnessPath'),fill=document.getElementById('nlBrightnessFill'),thumb=document.getElementById('nightLightDialThumb'),pct=Math.max(0,Math.min(1,nightLightLevel));
+ if(dial){dial.setAttribute('aria-valuenow',String(Math.round(pct*100)));dial.setAttribute('aria-valuetext',Math.round(pct*100)+' процентов');}
+ if(path&&fill){const len=path.getTotalLength();fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
+ if(path&&thumb){const p=path.getPointAtLength(path.getTotalLength()*pct);thumb.setAttribute('cx',p.x);thumb.setAttribute('cy',p.y);}
+ const power=document.getElementById('nightLightPower');if(power){power.setAttribute('aria-pressed',String(nightLightOn));power.setAttribute('aria-label',nightLightOn?'Выключить ночник':'Включить ночник');}
 }
+function setNightLightFromDial(clientX,clientY){const path=document.getElementById('nlBrightnessPath');if(!path)return;nightLightLevel=closestPathRatio(path,{clientX,clientY});applyNightLight();}
+(function bindNightLightDial(){
+ const dial=document.getElementById('nightLightDial');if(!dial)return;let dragging=false,pointerId=null;
+ dial.addEventListener('pointerdown',e=>{dragging=true;pointerId=e.pointerId;dial.setPointerCapture?.(e.pointerId);setNightLightFromDial(e.clientX,e.clientY);e.preventDefault();});
+ dial.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===pointerId)setNightLightFromDial(e.clientX,e.clientY);});
+ const end=e=>{if(pointerId!==null&&e&&e.pointerId!==pointerId)return;dragging=false;pointerId=null;};dial.addEventListener('pointerup',end);dial.addEventListener('pointercancel',end);
+ dial.addEventListener('keydown',e=>{let v=Math.round(nightLightLevel*100);if(e.key==='ArrowUp'||e.key==='ArrowRight')v+=2;else if(e.key==='ArrowDown'||e.key==='ArrowLeft')v-=2;else if(e.key==='Home')v=0;else if(e.key==='End')v=100;else return;e.preventDefault();nightLightLevel=Math.max(0,Math.min(100,v))/100;applyNightLight();});
+ document.getElementById('nightLightPower')?.addEventListener('click',()=>{nightLightOn=!nightLightOn;applyNightLight();});
+})();
 function setNightHue(value){
- const hue=Math.max(0,Math.min(360,Number(value)||0));
- const input=document.getElementById('nightHueScale');if(input)input.value=String(hue);
- nightLightColor='hsl('+hue+' 82% 68%)';applyNightLight();
+ const hue=Math.max(0,Math.min(360,Number(value)||0)),input=document.getElementById('nightHueScale');if(input)input.value=String(hue);
+ nightLightColor='hsl('+hue+' 82% 68%)';applyNightLight();const path=document.getElementById('nlHuePath'),thumb=document.getElementById('nlHueThumbSvg');
+ if(path&&thumb){const p=path.getPointAtLength(path.getTotalLength()*hue/360);thumb.setAttribute('cx',p.x);thumb.setAttribute('cy',p.y);}
 }
-function bindSvgArcControl(pathId,callback,step){
- const path=document.getElementById(pathId);if(!path)return;
- let dragging=false,pointerId=null;
- const apply=e=>callback(svgPathProgress(path,e.clientX,e.clientY));
- path.addEventListener('pointerdown',e=>{
-  dragging=true;pointerId=e.pointerId;
-  try{path.setPointerCapture(e.pointerId);}catch(err){}
-  apply(e);e.preventDefault();
- });
- path.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===pointerId)apply(e);});
- const finish=e=>{if(pointerId!==null&&e&&e.pointerId!==pointerId)return;dragging=false;pointerId=null;};
- path.addEventListener('pointerup',finish);path.addEventListener('pointercancel',finish);
- path.addEventListener('keydown',e=>{
-  let current=Number(path.getAttribute('aria-valuenow'))||0,next=current;
-  if(e.key==='ArrowRight'||e.key==='ArrowUp')next+=step;
-  else if(e.key==='ArrowLeft'||e.key==='ArrowDown')next-=step;
-  else if(e.key==='Home')next=0;
-  else if(e.key==='End')next=pathId==='nightTimerArc'?60:100;
-  else return;
-  e.preventDefault();
-  callback(pathId==='nightTimerArc'?Math.max(0,Math.min(60,next))/60:Math.max(0,Math.min(100,next))/100);
- });
-}
-(function bindNightLightControls(){
- buildNightArcTicks('nlBrightnessTicks','nightLightDial',16);
- buildNightArcTicks('nlTimerTicks','nightTimerArc',16);
- bindSvgArcControl('nightLightDial',pct=>{nightLightLevel=Math.max(0,Math.min(1,pct));applyNightLight();},2);
- bindSvgArcControl('nightTimerArc',pct=>{
-  const minutes=Math.round(Math.max(0,Math.min(1,pct))*4)*15;
-  const input=document.getElementById('nightTimerScale');
-  if(input){input.value=String(minutes);input.dispatchEvent(new Event('input',{bubbles:true}));}
- },15);
- const hueArc=document.getElementById('nlHueArc'),huePath=document.getElementById('nlHuePath');
- if(hueArc&&huePath){
-  let dragging=false,pointerId=null;
-  const set=e=>{const pct=svgPathProgress(huePath,e.clientX,e.clientY);setNightHue(Math.round(pct*360));};
-  hueArc.addEventListener('pointerdown',e=>{dragging=true;pointerId=e.pointerId;try{hueArc.setPointerCapture(e.pointerId);}catch(err){}set(e);e.preventDefault();});
-  hueArc.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===pointerId)set(e);});
-  const end=e=>{if(pointerId!==null&&e&&e.pointerId!==pointerId)return;dragging=false;pointerId=null;};
-  hueArc.addEventListener('pointerup',end);hueArc.addEventListener('pointercancel',end);
- }
- document.addEventListener('input',e=>{
-  if(e.target&&e.target.id==='nightHueScale')setNightHue(e.target.value);
-  if(e.target&&e.target.id==='nightTimerScale')setNightTimer(e.target.value);
-  if(e.target&&e.target.id==='nlVolumeSlider')updateCalmVolume(e.target.value);
-  if(e.target&&e.target.id==='nlTrackSeek')seekMelody(e.target.value);
- });
- document.addEventListener('click',e=>{
-  if(e.target.closest&&e.target.closest('#nightLightPower')){nightLightOn=!nightLightOn;applyNightLight();}
- });
- document.addEventListener('keydown',e=>{
-  const input=e.target;
-  if(input&&input.id==='nightHueScale'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-  if(input&&input.id==='nightTimerScale'&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
- });
- updateHueThumb();updateNightLightDial();updateNightTimerUI();
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='nightHueScale')setNightHue(e.target.value);});
+(function bindHueArc(){
+ const arc=document.getElementById('nlHueArc'),path=document.getElementById('nlHuePath');if(!arc||!path)return;let dragging=false,pointerId=null;
+ const set=e=>setNightHue(Math.round(closestPathRatio(path,e)*360));
+ arc.addEventListener('pointerdown',e=>{dragging=true;pointerId=e.pointerId;arc.setPointerCapture?.(e.pointerId);set(e);e.preventDefault();});
+ arc.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===pointerId)set(e);});
+ const end=e=>{if(pointerId!==null&&e&&e.pointerId!==pointerId)return;dragging=false;pointerId=null;};arc.addEventListener('pointerup',end);arc.addEventListener('pointercancel',end);
+})();
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='nlVolumeSlider')updateCalmVolume(e.target.value);});
+(function bindNightTimerArc(){
+ const arc=document.getElementById('nightTimerArc'),path=document.getElementById('nlTimerPath'),input=document.getElementById('nightTimerScale');if(!arc||!path||!input)return;let dragging=false,pointerId=null;
+ const set=e=>{const minutes=Math.round(closestPathRatio(path,e)*4)*15;input.value=String(Math.max(0,Math.min(60,minutes)));input.dispatchEvent(new Event('input',{bubbles:true}));};
+ arc.addEventListener('pointerdown',e=>{dragging=true;pointerId=e.pointerId;arc.setPointerCapture?.(e.pointerId);set(e);e.preventDefault();});
+ arc.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===pointerId)set(e);});
+ const end=e=>{if(pointerId!==null&&e&&e.pointerId!==pointerId)return;dragging=false;pointerId=null;};arc.addEventListener('pointerup',end);arc.addEventListener('pointercancel',end);
+ arc.addEventListener('keydown',e=>{let v=nightTimerMinutes;if(e.key==='ArrowRight'||e.key==='ArrowUp')v=Math.min(60,v+15);else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v=Math.max(0,v-15);else if(e.key==='Home')v=0;else if(e.key==='End')v=60;else return;e.preventDefault();input.value=String(v);input.dispatchEvent(new Event('input',{bubbles:true}));});
 })();
 function applyNightLight(){
- const el=document.getElementById('nightLightOverlay');if(!el)return;
- const screen=el.querySelector('.night-screen');
- const hueMatch=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i),hue=hueMatch?Number(hueMatch[1]):34;
- const sat=Math.round(20+nightLightLevel*22),light=Math.round(97-nightLightLevel*19);
- const sceneBg='hsl('+hue+' '+sat+'% '+light+'%)';
+ const el=document.getElementById('nightLightOverlay');if(!el)return;const screen=el.querySelector('.night-screen'),m=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i),hue=m?Number(m[1]):34;
+ const sat=Math.round(20+nightLightLevel*22),light=Math.round(97-nightLightLevel*19),sceneBg='hsl('+hue+' '+sat+'% '+light+'%)';
  if(screen){screen.style.setProperty('--night-color',nightLightColor);screen.style.setProperty('--night-level',String(nightLightLevel));screen.style.setProperty('--night-scene-bg',sceneBg);screen.style.setProperty('--night-scene-glow',String(nightLightOn?Math.max(.12,nightLightLevel):0));}
- el.style.setProperty('--night-color',nightLightColor);el.style.setProperty('--night-scene-bg',sceneBg);
- el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);
- el.setAttribute('aria-hidden',String(!nightLightOn));
+ el.style.setProperty('--night-color',nightLightColor);el.style.setProperty('--night-scene-bg',sceneBg);el.classList.toggle('is-open',nightLightOn);document.documentElement.classList.toggle('nightlight-open',nightLightOn);el.setAttribute('aria-hidden',String(!nightLightOn));
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=nightLightOn?sceneBg:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');
  const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';
  const sliderValue=document.getElementById('nightLightSliderValue');if(sliderValue)sliderValue.textContent=Math.round(nightLightLevel*100)+'%';
- updateHueThumb();updateNightLightDial();updateNightTimerUI();
- document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));
+ const hp=document.getElementById('nlHuePath'),ht=document.getElementById('nlHueThumbSvg');if(hp&&ht){const q=hp.getPointAtLength(hp.getTotalLength()*hue/360);ht.setAttribute('cx',q.x);ht.setAttribute('cy',q.y);}
+ updateNightLightDial();updateNightTimerUI();document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));
 }
 function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearInterval(soundTimer);soundTimer=null;soundTimerDeadline=0;updateSoundTimerUI();if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;activeNoiseKind=null;document.querySelectorAll('[data-sound]').forEach(card=>card.setAttribute('aria-pressed','false'));if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
 function updateSoundTimerUI(){const remain=soundTimerDeadline?Math.max(0,Math.ceil((soundTimerDeadline-Date.now())/1000)):0;const value=soundTimerDeadline?String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0'):(soundTimerMinutes?'Ожидает':'Выкл.');const out=document.getElementById('soundTimerCountdown'),cap=document.getElementById('soundTimerCaption'),scale=document.getElementById('soundTimerScale');if(out)out.textContent=value;if(cap)cap.textContent=soundTimerDeadline?'Звук выключится автоматически по окончании отсчёта.':soundTimerMinutes?'Отсчёт начнётся вместе со звуком.':'Выберите время — отсчёт начнётся вместе со звуком.';if(scale&&!soundTimerDeadline)scale.value=String(soundTimerMinutes);document.querySelectorAll('[data-sound-timer]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.soundTimer)===soundTimerMinutes)));}
@@ -688,26 +548,18 @@ function seekMelody(value){
  const offset=lullabyAudio.duration*Math.max(0,Math.min(100,Number(value)||0))/100;
  try{lullabyAudio.currentTime=offset;melodyOffset=offset;updateLullabyPlayer();}catch(e){}
 }
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='nlTrackSeek')seekMelody(e.target.value);});
 function timeLabel(seconds){const n=Math.max(0,Math.floor(seconds||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
 function updateLullabyPlayer(){
  const track=lullabies[melodyCurrent],status=document.getElementById('lullabyPlayer');
  document.querySelectorAll('[data-lullaby-toggle]').forEach(b=>{b.textContent=melodyPlaying?'Ⅱ':'▶';b.setAttribute('aria-label',melodyPlaying?'Пауза':'Продолжить');b.setAttribute('aria-pressed',String(!!melodyPlaying));});
  document.querySelectorAll('[data-melody]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.melody)===melodyCurrent&&melodyPlaying)));
- let label='';
- if(soundSource&&activeNoiseKind){const names={white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'};label='Сейчас звучит: '+names[activeNoiseKind];}
- else if(track)label=(melodyPlaying?'Сейчас звучит: ':'На паузе: ')+track.title;
+ let label='';if(soundSource&&activeNoiseKind){const names={white:'белый шум',pink:'розовый шум',brown:'коричневый шум',rain:'дождь',fan:'вентилятор'};label='Сейчас звучит: '+names[activeNoiseKind];}else if(track)label=(melodyPlaying?'Сейчас звучит: ':'На паузе: ')+track.title;
  if(status){status.textContent=label;status.dataset.playing=String(!!((soundSource&&activeNoiseKind)||melodyPlaying));}
  if(track||activeNoiseKind){['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=label;});}
- const nowTitle=document.getElementById('nlNowTitle');
- if(nowTitle)nowTitle.textContent=track?track.title:(activeNoiseKind?({white:'Белый шум',pink:'Розовый шум',brown:'Коричневый шум',rain:'Дождь',fan:'Вентилятор'}[activeNoiseKind]||'Звуковая атмосфера'):'Выберите колыбельную');
- const subTitle=document.getElementById('nlNowSubtitle');
- if(subTitle)subTitle.textContent=track?track.subtitle:(activeNoiseKind?'Звуковая атмосфера':'Сонные облака');
- const seek=document.getElementById('nlTrackSeek'),elapsed=document.getElementById('nlTrackElapsed'),durationOut=document.getElementById('nlTrackDuration');
- const duration=lullabyAudio&&Number.isFinite(lullabyAudio.duration)?lullabyAudio.duration:(track?track.duration:0);
- const current=lullabyAudio&&Number.isFinite(lullabyAudio.currentTime)?lullabyAudio.currentTime:0;
- if(seek){seek.value=String(duration?Math.max(0,Math.min(100,current/duration*100)):0);seek.disabled=!(lullabyAudio&&Number.isFinite(lullabyAudio.duration));}
- if(elapsed)elapsed.textContent=timeLabel(current);
- if(durationOut)durationOut.textContent=timeLabel(duration);
+ const nowTitle=document.getElementById('nlNowTitle');if(nowTitle)nowTitle.textContent=track?track.title.toLocaleUpperCase('ru-RU'):(activeNoiseKind?({white:'БЕЛЫЙ ШУМ',pink:'РОЗОВЫЙ ШУМ',brown:'КОРИЧНЕВЫЙ ШУМ',rain:'ДОЖДЬ',fan:'ВЕНТИЛЯТОР'}[activeNoiseKind]||'ЗВУКОВАЯ АТМОСФЕРА'):'КОЛЫБЕЛЬНАЯ');
+ const subTitle=document.getElementById('nlNowSubtitle');if(subTitle)subTitle.textContent=track?track.subtitle:(activeNoiseKind?'Звуковая атмосфера':'Сонные облака');
+ const seek=document.getElementById('nlTrackSeek');if(seek&&lullabyAudio&&Number.isFinite(lullabyAudio.duration)&&lullabyAudio.duration>0&&!seek.matches(':active'))seek.value=String(Math.round(lullabyAudio.currentTime/lullabyAudio.duration*100));else if(seek&&!lullabyAudio)seek.value='0';
 }
 function updateCalmVolume(v){soundVolume=Math.max(0,Math.min(.4,Number(v)/100));if(soundGain&&audioCtx)soundGain.gain.setTargetAtTime(soundVolume,audioCtx.currentTime,.05);if(lullabyAudio)lullabyAudio.volume=Math.min(1,soundVolume);const o=document.getElementById('soundVolumeValue');if(o)o.textContent=Math.round(soundVolume*100)+'%';}
 function updateNightLight(v){nightLightLevel=Math.max(0,Math.min(1,Number(v)/100));applyNightLight();}
