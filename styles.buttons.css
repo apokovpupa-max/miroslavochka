@@ -226,3 +226,44 @@ html body #mainView [data-arrow]::before{content:none!important;display:none!imp
 html body #mainView [data-arrow]::after{margin:0!important;width:8px!important;height:8px!important;border-width:2px 2px 0 0!important}
 html body #mainView .toolbar [data-arrow],html body #mainView .history-nav [data-arrow],html body #mainView [data-arrow].pill-btn{height:46px!important;min-height:46px!important;max-height:46px!important;padding:0 16px!important;align-items:center!important}
 html body #mainView [data-arrow]::after{position:relative!important;top:-6px!important;vertical-align:baseline!important}
+
+/* ==========================================================
+   Round 4 (reference: matte soft-touch keys).
+   Raised: a light bevel on top, a visible side wall and a soft drop shadow.
+   Pressed: the key moves down into its socket and the top edge goes dark.
+   ========================================================== */
+:root{
+  --key-bevel:inset 0 1px 0 rgba(255,255,255,.98), inset 0 -3px 3px -1px rgba(90,98,118,.16);
+  --key-wall:0 4px 0 rgba(176,182,196,.85), 0 9px 12px -3px rgba(90,98,118,.34), 0 2px 3px rgba(90,98,118,.16);
+  --key-raised:var(--key-bevel), var(--key-wall);
+  --key-pressed:inset 0 3px 6px -1px rgba(90,98,118,.42), inset 0 -1px 0 rgba(255,255,255,.9);
+  --key-pressed-accent:inset 0 3px 7px -1px rgba(78,53,112,.40), inset 0 -1px 0 rgba(255,255,255,.85);
+}
+html.dark-theme{
+  --key-raised:inset 0 1px 0 rgba(255,255,255,.08), inset 0 -3px 3px -1px rgba(0,0,0,.35), 0 4px 0 #0b0d12, 0 10px 14px -3px rgba(0,0,0,.6);
+  --key-pressed:inset 0 3px 7px -1px #05070a, inset 0 -1px 0 rgba(255,255,255,.04);
+  --key-pressed-accent:inset 0 3px 8px -1px #05070a, inset 0 -1px 0 rgba(184,158,208,.2);
+}
+/* Keys: rounded square (not a pill), lifted by default */
+html body #mainView :is(.calm-melody,.filter,.sound-timer-preset,.pill-btn,.action-btn,.save-btn,.night-toggle,.calm-stop,.today-btn,.dev-check,.calm-sound,.icon-btn,.cal-arrow),
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]{
+  border-radius:16px!important;
+  box-shadow:var(--key-raised)!important;
+  transition:transform .09s ease, box-shadow .09s ease, background .12s ease!important;
+}
+/* Press: sinks into the socket for as long as the finger is down */
+html body #mainView :is(.calm-melody,.filter,.sound-timer-preset,.pill-btn,.action-btn,.save-btn,.night-toggle,.calm-stop,.today-btn,.dev-check,.calm-sound,.icon-btn,.cal-arrow):active,
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]:active{
+  transform:translateY(3px)!important;
+  box-shadow:var(--key-pressed)!important;
+}
+/* Playing (aria-pressed): stays sunk while the lullaby or noise is on */
+html body #mainView #mainView button.calm-melody.calm-melody[aria-pressed="true"],
+html body #mainView button.calm-sound.calm-sound[aria-pressed="true"]{
+  transform:translateY(3px)!important;
+  box-shadow:var(--key-pressed-accent)!important;
+}
+html.dark-theme body #mainView button.calm-melody.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound.calm-sound[aria-pressed="true"]{
+  box-shadow:var(--key-pressed-accent)!important;
+}
