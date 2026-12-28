@@ -711,3 +711,61 @@ html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-chil
  html body #modalRoot .quick-choice[data-event-mode]{grid-template-columns:44px minmax(0,1fr)!important;column-gap:14px!important;padding:16px 18px!important}
  html body #modalRoot .quick-choice[data-event-mode] > span:first-child{width:44px!important;height:44px!important;min-width:44px!important}
 }
+
+
+/* 2.6.84 — custom modal header keys, matched to the app's soft neumorphic tiles. */
+html body #modalRoot .sheet .sheet-head .sheet-head-actions{
+  display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{
+  display:grid!important;place-items:center!important;
+  flex:0 0 46px!important;width:46px!important;min-width:46px!important;
+  height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+  border:1px solid rgba(135,145,164,.12)!important;border-radius:15px!important;
+  background:var(--tile-bg)!important;
+  box-shadow:var(--tile-shadow)!important;
+  line-height:0!important;font-size:0!important;
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn{color:var(--tile-accent)!important}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{color:#9a7885!important}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn svg,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn svg{
+  display:block!important;width:22px!important;height:22px!important;min-width:22px!important;
+  margin:0!important;padding:0!important;position:static!important;transform:none!important;
+  overflow:visible!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:none!important;-webkit-filter:none!important;opacity:1!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn:active,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn:active{
+  transform:translateY(2px) scale(.97)!important;box-shadow:var(--tile-sunk)!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn:focus-visible,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn:focus-visible{
+  outline:2px solid rgba(137,112,164,.4)!important;outline-offset:3px!important;
+}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{
+  background:#2a303a!important;border-color:rgba(210,218,232,.055)!important;
+  box-shadow:0 7px 14px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn{color:#cbb8e2!important}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{color:#d1a9b3!important}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn:active,
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn:active{
+  background:#252b34!important;box-shadow:inset 3px 3px 7px rgba(0,0,0,.34),inset -2px -2px 5px rgba(255,255,255,.025)!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions{gap:8px!important}
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{
+  flex-basis:44px!important;width:44px!important;min-width:44px!important;height:42px!important;min-height:42px!important;border-radius:14px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{transition:none!important}
+}
