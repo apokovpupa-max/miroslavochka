@@ -225,3 +225,8 @@ html.dark-theme body #mainView button[data-sound][aria-pressed="true"].calm-soun
 html.dark-theme body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody{
   box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
 }
+/* Touch screens keep :hover after a tap. Hover must not sink a key; only pressed, playing or selected state does. */
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic):hover:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing),
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
