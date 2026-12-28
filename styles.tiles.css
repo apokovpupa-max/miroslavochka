@@ -259,3 +259,17 @@ html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn{
 html body #mainView :is(.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow,.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound,.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody,.cal-arrow.cal-arrow.cal-arrow.cal-arrow.cal-arrow.cal-arrow,.icon-btn.icon-btn.icon-btn.icon-btn.icon-btn.icon-btn,.pill-btn.pill-btn.pill-btn.pill-btn.pill-btn.pill-btn,.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset,.filter.filter.filter.filter.filter.filter){
   transition:transform .08s ease!important;
 }
+
+/* Round 11 — bottom navigation: restore the same solid side-wall and sunk active key
+   in the light palette. Geometry, spacing and glyph treatment are unchanged. */
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn{
+  background:#e8ebf0!important;
+  box-shadow:0 6px 0 #c9cfda,0 11px 14px -5px rgba(90,98,118,.38),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transform:none!important;
+}
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn.active,
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn:active{
+  background:#e8ebf0!important;
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #cfd4de!important;
+}
