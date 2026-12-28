@@ -104,18 +104,18 @@ body{background-image:none!important}
 html.dark-theme body #mainView .timer{color:var(--neo-accent)!important}
 
 /* One tactile key language for every interactive surface and every tab. */
-html body #mainView button,
+html body #mainView button:not(.story-card):not([data-night-color]):not(.nl-dot),
 html body .topbar button,
 html body nav.bottom-nav button,
-html body #modalRoot button,
-html body #nightLightOverlay button,
-html body #storyLibraryModal button,
-html.dark-theme body #mainView button,
+html body #modalRoot button:not([data-night-color]):not(.nl-dot),
+html body #nightLightOverlay button:not([data-night-color]):not(.nl-dot),
+html body #storyLibraryModal button:not([data-night-color]):not(.nl-dot),
+html.dark-theme body #mainView button:not(.story-card):not([data-night-color]):not(.nl-dot),
 html.dark-theme body .topbar button,
 html.dark-theme body nav.bottom-nav button,
-html.dark-theme body #modalRoot button,
-html.dark-theme body #nightLightOverlay button,
-html.dark-theme body #storyLibraryModal button{
+html.dark-theme body #modalRoot button:not([data-night-color]):not(.nl-dot),
+html.dark-theme body #nightLightOverlay button:not([data-night-color]):not(.nl-dot),
+html.dark-theme body #storyLibraryModal button:not([data-night-color]):not(.nl-dot){
   color:var(--neo-ink)!important;
   border:1px solid var(--neo-line)!important;
   background:var(--neo-bg)!important;
@@ -268,7 +268,7 @@ html body input[type="range"],html.dark-theme body input[type="range"]{
 }
 html body input[type="range"]::-webkit-slider-runnable-track,
 html.dark-theme body input[type="range"]::-webkit-slider-runnable-track{
-  height:10px!important;border-radius:999px!important;background:var(--neo-track)!important;
+  height:10px!important;border-radius:999px!important;background:linear-gradient(90deg,var(--neo-accent) 0 var(--p,50%),var(--neo-track) var(--p,50%) 100%)!important;
   box-shadow:var(--neo-inset)!important;border:0!important;
 }
 html body input[type="range"]::-webkit-slider-thumb,
@@ -298,13 +298,13 @@ html.dark-theme body input[type="range"]::-moz-range-thumb{
 html.dark-theme body #mainView .sound-timer-count{color:var(--neo-accent)!important}
 #mainView .sound-timer-card{padding:14px!important}
 #mainView .sound-timer-scale-labels{color:var(--neo-muted)!important}
-#mainView .vol-bar{
+#mainView .vol-bar,#modalRoot .vol-bar{
   background:var(--neo-bg)!important;border:1px solid var(--neo-line)!important;
   box-shadow:var(--neo-inset)!important;border-radius:999px!important;
 }
-#mainView .vol-bar span{background:var(--neo-track)!important;box-shadow:inset 1px 1px 2px rgba(0,0,0,.12)!important}
-#mainView .vol-bar span.on{background:var(--neo-accent)!important;box-shadow:inset 1px 1px 2px rgba(0,0,0,.15),0 0 5px color-mix(in srgb,var(--neo-accent) 35%,transparent)!important}
-#mainView .vol-btn{background:var(--neo-bg)!important;box-shadow:var(--neo-key)!important}
+#mainView .vol-bar span,#modalRoot .vol-bar span{background:var(--neo-track)!important;box-shadow:inset 1px 1px 2px rgba(0,0,0,.12)!important}
+#mainView .vol-bar span.on,#modalRoot .vol-bar span.on{background:var(--neo-accent)!important;box-shadow:inset 1px 1px 2px rgba(0,0,0,.15),0 0 5px rgba(140,155,175,.22)!important}
+#mainView .vol-btn,#modalRoot .vol-btn{background:var(--neo-bg)!important;box-shadow:var(--neo-key)!important}
 
 /* Modal sheets, pickers and the story-library dialog share the same material. */
 html body #modalRoot .modal-backdrop,
