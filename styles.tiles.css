@@ -713,7 +713,7 @@ html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-chil
 }
 
 
-/* 2.6.84 — custom modal header keys, matched to the app's soft neumorphic tiles. */
+/* 2.6.85 — custom modal header keys, matched to the app's soft neumorphic tiles. */
 html body #modalRoot .sheet .sheet-head .sheet-head-actions{
   display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;
 }
