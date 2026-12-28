@@ -2588,3 +2588,33 @@ html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{transitio
 
 /* ---- block 126 ---- */
 #storyCover .story-cover-copy{display:block!important;inset:auto 0 0!important;padding:18px 16px 16px!important;background:linear-gradient(transparent,var(--c48))!important}#storyCover .story-cover-copy b{display:block!important;font-size:clamp(22px,6vw,30px)!important;line-height:1.15!important;color:var(--c2)!important;text-shadow:0 2px 8px var(--c13)!important}#storyCover .story-cover-copy small,#storyCover .story-cover-copy em{display:none!important}
+
+
+/* 2.6.66 — refined child hero: larger portrait, clearer age, balanced compact layout. */
+.day-intro{padding:17px 17px 14px!important}
+.day-intro-top{min-height:128px!important;align-items:center!important}
+.day-intro-copy{width:69%!important;max-width:69%!important;padding:2px 4px 2px 0!important}
+.day-intro-copy .day-kicker{font-size:10px!important;letter-spacing:.25px!important;margin-bottom:5px!important}
+.day-intro-copy h2{font-size:clamp(23px,6.2vw,29px)!important;line-height:1.08!important;letter-spacing:-.45px!important;margin:0 0 7px!important;max-width:100%!important}
+.day-intro-copy .day-age{display:inline-flex!important;align-items:center!important;min-height:29px!important;margin:0!important;padding:5px 10px!important;border-radius:10px!important;background:rgba(255,255,255,.36)!important;font-size:14px!important;font-weight:800!important;line-height:1.15!important;letter-spacing:.05px!important}
+.day-intro .day-photo-home{top:-13px!important;right:-14px!important;bottom:-13px!important;width:66%!important;min-height:154px!important}
+.day-intro .day-photo-home:not(:has(img)){width:86px!important;height:86px!important;min-height:86px!important;top:10px!important;right:8px!important;border-radius:24px!important}
+.day-intro .day-summary{margin-top:12px!important;padding-top:11px!important;gap:8px!important}
+.day-intro .day-metric{grid-template-columns:23px minmax(0,1fr)!important;column-gap:5px!important}
+.day-intro .day-metric>span{font-size:15px!important}
+.day-intro .day-metric b{font-size:17px!important;line-height:1.12!important}
+.day-intro .day-metric small{font-size:9px!important;letter-spacing:0!important}
+.day-intro.gender-female .day-age{background:rgba(255,255,255,.42)!important}
+.day-intro.gender-male .day-age{background:rgba(255,255,255,.48)!important}
+html.dark-theme .day-intro .day-age{background:rgba(12,14,20,.24)!important}
+@media(max-width:370px){
+ .day-intro{padding:15px 13px 12px!important}
+ .day-intro-top{min-height:118px!important}
+ .day-intro-copy{width:72%!important;max-width:72%!important}
+ .day-intro-copy h2{font-size:22px!important}
+ .day-intro .day-photo-home{width:64%!important;right:-12px!important;min-height:146px!important}
+ .day-intro .day-summary{gap:4px!important}
+ .day-intro .day-metric{grid-template-columns:19px minmax(0,1fr)!important;column-gap:3px!important}
+ .day-intro .day-metric b{font-size:15px!important}
+ .day-intro .day-metric small{font-size:8px!important}
+}

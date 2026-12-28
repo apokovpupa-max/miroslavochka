@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.65">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.66">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.43">
+<link rel="stylesheet" href="styles.css?v=2.6.66">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.61">
 <link rel="stylesheet" href="styles.tiles.css?v=2.6.65">
@@ -197,7 +197,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.65';
+const APP_VERSION='2.6.66';
 let developmentOpenStages=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
@@ -301,7 +301,7 @@ function renderToday(){
  const activeFeed=!!state.active.feeding;
  document.getElementById('mainView').innerHTML=`
  <section class="day-intro${state.profile.gender==='female'?' gender-female':state.profile.gender==='male'?' gender-male':''}">
-   <div class="day-intro-top"><div class="day-intro-copy"><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div><button class="age-detail-link" data-goto="development">Развитие и прогнозы →</button></div><div class="day-flower day-photo-home" data-profile-photo-button role="img" aria-label="Фотография ребёнка">${profilePhotoButtonContent()}</div></div>
+   <div class="day-intro-top"><div class="day-intro-copy"><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div></div><div class="day-flower day-photo-home" data-profile-photo-button role="img" aria-label="Фотография ребёнка">${profilePhotoButtonContent()}</div></div>
    <div class="day-summary">
      <div class="day-metric"><span class="dm-ico">🍼</span><b>${feeds}</b><small>кормлений</small></div>
      <div class="day-metric"><span class="dm-ico">🌙</span><b>${sleep?dur(sleep):'—'}</b><small>сна сегодня</small></div>
