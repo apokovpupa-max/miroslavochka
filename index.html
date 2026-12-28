@@ -542,7 +542,7 @@ function setNightHue(value){
  const input=document.getElementById('nightHueScale');if(input)input.value=String(hue);
  nightLightColor='hsl('+hue+' 82% 68%)';applyNightLight();
  const thumb=document.getElementById('nlHueThumb'),arc=document.getElementById('nlHueArc');
- if(thumb&&arc){const t=hue/360,angle=Math.PI*(1-t),w=arc.clientWidth,h=arc.clientHeight;thumb.style.left=(10+80*t)+'%';thumb.style.top=(76-Math.sin(angle)*55)+'%';}
+ if(thumb&&arc){const t=hue/360,angle=Math.PI*(1-t),w=arc.clientWidth,h=arc.clientHeight;thumb.style.left=(10+80*t)+'%';thumb.style.top=(84-Math.sin(angle)*83)+'%';}
 }
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='nightHueScale')setNightHue(e.target.value);});
 (function bindHueArc(){
@@ -579,7 +579,7 @@ function applyNightLight(){
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=nightLightOn?sceneBg:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');
  const slider=document.getElementById('nightLightLevel'),value=document.getElementById('nightLightValue');if(slider)slider.value=String(Math.round(nightLightLevel*100));if(value)value.textContent=Math.round(nightLightLevel*100)+'%';
  const sliderValue=document.getElementById('nightLightSliderValue');if(sliderValue)sliderValue.textContent=Math.round(nightLightLevel*100)+'%';
- updateNightLightDial();updateNightTimerUI();
+ const hueThumb=document.getElementById('nlHueThumb');if(hueThumb){const t=hue/360;hueThumb.style.left=(10+80*t)+'%';hueThumb.style.top=(84-Math.sin(Math.PI*(1-t))*83)+'%';}updateNightLightDial();updateNightTimerUI();
  document.querySelectorAll('[data-night-color]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.nightColor===nightLightColor)));
 }
 function stopCalmSound(){clearInterval(melodyTimer);melodyTimer=null;melodyPlaying=false;melodyCurrent=0;melodyDuration=0;melodyOffset=0;clearInterval(soundTimer);soundTimer=null;soundTimerDeadline=0;updateSoundTimerUI();if(lullabyAudio){try{lullabyAudio.pause();lullabyAudio.removeAttribute('src');lullabyAudio.load();}catch(e){}lullabyAudio=null;}try{soundSource?.stop();}catch(e){}try{soundSource?.disconnect();}catch(e){}soundSource=null;activeNoiseKind=null;document.querySelectorAll('[data-sound]').forEach(card=>card.setAttribute('aria-pressed','false'));if(soundGain){const old=soundGain;soundGain=null;try{old.gain.cancelScheduledValues(audioCtx.currentTime);old.gain.setTargetAtTime(0,audioCtx.currentTime,.045);setTimeout(()=>{try{old.disconnect();}catch(e){}},450);}catch(e){try{old.disconnect();}catch(x){}}}['soundStatus','nightAudioStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='Звук выключен';});updateLullabyPlayer();}
