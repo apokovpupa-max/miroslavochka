@@ -333,3 +333,26 @@ html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.to
 html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.muted{opacity:.42!important}
 html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell .dots{pointer-events:none!important}
 html body #mainView .calendar-card .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important}
+
+
+/* Round 14 — soften selected calendar numerals only; preserve key relief. */
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  text-shadow:0 0 2px rgba(173,126,207,.48),0 0 5px rgba(173,126,207,.28)!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  text-shadow:0 0 2px rgba(221,184,255,.76),0 0 6px rgba(190,137,235,.62),0 0 10px rgba(160,112,208,.34)!important;
+}
+.calendar-notes-card{margin:16px 0;padding:16px;border-radius:20px;background:var(--tile-bg);box-shadow:var(--tile-shadow);color:var(--tile-ink)}
+.calendar-notes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.calendar-notes-head b{font-size:16px}
+.calendar-notes-head span{font-size:12px;opacity:.68}
+.calendar-note-form{display:flex;gap:8px;align-items:stretch}
+.calendar-note-form textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:vertical;border:0;border-radius:12px;padding:11px 12px;background:var(--tile-bg);color:var(--tile-ink);box-shadow:var(--tile-sunk);font:inherit;font-size:14px}
+.calendar-note-form button{flex:0 0 auto;border:0;border-radius:12px;padding:0 15px;background:var(--tile-bg);color:var(--tile-accent);box-shadow:var(--tile-shadow);font:inherit;font-weight:700}
+.calendar-note-form button:active,.calendar-note-actions button:active{transform:translateY(2px);box-shadow:var(--tile-sunk)}
+.calendar-note-list{display:grid;gap:8px;margin-top:12px}
+.calendar-note-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:var(--tile-bg);box-shadow:var(--tile-sunk)}
+.calendar-note-text{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.calendar-note-actions{display:flex;gap:6px}
+.calendar-note-actions button{border:0;border-radius:9px;padding:6px 8px;background:var(--tile-bg);color:var(--tile-ink);box-shadow:var(--tile-shadow);font:inherit;font-size:12px}
+.calendar-notes-empty{font-size:13px;opacity:.6;padding:4px 2px}
