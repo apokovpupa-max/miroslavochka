@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.6.77-offline';
+const CACHE_NAME = 'miroslavochka-pwa-2.6.78-offline';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -17,7 +17,7 @@ async function cacheShell() {
   }
 
   // Shell-level assets fetched during install: small, needed for the first offline launch.
-  const optionalFiles = ['styles.tiles.css?v=2.6.77','styles.keys.css?v=2.6.77','styles.css?v=2.6.77','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
+  const optionalFiles = ['styles.tiles.css?v=2.6.78','styles.keys.css?v=2.6.78','styles.css?v=2.6.78','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
     'images/stories/prostokvashino.jpg?v=u4',
     'images/stories/peppi.jpg?v=u2',
     'images/stories/flower.jpg?v=u4',
@@ -32,7 +32,7 @@ async function cacheShell() {
     'icons/apple-touch-icon.png?v=2.6.0',
     'icons/icon-192.png?v=2.6.0',
     'icons/icon-512.png?v=2.6.0',
-    'manifest.webmanifest?v=2.6.77',
+    'manifest.webmanifest?v=2.6.78',
     'development-facts.js?v=2.6.14',
     'recover.html'];
   await Promise.allSettled(optionalFiles.map(async path => {
