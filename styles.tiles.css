@@ -392,7 +392,7 @@ html body #mainView .calendar-notes-card .calendar-note-form textarea{
   border:0!important;border-radius:13px!important;
 }
 html body #mainView .calendar-notes-card .calendar-note-form textarea::placeholder{
-  font:500 14px/20px inherit!important;opacity:.68!important;
+  font-family:inherit!important;font-size:14px!important;font-weight:500!important;line-height:20px!important;opacity:.68!important;
 }
 html body #mainView .calendar-notes-card .calendar-note-form button{
   flex:0 0 auto!important;height:46px!important;min-height:46px!important;
@@ -411,6 +411,7 @@ html.dark-theme body #mainView .weekdays .weekday.weekend{
 @media(max-width:390px){
  html body #mainView .calendar-notes-card .calendar-note-form{gap:7px!important}
  html body #mainView .calendar-notes-card .calendar-note-form textarea{height:48px!important;min-height:48px!important;max-height:48px!important;padding:11px 10px!important;font-size:13px!important}
+ html body #mainView .calendar-notes-card .calendar-note-form textarea::placeholder{font-size:13px!important}
  html body #mainView .calendar-notes-card .calendar-note-form textarea::placeholder{font-size:13px!important}
  html body #mainView .calendar-notes-card .calendar-note-form button{height:44px!important;min-height:44px!important;padding:0 12px!important}
 }
