@@ -81,3 +81,49 @@ html body #mainView :is(.save-btn,.action-btn.primary,.today-btn):active{box-sha
 /* Night theme: the same selectors, dark faces; the shared rules above already cover it via tokens */
 html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{color:#b9c0cf!important}
 html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{color:var(--btn-accent-ink)!important}
+
+/* ==========================================================
+   Story shelf controls (Sleep tab): one clean implementation.
+   Library pill: accent face with dark ink (readable in both themes).
+   Prev/next: raised round buttons, chevrons drawn with a mask, centred.
+   ========================================================== */
+:root{
+  --chev-l:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5l-7 7 7 7'/></svg>");
+  --chev-r:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>");
+  --book-ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/><path d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/></svg>");
+}
+html body #mainView .story-shelf-tools .story-shelf-arrows{gap:12px!important;align-items:center!important}
+html body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open]){
+  width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:var(--btn-face)!important;box-shadow:var(--btn-raise-sm)!important;color:var(--btn-ink)!important;
+  font-size:0!important;line-height:0!important;display:grid!important;place-items:center!important;transition:var(--btn-ease);
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open])::after{content:none!important;display:none!important}
+html body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open])::before{
+  content:""!important;display:block!important;width:20px!important;height:20px!important;border:0!important;transform:none!important;
+  background:none!important;background-color:var(--btn-ink)!important;
+  -webkit-mask:var(--chev-l) center/contain no-repeat;mask:var(--chev-l) center/contain no-repeat;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-shelf-scroll="1"]::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open]):active{transform:scale(.94)!important;box-shadow:var(--btn-press)!important}
+
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]{
+  height:46px!important;padding:0 20px 0 16px!important;border:0!important;border-radius:23px!important;
+  background:var(--btn-accent-face)!important;box-shadow:var(--btn-raise)!important;color:var(--btn-accent-ink)!important;
+  font-size:0!important;line-height:1!important;display:inline-flex!important;align-items:center!important;gap:9px!important;transition:var(--btn-ease);
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::before{
+  content:""!important;display:block!important;width:18px!important;height:18px!important;flex:none!important;
+  background:none!important;background-color:var(--btn-accent-ink)!important;
+  -webkit-mask:var(--book-ic) center/contain no-repeat;mask:var(--book-ic) center/contain no-repeat;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after{
+  content:"Библиотека"!important;display:block!important;font-size:14px!important;font-weight:800!important;color:var(--btn-accent-ink)!important;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]:active{transform:scale(.96)!important;box-shadow:var(--btn-press-accent)!important}
+
+html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open])::before{background-color:var(--btn-ink)!important}
+html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after{color:var(--btn-accent-ink)!important}
+html body #mainView .story-shelf-tools #storyShelfCount,html body #mainView .story-shelf-tools > b{white-space:nowrap!important;flex:none!important}
