@@ -3014,3 +3014,32 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 @media(max-height:740px){#nightLightOverlay .nl-scene{min-height:118px!important;margin:0 0 4px!important}#nightLightOverlay .nl-scene-glow{width:90px;height:90px;flex-basis:90px}#nightLightOverlay .nl-scene-core{width:54px;height:54px}#nightLightOverlay .nl-scene-core span{font-size:25px}#nightLightOverlay .nl-panel{gap:8px!important}#nightLightOverlay .nl-card{padding:11px!important}}
 @media(max-width:370px){#nightLightOverlay .night-screen{padding-left:13px!important;padding-right:13px!important}#nightLightOverlay .nl-scene{gap:10px!important;min-height:130px!important}#nightLightOverlay .nl-scene-glow{width:90px;height:90px;flex-basis:90px}#nightLightOverlay .nl-scene-copy strong{font-size:19px}#nightLightOverlay .nl-chip{min-height:60px!important}}
 @media(prefers-reduced-motion:no-preference){#nightLightOverlay .nl-scene-core{animation:nlBreath 6s ease-in-out infinite alternate}@keyframes nlBreath{from{transform:scale(.97);filter:brightness(.94)}to{transform:scale(1.035);filter:brightness(1.06)}}}
+
+
+/* 2.6.95 — tactile rotary light controller and compact audio transport. */
+#nightLightOverlay .nl-scene-dial{flex-direction:column!important;gap:8px!important;min-height:0!important;margin:8px 0 12px!important;overflow:visible!important}
+#nightLightOverlay .nl-dial-wrap{display:grid;place-items:center;width:100%;padding:4px 0}
+#nightLightOverlay .nl-dial{--dial-angle:95deg;position:relative;width:clamp(164px,48vw,190px);height:clamp(164px,48vw,190px);border-radius:50%;display:grid;place-items:center;touch-action:none;outline:none;cursor:grab;isolation:isolate}
+#nightLightOverlay .nl-dial::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 225deg,#f3c58d 0deg,var(--night-color,#ffb45c) var(--dial-angle),rgba(255,255,255,.12) var(--dial-angle),rgba(255,255,255,.12) 270deg,transparent 270deg);mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));filter:drop-shadow(0 0 9px color-mix(in srgb,var(--night-color,#ffb45c) 25%,transparent))}
+#nightLightOverlay .nl-dial::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 5px 18px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.18);pointer-events:none}
+#nightLightOverlay .nl-dial-track{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#nightLightOverlay .nl-dial-power{position:relative;z-index:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:68%!important;height:68%!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#50404a,#302631 72%)!important;color:#fff1df!important;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.14)!important}
+#nightLightOverlay .nl-dial-power:active{transform:scale(.96)}
+#nightLightOverlay .nl-dial-value{font-size:clamp(34px,10vw,43px);font-weight:850;line-height:1;letter-spacing:-1.8px;font-variant-numeric:tabular-nums}
+#nightLightOverlay .nl-dial-unit{font-size:9px;font-weight:850;letter-spacing:1.35px;color:#e9c69d}
+#nightLightOverlay .nl-dial-hint{margin-top:4px;font-size:9px;color:rgba(255,239,220,.53)}
+#nightLightOverlay .nl-dial[aria-valuenow]:focus-visible{filter:drop-shadow(0 0 5px rgba(243,197,141,.45))}
+#nightLightOverlay .nl-scene-copy{align-items:center!important;text-align:center!important;max-width:100%!important;gap:4px!important}
+#nightLightOverlay .nl-scene-copy strong{font-size:20px!important}
+#nightLightOverlay .nl-scene-copy small{font-size:10px!important}
+#nightLightOverlay .nl-light-card{padding:12px!important}
+#nightLightOverlay .nl-light-card .nl-section-heading{margin-bottom:10px!important}
+#nightLightOverlay .nl-now-playing{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 0 9px;border:1px solid rgba(244,201,150,.17);border-radius:14px;background:rgba(244,201,150,.07)}
+#nightLightOverlay .nl-now-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(244,201,150,.13);color:#f0c58f;font-size:18px}
+#nightLightOverlay .nl-now-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#nightLightOverlay .nl-now-copy small{font-size:8px;letter-spacing:1px;font-weight:850;color:rgba(255,239,220,.45)}
+#nightLightOverlay .nl-now-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#fff0df}
+#nightLightOverlay .nl-now-playing button{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(244,201,150,.22);border-radius:50%;background:rgba(244,201,150,.13);color:#ffe1bd;font-size:15px;font-weight:850}
+@media(max-height:740px){#nightLightOverlay .nl-scene-dial{margin:2px 0 7px!important}#nightLightOverlay .nl-dial{width:clamp(138px,39vw,160px);height:clamp(138px,39vw,160px)}#nightLightOverlay .nl-scene-copy strong{font-size:17px!important}}
+@media(max-width:370px){#nightLightOverlay .nl-dial{width:154px;height:154px}}
+@media(prefers-reduced-motion:no-preference){#nightLightOverlay .nl-dial::before{transition:filter .2s ease}#nightLightOverlay .nl-dial-power{transition:transform .16s ease,box-shadow .2s ease}}
