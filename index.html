@@ -8,16 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.6.90">
+<link rel="manifest" href="manifest.webmanifest?v=2.6.91">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.6.90">
+<link rel="stylesheet" href="styles.css?v=2.6.91">
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
-<link rel="stylesheet" href="styles.tiles.css?v=2.6.90">
-<link rel="stylesheet" href="styles.sound-library.css?v=2.6.90">
+<link rel="stylesheet" href="styles.tiles.css?v=2.6.91">
+<link rel="stylesheet" href="styles.sound-library.css?v=2.6.91">
 
 
 
@@ -68,13 +68,9 @@
 <div id="appSplash" aria-hidden="true"><div class="appSplash-center"><img src="icons/app-icon.jpg?v=2.6.1" alt=""></div><div class="appSplash-title">Малыш рядом</div></div>
 
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen" data-no-swipe>
-<div class="nl-top"><span>ТИХАЯ НОЧЬ</span><button class="nl-close" data-nightlight-close aria-label="Закрыть ночник">×</button></div>
-<div class="nl-hero"><span class="nl-moon" aria-hidden="true">☾</span><span class="nl-caption">Мягкий свет рядом</span></div>
+<div class="nl-top"><button class="nl-close" data-nightlight-close aria-label="Закрыть ночник">×</button></div>
+<div class="nl-hero" aria-hidden="true"><span class="nl-moon">☾</span></div>
 <div class="nl-panel">
-<section class="nl-card nl-play">
-<div class="nl-now" id="nightAudioStatus" aria-live="polite">Выберите колыбельную</div>
-
-</section>
 <section class="nl-card">
 <div class="nl-label">Свет</div>
 <div class="nl-colors">
@@ -93,7 +89,6 @@
 <div class="nl-list" data-no-swipe><button class="nl-track" data-melody="1" aria-pressed="false" aria-label="Включить: Колыбельная Брамса"><i aria-hidden="true">☾</i><span>Колыбельная Брамса</span></button><button class="nl-track" data-melody="2" aria-pressed="false" aria-label="Включить: Rock-a-bye Baby"><i aria-hidden="true">♧</i><span>Rock-a-bye Baby</span></button><button class="nl-track" data-melody="3" aria-pressed="false" aria-label="Включить: Мерцай, звёздочка"><i aria-hidden="true">✦</i><span>Мерцай, звёздочка</span></button><button class="nl-track" data-melody="4" aria-pressed="false" aria-label="Включить: Hush Little Baby"><i aria-hidden="true">♡</i><span>Hush Little Baby</span></button><button class="nl-track" data-melody="5" aria-pressed="false" aria-label="Включить: All Through the Night"><i aria-hidden="true">☽</i><span>All Through the Night</span></button><button class="nl-track" data-melody="6" aria-pressed="false" aria-label="Включить: Лунный сад"><i aria-hidden="true">❋</i><span>Лунный сад</span></button><button class="nl-track" data-melody="7" aria-pressed="false" aria-label="Включить: Тихие облака"><i aria-hidden="true">☁</i><span>Тихие облака</span></button></div>
 </section>
 </div>
-<div class="nl-bottom"><button data-nightlight-close>Выключить ночник</button></div>
 </div></div>
 <div class="app">
   <header class="topbar">
@@ -198,8 +193,10 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.6.90';
+const APP_VERSION='2.6.91';
 let developmentOpenStages=new Set();
+let sleepOpenPanels=new Set();
+document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
@@ -354,7 +351,7 @@ function renderMore(){
 
 function renderSleep(){
  const mode=calmSoundMode==='noise'?'noise':'lullabies';
- const storyBlock="<section class=\"calm-panel story-panel\"><div class=\"calm-section-head\"><div><div class=\"calm-kicker\">ВРЕМЯ ИСТОРИЙ</div><h3>Аудиосказки</h3></div><span class=\"calm-orb\">📖</span></div><div class=\"story-shelf\" id=\"storyShelf\" aria-label=\"Карусель аудиосказок\">\n <button type=\"button\" class=\"story-card story-cover emerald\" id=\"storyCover\" data-story-audio data-story-index=\"0\" aria-label=\"Воспроизвести сказку\">\n  <span class=\"story-cover-art\" id=\"storyCoverArt\" aria-hidden=\"true\">🏰</span>\n  <span class=\"story-cover-copy\"><b id=\"storyCoverTitle\">Волшебник Изумрудного города</b></span>\n </button>\n</div>\n<div class=\"story-shelf-tools\"><b id=\"storyShelfCount\">1 / 26</b><div class=\"story-shelf-arrows\"><button type=\"button\" class=\"story-shelf-arrow\" data-story-library-open aria-label=\"Открыть библиотеку сказок\" title=\"Библиотека сказок\">▤</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"-1\" aria-label=\"Предыдущая сказка\">‹</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"1\" aria-label=\"Следующая сказка\">›</button></div></div><div class=\"story-library-backdrop\" id=\"storyLibraryModal\" hidden aria-hidden=\"true\"><section class=\"story-library-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"storyLibraryTitle\"><header class=\"story-library-head\"><h3 id=\"storyLibraryTitle\">Библиотека сказок</h3><button type=\"button\" class=\"story-library-close\" data-story-library-close aria-label=\"Закрыть библиотеку\">×</button></header><div class=\"story-library-list\" id=\"storyLibraryList\"></div></section></div><div class=\"story-player\" id=\"storyPlayer\" hidden><div class=\"story-player-head\"><div class=\"story-player-heading\"><b id=\"storyPlayerTitle\">Аудиосказка</b></div><button type=\"button\" class=\"story-player-close\" data-story-close aria-label=\"Закрыть плеер\">×</button></div><div class=\"story-player-controls\"><button type=\"button\" class=\"story-transport\" data-story-prev aria-label=\"Предыдущая сказка\">⏮</button><div class=\"story-main-control\"><button type=\"button\" class=\"story-transport main\" data-story-toggle aria-label=\"Воспроизвести или поставить на паузу\">▶</button></div><button type=\"button\" class=\"story-transport\" data-story-next aria-label=\"Следующая сказка\">⏭</button></div><div class=\"story-seek-wrap\"><input class=\"story-seek\" id=\"storySeek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\" aria-label=\"Позиция воспроизведения\"><div class=\"story-time-row\"><span id=\"storyCurrentTime\">0:00</span><span id=\"storyDuration\">0:00</span></div></div><audio id=\"storyAudio\" preload=\"none\" playsinline></audio><div class=\"story-player-status\" id=\"storyPlayerNote\" aria-live=\"polite\">Выбери сказку.</div></div></section>\n ";
+ const storyBlock="<details class=\"calm-panel story-panel sleep-disclosure\" data-sleep-panel=\"stories\" "+(sleepOpenPanels.has('stories')?'open':'')+"><summary class=\"dev-stage-head sleep-disclosure-head\"><b>Аудиосказки</b><span>Библиотека <i class=\"dev-stage-chevron\" aria-hidden=\"true\">⌄</i></span></summary><div class=\"sleep-disclosure-body\"><div class=\"story-shelf\" id=\"storyShelf\" aria-label=\"Карусель аудиосказок\">\n <button type=\"button\" class=\"story-card story-cover emerald\" id=\"storyCover\" data-story-audio data-story-index=\"0\" aria-label=\"Воспроизвести сказку\">\n  <span class=\"story-cover-art\" id=\"storyCoverArt\" aria-hidden=\"true\">🏰</span>\n  <span class=\"story-cover-copy\"><b id=\"storyCoverTitle\">Волшебник Изумрудного города</b></span>\n </button>\n</div>\n<div class=\"story-shelf-tools\"><b id=\"storyShelfCount\">1 / 26</b><div class=\"story-shelf-arrows\"><button type=\"button\" class=\"story-shelf-arrow\" data-story-library-open aria-label=\"Открыть библиотеку сказок\" title=\"Библиотека сказок\">▤</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"-1\" aria-label=\"Предыдущая сказка\">‹</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"1\" aria-label=\"Следующая сказка\">›</button></div></div><div class=\"story-library-backdrop\" id=\"storyLibraryModal\" hidden aria-hidden=\"true\"><section class=\"story-library-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"storyLibraryTitle\"><header class=\"story-library-head\"><h3 id=\"storyLibraryTitle\">Библиотека сказок</h3><button type=\"button\" class=\"story-library-close\" data-story-library-close aria-label=\"Закрыть библиотеку\">×</button></header><div class=\"story-library-list\" id=\"storyLibraryList\"></div></section></div><div class=\"story-player\" id=\"storyPlayer\" hidden><div class=\"story-player-head\"><div class=\"story-player-heading\"><b id=\"storyPlayerTitle\">Аудиосказка</b></div><button type=\"button\" class=\"story-player-close\" data-story-close aria-label=\"Закрыть плеер\">×</button></div><div class=\"story-player-controls\"><button type=\"button\" class=\"story-transport\" data-story-prev aria-label=\"Предыдущая сказка\">⏮</button><div class=\"story-main-control\"><button type=\"button\" class=\"story-transport main\" data-story-toggle aria-label=\"Воспроизвести или поставить на паузу\">▶</button></div><button type=\"button\" class=\"story-transport\" data-story-next aria-label=\"Следующая сказка\">⏭</button></div><div class=\"story-seek-wrap\"><input class=\"story-seek\" id=\"storySeek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\" aria-label=\"Позиция воспроизведения\"><div class=\"story-time-row\"><span id=\"storyCurrentTime\">0:00</span><span id=\"storyDuration\">0:00</span></div></div><audio id=\"storyAudio\" preload=\"none\" playsinline></audio><div class=\"story-player-status\" id=\"storyPlayerNote\" aria-live=\"polite\">Выбери сказку.</div></div></div></details>\n ";
 
  const noiseCards=[
   ['white','〰','Белый шум',''],
@@ -368,8 +365,7 @@ function renderSleep(){
  const melodyCards=melodyNames.map((name,i)=>'<button class="calm-melody melody-card b'+i+'" data-melody="'+(i+1)+'" aria-pressed="'+String(melodyCurrent===i+1)+'"><span class="melody-cover" aria-hidden="true"><i>'+melodyIcons[i]+'</i></span><b>'+name+'</b></button>').join('');
  document.getElementById('mainView').innerHTML=
   '<div class="view-title">Сон и развлечения</div>'+
-  '<section class="calm-panel calm-unified-panel">'+
-   '<div class="calm-section-head"><div><div class="calm-kicker">ЗВУК ДЛЯ СНА</div><h3>Звучание</h3></div><span class="calm-orb">♫</span></div>'+
+  '<details class="calm-panel calm-unified-panel sleep-disclosure" data-sleep-panel="sleep-sounds" '+(sleepOpenPanels.has('sleep-sounds')?'open':'')+'><summary class="dev-stage-head sleep-disclosure-head"><b>Звуки для сна</b><span>Колыбельные и шум <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="sleep-disclosure-body">'+
    '<button type="button" class="night-toggle night-toggle-inline" data-nightlight-toggle><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg><span>Открыть ночник</span></button>'+
    '<div class="sound-mode-switch" role="group" aria-label="Выбор типа звука"><span class="sound-mode-thumb '+(mode==='noise'?'is-noise':'')+'" aria-hidden="true"></span><button type="button" data-sound-mode="lullabies" aria-pressed="'+String(mode==='lullabies')+'"><span>♪</span> Колыбельные</button><button type="button" data-sound-mode="noise" aria-pressed="'+String(mode==='noise')+'"><span>〰</span> Шум</button></div>'+
    '<div class="calm-current-status" id="lullabyPlayer" aria-live="polite"></div>'+
@@ -379,8 +375,8 @@ function renderSleep(){
    '<div class="sound-timer-card"><div class="sound-timer-top"><label for="soundTimerScale">Таймер отключения</label><span class="sound-timer-count" id="soundTimerCountdown"></span></div>'+
    '<div class="sound-timer-presets"><button type="button" class="sound-timer-preset" data-sound-timer="5">5 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="10">10 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="15">15 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="30">30 мин</button><button type="button" class="sound-timer-preset" data-sound-timer="60">1 час</button></div>'+
    '<input id="soundTimerScale" class="sound-timer-scale" type="range" min="0" max="120" step="5" value="'+soundTimerMinutes+'" aria-label="Длительность таймера отключения"><div class="sound-timer-scale-labels"><span>Выкл.</span><span>30 мин</span><span>1 час</span><span>2 часа</span></div><p class="sound-timer-caption" id="soundTimerCaption"></p></div>'+
-   '</section>'+
-   '<section class="calm-panel animal-panel"><div class="calm-section-head"><h3>Звуки животных</h3></div><div class="animal-grid" data-no-swipe>'+animalSoundCards()+'</div><div class="calm-control animal-volume"><label for="animalSoundVolume">Громкость</label><input id="animalSoundVolume" type="range" min="0" max="40" value="18" aria-label="Громкость звуков животных"></div></section>'+
+   '</div></details>'+
+   '<details class="calm-panel animal-panel sleep-disclosure" data-sleep-panel="animals" '+(sleepOpenPanels.has('animals')?'open':'')+'><summary class="dev-stage-head sleep-disclosure-head"><b>Звуки животных</b><span>9 звуков <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="sleep-disclosure-body"><div class="animal-grid" data-no-swipe>'+animalSoundCards()+'</div><div class="calm-control animal-volume"><label for="animalSoundVolume">Громкость</label><input id="animalSoundVolume" type="range" min="0" max="40" value="18" aria-label="Громкость звуков животных"></div></div></details>'+
    storyBlock;
  updateSoundTimerUI();updateLullabyPlayer();
 }
