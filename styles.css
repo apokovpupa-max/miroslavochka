@@ -3084,7 +3084,7 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 #nightLightOverlay .nl-timer-top{display:flex;flex-direction:column;gap:4px;align-items:center}
 #nightLightOverlay .nl-timer-top output{font-size:12px;font-weight:850;letter-spacing:1px}
 #nightLightOverlay .nl-timer-arc{--timer-progress:1;position:relative;width:clamp(132px,38vw,160px);height:clamp(132px,38vw,160px);margin:7px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -135deg,var(--night-color) calc(var(--timer-progress)*270deg),rgba(93,68,47,.18) 0deg 270deg,transparent 270deg);box-shadow:inset 6px 6px 12px rgba(70,43,24,.18),inset -5px -5px 10px rgba(255,255,255,.56),7px 7px 15px rgba(70,43,24,.12),-6px -6px 14px rgba(255,255,255,.48)}
-#nightLightOverlay .nl-timer-arc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;touch-action:none}
+#nightLightOverlay .nl-timer-arc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:3;pointer-events:none;touch-action:none}
 #nightLightOverlay .nl-timer-center{width:68%;height:68%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--night-color);box-shadow:inset 5px 5px 10px rgba(70,43,24,.16),inset -5px -5px 10px rgba(255,255,255,.6)}
 #nightLightOverlay .nl-timer-center strong{font-size:28px;font-weight:850;font-variant-numeric:tabular-nums}
 #nightLightOverlay .nl-timer-center small{font-size:8px;letter-spacing:2px;opacity:.6}
