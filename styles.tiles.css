@@ -500,3 +500,34 @@ html.dark-theme body #mainView .day-feed .compact-section-head>button.text-link{
     padding:0 10px!important;font-size:10px!important;
   }
 }
+
+
+/* 2.6.77 — crisp bottom-nav glyphs and a single aligned journal chevron. */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn svg{
+  display:block!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+  stroke:currentColor!important;
+  stroke-width:1.85!important;
+  shape-rendering:geometricPrecision!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active svg{
+  filter:none!important;-webkit-filter:none!important;stroke-width:1.85!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link{
+  gap:9px!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link::after{
+  content:""!important;
+  display:block!important;
+  flex:0 0 8px!important;
+  width:8px!important;height:8px!important;
+  box-sizing:border-box!important;
+  border:solid currentColor!important;
+  border-width:2px 2px 0 0!important;
+  border-radius:0!important;
+  transform:rotate(45deg)!important;
+  margin:0 2px 0 0!important;
+  filter:none!important;
+}
