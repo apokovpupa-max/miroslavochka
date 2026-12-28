@@ -304,3 +304,80 @@ html.dark-theme body #mainView button.calm-sound.calm-sound.calm-sound[aria-pres
   box-shadow:0 1px 0 #0b0d12,inset 0 4px 9px -2px #05070a!important;
   background:linear-gradient(180deg,#463a5e 0%,#2a2140 100%)!important;
 }
+
+/* ==========================================================
+   Round 6: monochrome matte keys (approved reference).
+   Rounded square, smooth side wall, engraved glyphs,
+   sinks into the socket on press and stays down while playing.
+   ========================================================== */
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html body #mainView .calm-melody.calm-melody.calm-melody, html body #mainView .calm-sound.calm-sound.calm-sound, html body #mainView .filter.filter.filter, html body #mainView .pill-btn.pill-btn.pill-btn, html body #mainView .action-btn.action-btn.action-btn, html body #mainView .save-btn.save-btn.save-btn, html body #mainView .today-btn.today-btn.today-btn, html body #mainView .icon-btn.icon-btn.icon-btn, html body #mainView .cal-arrow.cal-arrow.cal-arrow, html body #mainView .night-toggle.night-toggle.night-toggle, html body #mainView .calm-stop.calm-stop.calm-stop, html body #mainView .dev-check.dev-check.dev-check,
+html:not(.dark-theme) body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html:not(.dark-theme) body #mainView .calm-melody.calm-melody.calm-melody, html:not(.dark-theme) body #mainView .calm-sound.calm-sound.calm-sound, html:not(.dark-theme) body #mainView .filter.filter.filter, html:not(.dark-theme) body #mainView .pill-btn.pill-btn.pill-btn, html:not(.dark-theme) body #mainView .action-btn.action-btn.action-btn, html:not(.dark-theme) body #mainView .save-btn.save-btn.save-btn, html:not(.dark-theme) body #mainView .today-btn.today-btn.today-btn, html:not(.dark-theme) body #mainView .icon-btn.icon-btn.icon-btn, html:not(.dark-theme) body #mainView .cal-arrow.cal-arrow.cal-arrow, html:not(.dark-theme) body #mainView .night-toggle.night-toggle.night-toggle, html:not(.dark-theme) body #mainView .calm-stop.calm-stop.calm-stop, html:not(.dark-theme) body #mainView .dev-check.dev-check.dev-check{
+  background:linear-gradient(180deg,#fcfcfd 0%,#f3f4f7 100%)!important;
+  color:#6f7584!important;
+  border:0!important;
+  border-radius:20px!important;
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.95),
+    inset 0 -2px 2px rgba(120,128,146,.16),
+    0 1px 0 #d3d8e0, 0 2px 0 #cdd2dc, 0 3px 0 #c7ccd7, 0 4px 0 #c1c7d2, 0 5px 0 #bbc1cc, 0 6px 0 #b5bbc6,
+    0 14px 20px -6px rgba(70,78,96,.36)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(120,128,146,.28)!important;
+  transform:none!important;
+  transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset:active, html body #mainView .calm-melody.calm-melody.calm-melody:active, html body #mainView .calm-sound.calm-sound.calm-sound:active, html body #mainView .filter.filter.filter:active, html body #mainView .pill-btn.pill-btn.pill-btn:active, html body #mainView .action-btn.action-btn.action-btn:active, html body #mainView .save-btn.save-btn.save-btn:active, html body #mainView .today-btn.today-btn.today-btn:active, html body #mainView .icon-btn.icon-btn.icon-btn:active, html body #mainView .cal-arrow.cal-arrow.cal-arrow:active, html body #mainView .night-toggle.night-toggle.night-toggle:active, html body #mainView .calm-stop.calm-stop.calm-stop:active, html body #mainView .dev-check.dev-check.dev-check:active,
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset[aria-pressed="true"], html body #mainView .calm-melody.calm-melody.calm-melody[aria-pressed="true"], html body #mainView .calm-sound.calm-sound.calm-sound[aria-pressed="true"], html body #mainView .filter.filter.filter[aria-pressed="true"], html body #mainView .pill-btn.pill-btn.pill-btn[aria-pressed="true"], html body #mainView .action-btn.action-btn.action-btn[aria-pressed="true"], html body #mainView .save-btn.save-btn.save-btn[aria-pressed="true"], html body #mainView .today-btn.today-btn.today-btn[aria-pressed="true"], html body #mainView .icon-btn.icon-btn.icon-btn[aria-pressed="true"], html body #mainView .cal-arrow.cal-arrow.cal-arrow[aria-pressed="true"], html body #mainView .night-toggle.night-toggle.night-toggle[aria-pressed="true"], html body #mainView .calm-stop.calm-stop.calm-stop[aria-pressed="true"], html body #mainView .dev-check.dev-check.dev-check[aria-pressed="true"]{
+  transform:translateY(6px)!important;
+  background:linear-gradient(180deg,#e9ebf0 0%,#f2f3f6 100%)!important;
+  color:#4d5464!important;
+  box-shadow:
+    inset 0 4px 7px -2px rgba(80,88,104,.42),
+    inset 0 -1px 0 rgba(255,255,255,.9),
+    0 1px 0 #d3d8e0,0 2px 2px rgba(70,78,96,.16)!important;
+}
+/* engraved glyphs (svg icons inside keys) */
+html body #mainView :is(.sound-timer-preset,.calm-melody,.calm-sound,.filter,.pill-btn,.action-btn,.save-btn,.today-btn,.icon-btn,.cal-arrow,.night-toggle,.calm-stop,.dev-check) svg{
+  stroke:#8d94a3!important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(120,128,146,.35))!important;
+}
+/* the lullaby/noise card art stays as it is; only its frame is matte */
+html body #mainView button.calm-melody.calm-melody.calm-melody[aria-pressed="true"] .melody-cover,
+html body #mainView button.calm-sound.calm-sound.calm-sound[aria-pressed="true"] .sound-cover{filter:brightness(.97)}
+html.dark-theme body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html.dark-theme body #mainView .calm-melody.calm-melody.calm-melody, html.dark-theme body #mainView .calm-sound.calm-sound.calm-sound, html.dark-theme body #mainView .filter.filter.filter, html.dark-theme body #mainView .pill-btn.pill-btn.pill-btn, html.dark-theme body #mainView .action-btn.action-btn.action-btn, html.dark-theme body #mainView .save-btn.save-btn.save-btn, html.dark-theme body #mainView .today-btn.today-btn.today-btn, html.dark-theme body #mainView .icon-btn.icon-btn.icon-btn, html.dark-theme body #mainView .cal-arrow.cal-arrow.cal-arrow, html.dark-theme body #mainView .night-toggle.night-toggle.night-toggle, html.dark-theme body #mainView .calm-stop.calm-stop.calm-stop, html.dark-theme body #mainView .dev-check.dev-check.dev-check{
+  background:linear-gradient(180deg,#363c48 0%,#262b35 100%)!important;
+  color:#c9cfdb!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 1px 0 #0c0e13, 0 2px 0 #0b0d12, 0 3px 0 #0a0c11, 0 4px 0 #090b10, 0 5px 0 #080a0f, 0 6px 0 #07090d,
+    0 14px 22px -6px rgba(0,0,0,.6)!important;
+  text-shadow:0 -1px 0 rgba(0,0,0,.45)!important;
+}
+html.dark-theme body #mainView :is(.sound-timer-preset,.calm-melody,.calm-sound,.filter,.pill-btn,.action-btn,.save-btn,.today-btn,.icon-btn,.cal-arrow,.night-toggle,.calm-stop,.dev-check) svg{
+  stroke:#7e8697!important;
+  filter:drop-shadow(0 -1px 0 rgba(0,0,0,.5)) drop-shadow(0 1px 0 rgba(255,255,255,.05))!important;
+}
+html.dark-theme body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset[aria-pressed="true"],
+html.dark-theme body #mainView .calm-melody.calm-melody.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView .calm-sound.calm-sound.calm-sound[aria-pressed="true"]{
+  background:linear-gradient(180deg,#22262e 0%,#1d2129 100%)!important;
+  color:#e0e5ef!important;
+  box-shadow:inset 0 5px 9px -2px #07090d,inset 0 -1px 0 rgba(255,255,255,.04)!important;
+  transform:translateY(6px)!important;
+}
+
+/* Round 6 fix: monochrome while playing (beats the earlier lilac rule on lullaby cards and noise cards) */
+html body #mainView button.calm-melody.calm-melody.calm-melody[aria-pressed="true"],
+html body #mainView button.calm-sound.calm-sound.calm-sound[aria-pressed="true"],
+html body #mainView button.sound-timer-preset.sound-timer-preset.sound-timer-preset[aria-pressed="true"]{
+  background:linear-gradient(180deg,#e9ebf0 0%,#f2f3f6 100%)!important;
+  color:#4d5464!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #d3d8e0,0 2px 2px rgba(70,78,96,.16)!important;
+  transform:translateY(6px)!important;
+}
+html.dark-theme body #mainView button.calm-melody.calm-melody.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound.calm-sound.calm-sound[aria-pressed="true"]{
+  background:linear-gradient(180deg,#22262e 0%,#1d2129 100%)!important;
+  color:#e0e5ef!important;
+  box-shadow:inset 0 5px 9px -2px #07090d,inset 0 -1px 0 rgba(255,255,255,.04)!important;
+  transform:translateY(6px)!important;
+}
