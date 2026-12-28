@@ -2949,9 +2949,9 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 #nightLightOverlay .nl-back svg{width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #nightLightOverlay .nl-hue-control{position:absolute!important;z-index:1!important;left:3vw!important;top:18vh!important;width:94vw!important;height:18vh!important;touch-action:none!important;cursor:grab!important}
 #nightLightOverlay .nl-hue-svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;pointer-events:none!important}
-#nightLightOverlay .nl-hue-shadow{fill:none!important;stroke:rgba(131,91,68,.24)!important;stroke-width:34!important;stroke-linecap:round!important;filter:blur(3px)!important}
-#nightLightOverlay .nl-hue-track{fill:none!important;stroke:url(#nlHueGradient)!important;stroke-width:30!important;stroke-linecap:round!important;filter:drop-shadow(0 4px 4px rgba(127,89,60,.18))!important}
-#nightLightOverlay #nlHueThumb{fill:#fff5e5!important;stroke:rgba(255,255,255,.98)!important;stroke-width:2!important}
+#nightLightOverlay .nl-hue-shadow{fill:none!important;stroke:rgba(131,91,68,.22)!important;stroke-width:54!important;stroke-linecap:round!important;filter:blur(5px)!important}
+#nightLightOverlay .nl-hue-track{fill:none!important;stroke:url(#nlHueGradient)!important;stroke-width:46!important;stroke-linecap:round!important;filter:drop-shadow(0 5px 5px rgba(127,89,60,.20))!important}
+#nightLightOverlay #nlHueThumb{fill:#fff5e5!important;stroke:rgba(255,255,255,.98)!important;stroke-width:2.5!important;filter:url(#nlHueShadow)!important}
 #nightLightOverlay #nightHueScale,#nightLightOverlay #nightLightLevelInput{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 #nightLightOverlay .nl-layout{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
 #nightLightOverlay .nl-dial{position:absolute!important;left:50%!important;top:28vh!important;transform:translateX(-50%)!important;width:min(88vw,50vh,520px)!important;aspect-ratio:1!important;pointer-events:none!important}
