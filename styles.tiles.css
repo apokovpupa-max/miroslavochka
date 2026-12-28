@@ -619,3 +619,18 @@ html body #mainView .qp-mic,
 html body #mainView .qp-gear{
   text-shadow:none!important;
 }
+
+
+/* 2.6.80 — hard reset all engraved filters on the main action glyph artwork.
+   The circular icon wells and outer button tiles keep their neumorphic shadows. */
+html body #mainView .qp-btn .qp-ic svg,
+html body #mainView .qp-btn .qp-ic svg *,
+html body #mainView .qp-mic svg,
+html body #mainView .qp-mic svg *,
+html body #mainView .qp-gear svg,
+html body #mainView .qp-gear svg *{
+  filter:none!important;
+  -webkit-filter:none!important;
+  -webkit-text-shadow:none!important;
+  text-shadow:none!important;
+}
