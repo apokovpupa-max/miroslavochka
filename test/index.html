@@ -234,7 +234,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.7.6';
+const APP_VERSION='2.7.7';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -577,7 +577,7 @@ bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60)
  const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath'),thumb=document.getElementById('nlHueThumb');
  if(!el||!p)return;
  let active=false,mode='',pointerId=null,touchId=null,frame=0,pending=null;
- const applyPoint=point=>{const pt=svgLocalPoint(p.ownerSVGElement,point),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(Math.pow(ratio,0.88)*360);};
+ const applyPoint=point=>{const pt=svgLocalPoint(p.ownerSVGElement,point),dx=pt.x-378,dy=Math.max(0,427-pt.y),angle=Math.atan2(dy,dx),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(Math.pow(ratio,1.16)*360);};
  const queuePoint=point=>{pending={clientX:point.clientX,clientY:point.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;const q=pending;pending=null;if(active&&q)applyPoint(q);});};
  const finish=point=>{
   if(point)pending={clientX:point.clientX,clientY:point.clientY};
