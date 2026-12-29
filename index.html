@@ -474,7 +474,8 @@ function applyNightLight(){
  const hueInput=document.getElementById('nightHueScale');if(hueInput)hueInput.value=String(hue);
  setSvgKnob('nlHuePath','nlHueThumb',hue/360);updateNightLightDial();updateNightTimerUI();
 }
-function setNightHue(value){const hue=Math.max(0,Math.min(360,Number(value)||0));nightLightColor='hsl('+hue+' 82% 68%)';applyNightLight();}
+function setNightHue(value){const hue=Math.max(0,Math.min(360,Number(value)||0));nightLightColor='hsl('+hue+' 82% 68%)';const arc=document.getElementById('nlHueArc');if(arc){arc.setAttribute('aria-valuenow',String(hue));arc.setAttribute('aria-valuetext',hue+' градусов');}applyNightLight();}
+document.getElementById('nlHueArc')?.addEventListener('keydown',e=>{let value=Number(document.getElementById('nightHueScale')?.value)||0;const step=e.shiftKey?10:1;if(e.key==='ArrowRight'||e.key==='ArrowUp')value+=step;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')value-=step;else if(e.key==='Home')value=0;else if(e.key==='End')value=360;else return;e.preventDefault();setNightHue(Math.max(0,Math.min(360,value)));});
 function bindNightArc(id,pathId,inputId,ratioToValue,onValue){
  const control=document.getElementById(id),path=document.getElementById(pathId),input=document.getElementById(inputId);if(!control||!path||!input)return;
  let active=false,pointer=null;const apply=e=>{const v=ratioToValue(svgPathRatio(path,e));input.value=String(v);onValue(v);};
