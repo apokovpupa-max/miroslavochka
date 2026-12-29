@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-test-pwa-2.7.5-brightness-offline';
+const CACHE_NAME = 'miroslavochka-test-pwa-2.7.6-center-play-offline';
 const APP_CACHE_PREFIX = 'miroslavochka-test-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
