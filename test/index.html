@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.7.3">
+<link rel="manifest" href="manifest.webmanifest?v=2.7.8">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -69,67 +69,96 @@
 <div id="appSplash" aria-hidden="true"><div class="appSplash-center"><img src="icons/app-icon.jpg?v=2.6.1" alt=""></div><div class="appSplash-title">Малыш рядом</div></div>
 
 <div id="nightLightOverlay" aria-hidden="true"><div class="night-screen" id="nrScreen" data-no-swipe><div id="nrStage">
-<svg class="nr-art" viewBox="122 150 512 1110" preserveAspectRatio="xMidYMid meet" aria-label="Ночник">
+<svg class="nr-art" viewBox="0 0 512 1152" preserveAspectRatio="xMidYMid meet" aria-label="Ночник">
 <defs>
-<linearGradient id="nrHueGrad" gradientUnits="userSpaceOnUse" x1="122" y1="0" x2="634" y2="0"><stop offset="0" stop-color="#ff7d8c"/><stop offset=".22" stop-color="#ff9d6c"/><stop offset=".48" stop-color="#ffd566"/><stop offset=".62" stop-color="#ffd27a"/><stop offset=".80" stop-color="#e7a9b4"/><stop offset="1" stop-color="#b18fe0"/></linearGradient>
-<linearGradient id="nrPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf3e2"/><stop offset="1" stop-color="#f1ddbd"/></linearGradient>
-<linearGradient id="nrKnob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eed9b8"/></linearGradient>
-<radialGradient id="nrOrb" cx=".38" cy=".30" r=".78"><stop offset="0" stop-color="#fffef3"/><stop offset=".35" stop-color="#fff0be"/><stop offset=".72" stop-color="#ffdd93"/><stop offset="1" stop-color="#f8bf74"/></radialGradient>
-<filter id="nrUp" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="7" dy="10" stdDeviation="9" flood-color="#b58a58" flood-opacity=".34"/><feDropShadow dx="-6" dy="-6" stdDeviation="6" flood-color="#ffffff" flood-opacity=".95"/></filter>
-<filter id="nrKn" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="6" dy="9" stdDeviation="6" flood-color="#a2784a" flood-opacity=".42"/><feDropShadow dx="-2" dy="-3" stdDeviation="3" flood-color="#ffffff" flood-opacity=".9"/></filter>
-<filter id="nrGlow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="22" flood-color="#ffc765" flood-opacity=".85"/></filter>
-<filter id="nrDotGlow" x="-200%" y="-200%" width="500%" height="500%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffbf45" flood-opacity="1"/></filter>
+ <linearGradient id="nrHueGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="0">
+  <stop offset="0" stop-color="#ff748b"/><stop offset=".22" stop-color="#ff9b72"/><stop offset=".48" stop-color="#ffd16a"/><stop offset=".68" stop-color="#f4bf83"/><stop offset=".84" stop-color="#dca5d0"/><stop offset="1" stop-color="#aa8be0"/>
+ </linearGradient>
+ <linearGradient id="nrPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f0daba"/></linearGradient>
+ <linearGradient id="nrKnob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#ead3ad"/></linearGradient>
+ <radialGradient id="nrOrb" cx=".36" cy=".28" r=".82"><stop offset="0" stop-color="#fffef5"/><stop offset=".36" stop-color="#fff1cf"/><stop offset=".74" stop-color="#ffdfaa"/><stop offset="1" stop-color="#f4c887"/></radialGradient>
+ <linearGradient id="nrPlayGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset=".55" stop-color="#f8e7ca"/><stop offset="1" stop-color="#eacb9f"/></linearGradient>
+ <filter id="nrUp" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="6" dy="9" stdDeviation="9" flood-color="#ad8052" flood-opacity=".28"/><feDropShadow dx="-5" dy="-5" stdDeviation="6" flood-color="#fff" flood-opacity=".94"/></filter>
+ <filter id="nrKn" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="5" dy="7" stdDeviation="5" flood-color="#a2784a" flood-opacity=".34"/><feDropShadow dx="-2" dy="-3" stdDeviation="3" flood-color="#fff" flood-opacity=".9"/></filter>
+ <filter id="nrGlow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#ffc765" flood-opacity=".52"/></filter>
+ <filter id="nrDotGlow" x="-200%" y="-200%" width="500%" height="500%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#ffbf45" flood-opacity=".9"/></filter>
+ <filter id="nrPlayShadow" x="-40%" y="-35%" width="190%" height="180%"><feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#a77d4e" flood-opacity=".28"/><feDropShadow dx="-3" dy="-3" stdDeviation="3" flood-color="#fff" flood-opacity=".9"/></filter>
 </defs>
+
+<!-- Верхняя цветовая дуга -->
 <g id="nlHueArc" class="nr-ctl" role="slider" aria-label="Цвет света" aria-valuemin="0" aria-valuemax="360" aria-valuenow="34" aria-valuetext="34 градусов" tabindex="0">
-<path d="M112.2 427.0 A347 347 0 0 1 643.8 427.0" fill="none" stroke="#e2c7a0" stroke-width="50"/>
-<path d="M112.2 427.0 A347 347 0 0 1 643.8 427.0" fill="none" stroke="url(#nrHueGrad)" stroke-width="42"/>
-<path d="M121.1 449.3 A326 326 0 0 1 634.9 449.3" fill="none" stroke="#c99a6a" stroke-opacity=".22" stroke-width="5"/>
-<path id="nlHuePath" d="M643.8 427.0 A347 347 0 0 0 112.2 427.0" fill="none" stroke="transparent" stroke-width="64" pointer-events="stroke"/>
+ <path d="M530 368 A274 186 0 0 0 -18 368" fill="none" stroke="#d8b891" stroke-width="51"/>
+ <path d="M530 368 A274 186 0 0 0 -18 368" fill="none" stroke="url(#nrHueGrad)" stroke-width="43"/>
+ <path d="M522 385 A256 171 0 0 0 -10 385" fill="none" stroke="#b98d63" stroke-opacity=".19" stroke-width="4"/>
+ <path id="nlHuePath" d="M530 368 A274 186 0 0 0 -18 368" fill="none" stroke="transparent" stroke-width="66" pointer-events="stroke"/>
 </g>
-<circle cx="378" cy="650" r="322" fill="url(#nrPlate)" filter="url(#nrUp)" pointer-events="none"/>
-<circle id="nlHueThumb" cx="522" cy="335" r="35" fill="url(#nrKnob)" filter="url(#nrKn)" pointer-events="none"/>
-<circle cx="378" cy="650" r="226" fill="url(#nrPlate)" filter="url(#nrUp)"/>
-<circle cx="378" cy="650" r="214" fill="none" stroke="#ead4b0" stroke-width="2.5"/>
+
+<!-- Основной круглый пульт -->
+<circle cx="256" cy="535" r="226" fill="url(#nrPlate)" filter="url(#nrUp)" pointer-events="none"/>
+<circle cx="256" cy="535" r="214" fill="none" stroke="#fff8e9" stroke-width="3" pointer-events="none"/>
+<circle id="nlHueThumb" cx="418" cy="242" r="35" fill="url(#nrKnob)" filter="url(#nrKn)" pointer-events="none"/>
+
+<!-- Дуга яркости -->
 <g id="nightLightDial" class="nr-ctl" aria-label="Яркость" tabindex="0">
-<path d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#fffaf0" stroke-width="47" stroke-linecap="round" transform="translate(1.5 2.5)"/><path d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#d9bd95" stroke-width="44" stroke-linecap="round" transform="translate(-1 -1.5)"/><path d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#efdcbc" stroke-width="40" stroke-linecap="round" transform="translate(.8 1.2)"/>
-<path id="nlBrightnessFill" pathLength="100" d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#ffd27e" stroke-opacity=".5" stroke-width="28" stroke-linecap="round" style="stroke-dasharray:83 100"/>
-<g filter="url(#nrDotGlow)" fill="#ffe9a8"><circle class="nr-dot" cx="203.7" cy="579.6" r="4.4"/><circle class="nr-dot" cx="216.9" cy="553.2" r="4.4"/><circle class="nr-dot" cx="234.0" cy="529.2" r="4.4"/><circle class="nr-dot" cx="254.7" cy="508.1" r="4.4"/><circle class="nr-dot" cx="278.4" cy="490.6" r="4.4"/><circle class="nr-dot" cx="304.5" cy="476.9" r="4.4"/><circle class="nr-dot" cx="332.5" cy="467.6" r="4.4"/><circle class="nr-dot" cx="361.6" cy="462.7" r="4.4"/><circle class="nr-dot" cx="391.1" cy="462.5" r="4.4"/><circle class="nr-dot" cx="420.3" cy="466.8" r="4.4"/><circle class="nr-dot" cx="448.4" cy="475.7" r="4.4"/><circle class="nr-dot" cx="474.8" cy="488.9" r="4.4"/><circle class="nr-dot" cx="498.8" cy="506.0" r="4.4"/></g>
-<g id="nlBrightnessDots"><g></g></g>
-<path id="nlBrightnessPath" d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="transparent" stroke-width="56" pointer-events="stroke"/>
-<circle id="nightLightDialThumb" cx="525" cy="529" r="27" fill="url(#nrKnob)" filter="url(#nrKn)"/>
+ <path d="M66 508 A190 173 0 0 1 446 508" fill="none" stroke="#fffaf0" stroke-width="48" stroke-linecap="round" transform="translate(1.5 2.5)"/>
+ <path d="M66 508 A190 173 0 0 1 446 508" fill="none" stroke="#d5b78f" stroke-width="44" stroke-linecap="round" transform="translate(-1 -1.5)"/>
+ <path d="M66 508 A190 173 0 0 1 446 508" fill="none" stroke="#f0dec0" stroke-width="40" stroke-linecap="round" transform="translate(.8 1.2)"/>
+ <path id="nlBrightnessFill" pathLength="100" d="M66 508 A190 173 0 0 1 446 508" fill="none" stroke="#ffd27e" stroke-opacity=".48" stroke-width="27" stroke-linecap="round" style="stroke-dasharray:83 100"/>
+ <g id="nlBrightnessDots"></g>
+ <path id="nlBrightnessPath" d="M66 508 A190 173 0 0 1 446 508" fill="none" stroke="transparent" stroke-width="58" pointer-events="stroke"/>
+ <circle id="nightLightDialThumb" cx="446" cy="508" r="27" fill="url(#nrKnob)" filter="url(#nrKn)"/>
 </g>
-<circle cx="378" cy="650" r="146" fill="url(#nrPlate)" filter="url(#nrUp)"/>
+
+<!-- Внутренняя часть пульта и центральный свет -->
+<circle cx="256" cy="535" r="146" fill="url(#nrPlate)" filter="url(#nrUp)"/>
+<circle cx="256" cy="535" r="128" fill="#f0d9b5"/>
+<circle class="nr-orb-art" cx="256" cy="535" r="112" fill="url(#nrOrb)" filter="url(#nrGlow)"/>
+
+<!-- Значки яркости и таймера -->
+<g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none">
+ <g transform="translate(78 535)"><circle r="6"/><path d="M0 -14v-5M0 14v5M-14 0h-5M14 0h5M-10 -10l-4 -4M10 10l4 4M10 -10l4 -4M-10 10l-4 4"/></g>
+ <g transform="translate(434 535)"><circle r="6" fill="#b98f5a"/><path d="M0 -14v-5M0 14v5M-14 0h-5M14 0h5M-10 -10l-4 -4M10 10l4 4M10 -10l4 -4M-10 10l-4 4"/></g>
+ <g transform="translate(82 587)"><circle r="10"/><path d="M0 -5v6l4 3M-4 -16h8M0 -16v4"/></g>
+ <g transform="translate(430 587)"><circle r="10"/><path d="M0 -5v6l4 3M-4 -16h8M0 -16v4"/></g>
+</g>
+
+<!-- Нижняя дуга таймера -->
 <g id="nightTimerArc" class="nr-ctl" aria-label="Таймер" tabindex="0">
-<path d="M543.4 710.2 A176 176 0 0 1 212.6 710.2" fill="none" stroke="#fffaf0" stroke-width="33" stroke-linecap="round" transform="translate(1.5 2.5)"/><path d="M543.4 710.2 A176 176 0 0 1 212.6 710.2" fill="none" stroke="#d9bd95" stroke-width="30" stroke-linecap="round" transform="translate(-1 -1.5)"/><path d="M543.4 710.2 A176 176 0 0 1 212.6 710.2" fill="none" stroke="#efdcbc" stroke-width="26" stroke-linecap="round" transform="translate(.8 1.2)"/>
-<path d="M217.2 721.6 A176 176 0 0 0 414.6 822.2" fill="none" stroke="#c9a97e" stroke-width="10" stroke-linecap="round"/>
-<path d="M217.2 721.6 A176 176 0 0 0 414.6 822.2" fill="none" stroke="#f3e2c4" stroke-width="5" stroke-linecap="round" transform="translate(0 -1.5)"/>
-<g stroke="#b59870" stroke-width="2.4" stroke-linecap="round"><path d="M253.5 747.3L263.7 739.3"/><path d="M261.7 756.9L266.8 752.2"/><path d="M270.6 765.9L275.4 760.8"/><path d="M280.3 774.2L284.6 768.7"/><path d="M290.6 781.6L294.4 775.8"/><path d="M301.4 788.2L307.7 776.8"/><path d="M312.7 793.9L315.6 787.5"/><path d="M324.5 798.7L326.9 792.1"/><path d="M336.6 802.5L338.4 795.7"/><path d="M348.9 805.3L350.2 798.4"/><path d="M361.5 807.1L362.8 794.2"/><path d="M374.1 808.0L374.3 801.0"/><path d="M386.8 807.8L386.4 800.8"/><path d="M399.4 806.5L398.5 799.6"/><path d="M411.9 804.3L410.4 797.5"/><path d="M424.2 801.1L420.4 788.7"/></g>
-<g id="nlTimerTicks"><g></g></g>
-<path id="nlTimerProgress" pathLength="100" d="M445.6 812.5 A176 176 0 0 0 541.2 715.9" fill="none" stroke="#eaa94f" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:0 100"/>
-<g class="nr-labels" fill="#8d6b45"><text x="473.9" y="797.6" transform="rotate(-33 473.9 797.6)" text-anchor="middle" dominant-baseline="central">15</text><text x="488.8" y="786.8" transform="rotate(-39 488.8 786.8)" text-anchor="middle" dominant-baseline="central">•</text><text x="502.5" y="774.5" transform="rotate(-45 502.5 774.5)" text-anchor="middle" dominant-baseline="central">30</text><text x="514.8" y="760.8" transform="rotate(-51 514.8 760.8)" text-anchor="middle" dominant-baseline="central">•</text><text x="525.6" y="745.9" transform="rotate(-57 525.6 745.9)" text-anchor="middle" dominant-baseline="central">45</text><text x="533.4" y="732.6" transform="rotate(-62 533.4 732.6)" text-anchor="middle" dominant-baseline="central">•</text><text x="541.2" y="715.9" transform="rotate(-68 541.2 715.9)" text-anchor="middle" dominant-baseline="central">60</text></g>
-<path id="nlTimerPath" d="M445.6 812.5 A176 176 0 0 0 541.2 715.9" fill="none" stroke="transparent" stroke-width="52" pointer-events="stroke"/>
-<circle id="nlTimerThumb" cx="446" cy="812" r="23" fill="url(#nrKnob)" filter="url(#nrKn)"/>
+ <path d="M80 610 A176 116 0 0 0 432 610" fill="none" stroke="#fffaf0" stroke-width="34" stroke-linecap="round" transform="translate(1.5 2.5)"/>
+ <path d="M80 610 A176 116 0 0 0 432 610" fill="none" stroke="#d4b58c" stroke-width="30" stroke-linecap="round" transform="translate(-1 -1.5)"/>
+ <path d="M80 610 A176 116 0 0 0 432 610" fill="none" stroke="#efddbf" stroke-width="26" stroke-linecap="round" transform="translate(.8 1.2)"/>
+ <g id="nlTimerTicks"></g>
+ <path id="nlTimerProgress" pathLength="100" d="M80 610 A176 116 0 0 0 432 610" fill="none" stroke="#e8b66e" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:0 100"/>
+ <g class="nr-labels" fill="#8d6b45">
+  <text x="346" y="697" transform="rotate(-30 346 697)" text-anchor="middle" dominant-baseline="central">15</text>
+  <text x="370" y="683" transform="rotate(-37 370 683)" text-anchor="middle" dominant-baseline="central">30</text>
+  <text x="394" y="663" transform="rotate(-47 394 663)" text-anchor="middle" dominant-baseline="central">45</text>
+  <text x="414" y="637" transform="rotate(-60 414 637)" text-anchor="middle" dominant-baseline="central">60</text>
+ </g>
+ <path id="nlTimerPath" d="M80 610 A176 116 0 0 0 432 610" fill="none" stroke="transparent" stroke-width="54" pointer-events="stroke"/>
+ <circle id="nlTimerThumb" cx="256" cy="726" r="23" fill="url(#nrKnob)" filter="url(#nrKn)"/>
 </g>
-<circle cx="378" cy="650" r="126" fill="#efd8b4"/>
-<circle class="nr-orb-art" cx="378" cy="650" r="112" fill="url(#nrOrb)" filter="url(#nrGlow)"/>
-<g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="198" cy="627" r="5" fill="none"/><path d="M207.0 627.0L211.0 627.0"/><path d="M204.4 633.4L207.2 636.2"/><path d="M198.0 636.0L198.0 640.0"/><path d="M191.6 633.4L188.8 636.2"/><path d="M189.0 627.0L185.0 627.0"/><path d="M191.6 620.6L188.8 617.8"/><path d="M198.0 618.0L198.0 614.0"/><path d="M204.4 620.6L207.2 617.8"/></g><g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="552" cy="627" r="5" fill="#b98f5a"/><path d="M561.0 627.0L565.0 627.0"/><path d="M558.4 633.4L561.2 636.2"/><path d="M552.0 636.0L552.0 640.0"/><path d="M545.6 633.4L542.8 636.2"/><path d="M543.0 627.0L539.0 627.0"/><path d="M545.6 620.6L542.8 617.8"/><path d="M552.0 618.0L552.0 614.0"/><path d="M558.4 620.6L561.2 617.8"/></g><g stroke="#a8825a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="203" cy="674" r="10"/><path d="M203 669V674l4 3M199 659h8M203 659v4M212 665l3 -3"/></g><g stroke="#a8825a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="552" cy="674" r="10"/><path d="M552 669V674l4 3M548 659h8M552 659v4M561 665l3 -3"/></g>
-<rect x="147" y="908" width="461" height="124" rx="20" fill="url(#nrPlate)" filter="url(#nrUp)"/>
-<rect x="216" y="978" width="323" height="25" rx="12.5" fill="#fffaf0" transform="translate(1 2)"/>
-<rect x="216" y="978" width="323" height="23" rx="11.5" fill="#d9bd95" transform="translate(0 -1)"/>
-<rect x="218" y="980" width="319" height="20" rx="10" fill="#efdcbc"/>
-<g fill="#b59368"><circle cx="238.0" cy="990" r="3.3"/><circle cx="272.9" cy="990" r="3.3"/><circle cx="307.8" cy="990" r="3.3"/><circle cx="342.7" cy="990" r="3.3"/><circle cx="377.6" cy="990" r="3.3"/><circle cx="412.5" cy="990" r="3.3"/><circle cx="447.4" cy="990" r="3.3"/><circle cx="482.3" cy="990" r="3.3"/><circle cx="517.2" cy="990" r="3.3"/></g>
-<circle cx="378" cy="1137" r="56" fill="#f9e7c6" filter="url(#nrUp)"/>
-<circle cx="378" cy="1137" r="49" fill="none" stroke="#ffd47e" stroke-width="7" filter="url(#nrGlow)"/>
+
+<!-- Нижняя карточка колыбельной -->
+<rect x="24" y="812" width="464" height="122" rx="20" fill="url(#nrPlate)" filter="url(#nrUp)"/>
+<rect x="94" y="883" width="324" height="25" rx="12.5" fill="#fffaf0" transform="translate(1 2)"/>
+<rect x="94" y="883" width="324" height="23" rx="11.5" fill="#d5b88e" transform="translate(0 -1)"/>
+<rect x="96" y="885" width="320" height="20" rx="10" fill="#efdcbc"/>
+<g fill="#b59368">
+ <circle cx="116" cy="895" r="3.2"/><circle cx="153" cy="895" r="3.2"/><circle cx="190" cy="895" r="3.2"/>
+ <circle cx="227" cy="895" r="3.2"/><circle cx="264" cy="895" r="3.2"/><circle cx="301" cy="895" r="3.2"/>
+ <circle cx="338" cy="895" r="3.2"/><circle cx="375" cy="895" r="3.2"/><circle cx="412" cy="895" r="3.2"/>
+</g>
 </svg>
-<button type="button" class="nr-back" data-nightlight-close aria-label="Назад" style="left:4.883%;top:2.883%;width:10.156%;height:4.505%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-<button type="button" id="nightLightPower" class="nr-power" aria-label="Выключить свет" aria-pressed="true" style="left:28.125%;top:34.955%;width:43.750%;height:20.180%"></button>
-<output id="nightTimerCountdown" class="nr-count" aria-live="off" style="left:40.234%;top:55.856%;width:19.531%;height:2.162%"></output>
-<details style="left:4.883%;top:59.910%;width:11.719%;height:5.405%" class="nr-menu nl-audio-menu nl-melody-menu"><summary aria-label="Выбрать колыбельную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="6.3" cy="17.5" rx="3" ry="2.4"/><ellipse cx="16.3" cy="15.5" rx="3" ry="2.4"/></svg></summary><div class="nl-audio-popover nl-melody-popover"><button type="button" data-melody="1">Колыбельная Брамса</button><button type="button" data-melody="2">Rock-a-bye Baby</button><button type="button" data-melody="3">Мерцай, звёздочка</button><button type="button" data-melody="4">Hush Little Baby</button><button type="button" data-melody="5">All Through the Night</button><button type="button" data-melody="6">Лунный сад</button><button type="button" data-melody="7">Тихие облака</button></div></details><details style="left:83.398%;top:59.910%;width:11.719%;height:5.405%" class="nr-menu nl-audio-menu nl-sound-menu"><summary aria-label="Выбрать звук и громкость"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5v3M6 8v8M9 5v14M12 8.5v7M15 6v12M18 9v6M21 10.5v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="nl-audio-popover nl-sound-popover"><button type="button" data-sound="white">Белый шум</button><button type="button" data-sound="pink">Розовый шум</button><button type="button" data-sound="brown">Коричневый шум</button><button type="button" data-sound="rain">Дождь</button><button type="button" data-sound="fan">Вентилятор</button><label class="nl-volume-control"><span>ГРОМКОСТЬ</span><input id="nlVolumeSlider" type="range" min="0" max="40" value="18" aria-label="Громкость"></label></div></details>
-<div class="nr-title" style="left:8.398%;top:70.090%;width:83.203%;height:3.063%"><strong id="nlNowTitle">КОЛЫБЕЛЬНАЯ</strong><span id="nlNowSubtitle" aria-live="polite">Сонные облака</span></div>
-<button type="button" class="nr-skip nr-prev" data-lullaby-prev aria-label="Предыдущая мелодия" style="left:6.836%;top:73.514%;width:9.375%;height:4.324%"></button>
-<button type="button" class="nr-skip nr-next" data-lullaby-next aria-label="Следующая мелодия" style="left:83.398%;top:73.514%;width:9.375%;height:4.324%"></button>
-<input id="nlTrackSeek" class="nr-seek" type="range" min="0" max="100" value="0" aria-label="Перемотка колыбельной" style="left:18.750%;top:73.784%;width:62.305%;height:3.784%">
-<button type="button" class="nr-play" data-lullaby-toggle aria-label="Воспроизвести колыбельную" aria-pressed="false" style="left:41.992%;top:54.865%;width:16.016%;height:7.387%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+<button type="button" class="nr-back" data-nightlight-close aria-label="Назад" style="left:4.883%;top:7.400%;width:10.156%;height:4.505%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<button type="button" id="nightLightPower" class="nr-power" aria-label="Выключить свет" aria-pressed="true" style="left:28.125%;top:39.000%;width:43.750%;height:16.000%"></button>
+<output id="nightTimerCountdown" class="nr-count" aria-live="off" style="left:40.234%;top:58.000%;width:19.531%;height:2.162%"></output>
+<details style="left:4.883%;top:63.000%;width:11.719%;height:5.300%" class="nr-menu nl-audio-menu nl-melody-menu"><summary aria-label="Выбрать колыбельную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="6.3" cy="17.5" rx="3" ry="2.4"/><ellipse cx="16.3" cy="15.5" rx="3" ry="2.4"/></svg></summary><div class="nl-audio-popover nl-melody-popover"><button type="button" data-melody="1">Колыбельная Брамса</button><button type="button" data-melody="2">Rock-a-bye Baby</button><button type="button" data-melody="3">Мерцай, звёздочка</button><button type="button" data-melody="4">Hush Little Baby</button><button type="button" data-melody="5">All Through the Night</button><button type="button" data-melody="6">Лунный сад</button><button type="button" data-melody="7">Тихие облака</button></div></details><details style="left:83.398%;top:63.000%;width:11.719%;height:5.300%" class="nr-menu nl-audio-menu nl-sound-menu"><summary aria-label="Выбрать звук и громкость"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5v3M6 8v8M9 5v14M12 8.5v7M15 6v12M18 9v6M21 10.5v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="nl-audio-popover nl-sound-popover"><button type="button" data-sound="white">Белый шум</button><button type="button" data-sound="pink">Розовый шум</button><button type="button" data-sound="brown">Коричневый шум</button><button type="button" data-sound="rain">Дождь</button><button type="button" data-sound="fan">Вентилятор</button><label class="nl-volume-control"><span>ГРОМКОСТЬ</span><input id="nlVolumeSlider" type="range" min="0" max="40" value="18" aria-label="Громкость"></label></div></details>
+<div class="nr-title" style="left:8.398%;top:72.800%;width:83.203%;height:3.063%"><strong id="nlNowTitle">КОЛЫБЕЛЬНАЯ</strong><span id="nlNowSubtitle" aria-live="polite">Сонные облака</span></div>
+<button type="button" class="nr-skip nr-prev" data-lullaby-prev aria-label="Предыдущая мелодия" style="left:6.836%;top:74.800%;width:9.375%;height:4.324%"></button>
+<button type="button" class="nr-skip nr-next" data-lullaby-next aria-label="Следующая мелодия" style="left:83.398%;top:74.800%;width:9.375%;height:4.324%"></button>
+<input id="nlTrackSeek" class="nr-seek" type="range" min="0" max="100" value="0" aria-label="Перемотка колыбельной" style="left:18.750%;top:77.000%;width:62.305%;height:3.784%">
+<button type="button" class="nr-play" data-lullaby-toggle aria-label="Воспроизвести колыбельную" aria-pressed="false" style="left:39.000%;top:41.000%;width:22.000%;height:12.000%"><svg viewBox="0 0 144 160" aria-hidden="true"><path class="play-mark" d="M20 10 C12 6 4 13 4 25 V135 C4 148 18 155 30 148 L130 91 C143 83 143 68 130 60 Z"/><g class="pause-mark"><rect x="32" y="17" width="27" height="126" rx="9"/><rect x="85" y="17" width="27" height="126" rx="9"/></g></svg></button>
 <input id="nightHueScale" type="range" min="0" max="360" value="34" hidden><input id="nightLightLevelInput" type="range" min="0" max="100" value="83" hidden><input id="nightTimerScale" type="range" min="0" max="60" value="0" hidden>
 </div></div></div><div class="app">
   <header class="topbar">
@@ -234,7 +263,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.7.7';
+const APP_VERSION='2.7.8';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -496,8 +525,8 @@ function renderNightLightColor(){
  el.style.setProperty('--night-scene',scene);el.style.setProperty('--night-hue',String(hue));el.style.setProperty('--night-hue-color','hsl('+hue+' 92% 58%)');el.style.setProperty('--night-brightness',String(level));el.style.setProperty('--night-glow',String(glow));
  const screen=document.getElementById('nrScreen');
  if(screen){
-  const bgHue=nightLightPowerOn?hue:34,bgSat=nightLightPowerOn?Math.round(28+level*48):12;
-  const centerL=nightLightPowerOn?Math.round(5+level*79):9,edgeL=nightLightPowerOn?Math.round(3+level*53):7;
+  const bgHue=nightLightPowerOn?hue:34,bgSat=nightLightPowerOn?Math.round(30+level*18):10;
+  const centerL=nightLightPowerOn?Math.round(76+level*18):9,edgeL=nightLightPowerOn?Math.round(70+level*15):7;
   const center='hsl('+bgHue+' '+bgSat+'% '+centerL+'%)',edge='hsl('+bgHue+' '+Math.max(12,bgSat-8)+'% '+edgeL+'%)';
   screen.style.setProperty('background','radial-gradient(ellipse at 50% 38%, '+center+' 0%, '+edge+' 100%)','important');
   screen.style.setProperty('transition','background 120ms linear');
@@ -577,7 +606,7 @@ bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60)
  const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath'),thumb=document.getElementById('nlHueThumb');
  if(!el||!p)return;
  let active=false,mode='',pointerId=null,touchId=null,frame=0,pending=null;
- const applyPoint=point=>{const pt=svgLocalPoint(p.ownerSVGElement,point),dx=pt.x-378,dy=Math.max(0,427-pt.y),angle=Math.atan2(dy,dx),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(Math.pow(ratio,1.16)*360);};
+ const applyPoint=point=>{const ratio=svgPathRatio(p,point);setNightHue(Math.max(0,Math.min(360,ratio*360)));};
  const queuePoint=point=>{pending={clientX:point.clientX,clientY:point.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;const q=pending;pending=null;if(active&&q)applyPoint(q);});};
  const finish=point=>{
   if(point)pending={clientX:point.clientX,clientY:point.clientY};
@@ -2087,4 +2116,94 @@ document.addEventListener('click',function(e){
 }
 #nightLightOverlay #nrStage .nr-play[aria-pressed="true"] svg{fill:#70451f!important;stroke:#70451f!important}
 #nightLightOverlay #nrStage .nr-play:active{transform:scale(.94)!important}
+</style>
+
+<style id="nightlight-render-2-7-8">
+#nightLightOverlay #nrScreen{
+ position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;
+ background:linear-gradient(180deg,#fff0cf 0%,#f7dfb7 58%,#f1c99e 100%)!important;
+}
+#nightLightOverlay #nrStage{
+ position:relative!important;width:min(100vw,calc(100vh * 512 / 1152))!important;
+ width:min(100vw,calc(100dvh * 512 / 1152))!important;aspect-ratio:512/1152!important;
+ flex:0 0 auto!important;container-type:inline-size!important;
+}
+#nightLightOverlay #nrStage .nr-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;display:block!important}
+#nightLightOverlay #nrStage .nr-art .nr-ctl{cursor:pointer!important;touch-action:none!important;outline:none!important}
+#nightLightOverlay #nrStage .nr-art circle[id$="Thumb"]{stroke:#fffaf0!important;stroke-width:1.5px!important;fill:url(#nrKnob)!important;filter:url(#nrKn)!important}
+#nightLightOverlay #nrStage .nr-art #nlHueThumb{--r:35px}
+#nightLightOverlay #nrStage .nr-art #nightLightDialThumb{--r:27px}
+#nightLightOverlay #nrStage .nr-art #nlTimerThumb{--r:23px}
+#nightLightOverlay #nrStage .nr-art #nlBrightnessFill{stroke:#ffd27e!important;stroke-width:27px!important;stroke-opacity:.5!important}
+#nightLightOverlay #nrStage .nr-labels text{font:800 13px/1 system-ui,sans-serif!important}
+#nightLightOverlay #nrStage>button,#nightLightOverlay #nrStage details.nr-menu,#nightLightOverlay #nrStage>input,#nightLightOverlay #nrStage>div,#nightLightOverlay #nrStage>output{
+ position:absolute!important;margin:0!important;box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+ max-width:none!important;max-height:none!important;transform:none!important;right:auto!important;bottom:auto!important
+}
+#nightLightOverlay #nrStage .nr-back{
+ border:1px solid rgba(255,255,255,.95)!important;border-radius:2.6cqw!important;
+ background:linear-gradient(145deg,#fff8e9,#f0d9b6)!important;
+ box-shadow:1.2cqw 1.8cqw 3cqw rgba(181,138,88,.28),-1cqw -1cqw 2cqw rgba(255,255,255,.94)!important;
+ display:grid!important;place-items:center!important;padding:0!important
+}
+#nightLightOverlay #nrStage .nr-back svg{width:52%!important;height:52%!important;fill:none!important;stroke:#795735!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#nightLightOverlay #nrStage .nr-back:active,#nightLightOverlay #nrStage .nr-play:active,#nightLightOverlay #nrStage details.nr-menu[open]>summary{
+ box-shadow:inset .9cqw .9cqw 1.8cqw rgba(160,115,65,.28),inset -.8cqw -.8cqw 1.6cqw #fff!important
+}
+#nightLightOverlay #nrStage .nr-power{border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;padding:0!important;opacity:1!important}
+#nightLightOverlay #nrStage .nr-power[aria-pressed="false"]{background:rgba(120,95,70,.35)!important}
+#nightLightOverlay #nrStage .nr-count{display:flex!important;align-items:center!important;justify-content:center!important;font:800 3.2cqw/1 system-ui,sans-serif!important;color:#7a5530!important;pointer-events:none!important}
+#nightLightOverlay #nrStage .nr-count:empty{display:none!important}
+#nightLightOverlay #nrStage details.nr-menu{padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+#nightLightOverlay #nrStage details.nr-menu>summary{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+ border-radius:50%!important;border:1px solid #fffaf0!important;
+ background:linear-gradient(145deg,#fff9ed,#edd5af)!important;
+ box-shadow:1.2cqw 1.7cqw 2.8cqw rgba(181,138,88,.30),-.8cqw -.8cqw 1.6cqw #fff!important;
+ display:grid!important;place-items:center!important;color:#8a6238!important;list-style:none!important
+}
+#nightLightOverlay #nrStage details.nr-menu>summary::-webkit-details-marker{display:none!important}
+#nightLightOverlay #nrStage details.nr-menu>summary svg{width:54%!important;height:54%!important;fill:currentColor!important}
+#nightLightOverlay #nrStage details.nr-menu[open]{z-index:20!important}
+#nightLightOverlay #nrStage details.nr-menu .nl-audio-popover{
+ position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;
+ width:min(88vw,340px)!important;max-height:56vh!important;overflow-y:auto!important;z-index:30!important
+}
+#nightLightOverlay #nrStage .nr-title{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:1.6cqw!important;
+ white-space:nowrap!important;overflow:hidden!important;color:#4a3320!important;
+ font:800 3.15cqw/1.2 system-ui,sans-serif!important;pointer-events:none!important
+}
+#nightLightOverlay #nrStage .nr-title strong,#nightLightOverlay #nrStage .nr-title span{
+ font:inherit!important;color:inherit!important;margin:0!important;text-transform:uppercase!important;
+ position:static!important;display:block!important;opacity:1!important
+}
+#nightLightOverlay #nrStage .nr-title span::before{content:"•"!important;margin-right:1.6cqw!important;color:#8a6238!important}
+#nightLightOverlay #nrStage .nr-skip{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid!important;place-items:center!important}
+#nightLightOverlay #nrStage .nr-skip::before{content:""!important;width:0!important;height:0!important;border-style:solid!important}
+#nightLightOverlay #nrStage .nr-prev::before{border-width:2.4cqw 3.3cqw 2.4cqw 0!important;border-color:transparent #9b7248 transparent transparent!important}
+#nightLightOverlay #nrStage .nr-next::before{border-width:2.4cqw 0 2.4cqw 3.3cqw!important;border-color:transparent transparent transparent #9b7248!important}
+#nightLightOverlay #nrStage .nr-skip:active{opacity:.55!important}
+#nightLightOverlay #nrStage input.nr-seek{-webkit-appearance:none!important;appearance:none!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;outline:none!important}
+#nightLightOverlay #nrStage input.nr-seek::-webkit-slider-runnable-track{background:transparent!important;height:100%!important}
+#nightLightOverlay #nrStage input.nr-seek::-webkit-slider-thumb{
+ -webkit-appearance:none!important;width:8.2cqw!important;height:8.2cqw!important;margin:0!important;
+ border-radius:50%!important;border:1px solid #fffaf0!important;background:linear-gradient(145deg,#fffdf5,#ead3ad)!important;
+ box-shadow:1.2cqw 1.6cqw 2.4cqw rgba(162,120,74,.34)!important
+}
+#nightLightOverlay #nrStage input.nr-seek::-moz-range-thumb{width:8.2cqw!important;height:8.2cqw!important;border-radius:50%!important;background:#f7e8cc!important;border:1px solid #fffaf0!important}
+#nightLightOverlay #nrStage .nr-play{
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ display:grid!important;place-items:center!important;padding:0!important;z-index:3!important
+}
+#nightLightOverlay #nrStage .nr-play svg{width:100%!important;height:100%!important;overflow:visible!important}
+#nightLightOverlay #nrStage .nr-play .play-mark{display:block!important;fill:url(#nrPlayGrad)!important;stroke:#fff7e8!important;stroke-width:2!important;filter:url(#nrPlayShadow)!important;stroke-linejoin:round!important}
+#nightLightOverlay #nrStage .nr-play .pause-mark{display:none!important;fill:url(#nrPlayGrad)!important;filter:url(#nrPlayShadow)!important}
+#nightLightOverlay #nrStage .nr-play[aria-pressed="true"] .play-mark{display:none!important}
+#nightLightOverlay #nrStage .nr-play[aria-pressed="true"] .pause-mark{display:block!important}
+#nightLightOverlay #nrStage .nr-play:active{transform:scale(.96)!important}
+#nightLightOverlay #nrStage .nr-play:focus-visible,#nightLightOverlay #nrStage .nr-back:focus-visible,#nightLightOverlay #nrStage .nr-skip:focus-visible{outline:2px solid #bd9059!important;outline-offset:4px!important}
+@media(max-height:620px){#nightLightOverlay #nrStage{width:min(94vw,calc(100dvh * 512 / 1152))!important}}
 </style>
