@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-test-pwa-2.7.9-render-nightlight';
+const CACHE_NAME = 'miroslavochka-test-pwa-2.8.0-render-nightlight';
 const APP_CACHE_PREFIX = 'miroslavochka-test-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -32,7 +32,7 @@ async function cacheShell() {
     'icons/apple-touch-icon.png?v=2.6.0',
     'icons/icon-192.png?v=2.6.0',
     'icons/icon-512.png?v=2.6.0',
-    'manifest.webmanifest?v=2.7.9',
+    'manifest.webmanifest?v=2.8.0',
     'development-facts.js?v=2.6.14',
     'recover.html'];
   await Promise.allSettled(optionalFiles.map(async path => {
