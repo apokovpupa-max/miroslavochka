@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.7.0">
+<link rel="stylesheet" href="styles.nightlight.css?v=2.7.1">
 
 
 
@@ -199,7 +200,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.7.0';
+const APP_VERSION='2.7.1';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
