@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-test-pwa-2.8.0-render-nightlight';
+const CACHE_NAME = 'miroslavochka-test-pwa-2.8.1-reference-nightlight';
 const APP_CACHE_PREFIX = 'miroslavochka-test-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
