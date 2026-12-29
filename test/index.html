@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.7.9">
+<link rel="manifest" href="manifest.webmanifest?v=2.8.0">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -263,7 +263,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.7.9';
+const APP_VERSION='2.8.0';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -532,12 +532,12 @@ function renderNightLightColor(){
   screen.style.setProperty('transition','background 120ms linear');
  }
  const orb=document.getElementById('nrOrb');
- if(orb){const stops=orb.querySelectorAll('stop'),colors=['hsl('+hue+' 100% '+Math.min(99,lightness+5)+'%)','hsl('+hue+' 96% '+Math.max(55,lightness-8)+'%)','hsl('+hue+' 92% '+Math.max(42,lightness-20)+'%)','hsl('+hue+' 88% '+Math.max(34,lightness-30)+'%)'];stops.forEach((stop,i)=>{if(colors[i])stop.setAttribute('stop-color',colors[i]);});}
+ if(orb){const stops=orb.querySelectorAll('stop'),colors=['#fffef7','#fff6e5','#f8ead2','#efddc1'];stops.forEach((stop,i)=>{if(colors[i])stop.setAttribute('stop-color',colors[i]);});}
  return {el,hue,level,scene,glow};
 }
 function applyNightLight(){
  const state=renderNightLightColor();if(!state)return;const {el,hue,scene,glow}=state;
- const glowFilter=document.getElementById('nrDotGlow');if(glowFilter){const shadow=glowFilter.querySelector('feDropShadow');if(shadow){shadow.setAttribute('flood-color','hsl('+hue+' 95% 62%)');shadow.setAttribute('stdDeviation',String(3+glow*5));shadow.setAttribute('flood-opacity',String(nightLightPowerOn ? 0.85 : 0));}}
+ const glowFilter=document.getElementById('nrDotGlow');if(glowFilter){const shadow=glowFilter.querySelector('feDropShadow');if(shadow){shadow.setAttribute('flood-color','hsl('+hue+' 95% 62%)');shadow.setAttribute('stdDeviation',String(1.5+glow*1.5));shadow.setAttribute('flood-opacity',String(nightLightPowerOn ? 0.18 : 0));}}
  el.classList.toggle('is-open',nightLightOn);el.classList.toggle('light-powered',nightLightPowerOn);el.setAttribute('aria-hidden',String(!nightLightOn));document.documentElement.classList.toggle('nightlight-open',nightLightOn);
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=nightLightOn?scene:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');
  const hueInput=document.getElementById('nightHueScale');if(hueInput)hueInput.value=String(hue);
@@ -2235,5 +2235,37 @@ document.addEventListener('click',function(e){
 }
 #nightLightOverlay #nrStage input.nr-seek{
  touch-action:pan-x!important;accent-color:#c99b65!important;
+}
+</style>
+
+<style id="nightlight-render-2-8-0-geometric-match">
+/* The approved reference shows the complete night-light composition inset
+   within the phone viewport, not stretched edge-to-edge. */
+#nightLightOverlay #nrScreen{
+ background:linear-gradient(180deg,#fff0d1 0%,#f9e5c4 58%,#f4d4ad 100%)!important;
+}
+#nightLightOverlay #nrStage{
+ width:min(85vw,calc(85.5vh * 512 / 1152))!important;
+ width:min(85vw,calc(85.5dvh * 512 / 1152))!important;
+ aspect-ratio:512/1152!important;
+}
+#nightLightOverlay #nrStage .nr-art .nr-orb-art{
+ filter:none!important;
+}
+#nightLightOverlay #nrStage .nr-art #nlBrightnessFill{
+ stroke:#f5cc83!important;stroke-opacity:.34!important;stroke-width:22px!important;
+}
+#nightLightOverlay #nrStage .nr-art #nlHueThumb,
+#nightLightOverlay #nrStage .nr-art #nightLightDialThumb,
+#nightLightOverlay #nrStage .nr-art #nlTimerThumb{
+ filter:url(#nrKn)!important;
+}
+#nightLightOverlay #nrStage .nr-back,
+#nightLightOverlay #nrStage details.nr-menu>summary,
+#nightLightOverlay #nrStage input.nr-seek::-webkit-slider-thumb{
+ box-shadow:1cqw 1.3cqw 2.4cqw rgba(181,138,88,.23),-.7cqw -.7cqw 1.5cqw rgba(255,255,255,.82)!important;
+}
+@media(max-height:620px){
+ #nightLightOverlay #nrStage{width:min(85vw,calc(85.5dvh * 512 / 1152))!important}
 }
 </style>
