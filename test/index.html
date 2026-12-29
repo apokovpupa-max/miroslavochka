@@ -129,7 +129,7 @@
 <button type="button" class="nr-skip nr-prev" data-lullaby-prev aria-label="Предыдущая мелодия" style="left:6.836%;top:73.514%;width:9.375%;height:4.324%"></button>
 <button type="button" class="nr-skip nr-next" data-lullaby-next aria-label="Следующая мелодия" style="left:83.398%;top:73.514%;width:9.375%;height:4.324%"></button>
 <input id="nlTrackSeek" class="nr-seek" type="range" min="0" max="100" value="0" aria-label="Перемотка колыбельной" style="left:18.750%;top:73.784%;width:62.305%;height:3.784%">
-<button type="button" class="nr-play" data-lullaby-toggle aria-label="Воспроизвести колыбельную" aria-pressed="false" style="left:41.992%;top:85.225%;width:16.016%;height:7.387%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+<button type="button" class="nr-play" data-lullaby-toggle aria-label="Воспроизвести колыбельную" aria-pressed="false" style="left:41.992%;top:54.865%;width:16.016%;height:7.387%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
 <input id="nightHueScale" type="range" min="0" max="360" value="34" hidden><input id="nightLightLevelInput" type="range" min="0" max="100" value="83" hidden><input id="nightTimerScale" type="range" min="0" max="60" value="0" hidden>
 </div></div></div><div class="app">
   <header class="topbar">
@@ -234,7 +234,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.7.5';
+const APP_VERSION='2.7.6';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -2071,3 +2071,20 @@ document.addEventListener('click',function(e){
 </body>
 </html>
 
+
+<style id="night-center-play-interactive">
+#nightLightOverlay #nrStage .nr-play{
+ transition:background .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease, transform .18s ease!important;
+ background:linear-gradient(145deg,#fff8e9,#e9d2aa)!important;
+ border:1px solid rgba(255,250,240,.96)!important;
+ box-shadow:0 0 0 4px rgba(225,174,100,.16),0 0 16px rgba(225,174,100,.18),1.2cqw 1.8cqw 3cqw rgba(181,138,88,.38),-.8cqw -.8cqw 1.6cqw rgba(255,255,255,.92)!important;
+}
+#nightLightOverlay #nrStage .nr-play svg{transition:fill .28s ease,stroke .28s ease,transform .28s ease!important;fill:#9b6f42!important;stroke:#9b6f42!important}
+#nightLightOverlay #nrStage .nr-play[aria-pressed="true"]{
+ background:radial-gradient(circle at 35% 28%,#fff0c8 0%,#f2bd69 48%,#c98a3f 100%)!important;
+ border-color:#fff0c8!important;
+ box-shadow:0 0 0 5px rgba(242,190,110,.32),0 0 0 11px rgba(242,190,110,.15),0 0 28px rgba(255,190,95,.62),inset 0 1px 3px rgba(255,255,255,.72)!important;
+}
+#nightLightOverlay #nrStage .nr-play[aria-pressed="true"] svg{fill:#70451f!important;stroke:#70451f!important}
+#nightLightOverlay #nrStage .nr-play:active{transform:scale(.94)!important}
+</style>
