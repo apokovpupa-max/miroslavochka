@@ -200,7 +200,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.7.1';
+const APP_VERSION='2.7.2';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -1851,6 +1851,18 @@ document.addEventListener('click',function(e){
 });
 </script>
 
+<style id="night-reference-3">
+/* ночник: ближе к утверждённому рендеру — треугольники, пунктирная дорожка, янтарное кольцо у кнопки */
+#nightLightOverlay .nl-skip{position:relative!important;width:34px!important;height:34px!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+#nightLightOverlay .nl-skip svg{display:none!important}
+#nightLightOverlay .nl-skip::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:0;height:0;border-style:solid}
+#nightLightOverlay .nl-skip[data-lullaby-prev]::before{border-width:8px 12px 8px 0;border-color:transparent #8a6a4a transparent transparent;margin-left:-4px}
+#nightLightOverlay .nl-skip[data-lullaby-next]::before{border-width:8px 0 8px 12px;border-color:transparent transparent transparent #8a6a4a;margin-left:4px}
+#nightLightOverlay .nl-track-seek{-webkit-appearance:none!important;appearance:none!important;height:18px!important;background:radial-gradient(circle at 50% 50%,rgba(138,106,74,.42) 1.6px,transparent 2.1px) 0 50%/12px 18px repeat-x!important;box-shadow:none!important;border:0!important;margin:10px 0 0!important}
+#nightLightOverlay .nl-track-seek::-webkit-slider-thumb{width:26px!important;height:26px!important;margin-top:-4px!important;border-radius:50%!important;background:linear-gradient(145deg,#fffaf2,#eadcc6)!important;box-shadow:4px 4px 9px rgba(120,84,40,.28),-3px -3px 7px rgba(255,255,255,.9)!important}
+#nightLightOverlay .nl-play{position:relative!important;box-shadow:0 0 0 5px rgba(242,190,110,.28),0 0 0 10px rgba(242,190,110,.12),8px 10px 20px rgba(150,100,50,.22),-5px -5px 12px rgba(255,255,255,.85)!important;border:3px solid rgba(242,190,110,.75)!important}
+#nightLightOverlay .nl-play:active{box-shadow:0 0 0 5px rgba(242,190,110,.28),inset 4px 4px 9px rgba(150,100,50,.25)!important}
+</style>
 </body>
 </html>
 
