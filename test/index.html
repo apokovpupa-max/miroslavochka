@@ -518,20 +518,44 @@ document.getElementById('nlHueArc')?.addEventListener('keydown',e=>{
  e.preventDefault();setNightHue(Math.max(0,Math.min(360,value)));applyNightLight();
 });
 function bindNightArc(id,pathId,inputId,ratioToValue,onValue,onCommit){
- const control=document.getElementById(id),path=document.getElementById(pathId),input=document.getElementById(inputId),knob=document.getElementById(pathId==='nlBrightnessPath'?'nightLightDialThumb':'nlTimerThumb');if(!control||!path||!input)return;
- let active=false,pointer=null,frame=0,pending=null,lastValue=Number(input.value)||0;
- const apply=e=>{const v=ratioToValue(svgPathRatio(path,e));lastValue=v;input.value=String(v);onValue(v);};
- const cancelFrame=()=>{if(frame){cancelAnimationFrame(frame);frame=0;}};
- const queue=e=>{pending=e;if(!frame)frame=requestAnimationFrame(()=>{frame=0;const event=pending;pending=null;if(active&&event)apply(event);});};
- const finish=e=>{
-  if(pointer!==null&&e&&e.pointerId!==pointer)return;
-  if(e)pending=e;
-  cancelFrame();if(pending){const event=pending;pending=null;apply(event);}
-  active=false;pointer=null;knob?.classList.remove('is-dragging');if(onCommit)onCommit(lastValue);
+ const control=document.getElementById(id),path=document.getElementById(pathId),input=document.getElementById(inputId),knob=document.getElementById(pathId==='nlBrightnessPath'?'nightLightDialThumb':'nlTimerThumb');
+ if(!control||!path||!input)return;
+ let active=false,mode='',pointerId=null,touchId=null,frame=0,pending=null,lastValue=Number(input.value)||0;
+ const applyPoint=point=>{const v=ratioToValue(svgPathRatio(path,point));lastValue=v;input.value=String(v);onValue(v);};
+ const queuePoint=point=>{pending={clientX:point.clientX,clientY:point.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;const p=pending;pending=null;if(active&&p)applyPoint(p);});};
+ const finish=point=>{
+  if(point)pending={clientX:point.clientX,clientY:point.clientY};
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  if(pending){const p=pending;pending=null;applyPoint(p);}
+  active=false;mode='';pointerId=null;touchId=null;knob?.classList.remove('is-dragging');
+  if(onCommit)onCommit(lastValue);
  };
- control.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;knob?.classList.add('is-dragging');control.setPointerCapture?.(e.pointerId);pending=null;apply(e);e.preventDefault();});
- control.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)queue(e);});
- control.addEventListener('pointerup',finish);control.addEventListener('pointercancel',finish);
+ control.addEventListener('touchstart',e=>{
+  if(active||!e.changedTouches.length)return;
+  const t=e.changedTouches[0];active=true;mode='touch';touchId=t.identifier;knob?.classList.add('is-dragging');
+  if(e.cancelable)e.preventDefault();applyPoint(t);
+ },{passive:false});
+ document.addEventListener('touchmove',e=>{
+  if(!active||mode!=='touch')return;
+  let t=null;for(let i=0;i<e.changedTouches.length;i++){if(e.changedTouches[i].identifier===touchId){t=e.changedTouches[i];break;}}
+  if(!t)return;if(e.cancelable)e.preventDefault();queuePoint(t);
+ },{passive:false});
+ const touchFinish=e=>{
+  if(!active||mode!=='touch')return;
+  let t=null;for(let i=0;i<e.changedTouches.length;i++){if(e.changedTouches[i].identifier===touchId){t=e.changedTouches[i];break;}}
+  if(!t)return;if(e.cancelable)e.preventDefault();finish(t);
+ };
+ document.addEventListener('touchend',touchFinish,{passive:false});
+ document.addEventListener('touchcancel',touchFinish,{passive:false});
+ control.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||active)return;
+  active=true;mode='pointer';pointerId=e.pointerId;knob?.classList.add('is-dragging');
+  try{control.setPointerCapture(e.pointerId);}catch(err){}
+  applyPoint(e);if(e.cancelable)e.preventDefault();
+ },{passive:false});
+ document.addEventListener('pointermove',e=>{if(active&&mode==='pointer'&&e.pointerId===pointerId)queuePoint(e);});
+ const pointerFinish=e=>{if(active&&mode==='pointer'&&e.pointerId===pointerId)finish(e);};
+ document.addEventListener('pointerup',pointerFinish);document.addEventListener('pointercancel',pointerFinish);
  control.addEventListener('keydown',e=>{
   let v=Number(input.value)||0,step=Number(input.step)||1;
   if(e.key==='ArrowRight'||e.key==='ArrowUp')v+=step;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v-=step;else if(e.key==='Home')v=Number(input.min)||0;else if(e.key==='End')v=Number(input.max)||100;else return;
@@ -542,15 +566,42 @@ buildNightDialMarks();
 bindNightArc('nightLightDial','nlBrightnessPath','nightLightLevelInput',r=>Math.round(r*100),v=>{nightLightLevel=v/100;updateNightLightDial();renderNightLightColor();},()=>applyNightLight());
 bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60),v=>previewNightTimer(v),v=>setNightTimer(v));
 (function bindHueDrag(){
- const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath');if(!el||!p)return;
- let active=false,pointer=null,frame=0,pending=null;
- const apply=e=>{const pt=svgLocalPoint(p.ownerSVGElement,e),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(ratio*360);};
- const queue=e=>{pending=e;if(!frame)frame=requestAnimationFrame(()=>{frame=0;const event=pending;pending=null;if(active&&event)apply(event);});};
- const thumb=document.getElementById('nlHueThumb');
- const finish=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;if(e)pending=e;if(frame){cancelAnimationFrame(frame);frame=0;}if(pending){const event=pending;pending=null;apply(event);}active=false;pointer=null;thumb?.classList.remove('is-dragging');applyNightLight();};
- el.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;pending=null;thumb?.classList.add('is-dragging');el.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});
- el.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)queue(e);});
- el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+ const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath'),thumb=document.getElementById('nlHueThumb');
+ if(!el||!p)return;
+ let active=false,mode='',pointerId=null,touchId=null,frame=0,pending=null;
+ const applyPoint=point=>{const pt=svgLocalPoint(p.ownerSVGElement,point),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(ratio*360);};
+ const queuePoint=point=>{pending={clientX:point.clientX,clientY:point.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;const q=pending;pending=null;if(active&&q)applyPoint(q);});};
+ const finish=point=>{
+  if(point)pending={clientX:point.clientX,clientY:point.clientY};
+  if(frame){cancelAnimationFrame(frame);frame=0;}
+  if(pending){const q=pending;pending=null;applyPoint(q);}
+  active=false;mode='';pointerId=null;touchId=null;thumb?.classList.remove('is-dragging');applyNightLight();
+ };
+ el.addEventListener('touchstart',e=>{
+  if(active||!e.changedTouches.length)return;
+  const t=e.changedTouches[0];active=true;mode='touch';touchId=t.identifier;thumb?.classList.add('is-dragging');
+  if(e.cancelable)e.preventDefault();applyPoint(t);
+ },{passive:false});
+ document.addEventListener('touchmove',e=>{
+  if(!active||mode!=='touch')return;
+  let t=null;for(let i=0;i<e.changedTouches.length;i++){if(e.changedTouches[i].identifier===touchId){t=e.changedTouches[i];break;}}
+  if(!t)return;if(e.cancelable)e.preventDefault();queuePoint(t);
+ },{passive:false});
+ const touchFinish=e=>{
+  if(!active||mode!=='touch')return;
+  let t=null;for(let i=0;i<e.changedTouches.length;i++){if(e.changedTouches[i].identifier===touchId){t=e.changedTouches[i];break;}}
+  if(!t)return;if(e.cancelable)e.preventDefault();finish(t);
+ };
+ document.addEventListener('touchend',touchFinish,{passive:false});document.addEventListener('touchcancel',touchFinish,{passive:false});
+ el.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'||active)return;
+  active=true;mode='pointer';pointerId=e.pointerId;thumb?.classList.add('is-dragging');
+  try{el.setPointerCapture(e.pointerId);}catch(err){}
+  applyPoint(e);if(e.cancelable)e.preventDefault();
+ },{passive:false});
+ document.addEventListener('pointermove',e=>{if(active&&mode==='pointer'&&e.pointerId===pointerId)queuePoint(e);});
+ const pointerFinish=e=>{if(active&&mode==='pointer'&&e.pointerId===pointerId)finish(e);};
+ document.addEventListener('pointerup',pointerFinish);document.addEventListener('pointercancel',pointerFinish);
 })();
 document.getElementById('nightHueScale')?.addEventListener('input',e=>{setNightHue(e.target.value);applyNightLight();});
 document.getElementById('nightLightLevelInput')?.addEventListener('input',e=>{nightLightLevel=Math.max(0,Math.min(100,Number(e.target.value)||0))/100;applyNightLight();});
@@ -2002,7 +2053,11 @@ document.addEventListener('click',function(e){
 #nightLightOverlay #nrStage .nr-play svg{width:48%;height:48%;fill:#9b6f42;stroke:#9b6f42;stroke-width:1.6;stroke-linejoin:round}
 #nightLightOverlay #nrStage .nr-play[aria-pressed="true"] svg path{d:path("M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z")}
 </style>
-<style id="nightlight-drag-performance">
+
+<style id="nightlight-native-touch-drag">
+#nightLightOverlay,#nightLightOverlay #nrScreen,#nightLightOverlay #nrStage,#nightLightOverlay #nrStage .nr-art,#nightLightOverlay #nrStage .nr-art .nr-ctl{
+ touch-action:none!important;-ms-touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-tap-highlight-color:transparent!important;
+}
 #nightLightOverlay #nrStage .nr-art circle[id$="Thumb"].is-dragging{filter:none!important}
 </style>
 </body>
