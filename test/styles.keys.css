@@ -1,0 +1,168 @@
+/* ==========================================================
+   Keys: the one button system of the app. Loaded last.
+   Matte monochrome: rounded key, bevel, short side wall.
+   Pressed (and while a lullaby or noise plays): the key sinks into its socket.
+   Arrows are keys too: the chevron is engraved inside the key.
+   ========================================================== */
+:root{
+  --chev-l:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5l-7 7 7 7'/></svg>");
+  --chev-r:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>");
+  --book-ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/><path d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5'/></svg>");
+  --key-face:linear-gradient(180deg,#fcfcfd 0%,#f3f4f7 100%);
+  --key-raised:inset 0 2px 1px rgba(255,255,255,.95),inset 0 -2px 2px rgba(120,128,146,.16),0 1px 0 #d3d8e0,0 2px 0 #cdd2dc,0 3px 0 #c7ccd7,0 4px 0 #c1c7d2,0 5px 0 #bbc1cc,0 14px 18px -6px rgba(70,78,96,.36);
+  --key-press:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #d3d8e0;
+  --key-ink:#4d5464;
+  --key-glyph:#8d94a3;
+}
+html.dark-theme{
+  --key-face:linear-gradient(180deg,#363c48 0%,#262b35 100%);
+  --key-raised:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 #0c0e13,0 2px 0 #0b0d12,0 3px 0 #0a0c11,0 4px 0 #090b10,0 5px 0 #080a0f,0 14px 20px -6px rgba(0,0,0,.6);
+  --key-press:inset 0 5px 9px -2px #05070a,inset 0 -1px 0 rgba(255,255,255,.04);
+  --key-ink:#c9cfdb;
+  --key-glyph:#7e8697;
+}
+
+/* 1. Base key */
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html body #mainView .calm-melody.calm-melody.calm-melody, html body #mainView .calm-sound.calm-sound.calm-sound, html body #mainView .filter.filter.filter, html body #mainView .pill-btn.pill-btn.pill-btn, html body #mainView .action-btn.action-btn.action-btn, html body #mainView .save-btn.save-btn.save-btn, html body #mainView .today-btn.today-btn.today-btn, html body #mainView .icon-btn.icon-btn.icon-btn, html body #mainView .cal-arrow.cal-arrow.cal-arrow, html body #mainView .night-toggle.night-toggle.night-toggle, html body #mainView .calm-stop.calm-stop.calm-stop, html body #mainView .dev-check.dev-check.dev-check,
+html body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open]),
+html body #mainView .toolbar .pill-btn[data-arrow]{
+  border:0!important;background:var(--key-face)!important;color:var(--key-ink)!important;
+  box-shadow:var(--key-raised)!important;border-radius:14px!important;text-shadow:0 1px 0 rgba(255,255,255,.9)!important;
+  transform:none!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+
+/* 2. Round keys: calendar arrows, story arrows, journal day arrows, icon buttons */
+html body #mainView .cal-arrow.cal-arrow.cal-arrow,
+html body #mainView .icon-btn.icon-btn.icon-btn,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open]),
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{
+  width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;text-shadow:none!important;
+}
+html body #mainView .cal-arrow.cal-arrow.cal-arrow::after,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::after,
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{content:none!important;display:none!important}
+html body #mainView .cal-arrow.cal-arrow.cal-arrow::before,
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before,
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{
+  content:""!important;display:block!important;width:18px!important;height:18px!important;border:0!important;transform:none!important;
+  background:none!important;background-color:var(--key-glyph)!important;
+  -webkit-mask:var(--chev-l) center/contain no-repeat;mask:var(--chev-l) center/contain no-repeat;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(120,128,146,.3))!important;
+}
+html body #mainView .cal-arrow[data-month="1"]::before,
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-shelf-scroll="1"]::before,
+html body #mainView .toolbar .pill-btn[data-arrow="r"]::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
+}
+
+/* 3. Library pill (label + book icon) */
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]{
+  height:46px!important;min-height:46px!important;padding:0 20px 0 16px!important;border-radius:23px!important;
+  display:inline-flex!important;align-items:center!important;gap:9px!important;font-size:0!important;
+  background:var(--key-face)!important;color:var(--key-ink)!important;box-shadow:var(--key-raised)!important;border:0!important;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::before{
+  content:""!important;display:block!important;width:18px!important;height:18px!important;flex:none!important;background:none!important;background-color:var(--key-glyph)!important;
+  -webkit-mask:var(--book-ic) center/contain no-repeat;mask:var(--book-ic) center/contain no-repeat;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after{
+  content:"Библиотека"!important;display:block!important;font-size:14px!important;font-weight:800!important;color:var(--key-ink)!important;
+}
+
+/* 4. Press and playing: the key sinks */
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset:active, html body #mainView .calm-melody.calm-melody.calm-melody:active, html body #mainView .calm-sound.calm-sound.calm-sound:active, html body #mainView .filter.filter.filter:active, html body #mainView .pill-btn.pill-btn.pill-btn:active, html body #mainView .action-btn.action-btn.action-btn:active, html body #mainView .save-btn.save-btn.save-btn:active, html body #mainView .today-btn.today-btn.today-btn:active, html body #mainView .icon-btn.icon-btn.icon-btn:active, html body #mainView .cal-arrow.cal-arrow.cal-arrow:active, html body #mainView .night-toggle.night-toggle.night-toggle:active, html body #mainView .calm-stop.calm-stop.calm-stop:active, html body #mainView .dev-check.dev-check.dev-check:active,
+html body #mainView .story-shelf-tools .story-shelf-arrow:not([data-story-library-open]):active,
+html body #mainView .toolbar .pill-btn[data-arrow]:active,
+html body #mainView .calm-melody.calm-melody.calm-melody, html body #mainView .calm-sound.calm-sound.calm-sound, html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html body #mainView .filter.filter.filter[aria-pressed="true"],
+html body #mainView .calm-melody.calm-melody.calm-melody, html body #mainView .calm-sound.calm-sound.calm-sound, html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset, html body #mainView .filter.filter.filter.is-playing{
+  transform:translateY(5px)!important;box-shadow:var(--key-press)!important;
+}
+html.dark-theme body #mainView .calm-melody.calm-melody.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView .calm-sound.calm-sound.calm-sound[aria-pressed="true"]{
+  background:linear-gradient(180deg,#22262e 0%,#1d2129 100%)!important;color:#e0e5ef!important;
+}
+
+/* Lullaby and noise cards: keep the picture as the card background; only the frame and shadow are keys */
+html body #mainView .calm-melody.calm-melody.calm-melody,
+html body #mainView .calm-sound.calm-sound.calm-sound{
+  background-color:transparent!important;
+}
+/* Journal day arrows: exactly a 46px round key, centred in its track */
+html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{
+  max-width:46px!important;max-height:46px!important;justify-self:center!important;align-self:center!important;margin:0 auto!important;
+}
+
+/* Right-hand story arrow: the chevron points right (the left rule has the same weight, so this must be stated again) */
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow[data-story-shelf-scroll="1"]:not([data-story-library-open])::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat;mask:var(--chev-r) center/contain no-repeat;
+}
+
+/* Bottom navigation — light theme mirrors the dark theme's relief and depth.
+   Only the palette differs; geometry, elevation and pressed state stay identical. */
+html body nav.bottom-nav.bottom-nav{
+  background:#e8ebf0!important;border:0!important;border-radius:28px!important;
+  box-shadow:0 12px 26px rgba(120,130,150,.28),0 3px 7px rgba(95,106,124,.18),inset 1px 1px 1px rgba(255,255,255,.9)!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:#e8ebf0!important;border:0!important;border-radius:22px!important;color:#6b4f88!important;
+  box-shadow:0 8px 16px rgba(120,130,150,.28),0 2px 4px rgba(95,106,124,.16),inset 1px 1px 1px rgba(255,255,255,.95)!important;
+  transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  background:#e8ebf0!important;color:#6b4f88!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.34),inset -2px -2px 5px rgba(255,255,255,.96)!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  transform:translateY(1px)!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.34),inset -2px -2px 5px rgba(255,255,255,.96)!important;
+}
+html.dark-theme body nav.bottom-nav.bottom-nav{
+  background:#22252c!important;box-shadow:0 12px 26px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)!important;
+}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:#22252c!important;color:#d6c3f0!important;box-shadow:0 8px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35)!important;
+}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  background:#22252c!important;box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.04)!important;
+}
+/* Bottom navigation labels stay visible under the icons */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{font-size:10.5px!important;font-weight:750!important;line-height:1.1!important;gap:4px!important}
+
+
+/* 2.6.74 — unified calendar month keys: balanced relief in both themes. */
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#eef0f4 0%,#dfe3e9 100%)!important;
+  color:#687184!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.88),0 2px 0 rgba(174,181,194,.72),0 4px 8px rgba(76,86,105,.16)!important;
+  transition:transform .13s cubic-bezier(.2,.8,.2,1),box-shadow .13s ease,background .13s ease!important;
+  -webkit-tap-highlight-color:transparent!important;
+  touch-action:manipulation!important;
+}
+html.dark-theme body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow{
+  background:linear-gradient(145deg,#414653 0%,#303540 100%)!important;
+  color:#d2d7e1!important;
+  border:1px solid rgba(255,255,255,.07)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 0 rgba(13,16,22,.8),0 4px 9px rgba(0,0,0,.28)!important;
+}
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow::before{
+  width:17px!important;height:17px!important;
+  background-color:currentColor!important;
+  filter:none!important;
+}
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{
+  transform:translateY(2px) scale(.96)!important;
+  box-shadow:inset 0 2px 5px rgba(74,83,101,.22),0 1px 0 rgba(174,181,194,.45)!important;
+}
+html.dark-theme body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.48),0 1px 0 rgba(255,255,255,.04)!important;
+}
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow:focus-visible{
+  outline:2px solid rgba(143,116,170,.55)!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow{transition:none!important}
+}

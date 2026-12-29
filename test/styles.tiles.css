@@ -1,0 +1,802 @@
+/* ==========================================================
+   One button material for the whole app: the home-screen tile.
+   Soft flat tile on the same surface, a soft shadow below, an accent icon.
+   Selected or playing: the tile sinks in (inset), never a coloured fill.
+   Icon-only buttons are round; everything else has one corner radius.
+   Loaded last.
+   ========================================================== */
+:root{
+  --tile-bg:#e8ebf0;
+  --tile-ink:#2b3340;
+  --tile-accent:#6b4f88;
+  --tile-muted:#8d94a3;
+  --tile-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14);
+  --tile-sunk:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9);
+  --tile-r:22px;
+}
+html.dark-theme{
+  --tile-bg:#22252c;
+  --tile-ink:#eee9f1;
+  --tile-accent:#d6c3f0;
+  --tile-muted:#a9a1b1;
+  --tile-shadow:0 8px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35);
+  --tile-sunk:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.04);
+}
+
+/* Rectangular buttons: one radius, one material */
+html body #mainView :is(.action-btn,.calendar-today-btn,.night-toggle,.sound-timer-preset,.filter,.pill-btn:not([data-arrow]),.story-empty-btn,.dev-check,.dev-profile-btn,.age-detail-link,.text-link,.calm-stop,.quick-choice,.story-transport,.today-btn,.save-btn),
+html body #modalRoot :is(.action-btn,.quick-choice,.save-btn,.calm-stop){
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;border:0!important;
+  border-radius:var(--tile-r)!important;box-shadow:var(--tile-shadow)!important;
+  transition:transform .12s ease,box-shadow .12s ease!important;
+}
+/* Round buttons: icon-only controls share the same tile, in a circle */
+html body #mainView :is(.icon-btn,.cal-arrow,.story-shelf-arrow:not([data-story-library-open]),.vol-btn,.qp-gear,.qp-mic,.story-library-close,.story-player-close,.story-library-like,.toolbar .pill-btn[data-arrow]),
+html body #modalRoot :is(.close-btn,.sheet-expand-btn,.story-library-close,.story-player-close){
+  background:var(--tile-bg)!important;color:var(--tile-accent)!important;border:0!important;
+  border-radius:50%!important;box-shadow:var(--tile-shadow)!important;
+  transition:transform .12s ease,box-shadow .12s ease!important;
+}
+/* The icon/glyph inside a tile is accent-coloured */
+html body #mainView :is(.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.qp-gear,.qp-mic) svg{stroke:var(--tile-accent)!important}
+
+/* Pressed: the tile sinks while the finger is down */
+html body #mainView :is(.action-btn,.calendar-today-btn,.night-toggle,.sound-timer-preset,.filter,.pill-btn,.story-empty-btn,.dev-check,.calm-stop,.quick-choice,.story-transport,.today-btn,.save-btn,.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.qp-gear,.qp-mic):active,
+html body #modalRoot :is(.action-btn,.quick-choice,.save-btn,.calm-stop,.close-btn,.sheet-expand-btn):active{
+  transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important;
+}
+
+/* Selected / playing: sunk, accent ink */
+html body #mainView :is(.filter.active,.sound-timer-preset.active,.calm-melody[aria-pressed="true"],.calm-sound[aria-pressed="true"],.animal-card[aria-pressed="true"],.sound-timer-preset[aria-pressed="true"],.filter[aria-pressed="true"],.calendar-today-btn.active),
+html body #mainView :is(.calm-melody,.calm-sound)[aria-pressed="true"]{
+  background:var(--tile-bg)!important;color:var(--tile-accent)!important;box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
+}
+
+/* Calendar day cells: same tile, smaller radius */
+html body #mainView .day-cell{background:var(--tile-bg)!important;color:var(--tile-ink)!important;border:0!important;border-radius:16px!important;box-shadow:var(--tile-shadow)!important}
+html body #mainView .day-cell.selected{box-shadow:var(--tile-sunk)!important;color:var(--tile-accent)!important}
+
+/* ---------- Story library: a calm two-column shelf, no scroll-linked motion ---------- */
+html body #storyLibraryModal .story-library-dialog{background:var(--tile-bg)!important;border-radius:28px!important;box-shadow:0 22px 60px rgba(0,0,0,.22)!important;overflow:hidden!important}
+html body #storyLibraryModal .story-library-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;
+  padding:8px 14px 18px!important;overflow-y:auto!important;scroll-snap-type:none!important;animation:none!important;
+  scrollbar-width:none!important;
+}
+html body #storyLibraryModal .story-library-list::-webkit-scrollbar{display:none}
+html body #storyLibraryModal .story-library-row{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-height:0!important;
+  padding:10px!important;border:0!important;border-radius:22px!important;background:var(--tile-bg)!important;
+  box-shadow:var(--tile-shadow)!important;animation:none!important;transform:none!important;scroll-snap-align:none!important;
+}
+html body #storyLibraryModal .story-library-row:active{transform:translateY(2px)!important;box-shadow:var(--tile-sunk)!important}
+html body #storyLibraryModal .story-library-play{flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;transform:none!important}
+html body #storyLibraryModal .story-library-thumb{width:100%!important;height:auto!important;aspect-ratio:3/4!important;flex:none!important;border-radius:16px!important;transition:none!important;transform:none!important}
+html body #storyLibraryModal .story-library-copy{align-items:flex-start!important}
+html body #storyLibraryModal .story-library-copy b{font-size:13px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important;color:var(--tile-ink)!important}
+html body #storyLibraryModal .story-library-copy small{white-space:normal!important;color:var(--tile-muted)!important}
+html body #storyLibraryModal .story-library-duration{color:var(--tile-muted)!important}
+html body #storyLibraryModal .story-library-like{position:absolute!important;top:16px!important;right:16px!important;width:36px!important;height:36px!important;flex:none!important;animation:none!important;transition:transform .15s ease!important;color:var(--tile-muted)!important}
+html body #storyLibraryModal .story-library-row{position:relative!important}
+html body #storyLibraryModal .story-library-like[aria-pressed="true"]{color:var(--tile-accent)!important;box-shadow:var(--tile-sunk)!important}
+html body #storyLibraryModal .story-library-like:active{transform:scale(.94)!important}
+
+/* Art must keep its own picture and shape: only the frame is a tile */
+html body #mainView .calm-sound .sound-cover,
+html body #mainView .calm-melody .melody-cover{border-radius:16px!important;background-color:transparent!important}
+html body #storyLibraryModal .story-library-row{height:auto!important;min-height:0!important;margin:0!important;border-bottom:0!important}
+html body #storyLibraryModal .story-library-thumb{flex:0 0 auto!important;flex-basis:auto!important;min-height:0!important;max-height:none!important}
+html body #storyLibraryModal .story-library-play{min-height:0!important;height:auto!important}
+html body #storyLibraryModal .story-library-thumb{display:block!important;width:100%!important;aspect-ratio:3/4!important;border-radius:16px!important;background-size:cover!important;background-position:center!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)!important}
+html body #storyLibraryModal .story-library-play{display:flex!important;flex-direction:column!important}
+html body #storyLibraryModal .story-library-row,html body #storyLibraryModal .story-library-list,html body #storyLibraryModal .story-library-play{content-visibility:visible!important;contain:none!important;contain-intrinsic-size:none!important;contain-intrinsic-block-size:auto!important;}
+html body #storyLibraryModal .story-library-row{grid-auto-rows:auto!important}
+html body #storyLibraryModal .story-library-list{grid-auto-rows:max-content!important;align-content:start!important}
+/* Calendar: the right arrow points right; weekend days are tiles like every other day */
+html body #mainView .calendar-head .cal-arrow.cal-arrow.cal-arrow[data-month="1"]::before{
+  -webkit-mask:var(--chev-r) center/contain no-repeat!important;mask:var(--chev-r) center/contain no-repeat!important;
+}
+html body #mainView .calendar-card .day-cell.day-cell.day-cell,
+html body #mainView .calendar-card .day-cell.weekend.weekend,
+html body #mainView .calendar-card .day-cell.weekday-neutral.weekday-neutral,
+html body #mainView .calendar-card .day-cell.weekday-female.weekday-female,
+html body #mainView .calendar-card .day-cell.weekday-male.weekday-male{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;border:0!important;box-shadow:var(--tile-shadow)!important;
+}
+html body #mainView .calendar-card .day-cell.weekend.weekend{color:var(--tile-accent)!important}
+
+/* ==========================================================
+   Round 9: engraved glyphs and a clean icon-only navigation bar.
+   Glyphs are pressed into the surface: same tone as the surface,
+   a light edge below-right and a dark edge above-left. No coloured strokes on top.
+   ========================================================== */
+:root{
+  --glyph-face:#9aa2b1;
+  --glyph-light:rgba(255,255,255,.95);
+  --glyph-dark:rgba(104,114,134,.42);
+}
+html.dark-theme{
+  --glyph-face:#6e7689;
+  --glyph-light:rgba(255,255,255,.06);
+  --glyph-dark:rgba(0,0,0,.6);
+}
+/* engraving filter for svg glyphs and mask glyphs */
+html body #mainView :is(.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.toolbar .pill-btn[data-arrow],.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.calendar-today-btn,.night-toggle,.quick-choice,.today-btn,.save-btn,.dev-check) svg{
+  color:var(--glyph-face)!important;stroke:var(--glyph-face)!important;
+  filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
+}
+html body #mainView :is(.cal-arrow,.story-shelf-arrow:not([data-story-library-open]),.toolbar .pill-btn[data-arrow])::before,
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::before{
+  background-color:var(--glyph-face)!important;
+  filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
+}
+/* the purple engraved labels inside the pill keys: no coloured strokes on top */
+html body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after,
+html body #mainView .action-btn,html body #mainView .save-btn{
+  color:var(--tile-ink)!important;text-shadow:0 1px 0 var(--glyph-light),0 -1px 0 var(--glyph-dark)!important;
+}
+html.dark-theme body #mainView .story-shelf-tools .story-shelf-arrow[data-story-library-open]::after,
+html.dark-theme body #mainView .action-btn,html.dark-theme body #mainView .save-btn{text-shadow:0 1px 0 var(--glyph-light),0 -1px 0 var(--glyph-dark)!important}
+
+/* Bottom navigation: a recessed tray; each key is a raised tile with the icon centred and no label */
+html body nav.bottom-nav.bottom-nav{
+  background:#e8ebf0!important;border:0!important;border-radius:30px!important;padding:8px!important;
+  box-shadow:inset 3px 4px 8px rgba(120,130,150,.22),inset -3px -3px 6px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.7)!important;
+}
+html body nav.bottom-nav .nav-tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  display:grid!important;place-items:center!important;align-content:center!important;justify-items:center!important;
+  height:58px!important;min-height:58px!important;padding:0!important;margin:0!important;border:0!important;border-radius:20px!important;
+  font-size:0!important;line-height:0!important;color:transparent!important;letter-spacing:0!important;
+  background:#e8ebf0!important;
+  box-shadow:0 6px 0 #c9cfda,0 11px 14px -5px rgba(90,98,118,.38),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transform:none!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn svg{
+  width:26px!important;height:26px!important;margin:0!important;display:block!important;
+  color:var(--glyph-face)!important;stroke:var(--glyph-face)!important;
+  filter:drop-shadow(0 1px 0 var(--glyph-light)) drop-shadow(0 -1px 0 var(--glyph-dark))!important;
+}
+/* the current tab is pressed into the tray, its glyph stays engraved */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #cfd4de!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #cfd4de!important;
+}
+html.dark-theme body nav.bottom-nav.bottom-nav{background:#22252c!important;box-shadow:inset 3px 4px 8px #111318,inset -2px -2px 5px rgba(255,255,255,.03)!important}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{
+  background:#22252c!important;box-shadow:0 6px 0 #0b0d12,0 11px 14px -5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active,
+html.dark-theme body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active{
+  box-shadow:inset 0 4px 8px #05070a,inset 0 -1px 0 rgba(255,255,255,.04)!important;transform:translateY(3px)!important;
+}
+
+/* ==========================================================
+   Round 10: the home-screen shadow everywhere.
+   The tiles the owner chose are lifted evenly on all sides: one soft shadow,
+   no side wall. Every other button uses exactly that, including the bottom bar.
+   ========================================================== */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn,
+html body #mainView :is(.action-btn,.calendar-today-btn,.night-toggle,.sound-timer-preset,.filter,.pill-btn,.story-empty-btn,.dev-check,.dev-profile-btn,.age-detail-link,.text-link,.calm-stop,.quick-choice,.story-transport,.today-btn,.save-btn,.icon-btn,.cal-arrow,.story-shelf-arrow,.vol-btn,.qp-gear,.qp-mic,.calm-melody,.calm-sound,.toolbar .pill-btn[data-arrow]),
+html body #mainView .calendar-card .day-cell.day-cell.day-cell,
+html body #modalRoot :is(.action-btn,.quick-choice,.save-btn,.calm-stop,.close-btn,.sheet-expand-btn,.story-library-close,.story-player-close),
+html body #storyLibraryModal .story-library-row,
+html body #storyLibraryModal .story-library-like{
+  box-shadow:var(--tile-shadow)!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn:active,
+html body #mainView :is(.action-btn,.sound-timer-preset,.filter,.pill-btn,.icon-btn,.cal-arrow,.story-shelf-arrow,.calm-melody,.calm-sound,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice):active,
+html body #mainView :is(.filter.active,.sound-timer-preset.active,.calm-melody[aria-pressed="true"],.calm-sound[aria-pressed="true"],.sound-timer-preset[aria-pressed="true"],.filter[aria-pressed="true"],.calendar-today-btn.active){
+  box-shadow:var(--tile-sunk)!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn{transform:none!important}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active{transform:translateY(2px)!important}
+
+/* Play/pause key of the lullaby player: stays sunk while the music plays */
+html body #mainView [data-lullaby-toggle][aria-pressed="true"],
+html body #mainView .story-transport[data-lullaby-toggle][aria-pressed="true"]{
+  box-shadow:var(--tile-sunk)!important;color:var(--tile-accent)!important;transform:translateY(3px)!important;
+}
+/* Story arrows: a short press, then back up. No sticky sunk state. */
+html body #mainView .story-shelf-tools .story-shelf-arrow:active,
+html body #mainView .story-shelf-tools .story-shelf-arrow.key-flash{
+  transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+html body #mainView .story-shelf-tools .story-shelf-arrow:not(:active):not(.key-flash){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+/* Focus after a tap is not a pressed state: keys return to their raised tile */
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.animal-card,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+/* Playing noise or lullaby card stays sunk after release (strongest selector, both themes) */
+html body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound,
+html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-animal-sound][aria-pressed="true"].animal-card.animal-card.animal-card.animal-card,
+html body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound:not(:active),
+html body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-animal-sound][aria-pressed="true"].animal-card.animal-card.animal-card.animal-card:not(:active){
+  box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
+}
+html.dark-theme body #mainView button[data-sound][aria-pressed="true"].calm-sound.calm-sound.calm-sound.calm-sound,
+html.dark-theme body #mainView button[data-melody][aria-pressed="true"].calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button[data-animal-sound][aria-pressed="true"].animal-card.animal-card.animal-card.animal-card{
+  box-shadow:var(--tile-sunk)!important;transform:translateY(3px)!important;
+}
+/* Touch screens keep :hover after a tap. Hover must not sink a key; only pressed, playing or selected state does. */
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic):hover:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing),
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic):focus:not(:active):not([aria-pressed="true"]):not(.active):not(.is-playing){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+
+/* Light and night alike: press feedback comes from the timed .key-flash class, not from :active */
+html body #mainView :is(.story-shelf-arrow,.calm-sound,.calm-melody):active:not(.key-flash):not([aria-pressed="true"]){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+html body #mainView :is(.story-shelf-arrow,.calm-sound,.calm-melody).key-flash:not([aria-pressed="true"]){
+  transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important;transition:transform .08s ease,box-shadow .08s ease!important;
+}
+/* No box-shadow transitions on keys: shadows switch at once, so a key can never freeze halfway */
+html body #mainView :is(.story-shelf-arrow,.cal-arrow,.icon-btn,.pill-btn,.calm-sound,.calm-melody,.sound-timer-preset,.filter,.action-btn,.today-btn,.save-btn,.night-toggle,.dev-check,.calm-stop,.quick-choice,.calendar-today-btn,.story-empty-btn,.story-transport,.vol-btn,.qp-gear,.qp-mic,.toolbar .pill-btn[data-arrow]),
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn,
+html body #modalRoot :is(.action-btn,.quick-choice,.save-btn,.calm-stop,.close-btn,.sheet-expand-btn,.story-library-close,.story-player-close){
+  transition:transform .08s ease!important;
+}
+/* Strongest rule: keys never animate their shadow (a frozen shadow was the "stuck halfway" the owner saw) */
+html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow,
+html body #mainView .calm-sound.calm-sound.calm-sound,
+html body #mainView .calm-melody.calm-melody.calm-melody,
+html body #mainView .cal-arrow.cal-arrow.cal-arrow,
+html body #mainView .icon-btn.icon-btn.icon-btn,
+html body #mainView .pill-btn.pill-btn.pill-btn,
+html body #mainView .sound-timer-preset.sound-timer-preset.sound-timer-preset,
+html body #mainView .filter.filter.filter,
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn{
+  transition-property:transform!important;transition-duration:.08s!important;transition-timing-function:ease!important;transition-delay:0s!important;
+}
+html body #mainView :is(.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow.story-shelf-arrow,.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound,.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody,.cal-arrow.cal-arrow.cal-arrow.cal-arrow.cal-arrow.cal-arrow,.icon-btn.icon-btn.icon-btn.icon-btn.icon-btn.icon-btn,.pill-btn.pill-btn.pill-btn.pill-btn.pill-btn.pill-btn,.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset,.filter.filter.filter.filter.filter.filter){
+  transition:transform .08s ease!important;
+}
+
+/* Round 11 — bottom navigation: restore the same solid side-wall and sunk active key
+   in the light palette. Geometry, spacing and glyph treatment are unchanged. */
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn{
+  background:#e8ebf0!important;
+  box-shadow:0 6px 0 #c9cfda,0 11px 14px -5px rgba(90,98,118,.38),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transform:none!important;
+}
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn.active,
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn:active{
+  background:#e8ebf0!important;
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.42),inset 0 -1px 0 rgba(255,255,255,.9),0 1px 0 #cfd4de!important;
+}
+
+
+/* Round 12 — light navigation finish: one clean tray shadow and the active glow dot. */
+html:not(.dark-theme) body nav.bottom-nav.bottom-nav.bottom-nav{
+  box-shadow:0 10px 22px rgba(120,130,150,.20),0 2px 5px rgba(95,106,124,.10)!important;
+}
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn.active{
+  position:relative!important;
+}
+html:not(.dark-theme) body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.nav-btn.active::after{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:5px!important;
+  width:5px!important;
+  height:5px!important;
+  margin-left:-2.5px!important;
+  border-radius:50%!important;
+  background:#bd8bd8!important;
+  box-shadow:0 0 4px rgba(189,139,216,.75),0 0 9px rgba(189,139,216,.48)!important;
+  pointer-events:none!important;
+}
+
+
+/* Round 13 — calendar keys: raised day caps, clear press feedback, glowing selected numeral. */
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell{
+  position:relative!important;min-height:42px!important;height:42px!important;border:0!important;border-radius:13px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:0 4px 0 #c9cfda,0 7px 10px -4px rgba(90,98,118,.30),inset 0 1px 0 rgba(255,255,255,.92)!important;
+  transform:translateY(0)!important;transition:transform .08s ease!important;-webkit-tap-highlight-color:transparent!important;
+}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell:active{
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.38),inset 0 -1px 0 rgba(255,255,255,.88),0 1px 0 #cfd4de!important;
+}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  transform:translateY(3px)!important;background:var(--tile-bg)!important;color:#8d63ad!important;
+  box-shadow:inset 0 4px 7px -2px rgba(80,88,104,.38),inset 0 -1px 0 rgba(255,255,255,.88),0 1px 0 #cfd4de!important;
+  text-shadow:0 0 3px rgba(173,126,207,.72),0 0 8px rgba(173,126,207,.48)!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell{
+  background:linear-gradient(180deg,#303642 0%,#252a34 100%)!important;color:#d9dce5!important;
+  box-shadow:0 4px 0 #11141b,0 8px 12px -4px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell:active,
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  transform:translateY(3px)!important;background:linear-gradient(180deg,#292432 0%,#211d29 100%)!important;color:#f4eaff!important;
+  box-shadow:inset 0 5px 8px -2px #090a0f,inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 #17141d!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  text-shadow:0 0 3px rgba(221,184,255,.95),0 0 8px rgba(190,137,235,.78),0 0 13px rgba(160,112,208,.42)!important;
+}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.today:not(.selected){outline:1px solid rgba(150,112,177,.62)!important;outline-offset:-3px!important}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.muted{opacity:.42!important}
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell .dots{pointer-events:none!important}
+html body #mainView .calendar-card .calendar-head .cal-arrow.cal-arrow.cal-arrow:active{transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important}
+
+
+/* Round 14 — soften selected calendar numerals only; preserve key relief. */
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  text-shadow:0 0 2px rgba(173,126,207,.48),0 0 5px rgba(173,126,207,.28)!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell.selected{
+  text-shadow:0 0 2px rgba(221,184,255,.76),0 0 6px rgba(190,137,235,.62),0 0 10px rgba(160,112,208,.34)!important;
+}
+.calendar-notes-card{margin:16px 0;padding:16px;border-radius:20px;background:var(--tile-bg);box-shadow:var(--tile-shadow);color:var(--tile-ink)}
+.calendar-notes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.calendar-notes-head b{font-size:16px}
+.calendar-notes-head span{font-size:12px;opacity:.68}
+.calendar-note-form{display:flex;gap:8px;align-items:stretch}
+.calendar-note-form textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:vertical;border:0;border-radius:12px;padding:11px 12px;background:var(--tile-bg);color:var(--tile-ink);box-shadow:var(--tile-sunk);font:inherit;font-size:14px}
+.calendar-note-form button{flex:0 0 auto;border:0;border-radius:12px;padding:0 15px;background:var(--tile-bg);color:var(--tile-accent);box-shadow:var(--tile-shadow);font:inherit;font-weight:700}
+.calendar-note-form button:active,.calendar-note-actions button:active{transform:translateY(2px);box-shadow:var(--tile-sunk)}
+.calendar-note-list{display:grid;gap:8px;margin-top:12px}
+.calendar-note-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:var(--tile-bg);box-shadow:var(--tile-sunk)}
+.calendar-note-text{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.calendar-note-actions{display:flex;gap:6px}
+.calendar-note-actions button{border:0;border-radius:9px;padding:6px 8px;background:var(--tile-bg);color:var(--tile-ink);box-shadow:var(--tile-shadow);font:inherit;font-size:12px}
+.calendar-notes-empty{font-size:13px;opacity:.6;padding:4px 2px}
+
+
+/* 2.6.67 — compact notes panel and independent planned-day marker. */
+.calendar-notes-card{padding:14px 15px!important;margin:14px 0!important;border-radius:18px!important}
+.calendar-notes-head{margin-bottom:9px!important}
+.calendar-notes-head b{font-size:15px!important;letter-spacing:-.15px}
+.calendar-note-form{gap:9px!important;align-items:center!important}
+.calendar-note-form textarea{height:46px!important;min-height:46px!important;max-height:46px!important;resize:none!important;overflow:hidden!important;box-sizing:border-box!important;padding:12px 13px!important;border-radius:13px!important;line-height:20px!important;scrollbar-width:none!important}
+.calendar-note-form textarea::-webkit-scrollbar{display:none!important}
+.calendar-note-form button{height:44px!important;min-height:44px!important;padding:0 16px!important;border-radius:13px!important;white-space:nowrap!important}
+.calendar-note-list{display:grid!important;gap:7px!important;margin-top:10px!important;max-height:none!important;height:auto!important;overflow:visible!important;overscroll-behavior:contain!important;scrollbar-width:none!important}
+.calendar-note-list::-webkit-scrollbar{display:none!important}
+.calendar-note-row{padding:9px 10px!important;border-radius:12px!important;align-items:center!important}
+.calendar-note-text{line-height:1.35!important}
+.calendar-notes-empty{padding:5px 2px!important}
+#mainView .calendar-card .calendar-grid .day-cell.has-note{position:relative!important;isolation:isolate!important}
+#mainView .calendar-card .calendar-grid .day-cell.has-note::before{content:""!important;position:absolute!important;z-index:2!important;top:5px!important;left:50%!important;transform:translateX(-50%)!important;width:17px!important;height:2px!important;border-radius:99px!important;background:linear-gradient(90deg,rgba(190,145,65,.62),#c99b43,rgba(190,145,65,.62))!important;box-shadow:0 0 2px rgba(201,155,67,.18)!important;pointer-events:none!important}
+html.dark-theme #mainView .calendar-card .calendar-grid .day-cell.has-note::before{background:linear-gradient(90deg,rgba(218,183,112,.68),#dfbd78,rgba(218,183,112,.68))!important;box-shadow:0 0 3px rgba(223,189,120,.2)!important}
+@media(max-width:370px){.calendar-notes-card{padding:12px!important}.calendar-note-form{gap:7px!important}.calendar-note-form button{padding:0 12px!important}}
+
+
+/* 2.6.72 — fix note input typography and normalize weekend headers. */
+html body #mainView .calendar-notes-card .calendar-note-form{
+  display:flex!important;align-items:center!important;gap:9px!important;
+}
+html body #mainView .calendar-notes-card .calendar-note-form textarea{
+  display:block!important;flex:1 1 0!important;box-sizing:border-box!important;
+  width:0!important;height:50px!important;min-height:50px!important;max-height:50px!important;
+  margin:0!important;padding:12px 13px!important;
+  font-family:inherit!important;font-size:14px!important;font-weight:500!important;
+  line-height:20px!important;letter-spacing:0!important;text-align:left!important;
+  vertical-align:middle!important;white-space:pre-wrap!important;
+  resize:none!important;overflow:hidden!important;
+  border:0!important;border-radius:13px!important;
+}
+html body #mainView .calendar-notes-card .calendar-note-form textarea::placeholder{
+  font-family:inherit!important;font-size:14px!important;font-weight:500!important;line-height:20px!important;opacity:.68!important;
+}
+html body #mainView .calendar-notes-card .calendar-note-form button{
+  flex:0 0 auto!important;height:46px!important;min-height:46px!important;
+  margin:0!important;align-self:center!important;
+}
+html body #mainView .weekdays .weekday.weekend{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:0!important;height:auto!important;margin:0!important;
+  padding:7px 0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  font-size:10px!important;line-height:1.2!important;font-weight:850!important;
+}
+html.dark-theme body #mainView .weekdays .weekday.weekend{
+  background:transparent!important;box-shadow:none!important;
+}
+@media(max-width:390px){
+ html body #mainView .calendar-notes-card .calendar-note-form{gap:7px!important}
+ html body #mainView .calendar-notes-card .calendar-note-form textarea{height:48px!important;min-height:48px!important;max-height:48px!important;padding:11px 10px!important;font-size:13px!important}
+ html body #mainView .calendar-notes-card .calendar-note-form textarea::placeholder{font-size:13px!important}
+ html body #mainView .calendar-notes-card .calendar-note-form textarea::placeholder{font-size:13px!important}
+ html body #mainView .calendar-notes-card .calendar-note-form button{height:44px!important;min-height:44px!important;padding:0 12px!important}
+}
+
+
+/* 2.6.73 — weekend date numerals: restrained gold, no glow. */
+html body #mainView .calendar-card .calendar-grid .day-cell.weekend.weekend{
+  color:#b58a42!important;
+  text-shadow:none!important;
+}
+html.dark-theme body #mainView .calendar-card .calendar-grid .day-cell.weekend.weekend{
+  color:#d8b66f!important;
+  text-shadow:none!important;
+}
+
+
+/* 2.6.75 — calendar action buttons share one tactile key style in both themes. */
+html body #mainView .calendar-title-row .calendar-today-btn,
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;height:44px!important;min-height:44px!important;
+  margin:0!important;padding:0 16px!important;
+  border:0!important;border-radius:18px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;
+  font-family:inherit!important;font-size:13px!important;font-weight:750!important;
+  line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;
+  -webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important;
+  transition:transform .08s ease!important;
+}
+html body #mainView .calendar-title-row .calendar-today-btn:active,
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]:active{
+  transform:translateY(3px)!important;background:var(--tile-bg)!important;
+  color:var(--tile-accent)!important;box-shadow:var(--tile-sunk)!important;
+}
+html body #mainView .calendar-title-row .calendar-today-btn:hover:not(:active),
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]:hover:not(:active),
+html body #mainView .calendar-title-row .calendar-today-btn:focus:not(:active),
+html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]:focus:not(:active){
+  transform:none!important;box-shadow:var(--tile-shadow)!important;
+}
+@media(max-width:390px){
+  html body #mainView .calendar-title-row .calendar-today-btn,
+  html body #mainView .calendar-notes-card .calendar-note-form button[type="submit"]{
+    padding:0 13px!important;font-size:12px!important;
+  }
+}
+
+
+/* 2.6.76 — main screen: align the "Весь журнал" action with the Today heading. */
+html body #mainView .day-feed .compact-section-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;min-width:0!important;
+}
+html body #mainView .day-feed .compact-section-head>div:first-child{
+  flex:1 1 auto!important;min-width:0!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link{
+  display:inline-flex!important;flex:0 0 auto!important;align-self:center!important;
+  align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:auto!important;min-width:0!important;
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  margin:0!important;padding:0 12px!important;
+  border:0!important;border-radius:13px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;
+  font-family:inherit!important;font-size:11px!important;font-weight:750!important;
+  line-height:1!important;letter-spacing:0!important;white-space:nowrap!important;
+  text-align:center!important;vertical-align:middle!important;
+  transform:none!important;rotate:none!important;skew:none!important;
+  transition:transform .1s ease,box-shadow .1s ease!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link:active{
+  transform:translateY(2px)!important;
+  background:var(--tile-bg)!important;color:var(--tile-accent)!important;
+  box-shadow:var(--tile-sunk)!important;
+}
+html.dark-theme body #mainView .day-feed .compact-section-head>button.text-link{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;
+}
+@media(max-width:380px){
+  html body #mainView .day-feed .compact-section-head{gap:7px!important}
+  html body #mainView .day-feed .compact-section-head>button.text-link{
+    height:32px!important;min-height:32px!important;max-height:32px!important;
+    padding:0 10px!important;font-size:10px!important;
+  }
+}
+
+
+/* 2.6.77 — crisp bottom-nav glyphs and a single aligned journal chevron. */
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn svg{
+  display:block!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+  stroke:currentColor!important;
+  stroke-width:1.85!important;
+  shape-rendering:geometricPrecision!important;
+}
+html body nav.bottom-nav .nav-tabs .nav-btn.nav-btn.nav-btn.active svg{
+  filter:none!important;-webkit-filter:none!important;stroke-width:1.85!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link{
+  gap:9px!important;
+}
+html body #mainView .day-feed .compact-section-head>button.text-link::after{
+  content:""!important;
+  display:block!important;
+  flex:0 0 8px!important;
+  width:8px!important;height:8px!important;
+  box-sizing:border-box!important;
+  border:solid currentColor!important;
+  border-width:2px 2px 0 0!important;
+  border-radius:0!important;
+  transform:rotate(45deg)!important;
+  margin:0 2px 0 0!important;
+  filter:none!important;
+}
+
+
+/* 2.6.78 — normalize event chooser cards in both themes. */
+/* Feeding/sleep/pumping mode: one clean horizontal action row, no icon offset. */
+html body #modalRoot .quick-choices:has(.quick-choice[data-event-mode]){
+  display:flex!important;flex-direction:column!important;gap:14px!important;
+}
+html body #modalRoot .quick-choice[data-event-mode]{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:88px!important;height:auto!important;padding:16px 20px!important;
+  gap:16px!important;border:0!important;border-radius:24px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;text-align:left!important;
+  font-size:17px!important;font-weight:750!important;line-height:1.3!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  display:grid!important;place-items:center!important;flex:0 0 54px!important;
+  width:54px!important;height:54px!important;margin:0!important;padding:0!important;
+  border-radius:50%!important;background:var(--tile-bg)!important;
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.22),inset -3px -3px 6px rgba(255,255,255,.78)!important;
+  color:var(--tile-accent)!important;font-size:22px!important;line-height:1!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] .qp-inline-ic{width:100%!important;height:100%!important;margin:0!important;background:transparent!important;box-shadow:none!important}
+html body #modalRoot .quick-choice[data-event-mode] .qp-svg{width:25px!important;height:25px!important;stroke:currentColor!important}
+html body #modalRoot .quick-choice[data-event-mode]:active{transform:translateY(2px)!important;box-shadow:var(--tile-sunk)!important}
+
+/* Diaper chooser: consistent two-column cards and circular icon wells. */
+html body #modalRoot .quick-choice[data-diaper]{
+  display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;
+  gap:12px!important;min-height:104px!important;height:auto!important;padding:16px 14px!important;
+  border:0!important;border-radius:22px!important;background:var(--tile-bg)!important;
+  color:var(--tile-ink)!important;box-shadow:var(--tile-shadow)!important;
+  font-size:15px!important;font-weight:750!important;line-height:1.25!important;
+}
+html body #modalRoot .quick-choice[data-diaper] > span:first-child{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;margin:0!important;padding:0!important;
+  border-radius:50%!important;background:var(--tile-bg)!important;
+  box-shadow:inset 2px 2px 5px rgba(120,130,150,.22),inset -2px -2px 5px rgba(255,255,255,.78)!important;
+  color:var(--tile-accent)!important;font-size:22px!important;line-height:1!important;
+}
+html body #modalRoot .quick-choice[data-diaper]:active{transform:translateY(2px)!important;box-shadow:var(--tile-sunk)!important}
+
+/* Night palette: visible separation between sheet, choice tiles and icon wells.
+   Emoji/icon spans must never inherit the old square gradient treatment. */
+html.dark-theme body #modalRoot .sheet{
+  background:#252c36!important;color:#edf1f7!important;
+  box-shadow:0 -14px 38px rgba(0,0,0,.42)!important;
+}
+html.dark-theme body #modalRoot .sheet-handle{background:#596575!important}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode],
+html.dark-theme body #modalRoot .quick-choice[data-diaper]{
+  background:#303a48!important;color:#edf1f7!important;border:1px solid rgba(196,207,224,.08)!important;
+  box-shadow:0 7px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-child,
+html.dark-theme body #modalRoot .quick-choice[data-diaper] > span:first-child{
+  background:#252c36!important;color:#cbb5e6!important;
+  box-shadow:inset 3px 3px 6px rgba(0,0,0,.32),inset -2px -2px 5px rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode]:active,
+html.dark-theme body #modalRoot .quick-choice[data-diaper]:active{
+  background:#2a3340!important;box-shadow:inset 3px 3px 7px rgba(0,0,0,.34),inset -2px -2px 5px rgba(255,255,255,.035)!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .quick-choice[data-event-mode]{min-height:82px!important;padding:14px 16px!important;font-size:16px!important}
+ html body #modalRoot .quick-choice[data-diaper]{min-height:98px!important;padding:13px 11px!important;font-size:14px!important;gap:9px!important}
+ html body #modalRoot .quick-choice[data-diaper] > span:first-child{flex-basis:40px!important;width:40px!important;height:40px!important}
+}
+
+
+/* 2.6.79 — remove engraved double-shadows from main action glyphs only.
+   Keep the raised/recessed shadows on the button tiles themselves. */
+html body #mainView .qp-btn .qp-ic svg,
+html body #mainView .qp-mic svg,
+html body #mainView .qp-gear svg,
+html body #mainView .qp-btn svg{
+  filter:none!important;
+  -webkit-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+html body #mainView .qp-btn .qp-ic,
+html body #mainView .qp-mic,
+html body #mainView .qp-gear{
+  text-shadow:none!important;
+}
+
+
+/* 2.6.80 — hard reset all engraved filters on the main action glyph artwork.
+   The circular icon wells and outer button tiles keep their neumorphic shadows. */
+html body #mainView .qp-btn .qp-ic svg,
+html body #mainView .qp-btn .qp-ic svg *,
+html body #mainView .qp-mic svg,
+html body #mainView .qp-mic svg *,
+html body #mainView .qp-gear svg,
+html body #mainView .qp-gear svg *{
+  filter:none!important;
+  -webkit-filter:none!important;
+  -webkit-text-shadow:none!important;
+  text-shadow:none!important;
+}
+
+
+/* 2.6.81 — main action icons are flat artwork; engrave only the button wells. */
+html body #mainView .qp-btn .qp-ic svg,
+html body #mainView .qp-mic svg,
+html body #mainView .qp-gear svg{
+  filter:none!important;-webkit-filter:none!important;
+  text-shadow:none!important;-webkit-text-shadow:none!important;
+}
+
+
+/* 2.6.82 — event mode cards: remove the detached round icon buttons. */
+html body #modalRoot .quick-choice[data-event-mode]{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:104px!important;height:auto!important;padding:18px 24px!important;gap:20px!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 42px!important;width:42px!important;height:42px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:var(--tile-accent)!important;font-size:30px!important;font-weight:400!important;
+  line-height:1!important;text-align:center!important;
+  transform:none!important;filter:none!important;-webkit-filter:none!important;
+}
+html body #modalRoot .quick-choice[data-event-mode]{
+  text-align:left!important;line-height:1.3!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child + *{
+  min-width:0!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  background:transparent!important;box-shadow:none!important;color:#cbb5e6!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .quick-choice[data-event-mode]{min-height:96px!important;padding:16px 20px!important;gap:16px!important}
+ html body #modalRoot .quick-choice[data-event-mode] > span:first-child{flex-basis:38px!important;width:38px!important;height:38px!important;font-size:28px!important}
+}
+
+
+/* 2.6.83 — replace emoji flex items with balanced vector icons in event chooser. */
+html body #modalRoot .quick-choice[data-event-mode]{
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  column-gap:18px!important;
+  text-align:left!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:48px!important;height:48px!important;min-width:48px!important;
+  margin:0!important;padding:0!important;flex:none!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;line-height:0!important;font-size:0!important;
+  transform:none!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > span:first-child svg{
+  display:block!important;width:28px!important;height:28px!important;
+  min-width:28px!important;max-width:28px!important;
+  margin:0!important;padding:0!important;
+  position:static!important;transform:none!important;
+  filter:none!important;-webkit-filter:none!important;
+  stroke:currentColor!important;stroke-width:1.8!important;
+}
+html body #modalRoot .quick-choice[data-event-mode] > .chooser-label{
+  display:block!important;min-width:0!important;width:100%!important;
+  margin:0!important;padding:0!important;text-align:left!important;
+  line-height:1.28!important;
+}
+html.dark-theme body #modalRoot .quick-choice[data-event-mode] > span:first-child{
+  color:#cbb5e6!important;background:transparent!important;box-shadow:none!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .quick-choice[data-event-mode]{grid-template-columns:44px minmax(0,1fr)!important;column-gap:14px!important;padding:16px 18px!important}
+ html body #modalRoot .quick-choice[data-event-mode] > span:first-child{width:44px!important;height:44px!important;min-width:44px!important}
+}
+
+
+/* 2.6.85 — custom modal header keys, matched to the app's soft neumorphic tiles. */
+html body #modalRoot .sheet .sheet-head .sheet-head-actions{
+  display:flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{
+  display:grid!important;place-items:center!important;
+  flex:0 0 46px!important;width:46px!important;min-width:46px!important;
+  height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+  border:1px solid rgba(135,145,164,.12)!important;border-radius:15px!important;
+  background:var(--tile-bg)!important;
+  box-shadow:var(--tile-shadow)!important;
+  line-height:0!important;font-size:0!important;
+  transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn{color:var(--tile-accent)!important}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{color:#9a7885!important}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn svg,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn svg{
+  display:block!important;width:22px!important;height:22px!important;min-width:22px!important;
+  margin:0!important;padding:0!important;position:static!important;transform:none!important;
+  overflow:visible!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:none!important;-webkit-filter:none!important;opacity:1!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn:active,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn:active{
+  transform:translateY(2px) scale(.97)!important;box-shadow:var(--tile-sunk)!important;
+}
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn:focus-visible,
+html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn:focus-visible{
+  outline:2px solid rgba(137,112,164,.4)!important;outline-offset:3px!important;
+}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{
+  background:#2a303a!important;border-color:rgba(210,218,232,.055)!important;
+  box-shadow:0 7px 14px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn{color:#cbb8e2!important}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{color:#d1a9b3!important}
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn:active,
+html.dark-theme body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn:active{
+  background:#252b34!important;box-shadow:inset 3px 3px 7px rgba(0,0,0,.34),inset -2px -2px 5px rgba(255,255,255,.025)!important;
+}
+@media(max-width:390px){
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions{gap:8px!important}
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{
+  flex-basis:44px!important;width:44px!important;min-width:44px!important;height:42px!important;min-height:42px!important;border-radius:14px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.sheet-expand-btn,
+ html body #modalRoot .sheet .sheet-head .sheet-head-actions > button.close-btn{transition:none!important}
+}
+
+
+/* Animal sound tiles: match the raised/sunken lullaby interaction */
+html body #mainView button[data-animal-sound][aria-pressed="true"]{
+  background:var(--tile-bg)!important;
+  color:var(--tile-accent)!important;
+  box-shadow:var(--tile-sunk)!important;
+  transform:translateY(3px)!important;
+}
+html.dark-theme body #mainView button[data-animal-sound][aria-pressed="true"]{
+  box-shadow:var(--tile-sunk)!important;
+  transform:translateY(3px)!important;
+}
+html body #mainView button[data-animal-sound][aria-pressed="false"]{
+  box-shadow:var(--tile-shadow)!important;
+  transform:none!important;
+}
+
+
+/* 2.6.90 — animal keys reliably return to their raised state after playback. */
+html body #mainView button[data-animal-sound][aria-pressed="false"]{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;transform:none!important;
+}
+html.dark-theme body #mainView button[data-animal-sound][aria-pressed="false"]{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;transform:none!important;
+}

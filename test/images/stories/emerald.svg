@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#173f69"/><stop offset="1" stop-color="#5eaa85"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff8d4" stop-opacity=".95"/><stop offset="1" stop-color="#fff8d4" stop-opacity="0"/></radialGradient><filter id="shadow"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<rect width="600" height="840" rx="38" fill="url(#bg)"/>
+<circle cx="480" cy="190" r="180" fill="url(#sun)"/>
+<g fill="#fff" opacity=".8"><circle cx="90" cy="170" r="5"/><circle cx="510" cy="320" r="4"/><circle cx="130" cy="380" r="3"/><circle cx="430" cy="90" r="5"/></g>
+<path d="M0 590Q150 500 300 590T600 570V840H0Z" fill="#173e39" opacity=".26"/>
+<path d="M0 680Q170 600 320 680T600 650V840H0Z" fill="#102f2d" opacity=".22"/>
+<ellipse cx="300" cy="650" rx="210" ry="38" fill="#142a36" opacity=".22" filter="url(#shadow)"/>
+<text x="300" y="115" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="bold" fill="#fff7d5" stroke="#573d36" stroke-width="2" paint-order="stroke" >Волшебник Изумрудного города</text>
+<text x="300" y="485" text-anchor="middle" font-size="250" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">🏰</text>
+<text x="300" y="630" text-anchor="middle" font-size="104" font-family="Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif">🌈</text>
+<path d="M42 760Q300 790 558 760" fill="none" stroke="#fff4d0" stroke-opacity=".6" stroke-width="4"/>
+<text x="300" y="805" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#fff7e6" opacity=".9">СКАЗКИ • МАЛЫШ РЯДОМ</text>
+</svg>

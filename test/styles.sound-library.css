@@ -1,0 +1,46 @@
+.animal-panel{overflow:hidden}
+.animal-intro{margin:7px 0 0;color:var(--muted,#777);font-size:.86rem;line-height:1.45;max-width:34rem}
+.animal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.animal-card{min-width:0;min-height:104px;border:1px solid var(--line,rgba(120,110,100,.13));border-radius:18px;background:var(--surface-soft,rgba(128,120,110,.055));color:var(--text,inherit);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 5px;box-shadow:var(--tile-shadow,none);transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.animal-card:active{transform:scale(.97)}
+.animal-card[aria-pressed=true]{border-color:var(--accent,#b58a52);background:var(--accent-soft,rgba(181,138,82,.12))}
+.animal-emoji{font-size:2rem;line-height:1.15}
+.animal-card b{font-size:.88rem;font-weight:650}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(min-width:520px){.animal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.animal-card{min-height:112px}}
+@media(max-width:350px){.animal-grid{gap:7px}.animal-card{min-height:94px}.animal-card b{font-size:.8rem}.animal-emoji{font-size:1.75rem}.animal-stop{padding:0 9px}}
+
+.animal-card{cursor:pointer;min-height:112px}.animal-card[aria-pressed=true]{border-color:var(--accent,#b58a52);background:var(--accent-soft,rgba(181,138,82,.12))}
+
+
+/* 2.6.90 — compact night-light action integrated at the top of the sound panel. */
+html body #mainView .calm-unified-panel>.night-toggle-inline{
+  display:flex!important;width:100%!important;min-height:48px!important;height:48px!important;
+  margin:0 0 16px!important;padding:0 18px!important;justify-content:flex-start!important;
+  gap:12px!important;border:0!important;border-radius:16px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;
+  box-shadow:var(--tile-shadow)!important;font:inherit!important;font-size:14px!important;font-weight:750!important;
+}
+html body #mainView .calm-unified-panel>.night-toggle-inline:active{
+  transform:translateY(2px)!important;box-shadow:var(--tile-sunk)!important;
+}
+html body #mainView .calm-unified-panel>.night-toggle-inline svg{
+  display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+}
+html.dark-theme body #mainView .calm-unified-panel>.night-toggle-inline{
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;box-shadow:var(--tile-shadow)!important;
+}
