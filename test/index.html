@@ -437,8 +437,24 @@ function resetAnimalSoundButton(audio){if(audio&&animalAudio!==audio)return;anim
 function stopAnimalSound(){const audio=animalAudio;if(audio){try{audio.pause();audio.removeAttribute('src');audio.load();}catch(e){}}resetAnimalSoundButton();}
 async function playAnimalSound(id){const track=ANIMAL_SOUNDS.find(x=>x.id===id);if(!track)return;stopAnimalSound();animalCurrent=id;const audio=new Audio();audio.preload='none';audio.volume=soundVolume;animalAudio=audio;const reset=()=>resetAnimalSoundButton(audio);audio.addEventListener('ended',reset);audio.addEventListener('error',()=>{if(animalAudio===audio){reset();notify('Эта запись сейчас недоступна. Попробуйте другую.');}});audio.addEventListener('pause',()=>{if(animalAudio===audio&&(audio.ended||(Number.isFinite(audio.duration)&&audio.duration>0&&audio.currentTime>=audio.duration-0.15)))reset();});try{const api='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url&titles='+encodeURIComponent('File:'+track.file);const response=await fetch(api);if(!response.ok)throw new Error('audio metadata unavailable');const data=await response.json();const page=Object.values(data.query.pages)[0];const url=page&&page.imageinfo&&page.imageinfo[0]&&page.imageinfo[0].url;if(!url)throw new Error('audio file missing');if(animalAudio!==audio)return;audio.src=url;await audio.play();if(animalAudio===audio){animalPlaying=true;document.querySelectorAll('[data-animal-sound]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animalSound===id)));}}catch(e){if(animalAudio===audio){reset();notify('Эта запись сейчас недоступна. Попробуйте другую.');}}}
 function svgLocalPoint(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
-function svgPathRatio(path,e){const svg=path&&path.ownerSVGElement;if(!svg)return 0;const p=svgLocalPoint(svg,e),length=path.getTotalLength();let best=Infinity,at=0;for(let i=0;i<=360;i++){const n=length*i/360,q=path.getPointAtLength(n),d=(q.x-p.x)**2+(q.y-p.y)**2;if(d<best){best=d;at=n;}}return length?at/length:0;}
-function setSvgKnob(pathId,knobId,ratio){const p=document.getElementById(pathId),k=document.getElementById(knobId);if(!p||!k)return;const q=p.getPointAtLength(p.getTotalLength()*Math.max(0,Math.min(1,ratio)));k.setAttribute('cx',q.x);k.setAttribute('cy',q.y);}
+const svgPathMetricCache=new WeakMap();
+function svgPathMetrics(path){
+ let data=svgPathMetricCache.get(path);if(data)return data;
+ const length=path.getTotalLength(),steps=480,points=[];
+ for(let i=0;i<=steps;i++){const p=path.getPointAtLength(length*i/steps);points.push({x:p.x,y:p.y,ratio:i/steps});}
+ data={length,points};svgPathMetricCache.set(path,data);return data;
+}
+function svgPathRatio(path,e){
+ const svg=path&&path.ownerSVGElement;if(!svg)return 0;
+ const p=svgLocalPoint(svg,e),data=svgPathMetrics(path);let best=Infinity,ratio=0;
+ for(let i=0;i<data.points.length;i++){const q=data.points[i],dx=q.x-p.x,dy=q.y-p.y,d=dx*dx+dy*dy;if(d<best){best=d;ratio=q.ratio;}}
+ return ratio;
+}
+function setSvgKnob(pathId,knobId,ratio){
+ const p=document.getElementById(pathId),k=document.getElementById(knobId);if(!p||!k)return;
+ const pts=svgPathMetrics(p).points,pos=Math.max(0,Math.min(1,ratio))*(pts.length-1),idx=Math.min(pts.length-2,Math.floor(pos)),t=pos-idx,a=pts[idx],b=pts[idx+1];
+ k.setAttribute('cx',String(a.x+(b.x-a.x)*t));k.setAttribute('cy',String(a.y+(b.y-a.y)*t));
+}
 function buildNightDialMarks(){
  const ns='http://www.w3.org/2000/svg',dots=document.getElementById('nlBrightnessDots'),ticks=document.getElementById('nlTimerTicks'),bp=document.getElementById('nlBrightnessPath'),tp=document.getElementById('nlTimerPath');if(!dots||!ticks||!bp||!tp||dots.childElementCount)return;
  for(let i=0;i<=28;i++){const p=bp.getPointAtLength(bp.getTotalLength()*i/28),c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',i%2===0?'4.1':'3');c.setAttribute('class','nl-bright-dot');dots.appendChild(c);}
@@ -446,7 +462,7 @@ function buildNightDialMarks(){
 }
 function updateNightLightDial(){
  const pct=Math.max(0,Math.min(1,nightLightLevel)),path=document.getElementById('nlBrightnessPath'),fill=document.getElementById('nlBrightnessFill'),dial=document.getElementById('nightLightDial');
- if(path&&fill){const len=path.getTotalLength();fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
+ if(path&&fill){const len=svgPathMetrics(path).length;fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
  setSvgKnob('nlBrightnessPath','nightLightDialThumb',pct);
  if(dial){dial.setAttribute('aria-valuenow',String(Math.round(pct*100)));dial.setAttribute('aria-valuetext',Math.round(pct*100)+' процентов');}
  const orb=document.getElementById('nightLightPower');if(orb){orb.setAttribute('aria-pressed',String(nightLightPowerOn));orb.setAttribute('aria-label',nightLightPowerOn?'Выключить свет':'Включить свет');}
@@ -455,7 +471,16 @@ function updateNightTimerUI(){
  const remain=nightTimerDeadline?Math.max(0,Math.ceil((nightTimerDeadline-Date.now())/1000)):0,out=document.getElementById('nightTimerCountdown'),scale=document.getElementById('nightTimerScale'),path=document.getElementById('nlTimerPath'),fill=document.getElementById('nlTimerProgress'),arc=document.getElementById('nightTimerArc'),pct=Math.max(0,Math.min(1,nightTimerMinutes/60));
  if(out)out.textContent=nightTimerDeadline?String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0'):'';
  if(scale)scale.value=String(nightTimerMinutes);
- if(path&&fill){const len=path.getTotalLength();fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
+ if(path&&fill){const len=svgPathMetrics(path).length;fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
+ setSvgKnob('nlTimerPath','nlTimerThumb',pct);
+ if(arc){arc.setAttribute('aria-valuenow',String(nightTimerMinutes));arc.setAttribute('aria-valuetext',nightTimerMinutes+' минут');}
+}
+function previewNightTimer(minutes){
+ nightTimerMinutes=Math.max(0,Math.min(60,Math.round(Number(minutes)||0)));
+ const out=document.getElementById('nightTimerCountdown'),scale=document.getElementById('nightTimerScale'),path=document.getElementById('nlTimerPath'),fill=document.getElementById('nlTimerProgress'),arc=document.getElementById('nightTimerArc'),pct=nightTimerMinutes/60;
+ if(out&&!nightTimerDeadline)out.textContent='';
+ if(scale)scale.value=String(nightTimerMinutes);
+ if(path&&fill){const len=svgPathMetrics(path).length;fill.style.strokeDasharray=String(len);fill.style.strokeDashoffset=String(len*(1-pct));}
  setSvgKnob('nlTimerPath','nlTimerThumb',pct);
  if(arc){arc.setAttribute('aria-valuenow',String(nightTimerMinutes));arc.setAttribute('aria-valuetext',nightTimerMinutes+' минут');}
 }
@@ -464,34 +489,69 @@ function setNightTimer(minutes){
  clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=nightTimerMinutes?Date.now()+nightTimerMinutes*60000:0;updateNightTimerUI();
  if(nightTimerDeadline)nightTimerInterval=setInterval(()=>{if(Date.now()>=nightTimerDeadline){clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=0;nightTimerMinutes=0;stopCalmSound();stopAnimalSound();nightLightPowerOn=false;applyNightLight();notify('Таймер завершён — ночник и все звуки выключены');}else updateNightTimerUI();},250);
 }
-function applyNightLight(){
- const el=document.getElementById('nightLightOverlay');if(!el)return;
- const hueMatch=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i),hue=hueMatch?Number(hueMatch[1]):34,level=Math.max(0,Math.min(1,nightLightLevel));
+function renderNightLightColor(){
+ const el=document.getElementById('nightLightOverlay');if(!el)return null;
+ const hueMatch=String(nightLightColor).match(/hsl\\(\\s*([\\d.]+)/i),hue=hueMatch?Number(hueMatch[1]):34,level=Math.max(0,Math.min(1,nightLightLevel));
  const saturation=92,lightness=Math.round(94-level*17),scene='hsl('+hue+' '+saturation+'% '+lightness+'%)',glow=nightLightPowerOn?level:0;
  el.style.setProperty('--night-scene',scene);el.style.setProperty('--night-hue',String(hue));el.style.setProperty('--night-hue-color','hsl('+hue+' 92% 58%)');el.style.setProperty('--night-brightness',String(level));el.style.setProperty('--night-glow',String(glow));
  const orb=document.getElementById('nrOrb');
- if(orb){const stops=orb.querySelectorAll('stop');const colors=['hsl('+hue+' 100% '+Math.min(99,lightness+5)+'%)','hsl('+hue+' 96% '+Math.max(55,lightness-8)+'%)','hsl('+hue+' 92% '+Math.max(42,lightness-20)+'%)','hsl('+hue+' 88% '+Math.max(34,lightness-30)+'%)'];stops.forEach((stop,i)=>{if(colors[i])stop.setAttribute('stop-color',colors[i]);});}
+ if(orb){const stops=orb.querySelectorAll('stop'),colors=['hsl('+hue+' 100% '+Math.min(99,lightness+5)+'%)','hsl('+hue+' 96% '+Math.max(55,lightness-8)+'%)','hsl('+hue+' 92% '+Math.max(42,lightness-20)+'%)','hsl('+hue+' 88% '+Math.max(34,lightness-30)+'%)'];stops.forEach((stop,i)=>{if(colors[i])stop.setAttribute('stop-color',colors[i]);});}
+ return {el,hue,level,scene,glow};
+}
+function applyNightLight(){
+ const state=renderNightLightColor();if(!state)return;const {el,hue,scene,glow}=state;
  const glowFilter=document.getElementById('nrDotGlow');if(glowFilter){const shadow=glowFilter.querySelector('feDropShadow');if(shadow){shadow.setAttribute('flood-color','hsl('+hue+' 95% 62%)');shadow.setAttribute('stdDeviation',String(3+glow*5));shadow.setAttribute('flood-opacity',String(nightLightPowerOn ? 0.85 : 0));}}
  el.classList.toggle('is-open',nightLightOn);el.classList.toggle('light-powered',nightLightPowerOn);el.setAttribute('aria-hidden',String(!nightLightOn));document.documentElement.classList.toggle('nightlight-open',nightLightOn);
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=nightLightOn?scene:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');
  const hueInput=document.getElementById('nightHueScale');if(hueInput)hueInput.value=String(hue);
  setSvgKnob('nlHuePath','nlHueThumb',hue/360);updateNightLightDial();updateNightTimerUI();
 }
-function setNightHue(value){const hue=Math.max(0,Math.min(360,Number(value)||0));nightLightColor='hsl('+hue+' 82% 68%)';const arc=document.getElementById('nlHueArc');if(arc){arc.setAttribute('aria-valuenow',String(hue));arc.setAttribute('aria-valuetext',hue+' градусов');}applyNightLight();}
-document.getElementById('nlHueArc')?.addEventListener('keydown',e=>{let value=Number(document.getElementById('nightHueScale')?.value)||0;const step=e.shiftKey?10:1;if(e.key==='ArrowRight'||e.key==='ArrowUp')value+=step;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')value-=step;else if(e.key==='Home')value=0;else if(e.key==='End')value=360;else return;e.preventDefault();setNightHue(Math.max(0,Math.min(360,value)));});
-function bindNightArc(id,pathId,inputId,ratioToValue,onValue){
+function setNightHue(value){
+ const hue=Math.max(0,Math.min(360,Number(value)||0));nightLightColor='hsl('+hue+' 82% 68%)';
+ const arc=document.getElementById('nlHueArc');if(arc){arc.setAttribute('aria-valuenow',String(hue));arc.setAttribute('aria-valuetext',hue+' градусов');}
+ const input=document.getElementById('nightHueScale');if(input)input.value=String(hue);
+ renderNightLightColor();setSvgKnob('nlHuePath','nlHueThumb',hue/360);
+}
+document.getElementById('nlHueArc')?.addEventListener('keydown',e=>{
+ let value=Number(document.getElementById('nightHueScale')?.value)||0;const step=e.shiftKey?10:1;
+ if(e.key==='ArrowRight'||e.key==='ArrowUp')value+=step;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')value-=step;else if(e.key==='Home')value=0;else if(e.key==='End')value=360;else return;
+ e.preventDefault();setNightHue(Math.max(0,Math.min(360,value)));applyNightLight();
+});
+function bindNightArc(id,pathId,inputId,ratioToValue,onValue,onCommit){
  const control=document.getElementById(id),path=document.getElementById(pathId),input=document.getElementById(inputId);if(!control||!path||!input)return;
- let active=false,pointer=null;const apply=e=>{const v=ratioToValue(svgPathRatio(path,e));input.value=String(v);onValue(v);};
- control.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;control.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});
- control.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)apply(e);});
- const end=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;active=false;pointer=null;};control.addEventListener('pointerup',end);control.addEventListener('pointercancel',end);
- control.addEventListener('keydown',e=>{let v=Number(input.value)||0,step=Number(input.step)||1;if(e.key==='ArrowRight'||e.key==='ArrowUp')v+=step;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v-=step;else if(e.key==='Home')v=Number(input.min)||0;else if(e.key==='End')v=Number(input.max)||100;else return;e.preventDefault();v=Math.max(Number(input.min)||0,Math.min(Number(input.max)||100,v));input.value=String(v);onValue(v);});
+ let active=false,pointer=null,frame=0,pending=null,lastValue=Number(input.value)||0;
+ const apply=e=>{const v=ratioToValue(svgPathRatio(path,e));lastValue=v;input.value=String(v);onValue(v);};
+ const cancelFrame=()=>{if(frame){cancelAnimationFrame(frame);frame=0;}};
+ const queue=e=>{pending=e;if(!frame)frame=requestAnimationFrame(()=>{frame=0;const event=pending;pending=null;if(active&&event)apply(event);});};
+ const finish=e=>{
+  if(pointer!==null&&e&&e.pointerId!==pointer)return;
+  if(e)pending=e;
+  cancelFrame();if(pending){const event=pending;pending=null;apply(event);}
+  active=false;pointer=null;if(onCommit)onCommit(lastValue);
+ };
+ control.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;control.setPointerCapture?.(e.pointerId);pending=null;apply(e);e.preventDefault();});
+ control.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)queue(e);});
+ control.addEventListener('pointerup',finish);control.addEventListener('pointercancel',finish);
+ control.addEventListener('keydown',e=>{
+  let v=Number(input.value)||0,step=Number(input.step)||1;
+  if(e.key==='ArrowRight'||e.key==='ArrowUp')v+=step;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')v-=step;else if(e.key==='Home')v=Number(input.min)||0;else if(e.key==='End')v=Number(input.max)||100;else return;
+  e.preventDefault();v=Math.max(Number(input.min)||0,Math.min(Number(input.max)||100,v));lastValue=v;input.value=String(v);onValue(v);if(onCommit)onCommit(v);
+ });
 }
 buildNightDialMarks();
-bindNightArc('nightLightDial','nlBrightnessPath','nightLightLevelInput',r=>Math.round(r*100),v=>{nightLightLevel=v/100;applyNightLight();});
-bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60),v=>setNightTimer(v));
-(function bindHueDrag(){const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath');if(!el||!p)return;let active=false,pointer=null,raf=0,lastEvent=null;const apply=e=>{const svg=p.ownerSVGElement,pt=svgLocalPoint(svg,e),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(ratio*360);};const queue=e=>{lastEvent=e;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(lastEvent)apply(lastEvent);});};el.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;el.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});el.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)queue(e);});const end=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;if(lastEvent)apply(lastEvent);active=false;pointer=null;lastEvent=null;if(raf){cancelAnimationFrame(raf);raf=0;}};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);})();
-document.getElementById('nightHueScale')?.addEventListener('input',e=>setNightHue(e.target.value));
+bindNightArc('nightLightDial','nlBrightnessPath','nightLightLevelInput',r=>Math.round(r*100),v=>{nightLightLevel=v/100;updateNightLightDial();renderNightLightColor();},()=>applyNightLight());
+bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60),v=>previewNightTimer(v),v=>setNightTimer(v));
+(function bindHueDrag(){
+ const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath');if(!el||!p)return;
+ let active=false,pointer=null,frame=0,pending=null;
+ const apply=e=>{const pt=svgLocalPoint(p.ownerSVGElement,e),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(ratio*360);};
+ const queue=e=>{pending=e;if(!frame)frame=requestAnimationFrame(()=>{frame=0;const event=pending;pending=null;if(active&&event)apply(event);});};
+ const finish=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;if(e)pending=e;if(frame){cancelAnimationFrame(frame);frame=0;}if(pending){const event=pending;pending=null;apply(event);}active=false;pointer=null;applyNightLight();};
+ el.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;pending=null;el.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});
+ el.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)queue(e);});
+ el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish);
+})();
+document.getElementById('nightHueScale')?.addEventListener('input',e=>{setNightHue(e.target.value);applyNightLight();});
 document.getElementById('nightLightLevelInput')?.addEventListener('input',e=>{nightLightLevel=Math.max(0,Math.min(100,Number(e.target.value)||0))/100;applyNightLight();});
 document.getElementById('nightTimerScale')?.addEventListener('input',e=>setNightTimer(e.target.value));
 document.getElementById('nightLightPower')?.addEventListener('click',()=>{nightLightPowerOn=!nightLightPowerOn;applyNightLight();});
