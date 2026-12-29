@@ -494,6 +494,14 @@ function renderNightLightColor(){
  const hueMatch=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i),hue=hueMatch?Number(hueMatch[1]):34,level=Math.max(0,Math.min(1,nightLightLevel));
  const saturation=92,lightness=Math.round(94-level*17),scene='hsl('+hue+' '+saturation+'% '+lightness+'%)',glow=nightLightPowerOn?level:0;
  el.style.setProperty('--night-scene',scene);el.style.setProperty('--night-hue',String(hue));el.style.setProperty('--night-hue-color','hsl('+hue+' 92% 58%)');el.style.setProperty('--night-brightness',String(level));el.style.setProperty('--night-glow',String(glow));
+ const screen=document.getElementById('nrScreen');
+ if(screen){
+  const bgHue=nightLightPowerOn?hue:34,bgSat=nightLightPowerOn?Math.round(28+level*48):12;
+  const centerL=nightLightPowerOn?Math.round(5+level*79):9,edgeL=nightLightPowerOn?Math.round(3+level*53):7;
+  const center='hsl('+bgHue+' '+bgSat+'% '+centerL+'%)',edge='hsl('+bgHue+' '+Math.max(12,bgSat-8)+'% '+edgeL+'%)';
+  screen.style.setProperty('background','radial-gradient(ellipse at 50% 38%, '+center+' 0%, '+edge+' 100%)','important');
+  screen.style.setProperty('transition','background 120ms linear');
+ }
  const orb=document.getElementById('nrOrb');
  if(orb){const stops=orb.querySelectorAll('stop'),colors=['hsl('+hue+' 100% '+Math.min(99,lightness+5)+'%)','hsl('+hue+' 96% '+Math.max(55,lightness-8)+'%)','hsl('+hue+' 92% '+Math.max(42,lightness-20)+'%)','hsl('+hue+' 88% '+Math.max(34,lightness-30)+'%)'];stops.forEach((stop,i)=>{if(colors[i])stop.setAttribute('stop-color',colors[i]);});}
  return {el,hue,level,scene,glow};
@@ -563,13 +571,13 @@ function bindNightArc(id,pathId,inputId,ratioToValue,onValue,onCommit){
  });
 }
 buildNightDialMarks();
-bindNightArc('nightLightDial','nlBrightnessPath','nightLightLevelInput',r=>Math.round(r*100),v=>{nightLightLevel=v/100;updateNightLightDial();renderNightLightColor();},()=>applyNightLight());
+bindNightArc('nightLightDial','nlBrightnessPath','nightLightLevelInput',r=>Math.round(Math.pow(r,0.88)*100),v=>{nightLightLevel=v/100;updateNightLightDial();renderNightLightColor();},()=>applyNightLight());
 bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60),v=>previewNightTimer(v),v=>setNightTimer(v));
 (function bindHueDrag(){
  const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath'),thumb=document.getElementById('nlHueThumb');
  if(!el||!p)return;
  let active=false,mode='',pointerId=null,touchId=null,frame=0,pending=null;
- const applyPoint=point=>{const pt=svgLocalPoint(p.ownerSVGElement,point),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(ratio*360);};
+ const applyPoint=point=>{const pt=svgLocalPoint(p.ownerSVGElement,point),angle=Math.atan2(427-pt.y,pt.x-378),ratio=Math.max(0,Math.min(1,angle/Math.PI));setNightHue(Math.pow(ratio,0.88)*360);};
  const queuePoint=point=>{pending={clientX:point.clientX,clientY:point.clientY};if(!frame)frame=requestAnimationFrame(()=>{frame=0;const q=pending;pending=null;if(active&&q)applyPoint(q);});};
  const finish=point=>{
   if(point)pending={clientX:point.clientX,clientY:point.clientY};
