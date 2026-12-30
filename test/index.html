@@ -369,13 +369,8 @@ function renderToday(){
  const activeSleep=!!state.active.sleep;
  const activeFeed=!!state.active.feeding;
  document.getElementById('mainView').innerHTML=`
- <section class="day-intro${state.profile.gender==='female'?' gender-female':state.profile.gender==='male'?' gender-male':''}">
-   <div class="day-intro-top"><div class="day-intro-copy"><div class="day-kicker">${dateLabel}</div><h2>${esc(state.profile.name||'Ребёнок')}</h2><div class="day-age">${esc(birth)}</div></div><div class="day-flower day-photo-home" data-profile-photo-button role="img" aria-label="Фотография ребёнка">${profilePhotoButtonContent()}</div></div>
-   <div class="day-summary">
-     <div class="day-metric"><span class="dm-ico">🍼</span><b>${feeds}</b><small>кормлений</small></div>
-     <div class="day-metric"><span class="dm-ico">🌙</span><b>${sleep?dur(sleep):'—'}</b><small>сна сегодня</small></div>
-     <div class="day-metric"><span class="dm-ico">🧷</span><b>${diapers}</b><small>подгузников</small></div>
-   </div>
+ <section aria-label="Тестовая версия" style="min-height:clamp(190px,32vh,300px);display:flex;align-items:center;justify-content:center;margin:4px 0 18px;border-radius:28px;background:linear-gradient(145deg,#fff1d4,#f2d5a9);box-shadow:12px 12px 28px rgba(145,105,58,.16),-10px -10px 24px rgba(255,255,255,.82);">
+   <div style="font-size:clamp(64px,19vw,112px);font-weight:950;letter-spacing:.08em;line-height:1;color:#9b6b32;text-shadow:2px 3px 0 rgba(255,255,255,.55);">ТЕСТ</div>
  </section>
  ${lastFeed?`<div class="last-feed-note"><span class="last-feed-icon">🍼</span><span><b>Последнее кормление</b><small>${elapsedText(lastFeed.startAt)} назад · ${fmtTime(lastFeed.startAt)}</small></span><span class="last-feed-caption">по журналу</span></div>`:`<div class="last-feed-note is-empty"><span class="last-feed-icon">🍼</span><span><b>Кормлений пока нет</b><small>Первая отметка появится в сводке дня</small></span></div>`}
  ${activeHTML()}
