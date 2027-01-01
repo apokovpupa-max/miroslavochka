@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.7.0">
-<link rel="stylesheet" href="styles.nightlight.css?v=2.8.2">
+<link rel="stylesheet" href="styles.nightlight.css?v=2.8.3">
 
 
 
@@ -79,47 +79,48 @@
 <filter id="nrKn" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="6" dy="9" stdDeviation="6" flood-color="#a2784a" flood-opacity=".42"/><feDropShadow dx="-2" dy="-3" stdDeviation="3" flood-color="#ffffff" flood-opacity=".9"/></filter>
 <filter id="nrGlow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="22" flood-color="#ffc765" flood-opacity=".85"/></filter>
 <filter id="nrDotGlow" x="-200%" y="-200%" width="500%" height="500%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffbf45" flood-opacity="1"/></filter>
+<radialGradient id="nrDome" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#fffaef"/><stop offset=".55" stop-color="#f8ebd0"/><stop offset="1" stop-color="#ecd5ac"/></radialGradient><linearGradient id="nrTriFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ea"/><stop offset=".6" stop-color="#f4e4c3"/><stop offset="1" stop-color="#e6cb9a"/></linearGradient>
 </defs>
 <g id="nlHueArc" class="nr-ctl" aria-label="Цвет света">
-<path d="M112.2 427.0 A347 347 0 0 1 643.8 427.0" fill="none" stroke="#e2c7a0" stroke-width="50"/>
-<path d="M112.2 427.0 A347 347 0 0 1 643.8 427.0" fill="none" stroke="url(#nrHueGrad)" stroke-width="42"/>
-<path d="M121.1 449.3 A326 326 0 0 1 634.9 449.3" fill="none" stroke="#c99a6a" stroke-opacity=".22" stroke-width="5"/>
+<path d="M31 650 A347 347 0 0 1 725 650" fill="none" stroke="#e2c7a0" stroke-width="50"/>
+<path d="M31 650 A347 347 0 0 1 725 650" fill="none" stroke="url(#nrHueGrad)" stroke-width="42"/>
+<path d="M52 650 A326 326 0 0 1 704 650" fill="none" stroke="#c99a6a" stroke-opacity=".22" stroke-width="5"/>
 <path id="nlHuePath" d="M562.4 356.0 A347 347 0 0 0 122.2 415.6" fill="none" stroke="transparent" stroke-width="64" pointer-events="stroke"/>
 </g>
 <circle cx="378" cy="650" r="322" fill="url(#nrPlate)" filter="url(#nrUp)" pointer-events="none"/>
 <circle id="nlHueThumb" cx="522" cy="335" r="35" fill="url(#nrKnob)" filter="url(#nrKn)" pointer-events="none"/>
-<circle cx="378" cy="650" r="226" fill="url(#nrPlate)" filter="url(#nrUp)"/>
-<circle cx="378" cy="650" r="214" fill="none" stroke="#ead4b0" stroke-width="2.5"/>
+<circle cx="378" cy="635" r="226" fill="url(#nrPlate)" filter="url(#nrUp)"/>
+<circle cx="378" cy="635" r="214" fill="none" stroke="#ead4b0" stroke-width="2.5"/>
 <g id="nightLightDial" class="nr-ctl" aria-label="Яркость" tabindex="0">
-<path d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#fffaf0" stroke-width="47" stroke-linecap="round" transform="translate(1.5 2.5)"/><path d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#d9bd95" stroke-width="44" stroke-linecap="round" transform="translate(-1 -1.5)"/><path d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#efdcbc" stroke-width="40" stroke-linecap="round" transform="translate(.8 1.2)"/>
-<path id="nlBrightnessFill" pathLength="100" d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="#ffd27e" stroke-opacity=".5" stroke-width="28" stroke-linecap="round" style="stroke-dasharray:83 100"/>
-<g filter="url(#nrDotGlow)" fill="#ffe9a8"><circle class="nr-dot" cx="203.7" cy="579.6" r="4.4"/><circle class="nr-dot" cx="216.9" cy="553.2" r="4.4"/><circle class="nr-dot" cx="234.0" cy="529.2" r="4.4"/><circle class="nr-dot" cx="254.7" cy="508.1" r="4.4"/><circle class="nr-dot" cx="278.4" cy="490.6" r="4.4"/><circle class="nr-dot" cx="304.5" cy="476.9" r="4.4"/><circle class="nr-dot" cx="332.5" cy="467.6" r="4.4"/><circle class="nr-dot" cx="361.6" cy="462.7" r="4.4"/><circle class="nr-dot" cx="391.1" cy="462.5" r="4.4"/><circle class="nr-dot" cx="420.3" cy="466.8" r="4.4"/><circle class="nr-dot" cx="448.4" cy="475.7" r="4.4"/><circle class="nr-dot" cx="474.8" cy="488.9" r="4.4"/><circle class="nr-dot" cx="498.8" cy="506.0" r="4.4"/></g>
+<path d="M 196.4 586.3 A 188 188 0 0 1 559.6 586.3" fill="none" stroke="#fffaf0" stroke-width="47" stroke-linecap="round" transform="translate(1.5 2.5)"/><path d="M 196.4 586.3 A 188 188 0 0 1 559.6 586.3" fill="none" stroke="#d9bd95" stroke-width="44" stroke-linecap="round" transform="translate(-1 -1.5)"/><path d="M 196.4 586.3 A 188 188 0 0 1 559.6 586.3" fill="none" stroke="#efdcbc" stroke-width="40" stroke-linecap="round" transform="translate(.8 1.2)"/>
+<path id="nlBrightnessFill" pathLength="100" d="M 196.4 586.3 A 188 188 0 0 1 559.6 586.3" fill="none" stroke="#ffd27e" stroke-opacity=".5" stroke-width="28" stroke-linecap="round" style="stroke-dasharray:83 100"/>
+<g filter="url(#nrDotGlow)" fill="#ffe9a8"><circle class="nr-dot" cx="203.7" cy="564.6" r="4.4"/><circle class="nr-dot" cx="216.9" cy="538.2" r="4.4"/><circle class="nr-dot" cx="234.0" cy="514.2" r="4.4"/><circle class="nr-dot" cx="254.7" cy="493.1" r="4.4"/><circle class="nr-dot" cx="278.4" cy="475.6" r="4.4"/><circle class="nr-dot" cx="304.5" cy="461.9" r="4.4"/><circle class="nr-dot" cx="332.5" cy="452.6" r="4.4"/><circle class="nr-dot" cx="361.6" cy="447.7" r="4.4"/><circle class="nr-dot" cx="391.1" cy="447.5" r="4.4"/><circle class="nr-dot" cx="420.3" cy="451.8" r="4.4"/><circle class="nr-dot" cx="448.4" cy="460.7" r="4.4"/><circle class="nr-dot" cx="474.8" cy="473.9" r="4.4"/><circle class="nr-dot" cx="498.8" cy="491" r="4.4"/></g>
 <g id="nlBrightnessDots"><g></g></g>
-<path id="nlBrightnessPath" d="M196.4 601.3 A188 188 0 0 1 559.6 601.3" fill="none" stroke="transparent" stroke-width="56" pointer-events="stroke"/>
-<circle id="nightLightDialThumb" cx="525" cy="529" r="27" fill="url(#nrKnob)" filter="url(#nrKn)"/>
+<path id="nlBrightnessPath" d="M 196.4 586.3 A 188 188 0 0 1 559.6 586.3" fill="none" stroke="transparent" stroke-width="56" pointer-events="stroke"/>
+<circle id="nightLightDialThumb" cx="525" cy="514" r="27" fill="url(#nrKnob)" filter="url(#nrKn)"/>
 </g>
-<circle cx="378" cy="650" r="146" fill="url(#nrPlate)" filter="url(#nrUp)"/>
+<circle cx="378" cy="635" r="146" fill="url(#nrPlate)" filter="url(#nrUp)"/>
 <g id="nightTimerArc" class="nr-ctl" aria-label="Таймер" tabindex="0">
-<path d="M543.4 710.2 A176 176 0 0 1 212.6 710.2" fill="none" stroke="#fffaf0" stroke-width="33" stroke-linecap="round" transform="translate(1.5 2.5)"/><path d="M543.4 710.2 A176 176 0 0 1 212.6 710.2" fill="none" stroke="#d9bd95" stroke-width="30" stroke-linecap="round" transform="translate(-1 -1.5)"/><path d="M543.4 710.2 A176 176 0 0 1 212.6 710.2" fill="none" stroke="#efdcbc" stroke-width="26" stroke-linecap="round" transform="translate(.8 1.2)"/>
-<path d="M217.2 721.6 A176 176 0 0 0 414.6 822.2" fill="none" stroke="#c9a97e" stroke-width="10" stroke-linecap="round"/>
-<path d="M217.2 721.6 A176 176 0 0 0 414.6 822.2" fill="none" stroke="#f3e2c4" stroke-width="5" stroke-linecap="round" transform="translate(0 -1.5)"/>
-<g stroke="#b59870" stroke-width="2.4" stroke-linecap="round"><path d="M253.5 747.3L263.7 739.3"/><path d="M261.7 756.9L266.8 752.2"/><path d="M270.6 765.9L275.4 760.8"/><path d="M280.3 774.2L284.6 768.7"/><path d="M290.6 781.6L294.4 775.8"/><path d="M301.4 788.2L307.7 776.8"/><path d="M312.7 793.9L315.6 787.5"/><path d="M324.5 798.7L326.9 792.1"/><path d="M336.6 802.5L338.4 795.7"/><path d="M348.9 805.3L350.2 798.4"/><path d="M361.5 807.1L362.8 794.2"/><path d="M374.1 808.0L374.3 801.0"/><path d="M386.8 807.8L386.4 800.8"/><path d="M399.4 806.5L398.5 799.6"/><path d="M411.9 804.3L410.4 797.5"/><path d="M424.2 801.1L420.4 788.7"/></g>
+<path d="M 543.4 695.2 A 176 176 0 0 1 212.6 695.2" fill="none" stroke="#fffaf0" stroke-width="33" stroke-linecap="round" transform="translate(1.5 2.5)"/><path d="M 543.4 695.2 A 176 176 0 0 1 212.6 695.2" fill="none" stroke="#d9bd95" stroke-width="30" stroke-linecap="round" transform="translate(-1 -1.5)"/><path d="M 543.4 695.2 A 176 176 0 0 1 212.6 695.2" fill="none" stroke="#efdcbc" stroke-width="26" stroke-linecap="round" transform="translate(.8 1.2)"/>
+<path d="M 217.2 706.6 A 176 176 0 0 0 414.6 807.2" fill="none" stroke="#c9a97e" stroke-width="10" stroke-linecap="round"/>
+<path d="M 217.2 706.6 A 176 176 0 0 0 414.6 807.2" fill="none" stroke="#f3e2c4" stroke-width="5" stroke-linecap="round" transform="translate(0 -1.5)"/>
+<g stroke="#b59870" stroke-width="2.4" stroke-linecap="round"><path d="M 253.5 732.3 L 263.7 724.3"/><path d="M 261.7 741.9 L 266.8 737.2"/><path d="M 270.6 750.9 L 275.4 745.8"/><path d="M 280.3 759.2 L 284.6 753.7"/><path d="M 290.6 766.6 L 294.4 760.8"/><path d="M 301.4 773.2 L 307.7 761.8"/><path d="M 312.7 778.9 L 315.6 772.5"/><path d="M 324.5 783.7 L 326.9 777.1"/><path d="M 336.6 787.5 L 338.4 780.7"/><path d="M 348.9 790.3 L 350.2 783.4"/><path d="M 361.5 792.1 L 362.8 779.2"/><path d="M 374.1 793 L 374.3 786"/><path d="M 386.8 792.8 L 386.4 785.8"/><path d="M 399.4 791.5 L 398.5 784.6"/><path d="M 411.9 789.3 L 410.4 782.5"/><path d="M 424.2 786.1 L 420.4 773.7"/></g>
 <g id="nlTimerTicks"><g></g></g>
-<path id="nlTimerProgress" pathLength="100" d="M445.6 812.5 A176 176 0 0 0 541.2 715.9" fill="none" stroke="#eaa94f" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:0 100"/>
-<g class="nr-labels" fill="#8d6b45"><text x="473.9" y="797.6" transform="rotate(-33 473.9 797.6)" text-anchor="middle" dominant-baseline="central">15</text><text x="488.8" y="786.8" transform="rotate(-39 488.8 786.8)" text-anchor="middle" dominant-baseline="central">•</text><text x="502.5" y="774.5" transform="rotate(-45 502.5 774.5)" text-anchor="middle" dominant-baseline="central">30</text><text x="514.8" y="760.8" transform="rotate(-51 514.8 760.8)" text-anchor="middle" dominant-baseline="central">•</text><text x="525.6" y="745.9" transform="rotate(-57 525.6 745.9)" text-anchor="middle" dominant-baseline="central">45</text><text x="533.4" y="732.6" transform="rotate(-62 533.4 732.6)" text-anchor="middle" dominant-baseline="central">•</text><text x="541.2" y="715.9" transform="rotate(-68 541.2 715.9)" text-anchor="middle" dominant-baseline="central">60</text></g>
-<path id="nlTimerPath" d="M445.6 812.5 A176 176 0 0 0 541.2 715.9" fill="none" stroke="transparent" stroke-width="52" pointer-events="stroke"/>
-<circle id="nlTimerThumb" cx="446" cy="812" r="23" fill="url(#nrKnob)" filter="url(#nrKn)"/>
+<path id="nlTimerProgress" pathLength="100" d="M 445.6 797.5 A 176 176 0 0 0 541.2 700.9" fill="none" stroke="#eaa94f" stroke-width="7" stroke-linecap="round" style="stroke-dasharray:0 100"/>
+<g class="nr-labels" fill="#8d6b45"><text x="473.9" y="782.6" transform="rotate(-33 473.9 782.6)" text-anchor="middle" dominant-baseline="central">15</text><text x="488.8" y="771.8" transform="rotate(-39 488.8 771.8)" text-anchor="middle" dominant-baseline="central">•</text><text x="502.5" y="759.5" transform="rotate(-45 502.5 759.5)" text-anchor="middle" dominant-baseline="central">30</text><text x="514.8" y="745.8" transform="rotate(-51 514.8 745.8)" text-anchor="middle" dominant-baseline="central">•</text><text x="525.6" y="730.9" transform="rotate(-57 525.6 730.9)" text-anchor="middle" dominant-baseline="central">45</text><text x="533.4" y="717.6" transform="rotate(-62 533.4 717.6)" text-anchor="middle" dominant-baseline="central">•</text><text x="541.2" y="700.9" transform="rotate(-68 541.2 700.9)" text-anchor="middle" dominant-baseline="central">60</text></g>
+<path id="nlTimerPath" d="M 445.6 797.5 A 176 176 0 0 0 541.2 700.9" fill="none" stroke="transparent" stroke-width="52" pointer-events="stroke"/>
+<circle id="nlTimerThumb" cx="446" cy="797" r="23" fill="url(#nrKnob)" filter="url(#nrKn)"/>
 </g>
-<circle cx="378" cy="650" r="126" fill="#efd8b4"/>
-<circle class="nr-orb-art" cx="378" cy="650" r="112" fill="url(#nrOrb)" filter="url(#nrGlow)"/>
-<g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="198" cy="627" r="5" fill="none"/><path d="M207.0 627.0L211.0 627.0"/><path d="M204.4 633.4L207.2 636.2"/><path d="M198.0 636.0L198.0 640.0"/><path d="M191.6 633.4L188.8 636.2"/><path d="M189.0 627.0L185.0 627.0"/><path d="M191.6 620.6L188.8 617.8"/><path d="M198.0 618.0L198.0 614.0"/><path d="M204.4 620.6L207.2 617.8"/></g><g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="552" cy="627" r="5" fill="#b98f5a"/><path d="M561.0 627.0L565.0 627.0"/><path d="M558.4 633.4L561.2 636.2"/><path d="M552.0 636.0L552.0 640.0"/><path d="M545.6 633.4L542.8 636.2"/><path d="M543.0 627.0L539.0 627.0"/><path d="M545.6 620.6L542.8 617.8"/><path d="M552.0 618.0L552.0 614.0"/><path d="M558.4 620.6L561.2 617.8"/></g><g stroke="#a8825a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="203" cy="674" r="10"/><path d="M203 669V674l4 3M199 659h8M203 659v4M212 665l3 -3"/></g><g stroke="#a8825a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="552" cy="674" r="10"/><path d="M552 669V674l4 3M548 659h8M552 659v4M561 665l3 -3"/></g>
+<circle cx="378" cy="635" r="124" fill="#f1e0bf" opacity=".55"/>
+<circle class="nr-orb-art" cx="378" cy="635" r="116" fill="url(#nrDome)" filter="url(#nrUp)"/>
+<g class="nr-tri" pointer-events="none"><path d="M331 584 C331 569 343 563 356 570 L440 620 C453 628 453 642 440 650 L356 700 C343 707 331 701 331 686 Z" fill="#c9a56d" opacity=".35" transform="translate(5 8)" filter="url(#nrKn)"/><path d="M331 584 C331 569 343 563 356 570 L440 620 C453 628 453 642 440 650 L356 700 C343 707 331 701 331 686 Z" fill="url(#nrTriFill)" stroke="#fffaf0" stroke-width="2.5"/></g>
+<g class="nr-pause" pointer-events="none" fill="url(#nrTriFill)" stroke="#fffaf0" stroke-width="2.5" filter="url(#nrKn)"><rect x="338" y="578" width="30" height="114" rx="12"/><rect x="388" y="578" width="30" height="114" rx="12"/></g>
+<g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="198" cy="612" r="5" fill="none"/><path d="M 207.0 612 L 211.0 612"/><path d="M 204.4 618.4 L 207.2 621.2"/><path d="M 198.0 621 L 198.0 625"/><path d="M 191.6 618.4 L 188.8 621.2"/><path d="M 189.0 612 L 185.0 612"/><path d="M 191.6 605.6 L 188.8 602.8"/><path d="M 198.0 603 L 198.0 599"/><path d="M 204.4 605.6 L 207.2 602.8"/></g><g stroke="#b98f5a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="552" cy="612" r="5" fill="#b98f5a"/><path d="M 561.0 612 L 565.0 612"/><path d="M 558.4 618.4 L 561.2 621.2"/><path d="M 552.0 621 L 552.0 625"/><path d="M 545.6 618.4 L 542.8 621.2"/><path d="M 543.0 612 L 539.0 612"/><path d="M 545.6 605.6 L 542.8 602.8"/><path d="M 552.0 603 L 552.0 599"/><path d="M 558.4 605.6 L 561.2 602.8"/></g><g stroke="#a8825a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="203" cy="659" r="10"/><path d="M 203 654 V 674 l 4 3 M 199 644 h 8 M 203 644 v 4 M 212 650 l 3 -3"/></g><g stroke="#a8825a" stroke-width="2.2" stroke-linecap="round" fill="none"><circle cx="552" cy="659" r="10"/><path d="M 552 654 V 674 l 4 3 M 548 644 h 8 M 552 644 v 4 M 561 650 l 3 -3"/></g>
 <rect x="147" y="908" width="461" height="124" rx="20" fill="url(#nrPlate)" filter="url(#nrUp)"/>
 <rect x="216" y="978" width="323" height="25" rx="12.5" fill="#fffaf0" transform="translate(1 2)"/>
 <rect x="216" y="978" width="323" height="23" rx="11.5" fill="#d9bd95" transform="translate(0 -1)"/>
 <rect x="218" y="980" width="319" height="20" rx="10" fill="#efdcbc"/>
 <g fill="#b59368"><circle cx="238.0" cy="990" r="3.3"/><circle cx="272.9" cy="990" r="3.3"/><circle cx="307.8" cy="990" r="3.3"/><circle cx="342.7" cy="990" r="3.3"/><circle cx="377.6" cy="990" r="3.3"/><circle cx="412.5" cy="990" r="3.3"/><circle cx="447.4" cy="990" r="3.3"/><circle cx="482.3" cy="990" r="3.3"/><circle cx="517.2" cy="990" r="3.3"/></g>
-<circle cx="378" cy="1137" r="56" fill="#f9e7c6" filter="url(#nrUp)"/>
-<circle cx="378" cy="1137" r="49" fill="none" stroke="#ffd47e" stroke-width="7" filter="url(#nrGlow)"/>
 </svg>
 <button type="button" class="nr-back" data-nightlight-close aria-label="Назад" style="left:4.883%;top:2.883%;width:10.156%;height:4.505%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
 <button type="button" id="nightLightPower" class="nr-power" aria-label="Выключить свет" aria-pressed="true" style="left:28.125%;top:34.955%;width:43.750%;height:20.180%"></button>
@@ -234,7 +235,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.8.2';
+const APP_VERSION='2.8.3';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
