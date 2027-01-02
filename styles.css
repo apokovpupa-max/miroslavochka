@@ -3070,3 +3070,17 @@ html body #mainView .story-player .story-volume-control > .vol-steps > .vol-bar 
   grid-column:auto!important;
   grid-row:auto!important;
 }
+
+/* 2.10.46 shared round disclosure control */
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle,html body #mainView details.dev-stage>summary.dev-milestones-toggle{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:58px!important;margin:0!important;padding:12px 15px!important;list-style:none!important;cursor:pointer!important;user-select:none!important}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle::-webkit-details-marker,html body #mainView details.dev-stage>summary.dev-milestones-toggle::-webkit-details-marker{display:none!important}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle::marker,html body #mainView details.dev-stage>summary.dev-milestones-toggle::marker{content:''!important}
+html body #mainView .dev-milestones-toggle .disclosure-title-wrap{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+html body #mainView .dev-milestones-toggle .dev-milestones-title,html body #mainView .dev-milestones-toggle .disclosure-title-wrap>b{display:block!important;font-size:13px!important;font-weight:800!important;line-height:1.3!important;color:var(--nm-ink)!important}
+html body #mainView .dev-milestones-toggle .disclosure-title-wrap>small{display:block!important;font-size:10px!important;line-height:1.3!important;color:var(--nm-muted)!important}
+html body #mainView .dev-milestones-chevron{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;background:var(--nm-bg)!important;color:var(--nm-accent)!important;box-shadow:var(--nm-raised-sm)!important;transition:transform .2s ease,box-shadow .15s ease!important}
+html body #mainView .dev-milestones-chevron svg{display:block!important;width:17px!important;height:17px!important}
+html body #mainView details.sleep-disclosure[open]>.dev-milestones-toggle .dev-milestones-chevron,html body #mainView details.dev-stage[open]>.dev-milestones-toggle .dev-milestones-chevron{transform:rotate(180deg)!important}
+html body #mainView .dev-milestones-toggle:active .dev-milestones-chevron{box-shadow:var(--nm-inset-sm)!important}
+html.dark-theme body #mainView .dev-milestones-chevron{background:var(--nm-bg)!important;color:var(--nm-accent)!important}
+@media(prefers-reduced-motion:reduce){html body #mainView .dev-milestones-chevron{transition:none!important}}
