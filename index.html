@@ -1051,7 +1051,9 @@ function renderDevelopment(){
   const stageItems=items.filter(x=>x[2]===stage),markedCount=stageItems.filter(x=>done.includes(x[0])).length;
   const stageTitle=stage===0.25?'Первые 7 дней':stage===0.75?'2–4 недели':stage===1?'Около 1 месяца':stage<12?'К '+stage+' месяцам':stage===12?'К году':stage%12===0?'К '+(stage/12)+' годам':'К '+Math.floor(stage/12)+' г. '+(stage%12)+' мес.';
   const isCurrent=stage===currentStage,open=developmentOpenStages.has(stage);
-  mh+='<details class="dev-stage" data-stage="'+stage+'" '+(open?'open':'')+'><summary class="dev-stage-head"><b>'+stageTitle+(isCurrent?' <i class="dev-current-tag">Сейчас</i>':'')+'</b><span>'+markedCount+' из '+stageItems.length+' <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="dev-stage-grid">'+stageItems.map(x=>{
+  const stageAccents=['#6f9fbd','#65a99c','#9b83bd','#d18b78','#c49b55','#7e9abf','#8da66d','#b17d9d'];
+  const stageAccent=stageAccents[Math.max(0,checkpoints.indexOf(stage))%stageAccents.length];
+  mh+='<details class="dev-stage" data-stage="'+stage+'" style="--nm-accent:'+stageAccent+'" '+(open?'open':'')+'><summary class="dev-stage-head"><b>'+stageTitle+(isCurrent?' <i class="dev-current-tag">Сейчас</i>':'')+'</b><span>'+markedCount+' из '+stageItems.length+' <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="dev-stage-grid">'+stageItems.map(x=>{
    const marked=done.includes(x[0]);
    return '<article class="dev-milestone '+(marked?'is-done':'')+'"><div class="dev-milestone-icon">'+(marked?'✓':'✦')+'</div><div class="dev-milestone-copy"><b>'+esc(x[3])+'</b><small>'+esc(x[4])+'</small><span>'+esc(x[5])+'</span></div><button class="dev-check" data-milestone-toggle="'+x[0]+'">'+(marked?'Отмечено':'Отметить')+'</button></article>';
   }).join('')+'</div></details>';
