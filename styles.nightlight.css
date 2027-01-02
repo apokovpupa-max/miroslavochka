@@ -28,8 +28,8 @@
 #nightLightOverlay #nrScreen .nr-power:focus-visible{outline:3px solid var(--night-accent,#b78a54)!important;outline-offset:3px!important}
 #nightLightOverlay #nrScreen .nr-power:active{transform:scale(.96)!important}
 #nightLightOverlay #nrStage .nr-title{
-  top:76.0%!important;height:12.0%!important;
-  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding-top:3.2cqw!important;align-items:center!important;
+  top:70.4%!important;height:4.6%!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding-top:0!important;align-items:center!important;
   gap:.35cqw!important;white-space:normal!important;overflow:hidden!important;text-align:center!important;
   line-height:1.12!important;
 }
