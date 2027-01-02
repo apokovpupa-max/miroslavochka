@@ -236,3 +236,20 @@ html body #mainView .ps-card .ps-axis{font-size:11px!important;fill:currentColor
 html body #mainView .ps-card .ps-base{stroke:currentColor!important;opacity:.18!important;stroke-width:1!important}
 html body #mainView .ps-card .ps-summary{margin:6px 2px 10px!important;font-size:13px!important;opacity:.85!important}
 
+/* Personal statistics v2: readable chart with axis, average line, selectable day and summary. */
+html body #mainView .ps-card .ps-unit{margin:-4px 0 10px!important;opacity:.7!important}
+html body #mainView .ps-card .ps-grid{stroke:currentColor!important;stroke-width:1!important;opacity:.12!important}
+html body #mainView .ps-card .ps-ylab,html body #mainView .ps-card .ps-xlab{font-size:10px!important;fill:currentColor!important;opacity:.6!important}
+html body #mainView .ps-card .ps-val{font-size:10px!important;font-weight:700!important;fill:currentColor!important;opacity:.8!important}
+html body #mainView .ps-card .ps-avg{stroke:currentColor!important;stroke-width:1!important;stroke-dasharray:4 4!important;opacity:.5!important}
+html body #mainView .ps-card .ps-avglab{font-size:10px!important;fill:currentColor!important;opacity:.75!important}
+html body #mainView .ps-card .ps-bar{fill:#8a6fb0!important;opacity:.45!important}
+html body #mainView .ps-card .ps-bar.is-sel{opacity:1!important}
+html body #mainView .ps-card .ps-bar.is-partial{opacity:.22!important}
+html.dark-theme body #mainView .ps-card .ps-bar{fill:#b79ad8!important}
+html body #mainView .ps-card .ps-hit{fill:transparent!important;cursor:pointer!important}
+html body #mainView .ps-card .ps-detail{margin:10px 2px 12px!important;font-size:14px!important;line-height:1.45!important}
+html body #mainView .ps-card .ps-kpis{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin:4px 0 14px!important}
+html body #mainView .ps-card .ps-kpis small{display:block!important;font-size:11px!important;opacity:.65!important}
+html body #mainView .ps-card .ps-kpis b{font-size:16px!important}
+
