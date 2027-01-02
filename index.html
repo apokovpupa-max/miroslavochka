@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.91';
+const APP_VERSION='2.10.92';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -1234,20 +1234,20 @@ function openCompletion(kind,e){
   const title={feeding:'Кормление',sleep:'Сон',pumping:'Сцеживание'}[kind]||'Запись';
   const seg=(name,opts,cur)=>`<div class="seg" role="radiogroup" data-seg="${name}">${opts.map(([v,t])=>`<button type="button" role="radio" aria-checked="${cur===v}" class="seg-opt${cur===v?' is-on':''}" data-val="${v}">${t}</button>`).join('')}</div><input type="hidden" name="${name}" value="${cur}">`;
   const wheelVals=[];for(let v=0;v<=300;v+=5)wheelVals.push(v);
-  const startV=e.amount!=null?Math.round(Number(e.amount)/5)*5:100;
+  const startV=e.amount!=null?Math.round(Number(e.amount)/5)*5:50;
   const wheel=`<div class="wheel-wrap"><div class="wheel-hl" aria-hidden="true"></div><div class="wheel-list" data-wheel="amount" data-step="5">${wheelVals.map(v=>`<div class="wheel-item" data-v="${v}">${v}</div>`).join('')}</div></div><div class="wheel-unit">мл</div><input type="hidden" name="amount" value="${startV}">`;
   const fields={
     feeding:`<div class="field"><label>Какая грудь?</label>${seg('side',[['left','Левая'],['right','Правая'],['both','Обе']],e.side||'left')}</div>`,
     sleep:`<div class="field"><label>Какой сон?</label>${seg('sleepKind',[['nap','Дневной'],['night','Ночной']],e.sleepKind||'nap')}</div>`,
-    pumping:`<div class="field"><label>Сколько молока?</label>${wheel}</div>`
+    pumping:`<div class="field"><label>Сколько молока?</label>${wheel}</div><div class="field"><label>Какая грудь?</label>${seg('side',[['left','Левая'],['right','Правая'],['both','Обе']],e.side||'both')}</div>`
   };
   const heading=kind==='pumping'?'Сколько сцедили':'Запись завершена';
-  openSheet(title,`<p class="settings-desc">${heading}. Уточните детали и сохраните.</p><form id="completeForm" data-complete="${kind}"><input type="hidden" name="startAt" value="${e.startAt}"><input type="hidden" name="endAt" value="${e.endAt}">${fields[kind]||''}<div class="field"><label>Заметка</label><textarea name="note" rows="2" placeholder="Например, аппетит, реакция…">${e.note||''}</textarea></div><div class="sheet-actions"><button class="save-btn" type="submit">${kind==='pumping'?'Ок':'Сохранить'}</button></div></form>`);
+  openSheet(title,`<p class="settings-desc">${heading}. Уточните детали и сохраните.</p><form id="completeForm" data-complete="${kind}"><input type="hidden" name="startAt" value="${e.startAt}"><input type="hidden" name="endAt" value="${e.endAt}">${fields[kind]||''}${kind==='pumping'?'':'<div class="field"><label>Заметка</label><textarea name="note" rows="2" placeholder="Например, аппетит, реакция…">'+(e.note||'')+'</textarea></div>'}<div class="sheet-actions"><button class="save-btn" type="submit">${kind==='pumping'?'Ок':'Сохранить'}</button></div></form>`);
   if(kind==='pumping'){setTimeout(()=>{const l=document.querySelector('.wheel-list[data-wheel="amount"]');if(l){l.scrollTop=(startV/5)*56;}},0);}
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.seg-opt');if(!b)return;const g=b.closest('.seg');g.querySelectorAll('.seg-opt').forEach(x=>{x.classList.toggle('is-on',x===b);x.setAttribute('aria-checked',String(x===b));});const h=g.parentElement.querySelector('input[type=hidden]');if(h)h.value=b.dataset.val;},true);
 document.addEventListener('scroll',ev=>{const l=ev.target;if(!l||!l.classList||!l.classList.contains('wheel-list'))return;const i=Math.max(0,Math.min(60,Math.round(l.scrollTop/56)));const v=i*5;const h=l.closest('.wheel-wrap').parentElement.querySelector('input[name=amount]');if(h)h.value=v;l.querySelectorAll('.wheel-item').forEach((x,j)=>x.classList.toggle('is-on',j===i));},true);
-document.addEventListener('submit',ev=>{const f=ev.target;if(!f||f.id!=='completeForm')return;ev.preventDefault();const kind=f.dataset.complete;const o=Object.fromEntries(new FormData(f).entries());const rec={type:kind,startAt:o.startAt,endAt:o.endAt,note:o.note||''};if(kind==='feeding'){rec.method=o.method||'breast';rec.side=o.side||'';}if(kind==='sleep'){rec.sleepKind=o.sleepKind||'nap';}if(kind==='pumping'&&o.amount)rec.amount=Number(o.amount);addEvent(rec);closeModal();},true);
+document.addEventListener('submit',ev=>{const f=ev.target;if(!f||f.id!=='completeForm')return;ev.preventDefault();const kind=f.dataset.complete;const o=Object.fromEntries(new FormData(f).entries());const rec={type:kind,startAt:o.startAt,endAt:o.endAt,note:o.note||''};if(kind==='feeding'){rec.method=o.method||'breast';rec.side=o.side||'';}if(kind==='sleep'){rec.sleepKind=o.sleepKind||'nap';}if(kind==='pumping'){rec.side=o.side||'both';if(o.amount)rec.amount=Number(o.amount);}addEvent(rec);closeModal();},true);
 function syncModalViewport(){const vv=window.visualViewport;const root=document.getElementById('modalRoot');if(!root)return;const backdrop=root.querySelector('.modal-backdrop');if(!backdrop)return;if(vv){backdrop.style.setProperty('--vv-top',`${Math.max(0,vv.offsetTop)}px`);backdrop.style.setProperty('--vv-height',`${vv.height}px`);}else{backdrop.style.setProperty('--vv-top','0px');backdrop.style.setProperty('--vv-height',`${window.innerHeight}px`);}}
 function keepFocusedFieldVisible(el){const sheet=el?.closest('.sheet');if(!sheet)return;syncModalViewport();requestAnimationFrame(()=>{const vv=window.visualViewport;const visibleBottom=vv?vv.offsetTop+vv.height:window.innerHeight;const r=el.getBoundingClientRect();const margin=24;if(r.bottom>visibleBottom-margin){sheet.scrollTop+=r.bottom-visibleBottom+margin;}else if(r.top< (vv?vv.offsetTop:0)+margin){sheet.scrollTop-=((vv?vv.offsetTop:0)+margin-r.top);}});}
 function closeModal(){stopVoiceCapture(true);document.getElementById('modalRoot').innerHTML='';document.documentElement.classList.remove('keyboard-open');const target=modalReturnFocus;modalReturnFocus=null;if(target&&target.isConnected){try{target.focus({preventScroll:true});}catch(e){target.focus();}}}
