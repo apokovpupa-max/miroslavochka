@@ -280,3 +280,13 @@ html.dark-theme body #mainView .sleep-disclosure>.sleep-accordion-head{
 @media(prefers-reduced-motion:reduce){
  html body #mainView .milestone-stage-head .ms-chev{transition:none!important}
 }
+
+
+/* 2.10.29 — keep the three large Sleep & entertainment disclosure buttons outlined in light mode too. */
+html:not(.dark-theme) body #mainView .sleep-disclosure>.sleep-accordion-head{
+ border:1px solid rgba(125,105,145,.24)!important;
+ box-shadow:0 2px 7px rgba(76,62,88,.045)!important;
+}
+html:not(.dark-theme) body #mainView .sleep-disclosure>.sleep-accordion-head:active{
+ border-color:rgba(125,105,145,.38)!important;
+}
