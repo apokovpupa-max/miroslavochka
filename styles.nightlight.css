@@ -44,18 +44,21 @@
 #nrScreen:has(.nr-play[aria-pressed="true"]) .nr-pause,#nrScreen:has(.nr-play.is-playing) .nr-pause{display:inline}
 #nrScreen:has(.nr-play[aria-pressed="true"]) .nr-tri,#nrScreen:has(.nr-play.is-playing) .nr-tri{display:none}
 
-/* Full-screen ambient wash: colorize the artwork and pale diffuser, not only the outer background.
-   Multiply blends the selected hue into white surfaces while preserving their shading. */
-#nightLightOverlay #nrScreen{isolation:isolate!important}
-#nightLightOverlay #nrScreen::before{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;
-  z-index:4!important;pointer-events:none!important;
-  background:radial-gradient(ellipse 82% 66% at 50% 46%,
-    var(--night-screen-wash, hsl(34 68% 84%)) 0%,
-    var(--night-screen-wash, hsl(34 68% 84%)) 54%,
-    transparent 100%)!important;
-  opacity:var(--night-screen-wash-opacity,.65)!important;
-  mix-blend-mode:multiply!important;
+
+/* Night-light 2.10: the SVG optical surfaces are tinted directly.
+   No screen-wide blend layer: it used to be hidden by later !important rules. */
+#nightLightOverlay #nrStage .nr-art{overflow:visible}
+#nightLightOverlay #nrStage .nr-art #nlDiffuserBase{transition:fill .18s ease,opacity .18s ease}
+#nightLightOverlay #nrStage .nr-art #nlLightAura{mix-blend-mode:screen;transition:opacity .2s ease}
+#nightLightOverlay #nrStage .nr-art .nr-orb-art{transition:opacity .18s ease}
+#nightLightOverlay #nrStage .nr-art #nlBrightnessLowIcon,
+#nightLightOverlay #nrStage .nr-art #nlBrightnessHighIcon{pointer-events:none}
+#nightLightOverlay #nrStage .nr-art #nlBrightnessDots .nl-bright-dot{transition:fill .12s ease,opacity .12s ease,r .12s ease}
+#nightLightOverlay #nrStage .nr-art #nlBrightnessFill{stroke-linecap:round;transition:stroke-dashoffset .08s linear}
+@media(prefers-reduced-motion:reduce){
+ #nightLightOverlay #nrStage .nr-art #nlDiffuserBase,
+ #nightLightOverlay #nrStage .nr-art #nlLightAura,
+ #nightLightOverlay #nrStage .nr-art .nr-orb-art,
+ #nightLightOverlay #nrStage .nr-art #nlBrightnessDots .nl-bright-dot,
+ #nightLightOverlay #nrStage .nr-art #nlBrightnessFill{transition:none!important}
 }
-#nightLightOverlay #nrStage{z-index:1!important;position:relative!important}
-#nightLightOverlay #nrScreen::after{content:none!important;display:none!important}
