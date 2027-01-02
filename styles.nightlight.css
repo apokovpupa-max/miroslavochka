@@ -85,3 +85,9 @@
 /* Centre play/pause glyph: solid accent so it reads on the pastel dome. */
 #nightLightOverlay #nrScreen .nr-tri path:last-child{fill:#8a6238!important;stroke:none!important}
 #nightLightOverlay #nrScreen .nr-pause{fill:#8a6238!important;stroke:none!important}
+
+/* Centre play/pause drawn by the button itself, above all artwork layers. */
+#nightLightOverlay #nrScreen .nr-tri,#nightLightOverlay #nrScreen .nr-pause{display:none!important}
+#nightLightOverlay #nrScreen .nr-center{display:grid!important;place-items:center!important}
+#nightLightOverlay #nrScreen .nr-center::before{content:"";display:block;width:0;height:0;border-style:solid;border-width:9cqw 0 9cqw 14cqw;border-color:transparent transparent transparent #8a6238;margin-left:3cqw}
+#nightLightOverlay #nrScreen .nr-center[aria-pressed="true"]::before{width:13cqw;height:18cqw;border:0;margin-left:0;background:linear-gradient(90deg,#8a6238 0 34%,transparent 34% 66%,#8a6238 66% 100%)}
