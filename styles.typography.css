@@ -113,3 +113,41 @@ html body #mainView .dev-age-card .dev-age-number {
   letter-spacing:-.025em!important;
   font-variant-numeric:tabular-nums;
 }
+
+
+/* 2.10.54 — unmistakable share action: saturated red → magenta → electric purple.
+   Kept last in the stylesheet cascade so legacy button skins cannot mute it. */
+html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  background:#e000ff!important;
+  background-color:#e000ff!important;
+  background-image:linear-gradient(105deg,#ff1744 0%,#f0008c 48%,#7b00ff 100%)!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border:2px solid rgba(255,255,255,.72)!important;
+  border-radius:18px!important;
+  min-height:64px!important;
+  height:64px!important;
+  padding:0 22px!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  letter-spacing:.035em!important;
+  text-shadow:0 1px 2px rgba(45,0,60,.28)!important;
+  box-shadow:0 0 0 2px rgba(225,0,255,.22),0 8px 22px rgba(207,0,150,.34)!important;
+  opacity:1!important;
+  filter:none!important;
+  transform:none!important;
+}
+html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]:active{
+  background-image:linear-gradient(105deg,#e6003d 0%,#d00078 48%,#6500db 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  box-shadow:0 0 0 2px rgba(225,0,255,.18),0 4px 12px rgba(207,0,150,.28)!important;
+  transform:scale(.985)!important;
+  filter:brightness(.96)!important;
+}
+html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]:focus-visible{
+  outline:3px solid #ff4de1!important;
+  outline-offset:4px!important;
+}
