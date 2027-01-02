@@ -329,3 +329,29 @@ html.dark-theme body #mainView details.sleep-disclosure .dev-milestones-chevron{
 @media(prefers-reduced-motion:reduce){
   html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle{transition:none!important}
 }
+
+
+/* 2.10.50 — remove the legacy calm-panel card surface; let the summary shadow render outside the wrapper. */
+html:not(.dark-theme) body #mainView details.calm-panel.sleep-disclosure,
+html.dark-theme body #mainView details.calm-panel.sleep-disclosure{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  filter:none!important;
+  outline:0!important;
+}
+html:not(.dark-theme) body #mainView details.calm-panel.sleep-disclosure>summary.dev-milestones-toggle{
+  background:var(--c1)!important;
+  box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;
+}
+html.dark-theme body #mainView details.calm-panel.sleep-disclosure>summary.dev-milestones-toggle{
+  background:linear-gradient(145deg,var(--c11),var(--c12))!important;
+  box-shadow:10px 10px 20px var(--c23),-5px -5px 14px var(--c4)!important;
+}
+html:not(.dark-theme) body #mainView details.calm-panel.sleep-disclosure[open],
+html.dark-theme body #mainView details.calm-panel.sleep-disclosure[open]{
+  background:transparent!important;
+  box-shadow:none!important;
+}
