@@ -89,3 +89,67 @@ html.dark-theme body #mainView button.calm-melody:active{
   text-shadow:none!important;
   filter:none!important;
 }
+
+
+/* 2.10.22 — flat typography and surfaces for sound, lullaby and timer controls.
+   These controls were still caught by the later high-specificity key styles. */
+html body #mainView button.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound,
+html body #mainView button.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody,
+html body #mainView button.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset,
+html.dark-theme body #mainView button.calm-sound.calm-sound.calm-sound.calm-sound.calm-sound,
+html.dark-theme body #mainView button.calm-melody.calm-melody.calm-melody.calm-melody.calm-melody,
+html.dark-theme body #mainView button.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset.sound-timer-preset{
+  box-shadow:none!important;
+  text-shadow:none!important;
+  -webkit-text-shadow:none!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  transform:none!important;
+  color:var(--tile-ink)!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-weight:650!important;
+}
+html body #mainView button.calm-sound *,
+html body #mainView button.calm-melody *,
+html body #mainView button.sound-timer-preset *,
+html.dark-theme body #mainView button.calm-sound *,
+html.dark-theme body #mainView button.calm-melody *,
+html.dark-theme body #mainView button.sound-timer-preset *{
+  text-shadow:none!important;
+  -webkit-text-shadow:none!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  box-shadow:none!important;
+}
+html body #mainView button.calm-sound::before,
+html body #mainView button.calm-sound::after,
+html body #mainView button.calm-melody::before,
+html body #mainView button.calm-melody::after,
+html body #mainView button.sound-timer-preset::before,
+html body #mainView button.sound-timer-preset::after,
+html.dark-theme body #mainView button.calm-sound::before,
+html.dark-theme body #mainView button.calm-sound::after,
+html.dark-theme body #mainView button.calm-melody::before,
+html.dark-theme body #mainView button.calm-melody::after,
+html.dark-theme body #mainView button.sound-timer-preset::before,
+html.dark-theme body #mainView button.sound-timer-preset::after{
+  content:none!important;
+  display:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html body #mainView button.calm-sound[aria-pressed="true"],
+html body #mainView button.calm-melody[aria-pressed="true"],
+html body #mainView button.sound-timer-preset.active,
+html body #mainView button.sound-timer-preset[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.sound-timer-preset.active,
+html.dark-theme body #mainView button.sound-timer-preset[aria-pressed="true"]{
+  box-shadow:none!important;
+  text-shadow:none!important;
+  transform:none!important;
+  background:var(--tile-sunk-bg,var(--tile-bg))!important;
+  color:var(--tile-accent)!important;
+  -webkit-text-fill-color:currentColor!important;
+}
