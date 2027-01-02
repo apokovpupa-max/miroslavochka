@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.36">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.35">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.36">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.35">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -233,14 +233,13 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.36';
+const APP_VERSION='2.10.35';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
 try{const saved=JSON.parse(localStorage.getItem(SLEEP_PANELS_KEY)||'[]');if(Array.isArray(saved))sleepOpenPanels=new Set(saved.filter(x=>['stories','sleep-sounds','animals'].includes(x)));}catch(e){}
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);d.classList.toggle('is-open',d.open);d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));try{localStorage.setItem(SLEEP_PANELS_KEY,JSON.stringify([...sleepOpenPanels]));}catch(e){} }},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(Number.isFinite(n)){if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));}},true);
-document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('details.more-accordion')){d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));}},true);
 
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
@@ -413,29 +412,8 @@ function renderMore(){
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">☁️</span><span class="disclosure-title-wrap"><b>Общая база</b><small>Синхронизация через Яндекс Диск</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Подключите один и тот же файл общей базы на устройствах взрослых. Записи объединяются по ID, изменения — по времени обновления, удаления передаются отдельными метками. При одновременном редактировании одной записи возможен конфликт: синхронизация не блокирует параллельные изменения.</p><div class="field"><label for="yadiskToken">OAuth-токен Яндекс Диска</label><input id="yadiskToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Вставьте OAuth-токен"></div><div class="field"><label for="yadiskFolder">Папка на Диске</label><input id="yadiskFolder" value="Малыш рядом" autocomplete="off" placeholder="Малыш рядом"></div><div class="setting-actions"><button class="action-btn primary" data-yadisk="connect">Подключить / сохранить</button><button class="action-btn" data-yadisk="sync">Синхронизировать</button><button class="action-btn danger" data-yadisk="disconnect">Отключить</button></div><div class="inline-help" id="yadiskStatus">Облачная синхронизация не подключена.</div><p class="inline-help">Токен хранится в локальном хранилище этого браузера. Не подключайте общий Диск на чужом или публичном устройстве. Синхронизация не является заменой резервной копии.</p></div></details>
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">💾</span><span class="disclosure-title-wrap"><b>Данные и резервная копия</b><small>Экспорт, восстановление и печать</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Данные сохраняются автоматически в памяти браузера. Для переноса на другое устройство скачайте резервную копию и восстановите её там.</p><div class="setting-actions backup-actions"><button class="action-btn primary" data-backup="export">Скачать копию</button><button class="action-btn" data-backup="import">Восстановить</button><button class="action-btn" data-backup="csv">Экспорт CSV</button><button class="action-btn" data-backup="print">Красивый отчёт · PDF</button></div><div id="saveStatus" class="inline-help">Автосохранение включено · версия ${APP_VERSION}</div><input id="backupFile" type="file" accept="application/json,.json" hidden></div></details>
  <details class="settings-card disclosure"><summary><span class="disclosure-icon">🌿</span><span class="disclosure-title-wrap"><b>Важная информация</b><small>О дневнике и медицинских записях</small></span><span class="disclosure-chevron">⌄</span></summary><div class="disclosure-body"><p class="settings-desc">Это дневник наблюдений, а не медицинский прибор. Записи о температуре, лекарствах и симптомах помогают собрать информацию, но не заменяют консультацию врача.</p><button class="action-btn danger" data-backup="clear">Очистить все данные…</button></div></details>`;
- enhanceMoreDisclosures();
  const ydStatus=document.getElementById('yadiskStatus');
  if(ydStatus&&ydConfig()?.token){ydStatus.textContent=ydLastSync?'Последняя синхронизация: '+new Date(ydLastSync).toLocaleTimeString('ru-RU'):'Подключение к общей базе baby-data.json…';}
-}
-
-
-function enhanceMoreDisclosures(){
- const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
- document.querySelectorAll('#mainView details.disclosure').forEach(card=>{
-  if(card.dataset.moreAccordionEnhanced==='1')return;
-  const summary=card.querySelector(':scope > summary');
-  if(!summary)return;
-  const oldChevron=summary.querySelector(':scope > .disclosure-chevron');
-  if(!oldChevron)return;
-  const chevron=document.createElement('span');
-  chevron.className='more-accordion-chevron';
-  chevron.innerHTML=CHEV;
-  oldChevron.replaceWith(chevron);
-  summary.classList.add('more-accordion-head');
-  summary.setAttribute('aria-expanded',String(card.open));
-  card.classList.add('more-accordion');
-  card.dataset.moreAccordionEnhanced='1';
- });
 }
 
 function enhanceSleepDisclosures(){
@@ -1436,52 +1414,7 @@ function printReport(){
  const activityHtml=highlights.length?highlights.map(e=>'<div class="detail-row"><span>'+escHtml(eventTitle(e))+' <small>'+dateFmt(e.startAt)+'</small></span><b>✦</b></div>').join(''):'<p class="muted">Добавляйте прогулки, игры и занятия — они появятся в этой подборке.</p>';
  const w=window.open('','_blank');if(!w){notify('Разрешите всплывающее окно для создания отчёта');return;}
  const returnUrl=escHtml(location.href);
- const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>История '+escHtml(name)+' — Малыш рядом</title></head><body><nav class="toolbar"><a class="back" href="'+returnUrl+'">← Назад в приложение</a><button onclick="window.print()">Сохранить отчёт в PDF</button><button class="secondary" onclick="if(navigator.share){navigator.share({title:document.title,text:\'Наша история из дневника «Малыш рядом»\'}).catch(()=>{});}else{alert(\'На этом устройстве поделиться можно после сохранения PDF.\')}">Поделиться</button></nav><main class="page"><section class="cover">'+photo+'<div class="cover-copy"><div class="brand">МАЛЫШ РЯДОМ · ДНЕВНИК ЗАБОТЫ И РАЗВИТИЯ</div><h1>'+escHtml(name)+'</h1><div class="age">'+escHtml(age)+'</div><div class="period">Наша история · '+dateFmt(start)+' — '+dateFmt(end)+'</div></div></section><p class="intro">Маленькие открытия, большие перемены и тысячи заботливых моментов. За этот период в нашей семейной летописи появилось '+rows.length+' записей — каждая хранит частичку нашей истории.</p><section class="metrics">'+stat('🍼',feeds.length,'кормлений отмечено')+stat('🌙',dur(sleepMinutes),'сна записано')+stat('🧸',activities.length,'активностей')+stat('⭐',milestones.length,'достижений')+'</section><section class="section"><h2>Наша история в цифрах</h2><p class="sub">За '+days+' '+(days===1?'день':days<5?'дня':'дней')+' ведения дневника · '+rows.length+' записей всего</p><div class="two-col"><div class="panel"><h3>Кормления</h3>'+feedRows+'<div class="detail-row"><span>Записано объёма</span><b>'+(feedAmounts.length?num(feedMl)+' мл':'—')+'</b></div></div><div class="panel"><h3>Сон</h3><div class="detail-row"><span>Завершённых снов</span><b>'+sleeps.length+'</b></div><div class="detail-row"><span>Средняя длительность</span><b>'+(sleeps.length?dur(sleepAvg):'—')+'</b></div><div class="detail-row"><span>Всего сна</span><b>'+dur(sleepMinutes)+'</b></div><div class="detail-row"><span>Смен подгузника</span><b>'+diapers.length+'</b></div></div></div></section><section class="section"><h2>Ритм нашей жизни</h2><p class="sub">Все записи дневника по месяцам за последние шесть месяцев</p><div class="months">'+monthHtml+'</div></section><section class="section"><h2>Как мы растём</h2><p class="sub">Последние сохранённые измерения</p>'+growthHtml+'</section><section class="section"><h2>Маленькие победы</h2><p class="sub">Достижения, которые хочется сохранить</p><div class="milestones">'+milestoneHtml+'</div></section><section class="section"><h2>Моменты вместе</h2><p class="sub">Недавние занятия и активности</p><div class="panel">'+activityHtml+'</div></section><div class="footer"><span>Создано с заботой в приложении <strong>«Малыш рядом»</strong></span><span>'+dateFmt(now())+'</span></div><p class="privacy">Отчёт сформирован из записей семейного дневника. Медицинские выводы не делаются.</p></main><script id="disable-ios-zoom">(()=>{const stopZoom=e=>{if(e.cancelable)e.preventDefault()};document.addEventListener("gesturestart",stopZoom,{passive:false});document.addEventListener("gesturechange",stopZoom,{passive:false});document.addEventListener("gestureend",stopZoom,{passive:false});})();<\/script>\n
-<style id="more-accordion-css">
-/* “Ещё”: the same rounded neomorphic disclosure control as “Возрастные ориентиры”. */
-html body #mainView details.more-accordion{padding:0!important;overflow:hidden!important}
-html body #mainView details.more-accordion>summary.more-accordion-head{
- list-style:none!important;display:flex!important;align-items:center!important;gap:12px!important;
- min-height:68px!important;padding:13px 16px 13px 20px!important;cursor:pointer!important;
- -webkit-tap-highlight-color:transparent!important
-}
-html body #mainView details.more-accordion>summary.more-accordion-head::-webkit-details-marker{display:none!important}
-html body #mainView details.more-accordion>summary.more-accordion-head::marker{content:""!important}
-html body #mainView details.more-accordion .disclosure-title-wrap{flex:1!important;min-width:0!important}
-html body #mainView details.more-accordion .disclosure-title-wrap b{
- font-size:15px!important;font-weight:800!important;line-height:1.2!important;color:#2b3340!important
-}
-html body #mainView details.more-accordion .disclosure-title-wrap small{
- font-size:10px!important;font-weight:600!important;line-height:1.25!important;color:#858d99!important
-}
-html body #mainView details.more-accordion .more-accordion-chevron{
- flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;
- display:grid!important;place-items:center!important;background:#e8ebf0!important;color:#6b4f88!important;
- box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;
- transform:none!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important
-}
-html body #mainView details.more-accordion .more-accordion-chevron svg{width:18px!important;height:18px!important;display:block!important}
-html body #mainView details.more-accordion[open]>.more-accordion-head .more-accordion-chevron{
- transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important
-}
-html body #mainView details.more-accordion>summary.more-accordion-head:active .more-accordion-chevron{transform:scale(.94)!important}
-html body #mainView details.more-accordion[open]>summary.more-accordion-head:active .more-accordion-chevron{transform:rotate(180deg) scale(.94)!important}
-html.dark-theme body #mainView details.more-accordion .disclosure-title-wrap b{color:#eef1f6!important}
-html.dark-theme body #mainView details.more-accordion .disclosure-title-wrap small{color:#aab3c1!important}
-html.dark-theme body #mainView details.more-accordion .more-accordion-chevron{
- background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;
- box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important
-}
-html.dark-theme body #mainView details.more-accordion[open]>.more-accordion-head .more-accordion-chevron{
- box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important
-}
-html body #mainView details.more-accordion>summary.more-accordion-head:focus-visible{outline:2px solid var(--nm-accent,#9b83b5)!important;outline-offset:-3px!important}
-@media(prefers-reduced-motion:reduce){
- html body #mainView details.more-accordion .more-accordion-chevron{transition:none!important}
-}
-</style>
-
-</body></html>';
+ const html='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>История '+escHtml(name)+' — Малыш рядом</title></head><body><nav class="toolbar"><a class="back" href="'+returnUrl+'">← Назад в приложение</a><button onclick="window.print()">Сохранить отчёт в PDF</button><button class="secondary" onclick="if(navigator.share){navigator.share({title:document.title,text:\'Наша история из дневника «Малыш рядом»\'}).catch(()=>{});}else{alert(\'На этом устройстве поделиться можно после сохранения PDF.\')}">Поделиться</button></nav><main class="page"><section class="cover">'+photo+'<div class="cover-copy"><div class="brand">МАЛЫШ РЯДОМ · ДНЕВНИК ЗАБОТЫ И РАЗВИТИЯ</div><h1>'+escHtml(name)+'</h1><div class="age">'+escHtml(age)+'</div><div class="period">Наша история · '+dateFmt(start)+' — '+dateFmt(end)+'</div></div></section><p class="intro">Маленькие открытия, большие перемены и тысячи заботливых моментов. За этот период в нашей семейной летописи появилось '+rows.length+' записей — каждая хранит частичку нашей истории.</p><section class="metrics">'+stat('🍼',feeds.length,'кормлений отмечено')+stat('🌙',dur(sleepMinutes),'сна записано')+stat('🧸',activities.length,'активностей')+stat('⭐',milestones.length,'достижений')+'</section><section class="section"><h2>Наша история в цифрах</h2><p class="sub">За '+days+' '+(days===1?'день':days<5?'дня':'дней')+' ведения дневника · '+rows.length+' записей всего</p><div class="two-col"><div class="panel"><h3>Кормления</h3>'+feedRows+'<div class="detail-row"><span>Записано объёма</span><b>'+(feedAmounts.length?num(feedMl)+' мл':'—')+'</b></div></div><div class="panel"><h3>Сон</h3><div class="detail-row"><span>Завершённых снов</span><b>'+sleeps.length+'</b></div><div class="detail-row"><span>Средняя длительность</span><b>'+(sleeps.length?dur(sleepAvg):'—')+'</b></div><div class="detail-row"><span>Всего сна</span><b>'+dur(sleepMinutes)+'</b></div><div class="detail-row"><span>Смен подгузника</span><b>'+diapers.length+'</b></div></div></div></section><section class="section"><h2>Ритм нашей жизни</h2><p class="sub">Все записи дневника по месяцам за последние шесть месяцев</p><div class="months">'+monthHtml+'</div></section><section class="section"><h2>Как мы растём</h2><p class="sub">Последние сохранённые измерения</p>'+growthHtml+'</section><section class="section"><h2>Маленькие победы</h2><p class="sub">Достижения, которые хочется сохранить</p><div class="milestones">'+milestoneHtml+'</div></section><section class="section"><h2>Моменты вместе</h2><p class="sub">Недавние занятия и активности</p><div class="panel">'+activityHtml+'</div></section><div class="footer"><span>Создано с заботой в приложении <strong>«Малыш рядом»</strong></span><span>'+dateFmt(now())+'</span></div><p class="privacy">Отчёт сформирован из записей семейного дневника. Медицинские выводы не делаются.</p></main><script id="disable-ios-zoom">(()=>{const stopZoom=e=>{if(e.cancelable)e.preventDefault()};document.addEventListener("gesturestart",stopZoom,{passive:false});document.addEventListener("gesturechange",stopZoom,{passive:false});document.addEventListener("gestureend",stopZoom,{passive:false});})();<\/script>\n</body></html>';
  w.document.open();w.document.write(html);w.document.close();
 }
 function clearData(){if(!confirm('Точно удалить ВСЮ историю и настройки? Сначала скачайте резервную копию, если данные могут понадобиться.'))return;if(!confirm('Последнее подтверждение: очистить данные Мирославочки на этом устройстве?'))return;state=defaults();persist(true);render();notify('Локальные данные очищены');}
