@@ -255,3 +255,33 @@ html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.stor
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::after{content:none!important;display:none!important;}html body #mainView .cal-arrow.cal-arrow.cal-arrow::before,
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}/* Journal day-shift: the same round arrow key as the calendar (chevron engraved inside the key) */
 html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{content:none!important;display:none!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;margin:0!important;align-self:center!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{display:block!important;position:static!important;inset:auto!important;margin:0!important;}
+
+/* MORE TAB DISCLOSURE BUTTONS — v2.10.36
+   Visual-only styling. Native details/summary disclosure behavior is untouched. */
+html body #mainView details.settings-card.disclosure > summary{
+  -webkit-tap-highlight-color:transparent!important;
+}
+html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{
+  position:relative!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;
+  display:grid!important;place-items:center!important;border-radius:50%!important;background:#e8ebf0!important;color:#6b4f88!important;
+  font-size:0!important;line-height:0!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;
+  transform:none!important;transition:box-shadow .2s ease,background .2s ease!important;
+}
+html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron::before{
+  content:""!important;display:block!important;width:8px!important;height:8px!important;
+  border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;
+  transform:translateY(-2px) rotate(45deg)!important;transition:transform .3s ease!important;
+}
+html body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron{
+  box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important;
+}
+html body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron::before{transform:translateY(2px) rotate(225deg)!important}
+html body #mainView details.settings-card.disclosure > summary:active > .disclosure-chevron{
+  box-shadow:inset 2px 2px 5px rgba(120,130,150,.24),inset -2px -2px 5px rgba(255,255,255,.8)!important;
+}
+html.dark-theme body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{
+  background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;
+  box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important;
+}
+html.dark-theme body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
+@media(prefers-reduced-motion:reduce){html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron::before{transition:none!important}}
