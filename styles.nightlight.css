@@ -95,3 +95,10 @@
 /* Time: transparent gradient digits, light and airy. */
 #nightLightOverlay #nrStage .nr-count{font-size:4.2cqw!important;font-weight:600!important;letter-spacing:.12em!important;font-variant-numeric:tabular-nums!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(180deg,rgba(168,126,78,.22),rgba(138,98,56,.72))!important;-webkit-background-clip:text!important;background-clip:text!important;text-shadow:none!important;opacity:1!important}
 #nightLightOverlay #nrScreen .nr-power svg{stroke:#a8825a!important;stroke-width:2.2!important}
+
+/* One colour for every label and icon: the gold-brown of the dial icons. */
+#nightLightOverlay #nrStage .nr-back svg{stroke:#a8825a!important}
+#nightLightOverlay #nrStage details.nr-menu>summary{color:#a8825a!important}
+#nightLightOverlay #nrStage .nr-title,#nightLightOverlay #nrStage .nr-title strong,#nightLightOverlay #nrStage .nr-title span{color:#a8825a!important}
+#nlTimerProgress,#nlVolumeFill{stroke:#a8825a!important}
+#nightLightOverlay #nrStage .nr-count{font-size:6.6cqw!important;color:#a8825a!important;-webkit-text-fill-color:#a8825a!important;background:none!important;opacity:.92!important;letter-spacing:.08em!important}
