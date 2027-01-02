@@ -44,3 +44,48 @@ html body #mainView .calm-unified-panel>.night-toggle-inline svg{
 html.dark-theme body #mainView .calm-unified-panel>.night-toggle-inline{
   background:var(--tile-bg)!important;color:var(--tile-ink)!important;box-shadow:var(--tile-shadow)!important;
 }
+
+
+/* 2.10.21 — clean, readable sound and lullaby controls.
+   Remove layered neumorphic/engraved effects that make labels look doubled,
+   especially against the dark palette. Keep a simple pressed-state cue. */
+html body #mainView button.calm-sound,
+html body #mainView button.calm-melody,
+html.dark-theme body #mainView button.calm-sound,
+html.dark-theme body #mainView button.calm-melody{
+  box-shadow:none!important;
+  text-shadow:none!important;
+  -webkit-text-shadow:none!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  color:var(--tile-ink)!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:geometricPrecision!important;
+}
+html body #mainView button.calm-sound svg,
+html body #mainView button.calm-melody svg,
+html.dark-theme body #mainView button.calm-sound svg,
+html.dark-theme body #mainView button.calm-melody svg{
+  filter:none!important;
+  -webkit-filter:none!important;
+  text-shadow:none!important;
+}
+html body #mainView button.calm-sound[aria-pressed="true"],
+html body #mainView button.calm-melody[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-sound[aria-pressed="true"],
+html.dark-theme body #mainView button.calm-melody[aria-pressed="true"]{
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+  background:var(--tile-sunk-bg,var(--tile-bg))!important;
+  color:var(--tile-accent)!important;
+}
+html body #mainView button.calm-sound:active,
+html body #mainView button.calm-melody:active,
+html.dark-theme body #mainView button.calm-sound:active,
+html.dark-theme body #mainView button.calm-melody:active{
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
