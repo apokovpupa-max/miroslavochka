@@ -142,3 +142,24 @@ html body #mainView section.settings-card.share-app-card button.action-btn.prima
 html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action.share-app-action[data-share-app]:focus-visible{
   outline:2px solid currentColor!important;outline-offset:3px!important;
 }
+
+/* Sleep section: one old-style key switch for lullabies / noise (neumorphic, both themes),
+   and clear spacing between the night button and the switch. */
+html body .night-toggle.night-toggle-inline{margin:0 0 22px!important}
+html body .sound-mode-switch{position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;
+  margin:0 0 20px!important;padding:6px!important;border:0!important;border-radius:999px!important;
+  background:#e3e8ef!important;box-shadow:inset 4px 4px 9px rgba(163,177,198,.55),inset -4px -4px 9px rgba(255,255,255,.92)!important;overflow:visible!important}
+html body .sound-mode-switch .sound-mode-thumb{display:none!important}
+html body .sound-mode-switch button{position:relative!important;z-index:1!important;min-height:52px!important;height:52px!important;margin:0!important;
+  padding:0 12px!important;border:0!important;border-radius:999px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  background:#e9edf3!important;color:#6f7584!important;font:inherit!important;font-size:15px!important;font-weight:700!important;white-space:nowrap!important;
+  box-shadow:5px 5px 10px rgba(163,177,198,.55),-5px -5px 10px rgba(255,255,255,.92)!important;transform:none!important;transition:box-shadow .18s ease,color .18s ease!important}
+html body .sound-mode-switch button[aria-pressed="true"]{background:#e3e8ef!important;color:#5b4a73!important;
+  box-shadow:inset 4px 4px 8px rgba(163,177,198,.6),inset -4px -4px 8px rgba(255,255,255,.88)!important}
+html body .sound-mode-switch button span{font-size:16px!important;line-height:1!important;width:auto!important;height:auto!important;display:inline!important}
+html body .sound-mode-switch button span .qp-svg{width:18px!important;height:18px!important}
+html.dark-theme body .sound-mode-switch{background:#1f232d!important;box-shadow:inset 4px 4px 9px #161921,inset -3px -3px 8px #2a2f3b!important}
+html.dark-theme body .sound-mode-switch button{background:#2a303d!important;color:#a9b0c0!important;
+  box-shadow:4px 4px 9px #161921,-3px -3px 8px #30364a!important}
+html.dark-theme body .sound-mode-switch button[aria-pressed="true"]{background:#232936!important;color:#d6c6ee!important;
+  box-shadow:inset 3px 3px 7px #161921,inset -2px -2px 6px #2e3445!important}
