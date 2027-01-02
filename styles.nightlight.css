@@ -85,3 +85,9 @@
 
 /* Centre playback button: transparent hit area, artwork glyph stays visible. */
 #nightLightOverlay #nrScreen .nr-play.nr-play{background:transparent!important;box-shadow:none!important;border:0!important}
+
+/* Countdown: a bit larger, muted tone. Power button: drawn symbol instead of the text glyph. */
+#nightLightOverlay #nrStage .nr-count{color:#a39083!important;font-size:3.9cqw!important;opacity:.9!important;text-shadow:none!important}
+#nightLightOverlay #nrScreen .nr-power::after{content:none!important}
+#nightLightOverlay #nrScreen .nr-power svg{width:52%;height:52%;fill:none;stroke:#8a6238;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#nightLightOverlay #nrScreen .nr-power[aria-pressed="false"] svg{stroke:#7d776f}
