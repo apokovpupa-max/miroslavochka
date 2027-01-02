@@ -75,3 +75,5 @@
 }
 #nightLightOverlay #nrStage .nr-power::after{content:"⏻"!important;display:grid!important;place-items:center!important}
 #nightLightOverlay #nrStage [role="slider"]:focus-visible{outline:3px solid var(--night-accent,#9b765b);outline-offset:6px;border-radius:16px}
+
+#nightLightOverlay #nrStage .nr-count[hidden]{display:none!important}
