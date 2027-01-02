@@ -117,7 +117,7 @@ html body #mainView .dev-age-card .dev-age-number {
 
 /* Share app: one accent action in the neumorphic style.
    Light theme: burgundy. Dark theme: blue. Raised face, press-in on :active. */
-html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]{
+html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action.share-app-action[data-share-app]{
   appearance:none!important;-webkit-appearance:none!important;
   border:0!important;border-radius:18px!important;
   min-height:60px!important;height:60px!important;padding:0 22px!important;
@@ -129,16 +129,16 @@ html body #mainView section.settings-card.share-app-card button.action-btn.prima
   box-shadow:6px 6px 14px rgba(125,26,44,.28),-5px -5px 12px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.22)!important;
   transition:box-shadow .18s ease,transform .18s ease!important;
 }
-html.dark-theme body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]{
+html.dark-theme body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action.share-app-action[data-share-app]{
   background:linear-gradient(145deg,#2f5fb0,#1b3d7a)!important;
   background-color:#1b3d7a!important;background-image:linear-gradient(145deg,#2f5fb0,#1b3d7a)!important;
   color:#e8f0ff!important;-webkit-text-fill-color:#e8f0ff!important;
   box-shadow:6px 6px 14px rgba(3,8,22,.55),-4px -4px 10px rgba(80,120,200,.16),inset 0 1px 0 rgba(255,255,255,.10)!important;
 }
-html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]:active{
+html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action.share-app-action[data-share-app]:active{
   box-shadow:inset 4px 4px 9px rgba(0,0,0,.32),inset -3px -3px 7px rgba(255,255,255,.14)!important;
   transform:scale(.985)!important;
 }
-html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]:focus-visible{
+html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action.share-app-action[data-share-app]:focus-visible{
   outline:2px solid currentColor!important;outline-offset:3px!important;
 }
