@@ -488,6 +488,7 @@ function updateNightTimerUI(){
  if(arc){arc.setAttribute('aria-valuenow',String(nightTimerMinutes));arc.setAttribute('aria-valuetext',nightTimerMinutes+' минут');}
 }
 function setNightTimer(minutes){
+ nightTimerDragging=false;
  nightTimerMinutes=Math.max(0,Math.min(60,Math.round(Number(minutes)||0)));
  clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=nightTimerMinutes?Date.now()+nightTimerMinutes*60000:0;updateNightTimerUI();
  if(nightTimerDeadline)nightTimerInterval=setInterval(()=>{if(Date.now()>=nightTimerDeadline){clearInterval(nightTimerInterval);nightTimerInterval=null;nightTimerDeadline=0;nightTimerMinutes=0;stopCalmSound();stopAnimalSound();nightLightPowerOn=false;applyNightLight();notify('Таймер завершён — ночник и все звуки выключены');}else updateNightTimerUI();},250);
