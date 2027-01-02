@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.63">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.64">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.10.63">
-<link rel="stylesheet" href="styles.buttons.css?v=2.10.63">
+<link rel="stylesheet" href="styles.css?v=2.10.64">
+<link rel="stylesheet" href="styles.buttons.css?v=2.10.64">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.63">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.63';
+const APP_VERSION='2.10.64';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -2345,13 +2345,13 @@ html body #mainView .dev-stage>summary .disclosure-icon{box-shadow:none!importan
  document.addEventListener('pointerdown',function(e){
   var sw=e.target.closest&&e.target.closest('.sound-mode-switch'); if(!sw) return;
   var r=sw.getBoundingClientRect(), th=sw.querySelector('.sound-mode-thumb'), tr=th?th.getBoundingClientRect():null;
-  drag={sw:sw,thumb:th,x0:e.clientX,w:r.width,start:tr?tr.left-r.left:0,id:e.pointerId,moved:false};
+  drag={sw:sw,thumb:th,x0:e.clientX,w:r.width,start:tr?tr.left-r.left:6,id:e.pointerId,moved:false};
  },{passive:true});
  document.addEventListener('pointermove',function(e){
   if(!drag||e.pointerId!==drag.id) return;
   var dx=e.clientX-drag.x0; if(Math.abs(dx)>6) drag.moved=true;
   if(!drag.moved||!drag.thumb) return;
-  var min=8, max=drag.w-8-52, x=Math.max(min,Math.min(max,drag.start+dx));
+  var min=6, max=drag.w/2-6, x=Math.max(min,Math.min(max,drag.start+dx));
   drag.thumb.style.transition='none'; drag.thumb.style.left=x+'px';
  },{passive:true});
  function end(e){
@@ -2359,8 +2359,8 @@ html body #mainView .dev-stage>summary .disclosure-icon{box-shadow:none!importan
   var d=drag; drag=null;
   if(d.thumb){d.thumb.style.transition=''; d.thumb.style.left='';}
   if(!d.moved) return;
-  var centre=d.start+(e.clientX-d.x0)+26;
-  var toNoise=centre>d.w/2;
+  var pos=d.start+(e.clientX-d.x0);
+  var toNoise=pos>d.w/4;
   var btn=d.sw.querySelector(toNoise?'button[data-sound-mode="noise"]':'button[data-sound-mode="lullabies"]');
   if(btn&&btn.getAttribute('aria-pressed')!=='true') btn.click();
  }

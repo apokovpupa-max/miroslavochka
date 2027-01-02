@@ -199,3 +199,16 @@ html body #mainView .qp-btn.night-toggle-inline{width:100%!important;margin:0 0 
 
 /* Calendar: day numbers about 70-75% larger; cells taller so the numbers and note dot stay inside. */
 html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell{font-size:19px!important;line-height:1!important;height:50px!important;min-height:50px!important;padding:0!important;overflow:visible!important}
+
+/* Sleep switch v4 (reference concept): recessed track, one raised plate covering one half.
+   Plate slides between the note (lullabies) and the wave (noise); swipe moves it with the finger. */
+html body #mainView .sound-mode-switch{height:72px!important;min-height:72px!important;border-radius:999px!important;background:#e6eaf0!important;box-shadow:inset 4px 4px 10px rgba(163,177,198,.5),inset -4px -4px 10px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.9)!important;padding:0!important}
+html body #mainView .sound-mode-switch .sound-mode-thumb{top:6px!important;bottom:6px!important;left:6px!important;right:auto!important;width:calc(50% - 6px)!important;height:auto!important;border-radius:999px!important;background:linear-gradient(145deg,#fcfdfe,#edf1f6)!important;box-shadow:6px 6px 12px rgba(163,177,198,.45),-5px -5px 10px rgba(255,255,255,.95),inset 0 1px 0 rgba(255,255,255,.9)!important;transition:left .38s cubic-bezier(.3,.7,.2,1)!important;transform:none!important}
+html body #mainView .sound-mode-switch .sound-mode-thumb.is-noise{left:50%!important;transform:none!important}
+html body #mainView .sound-mode-switch .sound-mode-thumb::after{display:none!important}
+html body #mainView .sound-mode-switch button .sm-ic{stroke:#9aa3b3!important;stroke-width:1.6!important;filter:drop-shadow(1px 1px 0 #ffffff) drop-shadow(-1px -1px 0 rgba(160,168,180,.35))!important}
+html body #mainView .sound-mode-switch button[aria-pressed="true"] .sm-ic{stroke:#8a93a4!important}
+html.dark-theme body #mainView .sound-mode-switch{background:#1c2029!important;box-shadow:inset 4px 4px 10px #151820,inset -4px -4px 10px #262c39!important}
+html.dark-theme body #mainView .sound-mode-switch .sound-mode-thumb{background:linear-gradient(145deg,#3b4354,#2a303d)!important;box-shadow:6px 6px 12px #12151c,-5px -5px 10px #313849,inset 0 1px 0 rgba(255,255,255,.06)!important}
+html.dark-theme body #mainView .sound-mode-switch button .sm-ic{stroke:#7d8699!important;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35))!important}
+html.dark-theme body #mainView .sound-mode-switch button[aria-pressed="true"] .sm-ic{stroke:#a9b2c4!important}
