@@ -800,3 +800,23 @@ html.dark-theme body #mainView button[data-animal-sound][aria-pressed="false"]{
   background:var(--tile-bg)!important;color:var(--tile-ink)!important;
   box-shadow:var(--tile-shadow)!important;transform:none!important;
 }
+
+/* Start / finish tiles in the event chooser: same tile as the home screen,
+   icon in an inset disc with the accent glyph, label centred and larger */
+html body #modalRoot .quick-choices{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important;margin-top:10px!important}
+html body #modalRoot .quick-choices .quick-choice.quick-choice.quick-choice{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;
+  min-height:168px!important;padding:20px 14px!important;margin:0!important;border:0!important;border-radius:24px!important;
+  background:var(--tile-bg)!important;color:var(--tile-ink)!important;box-shadow:var(--tile-shadow)!important;text-align:center!important;
+}
+html body #modalRoot .quick-choices .quick-choice > span:first-child{
+  width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:50%!important;display:grid!important;place-items:center!important;
+  background:var(--tile-bg)!important;box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;
+}
+html.dark-theme body #modalRoot .quick-choices .quick-choice > span:first-child{box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.04)!important}
+html body #modalRoot .quick-choices .quick-choice > span:first-child svg{width:28px!important;height:28px!important;stroke:var(--tile-accent)!important;fill:none!important;display:block!important;margin:0!important}
+html body #modalRoot .quick-choices .chooser-label{font-size:20px!important;font-weight:800!important;line-height:1.15!important;text-align:center!important;color:var(--tile-ink)!important;display:block!important;width:100%!important}
+html body #modalRoot .quick-choices .quick-choice:active{transform:translateY(3px)!important;box-shadow:var(--tile-sunk)!important}
+/* stronger selectors: two tiles side by side, label centred on both axes */
+html body #modalRoot .quick-choices.quick-choices{display:grid!important;grid-template-columns:1fr 1fr!important;flex-direction:row!important;gap:14px!important}
+html body #modalRoot .quick-choices .quick-choice.quick-choice.quick-choice .chooser-label.chooser-label{text-align:center!important;justify-self:center!important;align-self:center!important;margin:0 auto!important;padding:0!important}
