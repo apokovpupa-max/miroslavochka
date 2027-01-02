@@ -443,7 +443,7 @@ function enhanceDevelopmentStages(){
   const title=summary.querySelector('b');
   const meta=summary.querySelector(':scope > span');
   if(!title||!meta)return;
-  const titleText=title.textContent.trim();
+  const titleText=Array.from(title.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const metaText=Array.from(meta.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const current=title.querySelector('.dev-current-tag');
   summary.className='ms-head milestone-stage-head';
