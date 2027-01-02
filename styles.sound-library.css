@@ -176,3 +176,56 @@ html body #mainView button.calm-melody > b{
   letter-spacing:0!important;
   white-space:normal!important;
 }
+
+/* 2.10.25 — sleep-section disclosure buttons reuse the exact milestone accordion treatment. */
+html body #mainView .sleep-disclosure{padding:0!important;overflow:hidden!important}
+html body #mainView .sleep-disclosure>.sleep-accordion-head{
+ width:100%!important;min-height:64px!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;margin:0!important;padding:14px 16px 14px 20px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;
+ cursor:pointer!important;list-style:none!important;-webkit-tap-highlight-color:transparent!important;
+}
+html body #mainView .sleep-accordion-head::-webkit-details-marker{display:none!important}
+html body #mainView .sleep-accordion-head::marker{content:""!important}
+html body #mainView .sleep-accordion-head .ms-title{
+ flex:1 1 auto!important;min-width:0!important;font-size:16px!important;font-weight:800!important;
+ line-height:1.2!important;color:#2b3340!important;
+}
+html body #mainView .sleep-accordion-head .ms-meta{
+ flex:0 1 auto!important;max-width:38%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ white-space:nowrap!important;font-size:11px!important;font-weight:700!important;color:var(--muted,#89808d)!important;
+}
+html body #mainView .sleep-accordion-head .ms-chev{
+ flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;
+ display:grid!important;place-items:center!important;background:#e8ebf0!important;color:#6b4f88!important;
+ box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;
+ transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important;
+}
+html body #mainView .sleep-accordion-head .ms-chev svg{width:18px!important;height:18px!important;display:block!important;margin:0!important}
+html body #mainView .sleep-disclosure[open]>.sleep-accordion-head .ms-chev{
+ transform:rotate(180deg)!important;
+ box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important;
+}
+html body #mainView .sleep-accordion-head:active .ms-chev{transform:scale(.94)!important}
+html body #mainView .sleep-disclosure[open]>.sleep-accordion-head:active .ms-chev{transform:rotate(180deg) scale(.94)!important}
+html body #mainView .sleep-disclosure>.ms-body{
+ display:grid!important;grid-template-rows:0fr!important;
+ transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)!important;
+}
+html body #mainView .sleep-disclosure[open]>.ms-body{grid-template-rows:1fr!important}
+html body #mainView .sleep-disclosure>.ms-body>.ms-inner{min-height:0!important;overflow:hidden!important}
+html body #mainView .sleep-disclosure .sleep-disclosure-body{padding:0 12px 13px!important}
+html body #mainView .sleep-disclosure.story-panel .sleep-disclosure-body{padding:0 12px 13px!important}
+html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
+html.dark-theme body #mainView .sleep-accordion-head .ms-title{color:#eef1f6!important}
+html.dark-theme body #mainView .sleep-accordion-head .ms-chev{
+ background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;
+ box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important;
+}
+html.dark-theme body #mainView .sleep-disclosure[open]>.sleep-accordion-head .ms-chev{
+ box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #mainView .sleep-disclosure>.ms-body,
+ html body #mainView .sleep-accordion-head .ms-chev{transition:none!important}
+}
