@@ -196,3 +196,6 @@ html.dark-theme body #mainView .sound-mode-switch .sound-mode-thumb{background:l
 html.dark-theme body #mainView .sound-mode-switch button .sm-ic{stroke:#7d8699!important}
 html.dark-theme body #mainView .sound-mode-switch button[aria-pressed="true"] .sm-ic{stroke:#d6c6ee!important}
 html body #mainView .qp-btn.night-toggle-inline{width:100%!important;margin:0 0 22px!important;box-sizing:border-box!important}
+
+/* Calendar: day numbers about 70-75% larger; cells taller so the numbers and note dot stay inside. */
+html body #mainView .calendar-card .calendar-grid .day-cell.day-cell.day-cell{font-size:19px!important;line-height:1!important;height:50px!important;min-height:50px!important;padding:0!important;overflow:visible!important}
