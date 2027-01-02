@@ -153,3 +153,26 @@ html.dark-theme body #mainView button.sound-timer-preset[aria-pressed="true"]{
   color:var(--tile-accent)!important;
   -webkit-text-fill-color:currentColor!important;
 }
+
+
+/* 2.10.23 — centre and enlarge sound/lullaby card titles. */
+html body #mainView button.calm-sound,
+html body #mainView button.calm-melody{
+  align-items:center!important;
+  text-align:center!important;
+}
+html body #mainView button.calm-sound > b,
+html body #mainView button.calm-melody > b{
+  display:block!important;
+  align-self:stretch!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0 3px!important;
+  text-align:center!important;
+  text-align-last:center!important;
+  font-size:clamp(15px,3.9vw,17px)!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+}
