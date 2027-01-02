@@ -1,4 +1,4 @@
-const CACHE_NAME = 'miroslavochka-pwa-2.10.10-offline';
+const CACHE_NAME = 'miroslavochka-pwa-2.10.11-offline';
 const APP_CACHE_PREFIX = 'miroslavochka-pwa-';
 const APP_SCOPE_URL = self.registration.scope;
 const INDEX_URL = new URL('index.html', APP_SCOPE_URL).href;
@@ -17,7 +17,7 @@ async function cacheShell() {
   }
 
   // Shell-level assets fetched during install: small, needed for the first offline launch.
-  const optionalFiles = ['styles.nightlight.css?v=2.10.10','styles.tiles.css?v=2.7.0','styles.sound-library.css?v=2.7.0','styles.keys.css?v=2.6.85','styles.css?v=2.7.3','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
+  const optionalFiles = ['styles.nightlight.css?v=2.10.11','styles.tiles.css?v=2.7.0','styles.sound-library.css?v=2.7.0','styles.keys.css?v=2.6.85','styles.css?v=2.7.3','styles.buttons.css?v=2.6.49','images/stories/emerald.jpg?v=u2',
     'images/stories/prostokvashino.jpg?v=u4',
     'images/stories/peppi.jpg?v=u2',
     'images/stories/flower.jpg?v=u4',
@@ -32,7 +32,7 @@ async function cacheShell() {
     'icons/apple-touch-icon.png?v=2.6.0',
     'icons/icon-192.png?v=2.6.0',
     'icons/icon-512.png?v=2.6.0',
-    'manifest.webmanifest?v=2.10.10',
+    'manifest.webmanifest?v=2.10.11',
     'development-facts.js?v=2.6.14',
     'recover.html'];
   await Promise.allSettled(optionalFiles.map(async path => {
@@ -156,25 +156,27 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    // Network first, so a freshly published index.html is shown on the first launch.
+    // The cached shell is used when the network is slow (2.5 s) or offline.
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const scopeWithoutSlash = APP_SCOPE_URL.replace(/\/$/, '');
-      const cached = await cache.match(INDEX_URL)
-        || await cache.match(APP_SCOPE_URL)
-        || (scopeWithoutSlash ? await cache.match(scopeWithoutSlash) : null);
-      const refresh = fetch(new Request(INDEX_URL, { cache: 'no-cache' })).then(async response => {
+      const fetchFresh = fetch(new Request(INDEX_URL, { cache: 'no-cache' })).then(async response => {
         if (response.ok) {
           await cache.put(INDEX_URL, response.clone());
           await cache.put(APP_SCOPE_URL, response.clone());
         }
         return response;
       }).catch(() => null);
-      if (cached) {
-        event.waitUntil(refresh);
-        return cached;
-      }
-      const fresh = await refresh;
-      if (fresh) return fresh;
+      const timeout = new Promise(resolve => setTimeout(() => resolve(null), 2500));
+      const fresh = await Promise.race([fetchFresh, timeout]);
+      if (fresh && fresh.ok) return fresh;
+      const cached = await cache.match(INDEX_URL)
+        || await cache.match(APP_SCOPE_URL)
+        || (scopeWithoutSlash ? await cache.match(scopeWithoutSlash) : null);
+      if (cached) return cached;
+      const late = await fetchFresh;
+      if (late) return late;
       const recovery = await caches.match(new URL('recover.html', APP_SCOPE_URL).href);
       if (recovery) return recovery;
       return Response.error();
