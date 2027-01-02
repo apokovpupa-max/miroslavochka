@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.7.0">
-<link rel="stylesheet" href="styles.nightlight.css?v=2.8.3">
+<link rel="stylesheet" href="styles.nightlight.css?v=2.8.4">
 
 
 
@@ -235,7 +235,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.8.3';
+const APP_VERSION='2.8.4';
 let developmentOpenStages=new Set();
 let sleepOpenPanels=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
@@ -478,7 +478,13 @@ function applyNightLight(){
 function setNightHue(value){const hue=Math.max(0,Math.min(360,Number(value)||0));nightLightColor='hsl('+hue+' 82% 68%)';applyNightLight();}
 function bindNightArc(id,pathId,inputId,ratioToValue,onValue){
  const control=document.getElementById(id),path=document.getElementById(pathId),input=document.getElementById(inputId);if(!control||!path||!input)return;
- let active=false,pointer=null;const apply=e=>{const v=ratioToValue(svgPathRatio(path,e));input.value=String(v);onValue(v);};
+ const CX=378,CY=635,TAU=Math.PI*2,wrap=a=>{a%=TAU;if(a>Math.PI)a-=TAU;if(a<=-Math.PI)a+=TAU;return a;};
+ const sP=path.getPointAtLength(0),eP=path.getPointAtLength(path.getTotalLength());
+ const aS=Math.atan2(CY-sP.y,sP.x-CX),aE=Math.atan2(CY-eP.y,eP.x-CX),span=wrap(aE-aS)||1;
+ const ratioFromEvent=e=>{const pt=svgLocalPoint(path.ownerSVGElement,e);const a=Math.atan2(CY-pt.y,pt.x-CX);const r=wrap(a-aS)/span;return Math.max(0,Math.min(1,r));};
+ let active=false,pointer=null,raf=0,pending=null;
+ const flush=()=>{raf=0;if(pending===null)return;const v=ratioToValue(pending);pending=null;input.value=String(v);onValue(v);};
+ const apply=e=>{pending=ratioFromEvent(e);if(!raf)raf=requestAnimationFrame(flush);};
  control.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;control.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});
  control.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)apply(e);});
  const end=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;active=false;pointer=null;};control.addEventListener('pointerup',end);control.addEventListener('pointercancel',end);
@@ -487,7 +493,7 @@ function bindNightArc(id,pathId,inputId,ratioToValue,onValue){
 buildNightDialMarks();
 bindNightArc('nightLightDial','nlBrightnessPath','nightLightLevelInput',r=>Math.round(r*100),v=>{nightLightLevel=v/100;applyNightLight();});
 bindNightArc('nightTimerArc','nlTimerPath','nightTimerScale',r=>Math.round(r*60),v=>setNightTimer(v));
-(function bindHueDrag(){const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath');if(!el||!p)return;let active=false,pointer=null;const length=p.getTotalLength(),samples=Array.from({length:241},(_,i)=>{const q=p.getPointAtLength(length*i/240);return{x:q.x,y:q.y,ratio:i/240};});const readRatio=e=>{const svg=p.ownerSVGElement,pt=svgLocalPoint(svg,e),m=svg.getScreenCTM();let best=Infinity,ratio=0;for(const q of samples){const dx=q.x-pt.x,dy=q.y-pt.y,sx=m.a*dx+m.c*dy,sy=m.b*dx+m.d*dy,d=sx*sx+sy*sy;if(d<best){best=d;ratio=q.ratio;}}return ratio;};const apply=e=>setNightHue(Math.round(readRatio(e)*360));el.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;el.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});el.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)apply(e);});const end=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;active=false;pointer=null;};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);})();
+(function bindHueDrag(){const el=document.getElementById('nlHueArc'),p=document.getElementById('nlHuePath');if(!el||!p)return;let active=false,pointer=null,raf=0,pending=null;const CX=378,CY=650;const ratioFromEvent=e=>{const svg=p.ownerSVGElement,pt=svgLocalPoint(svg,e),dx=pt.x-CX,dy=CY-pt.y;if(dy<0)return dx>=0?1:0;const theta=Math.atan2(dy,dx);return Math.max(0,Math.min(1,(Math.PI-theta)/Math.PI));};const flush=()=>{raf=0;if(pending===null)return;const hue=Math.round(pending*360);pending=null;setNightHue(hue);};const apply=e=>{pending=ratioFromEvent(e);if(!raf)raf=requestAnimationFrame(flush);};el.addEventListener('pointerdown',e=>{active=true;pointer=e.pointerId;el.setPointerCapture?.(e.pointerId);apply(e);e.preventDefault();});el.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)apply(e);});const end=e=>{if(pointer!==null&&e&&e.pointerId!==pointer)return;active=false;pointer=null;};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);})();
 document.getElementById('nightHueScale')?.addEventListener('input',e=>setNightHue(e.target.value));
 document.getElementById('nightLightLevelInput')?.addEventListener('input',e=>{nightLightLevel=Math.max(0,Math.min(100,Number(e.target.value)||0))/100;applyNightLight();});
 document.getElementById('nightTimerScale')?.addEventListener('input',e=>setNightTimer(e.target.value));
