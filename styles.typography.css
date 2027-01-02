@@ -93,3 +93,23 @@ html body #mainView .dev-fact-card h3 {
   font-weight:700;
   letter-spacing:-.02em;
 }
+
+
+/* Age and daily-fact cards: force the unified family on every text node. */
+html body #mainView .dev-age-card,
+html body #mainView .dev-age-card *,
+html body #mainView .dev-fact-card,
+html body #mainView .dev-fact-card * {
+  font-family:var(--app-font)!important;
+  font-synthesis:none!important;
+}
+html body #mainView .dev-age-card .dev-age-kicker,
+html body #mainView .dev-fact-card .dev-fact-kicker {
+  font-weight:800!important;
+  letter-spacing:.08em!important;
+}
+html body #mainView .dev-age-card .dev-age-number {
+  font-weight:800!important;
+  letter-spacing:-.025em!important;
+  font-variant-numeric:tabular-nums;
+}
