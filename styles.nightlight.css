@@ -81,3 +81,7 @@
 /* Centre playback control: transparent hit area over the artwork, no shadow. */
 #nightLightOverlay #nrScreen .nr-center{position:absolute!important;display:block!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:50%!important;cursor:pointer;z-index:4!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #nightLightOverlay #nrScreen .nr-center:focus-visible{outline:3px solid var(--night-accent,#b78a54)!important;outline-offset:3px!important}
+
+/* Centre play/pause glyph: solid accent so it reads on the pastel dome. */
+#nightLightOverlay #nrScreen .nr-tri path:last-child{fill:#8a6238!important;stroke:none!important}
+#nightLightOverlay #nrScreen .nr-pause{fill:#8a6238!important;stroke:none!important}
