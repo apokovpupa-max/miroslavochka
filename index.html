@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.76">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.77">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.10.76">
-<link rel="stylesheet" href="styles.buttons.css?v=2.10.76">
+<link rel="stylesheet" href="styles.css?v=2.10.77">
+<link rel="stylesheet" href="styles.buttons.css?v=2.10.77">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.76">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.77">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.76';
+const APP_VERSION='2.10.77';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -402,7 +402,7 @@ function renderToday(){
 const QP_TYPE_KEY={feeding:'feeding',sleep:'sleep',diaper:'diaper',gas:'gas',note:'note',health:'health',pumping:'pumping',growth:'growth',activity:'activity',milestone:'milestone',vaccination:'vaccinations',vaccinations:'vaccinations'};
 function eventCard(e,showDate=false){const t=TYPES[e.type]||TYPES.note;return `<div class="event-row" data-event="${esc(e.id)}" role="button" tabindex="0" aria-label="${esc(eventTitle(e))}, ${fmtFull(e.startAt)}, ${fmtTime(e.startAt)}. Открыть запись"><div class="event-icon">${qpIcon(QP_TYPE_KEY[e.type]||'note')}</div><div class="event-main"><div class="event-title">${esc(eventTitle(e))}</div><div class="event-detail">${esc(eventDetail(e))}</div></div><div class="event-time">${showDate?`${fmtFull(e.startAt)}<br>`:''}${fmtTime(e.startAt)}</div></div>`;}
 function historySearchResults(){const q=historyQuery.trim().toLocaleLowerCase('ru-RU');let ev=state.events.slice();if(!q)ev=ev.filter(e=>dateKey(e.startAt)===historyDate);if(historyFilter!=='all')ev=ev.filter(e=>e.type===historyFilter);if(q)ev=ev.filter(e=>[eventTitle(e),eventDetail(e),fmtFull(e.startAt),dateKey(e.startAt),e.createdBy||'',e.title||'',e.note||'',e.text||''].join(' ').toLocaleLowerCase('ru-RU').includes(q));return ev.sort((a,b)=>new Date(b.startAt)-new Date(a.startAt));}
-function renderHistory(){const d=new Date(historyDate+'T12:00:00'),q=historyQuery.trim(),ev=historySearchResults();document.getElementById('mainView').innerHTML=`<div class="view-title">Журнал ребёнка</div><p class="view-sub">Ищите записи по названию, заметкам, дате или тому, кто их добавил.</p><div class="field history-search"><label for="historySearch">Поиск по всему дневнику</label><input id="historySearch" type="search" value="${esc(historyQuery)}" placeholder="Например: ночной сон, смесь, температура" autocomplete="off"></div>${q?'':`<div class="toolbar"><button class="pill-btn" data-day-shift="-1">← Предыдущий</button><div class="day-label">${fmtFull(d)}</div><button class="pill-btn" data-day-shift="1">Следующий →</button></div>`}<div class="filter-row">${[['all','Все'],['feeding','Кормление'],['sleep','Сон'],['diaper','Туалет'],['gas','Газики'],['note','Заметки'],['health','Здоровье']].map(([v,l])=>`<button class="filter ${historyFilter===v?'active':''}" data-filter="${v}">${v==='all'?qpIcon('all'):qpIcon(v==='diaper'?'diaper':v)}<span>${l}</span></button>`).join('')}</div><div class="inline-help" id="historyCount">${q?'Найдено':'Записей за день'}: ${ev.length}</div>${(()=>{const last=state.events.filter(e=>e.type==='growth'&&(e.weight||e.height||e.head)).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];return `<section class="settings-card measurements-card"><div class="settings-title">Последние измерения</div><div class="profile-grid"><div class="profile-info"><span>Вес</span><b>${last?.weight?fmtKg(last.weight):'Пока нет данных'}</b></div><div class="profile-info"><span>Рост</span><b>${last?.height?`${last.height} см`:'Пока нет данных'}</b></div>${last?.head?`<div class="profile-info"><span>Окружность головы</span><b>${last.head} см</b></div>`:''}</div></section>`})()}<div class="timeline" id="historyResults">${ev.length?ev.map(e=>eventCard(e,!!q)).join(''):`<div class="empty"><div class="empty-icon">${qpIcon('activity')}</div>${q?'Ничего не найдено. Попробуйте другое слово.':'За этот день записей нет.'}</div>`}</div>`;}
+function renderHistory(){const d=new Date(historyDate+'T12:00:00'),q=historyQuery.trim(),ev=historySearchResults();document.getElementById('mainView').innerHTML=`<div class="view-title">Журнал ребёнка</div><p class="view-sub">Ищите записи по названию, заметкам, дате или тому, кто их добавил.</p><div class="field history-search"><label for="historySearch">Поиск по всему дневнику</label><input id="historySearch" type="search" value="${esc(historyQuery)}" placeholder="Например: ночной сон, смесь, температура" autocomplete="off"></div>${q?'':`<div class="toolbar"><button class="pill-btn" data-day-shift="-1">← Предыдущий</button><div class="day-label">${fmtFull(d)}</div><button class="pill-btn" data-day-shift="1">Следующий →</button></div>`}<div class="filter-row jr-row" data-no-swipe>${[['all','Все'],['feeding','Кормление'],['sleep','Сон'],['diaper','Туалет'],['gas','Газики'],['note','Заметки'],['health','Здоровье']].map(([v,l])=>`<button class="jr-tile ${historyFilter===v?'is-on':''}" data-filter="${v}" style="background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important"><span class="jr-ic">${v==='all'?qpIcon('all'):qpIcon(v==='diaper'?'diaper':v)}</span><span class="jr-lb">${l}</span></button>`).join('')}</div><div class="inline-help" id="historyCount">${q?'Найдено':'Записей за день'}: ${ev.length}</div>${(()=>{const last=state.events.filter(e=>e.type==='growth'&&(e.weight||e.height||e.head)).sort((a,b)=>new Date(b.startAt)-new Date(a.startAt))[0];return `<section class="settings-card measurements-card"><div class="settings-title">Последние измерения</div><div class="profile-grid"><div class="profile-info"><span>Вес</span><b>${last?.weight?fmtKg(last.weight):'Пока нет данных'}</b></div><div class="profile-info"><span>Рост</span><b>${last?.height?`${last.height} см`:'Пока нет данных'}</b></div>${last?.head?`<div class="profile-info"><span>Окружность головы</span><b>${last.head} см</b></div>`:''}</div></section>`})()}<div class="timeline" id="historyResults">${ev.length?ev.map(e=>eventCard(e,!!q)).join(''):`<div class="empty"><div class="empty-icon">${qpIcon('activity')}</div>${q?'Ничего не найдено. Попробуйте другое слово.':'За этот день записей нет.'}</div>`}</div>`;}
 
 function eventTouchesRange(e,start,end){const a=new Date(e.startAt).getTime();if(!Number.isFinite(a))return false;const rawEnd=e.endAt?new Date(e.endAt).getTime():a;const b=Number.isFinite(rawEnd)?Math.max(a,rawEnd):a;return a<end&&b>=start;}
 function renderCalendar(){const noteDays=new Set(state.calendarNotes.map(n=>n.date));const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();let cells='';for(let i=0;i<42;i++){let day,month=m,year=y,muted=false;if(i<offset){day=prevDays-offset+i+1;month=m-1;muted=true;}else if(i>=offset+days){day=i-offset-days+1;month=m+1;muted=true;}else day=i-offset+1;if(month<0){month=11;year--;}if(month>11){month=0;year++;}const key=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;const dayStart=new Date(year,month,day).getTime(),dayEnd=new Date(year,month,day+1).getTime();const dayE=state.events.filter(e=>eventTouchesRange(e,dayStart,dayEnd));const weekdayIndex=(new Date(year,month,day).getDay()+6)%7;const genderClass=state.profile.gender==='female'?'weekday-female':state.profile.gender==='male'?'weekday-male':'weekday-neutral';const dayClass=weekdayIndex>=5?'weekend':genderClass;const types=[...new Set(dayE.map(e=>e.type==='feeding'?'feed':e.type==='sleep'?'sleep':e.type==='diaper'?'diaper':['health','growth'].includes(e.type)?'health':'other'))].slice(0,3);cells+=`<button class="day-cell ${dayClass} ${muted?'muted':''} ${key===dateKey(now())?'today':''} ${key===calendarDate?'selected':''} ${noteDays.has(key)?'has-note':''}" data-calendar-day="${key}" aria-label="${new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(new Date(year,month,day,12))}, ${dayE.length} событий${noteDays.has(key)?', есть заметка':''}" aria-pressed="${key===calendarDate}">${day}${types.length?`<span class="dots">${types.map(t=>`<i class="dot ${t==='feed'?'feed':t==='sleep'?'sleep':t==='diaper'?'diaper':t==='health'?'health':''}"></i>`).join('')}</span>`:''}</button>`;}
@@ -1126,7 +1126,7 @@ function psWheelHtml(){
  let items='';
  for(let v=1;v<=PS_WHEEL_MAX;v++) items+='<span class="ps-wheel-item" data-v="'+v+'">'+v+'</span>';
  return '<div class="ps-wheel-cap"><span>Период</span><b class="ps-wheel-val">'+developmentRange+' '+daysWord(developmentRange)+'</b></div>'+
-  '<div class="ps-wheel" role="slider" aria-label="Период, дней" aria-valuemin="1" aria-valuemax="'+PS_WHEEL_MAX+'" aria-valuenow="'+developmentRange+'"><div class="ps-wheel-track">'+items+'</div></div>';
+  '<div class="ps-wheel" data-no-swipe role="slider" aria-label="Период, дней" aria-valuemin="1" aria-valuemax="'+PS_WHEEL_MAX+'" aria-valuenow="'+developmentRange+'"><div class="ps-wheel-track">'+items+'</div></div>';
 }
 function personalStatsHtml(){
  const days=developmentRange, s=psSeries(days,developmentMetric);
@@ -1158,8 +1158,9 @@ function psAfterRender(){
   const lab=document.querySelector('.ps-wheel-val'); if(lab)lab.textContent=v+' '+daysWord(v); psHighlight(v);
   clearTimeout(psWheelTimer);
   psWheelTimer=setTimeout(function(){
-   if(v!==developmentRange){const y=window.scrollY;developmentRange=v;psSelected=null;renderDevelopment();window.scrollTo(0,y);}
-  },280);
+   w.scrollTo({left:(v-1)*PS_ITEM_W,behavior:'smooth'});
+   setTimeout(function(){if(v!==developmentRange){const y=window.scrollY;developmentRange=v;psSelected=null;renderDevelopment();window.scrollTo(0,y);}},360);
+  },140);
  },{passive:true});
 }
 document.addEventListener('click',function(e){
