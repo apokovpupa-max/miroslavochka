@@ -229,3 +229,54 @@ html.dark-theme body #mainView .sleep-disclosure[open]>.sleep-accordion-head .ms
  html body #mainView .sleep-disclosure>.ms-body,
  html body #mainView .sleep-accordion-head .ms-chev{transition:none!important}
 }
+
+
+/* 2.10.28 — age-stage disclosures use the milestone arrow, tinted with the stage accent. */
+html body #mainView .dev-stage>.milestone-stage-head{
+ width:100%!important;min-height:64px!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;margin:0!important;padding:14px 16px 14px 20px!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important;
+ cursor:pointer!important;list-style:none!important;-webkit-tap-highlight-color:transparent!important;
+}
+html body #mainView .milestone-stage-head::-webkit-details-marker{display:none!important}
+html body #mainView .milestone-stage-head::marker{content:""!important}
+html body #mainView .milestone-stage-head .ms-title{
+ flex:1 1 auto!important;min-width:0!important;font-size:15px!important;font-weight:800!important;
+ line-height:1.25!important;color:var(--nm-ink,var(--text,#2b3340))!important;
+}
+html body #mainView .milestone-stage-head .ms-meta{
+ flex:0 0 auto!important;white-space:nowrap!important;font-size:11px!important;font-weight:800!important;
+ color:var(--nm-muted,var(--muted,#89808d))!important;
+}
+html body #mainView .milestone-stage-head .ms-chev{
+ flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;
+ display:grid!important;place-items:center!important;
+ background:color-mix(in srgb,var(--nm-accent,#7d6494) 16%,var(--nm-bg,#ebe7e3))!important;
+ color:var(--nm-accent,#7d6494)!important;
+ border:1px solid color-mix(in srgb,var(--nm-accent,#7d6494) 38%,transparent)!important;
+ box-shadow:5px 5px 10px rgba(111,128,148,.16),-4px -4px 9px rgba(255,255,255,.62)!important;
+ transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important;
+}
+html body #mainView .milestone-stage-head .ms-chev svg{width:18px!important;height:18px!important;display:block!important}
+html body #mainView .dev-stage[open]>.milestone-stage-head .ms-chev{
+ transform:rotate(180deg)!important;
+ box-shadow:inset 3px 3px 7px rgba(111,128,148,.2),inset -3px -3px 7px rgba(255,255,255,.58)!important;
+}
+html body #mainView .milestone-stage-head:active .ms-chev{transform:scale(.94)!important}
+html body #mainView .dev-stage[open]>.milestone-stage-head:active .ms-chev{transform:rotate(180deg) scale(.94)!important}
+html.dark-theme body #mainView .milestone-stage-head .ms-chev{
+ background:color-mix(in srgb,var(--nm-accent,#b89ed0) 20%,var(--nm-bg,#22252c))!important;
+ border-color:color-mix(in srgb,var(--nm-accent,#b89ed0) 48%,transparent)!important;
+ box-shadow:5px 5px 10px rgba(0,0,0,.35),-3px -3px 7px rgba(255,255,255,.035)!important;
+}
+html.dark-theme body #mainView .dev-stage[open]>.milestone-stage-head .ms-chev{box-shadow:inset 4px 4px 8px rgba(0,0,0,.48)!important}
+html body #mainView .sleep-disclosure>.sleep-accordion-head{
+ border:1px solid var(--nm-line,var(--line,rgba(120,110,100,.18)))!important;
+ border-radius:15px!important;
+}
+html.dark-theme body #mainView .sleep-disclosure>.sleep-accordion-head{
+ border-color:rgba(205,190,225,.2)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body #mainView .milestone-stage-head .ms-chev{transition:none!important}
+}
