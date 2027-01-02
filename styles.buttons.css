@@ -255,3 +255,35 @@ html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.stor
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::after{content:none!important;display:none!important;}html body #mainView .cal-arrow.cal-arrow.cal-arrow::before,
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}/* Journal day-shift: the same round arrow key as the calendar (chevron engraved inside the key) */
 html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{content:none!important;display:none!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;margin:0!important;align-self:center!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{display:block!important;position:static!important;inset:auto!important;margin:0!important;}
+
+
+/* 2.10.47 — Sleep panels use the same rounded raised face as the home "Add entry" buttons. */
+html body #mainView details.sleep-disclosure{
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:32px!important;
+  background:var(--c1)!important;
+  box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;
+  overflow:hidden!important;
+}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle{
+  min-height:64px!important;
+  padding:10px 18px!important;
+  border-radius:32px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transition:transform .12s ease!important;
+}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle:active{
+  transform:scale(.985)!important;
+}
+html body #mainView details.sleep-disclosure>.sleep-disclosure-body{
+  padding:0 14px 15px!important;
+}
+html.dark-theme body #mainView details.sleep-disclosure{
+  background:var(--c22)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.38),inset 0 1px 0 var(--c28)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle{transition:none!important}
+}
