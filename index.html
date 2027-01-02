@@ -540,12 +540,21 @@ function applyNightLight(){
   'hsl('+hue+' '+Math.round(46+glow*36)+'% '+Math.round(34+glow*42)+'%)'
  ];
  domeStops.forEach((stop,index)=>{if(domeColors[index])stop.setAttribute('stop-color',domeColors[index]);});
+ const auraStops=document.querySelectorAll('#nrOrb stop');
+ const auraColors=[
+  'hsl('+hue+' 24% '+Math.round(68+glow*30)+'%)',
+  'hsl('+hue+' 42% '+Math.round(55+glow*34)+'%)',
+  'hsl('+hue+' 58% '+Math.round(42+glow*34)+'%)',
+  'hsl('+hue+' 70% '+Math.round(34+glow*28)+'%)'
+ ];
+ auraStops.forEach((stop,index)=>{if(auraColors[index])stop.setAttribute('stop-color',auraColors[index]);});
  const aura=document.getElementById('nlLightAura');if(aura)aura.style.opacity=String(glow);
  const orb=document.querySelector('#nrStage .nr-orb-art');if(orb)orb.style.opacity=nightLightPowerOn?String(.45+level*.55):'.2';
  const glowShadow=document.querySelector('#nrGlow feDropShadow');
  if(glowShadow){glowShadow.setAttribute('flood-color',hueColor);glowShadow.setAttribute('flood-opacity',String((glow*.86).toFixed(3)));glowShadow.setAttribute('stdDeviation',String(6+glow*18));}
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=nightLightOn?scene:(document.documentElement.classList.contains('dark-theme')?'#1d1b23':'#eeeae7');
  const hueInput=document.getElementById('nightHueScale');if(hueInput)hueInput.value=String(hue);
+ const levelInput=document.getElementById('nightLightLevelInput');if(levelInput)levelInput.value=String(level*100);
  const hueControl=document.getElementById('nlHueArc');if(hueControl){hueControl.setAttribute('aria-valuenow',String(Math.round(hue)));hueControl.setAttribute('aria-valuetext',Math.round(hue)+' градусов');}
  setSvgKnob('nlHuePath','nlHueThumb',hue/360);updateNightLightDial();updateNightTimerUI();
 }
