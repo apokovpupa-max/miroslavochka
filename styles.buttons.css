@@ -255,25 +255,3 @@ html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.stor
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::after{content:none!important;display:none!important;}html body #mainView .cal-arrow.cal-arrow.cal-arrow::before,
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}/* Journal day-shift: the same round arrow key as the calendar (chevron engraved inside the key) */
 html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{content:none!important;display:none!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;margin:0!important;align-self:center!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{display:block!important;position:static!important;inset:auto!important;margin:0!important;}
-
-/* MORE TAB DISCLOSURE — v2.10.39
-   Reuse the original .dev-stage-chevron element and its untouched base styles.
-   Only the summary layout and open-state rotation are scoped to this accordion. */
-html body #mainView details.settings-card.disclosure > summary{
-  list-style:none!important;display:flex!important;align-items:center!important;
-  justify-content:space-between!important;gap:10px!important;
-  min-height:54px!important;margin:0!important;padding:13px 15px!important;
-  cursor:pointer!important;user-select:none!important;-webkit-tap-highlight-color:transparent!important;
-}
-html body #mainView details.settings-card.disclosure > summary::-webkit-details-marker{display:none!important}
-html body #mainView details.settings-card.disclosure > summary::marker{content:""!important}
-html body #mainView details.settings-card.disclosure > summary .disclosure-title-wrap{flex:1 1 auto!important;min-width:0!important}
-html body #mainView details.settings-card.disclosure > summary .disclosure-title-wrap b{
-  font-size:16px!important;font-weight:800!important;line-height:1.2!important;color:var(--nm-ink)!important;
-}
-html body #mainView details.settings-card.disclosure > summary > .disclosure-meta{
-  display:flex!important;align-items:center!important;gap:9px!important;flex:0 0 auto!important;
-  white-space:nowrap!important;font-size:10px!important;color:var(--nm-muted)!important;font-weight:800!important;
-}
-html body #mainView details.settings-card.disclosure[open] .dev-stage-chevron{transform:rotate(180deg)!important}
-html.dark-theme body #mainView details.settings-card.disclosure > summary .disclosure-title-wrap b{color:var(--nm-ink)!important}
