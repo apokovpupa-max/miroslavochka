@@ -163,3 +163,20 @@ html.dark-theme body .sound-mode-switch button{background:#2a303d!important;colo
   box-shadow:4px 4px 9px #161921,-3px -3px 8px #30364a!important}
 html.dark-theme body .sound-mode-switch button[aria-pressed="true"]{background:#232936!important;color:#d6c6ee!important;
   box-shadow:inset 3px 3px 7px #161921,inset -2px -2px 6px #2e3445!important}
+
+/* Sleep section: engraved full-width track with a raised knob (reference render), light and dark. */
+html body .sound-mode-switch{position:relative!important;display:block!important;grid-template-columns:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;height:68px!important;min-height:68px!important;margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:999px!important;background:#e7ebf1!important;box-shadow:inset 5px 5px 12px rgba(163,177,198,.55),inset -5px -5px 12px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.9)!important;overflow:visible!important;gap:0!important}
+html body .sound-mode-switch .sound-mode-thumb{display:block!important;position:absolute!important;top:8px!important;bottom:8px!important;left:calc(37.5% - 26px)!important;right:auto!important;width:52px!important;height:52px!important;transform:none!important;border-radius:50%!important;background:linear-gradient(145deg,#fbfcfe,#dfe5ed)!important;box-shadow:5px 5px 11px rgba(163,177,198,.6),-5px -5px 11px rgba(255,255,255,.95),inset 0 0 0 5px rgba(255,255,255,.35),inset 0 -2px 4px rgba(163,177,198,.35)!important;transition:left .32s cubic-bezier(.3,.7,.2,1)!important;z-index:0!important;margin:0!important}
+html body .sound-mode-switch .sound-mode-thumb.is-noise{left:calc(62.5% - 26px)!important;transform:none!important}
+html body .sound-mode-switch .sound-mode-thumb::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffffff,#d5dce6);box-shadow:inset 1px 1px 2px rgba(163,177,198,.6),1px 1px 2px rgba(255,255,255,.9)}
+html body .sound-mode-switch button{position:absolute!important;top:0!important;bottom:0!important;left:auto!important;right:auto!important;width:50%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;color:transparent!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;z-index:2!important;-webkit-tap-highlight-color:transparent!important}
+html body .sound-mode-switch button:first-of-type{left:0!important}
+html body .sound-mode-switch button:last-of-type{left:50%!important}
+html body .sound-mode-switch button .sm-ic{display:block!important;width:28px!important;height:28px!important;fill:none!important;stroke:#a7afbd!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(1px 1px 0 rgba(255,255,255,.95))!important}
+html body .sound-mode-switch button[aria-pressed="true"] .sm-ic{stroke:#6f5a8c!important}
+html body .sound-mode-switch button .sm-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+html.dark-theme body .sound-mode-switch{background:#1b1f28!important;box-shadow:inset 5px 5px 12px #151820,inset -5px -5px 12px #242a36!important}
+html.dark-theme body .sound-mode-switch .sound-mode-thumb{background:linear-gradient(145deg,#3a4152,#272c38)!important;box-shadow:5px 5px 11px #13161e,-4px -4px 10px #2f3645,inset 0 0 0 5px rgba(255,255,255,.04)!important}
+html.dark-theme body .sound-mode-switch .sound-mode-thumb::after{background:radial-gradient(circle at 35% 35%,#59627a,#323a4c);box-shadow:inset 1px 1px 2px rgba(0,0,0,.4)}
+html.dark-theme body .sound-mode-switch button .sm-ic{stroke:#6c7588!important;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35))!important}
+html.dark-theme body .sound-mode-switch button[aria-pressed="true"] .sm-ic{stroke:#c9b6e3!important}
