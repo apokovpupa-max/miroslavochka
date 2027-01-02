@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.27">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.28">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
-<link rel="stylesheet" href="styles.sound-library.css?v=2.10.25">
+<link rel="stylesheet" href="styles.sound-library.css?v=2.10.28">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
 
 
@@ -229,13 +229,13 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.27';
+const APP_VERSION='2.10.28';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
 try{const saved=JSON.parse(localStorage.getItem(SLEEP_PANELS_KEY)||'[]');if(Array.isArray(saved))sleepOpenPanels=new Set(saved.filter(x=>['stories','sleep-sounds','animals'].includes(x)));}catch(e){}
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);d.classList.toggle('is-open',d.open);d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));try{localStorage.setItem(SLEEP_PANELS_KEY,JSON.stringify([...sleepOpenPanels]));}catch(e){} }},true);
-document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -432,6 +432,29 @@ function enhanceSleepDisclosures(){
   const inner=document.createElement('div');inner.className='ms-inner';
   body.parentNode.insertBefore(wrap,body);wrap.appendChild(inner);inner.appendChild(body);
   card.dataset.accordionEnhanced='1';card.classList.toggle('is-open',card.open);
+ });
+}
+function enhanceDevelopmentStages(){
+ const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+ document.querySelectorAll('#mainView details.dev-stage[data-stage]').forEach(card=>{
+  if(card.dataset.stageAccordionEnhanced==='1')return;
+  const summary=card.querySelector(':scope > summary');
+  if(!summary)return;
+  const title=summary.querySelector('b');
+  const meta=summary.querySelector(':scope > span');
+  if(!title||!meta)return;
+  const titleText=title.textContent.trim();
+  const metaText=Array.from(meta.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
+  const current=title.querySelector('.dev-current-tag');
+  summary.className='ms-head milestone-stage-head';
+  summary.replaceChildren();
+  const titleEl=document.createElement('span');titleEl.className='ms-title';titleEl.textContent=titleText;
+  if(current){titleEl.appendChild(document.createTextNode(' '));titleEl.appendChild(current.cloneNode(true));}
+  const metaEl=document.createElement('span');metaEl.className='ms-meta';metaEl.textContent=metaText;
+  const chev=document.createElement('span');chev.className='ms-chev';chev.innerHTML=CHEV;
+  summary.append(titleEl,metaEl,chev);
+  summary.setAttribute('aria-expanded',String(card.open));
+  card.dataset.stageAccordionEnhanced='1';
  });
 }
 function renderSleep(){
@@ -1043,6 +1066,7 @@ function renderDevelopment(){
  html+='';
  html+='';
  document.getElementById('mainView').innerHTML=html;
+ enhanceDevelopmentStages();
 }
 
 function render(){renderHeader();document.querySelector('.app')?.classList.toggle('is-today',tab==='today');if(tab==='today')renderToday();if(tab==='history')renderHistory();if(tab==='calendar')renderCalendar();if(tab==='more')renderMore();if(tab==='sleep'){renderSleep();}if(tab==='development')renderDevelopment();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const order=['today','development','history','calendar','sleep','more'],i=order.indexOf(tab),labels=['Сегодня','Развитие','Журнал','Календарь','Сон','Ещё'];const cue=i===0?'Свайпните влево — Развитие':i===order.length-1?'Свайпните вправо — Календарь':`← ${labels[i-1]}     Свайп     ${labels[i+1]} →`;const cueEl=document.getElementById('swipeCueText');if(cueEl)cueEl.textContent=cue;const cueLeft=document.getElementById('swipeCueLeft'),cueRight=document.getElementById('swipeCueRight');if(cueLeft)cueLeft.style.visibility=i>0?'visible':'hidden';if(cueRight)cueRight.style.visibility=i<order.length-1?'visible':'hidden';document.querySelectorAll('.swipe-progress i').forEach((d,n)=>d.classList.toggle('active',n===i));}
