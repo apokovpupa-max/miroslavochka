@@ -295,3 +295,9 @@ html body #mainView .ps-card .ps-kpis{display:grid!important;grid-template-colum
 html body #mainView .ps-card .ps-kpis small{display:block!important;font-size:11px!important;color:var(--p-ink)!important;opacity:.6!important}
 html body #mainView .ps-card .ps-kpis b{font-size:16px!important;color:var(--p-ink)!important}
 
+/* Latest measurements: larger, readable tiles. */
+html body .measurements-card .profile-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+html body .measurements-card .profile-info{padding:16px 18px!important;border-radius:22px!important;min-height:92px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+html body .measurements-card .profile-info span{font-size:14px!important;font-weight:600!important;opacity:.7!important}
+html body .measurements-card .profile-info b{font-size:26px!important;font-weight:800!important;line-height:1.15!important;margin-top:6px!important;letter-spacing:-.01em!important}
+
