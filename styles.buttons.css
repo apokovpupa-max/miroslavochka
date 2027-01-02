@@ -256,32 +256,18 @@ html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.stor
 html body #mainView .story-shelf-tools .story-shelf-arrow.story-shelf-arrow.story-shelf-arrow:not([data-story-library-open])::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}/* Journal day-shift: the same round arrow key as the calendar (chevron engraved inside the key) */
 html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:0!important;line-height:0!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::after{content:none!important;display:none!important;}html body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{content:""!important;display:block!important;width:18px!important;height:18px!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]{display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;margin:0!important;align-self:center!important;}html.dark-theme body #mainView .toolbar .pill-btn.pill-btn.pill-btn[data-arrow]::before{display:block!important;position:static!important;inset:auto!important;margin:0!important;}
 
-/* MORE TAB DISCLOSURE BUTTONS — v2.10.36
-   Visual-only styling. Native details/summary disclosure behavior is untouched. */
-html body #mainView details.settings-card.disclosure > summary{
-  -webkit-tap-highlight-color:transparent!important;
-}
-html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{
-  position:relative!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;
-  display:grid!important;place-items:center!important;border-radius:50%!important;background:#e8ebf0!important;color:#6b4f88!important;
-  font-size:0!important;line-height:0!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;
-  transform:none!important;transition:box-shadow .2s ease,background .2s ease!important;
-}
-html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron::before{
-  content:""!important;display:block!important;width:8px!important;height:8px!important;
-  border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;
-  transform:translateY(-2px) rotate(45deg)!important;transition:transform .3s ease!important;
-}
-html body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron{
-  box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important;
-}
-html body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron::before{transform:translateY(2px) rotate(225deg)!important}
-html body #mainView details.settings-card.disclosure > summary:active > .disclosure-chevron{
-  box-shadow:inset 2px 2px 5px rgba(120,130,150,.24),inset -2px -2px 5px rgba(255,255,255,.8)!important;
-}
-html.dark-theme body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{
-  background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;
-  box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important;
-}
+/* MORE TAB DISCLOSURE BUTTONS — v2.10.37
+   Match milestone accordion geometry, 38px neumorphic button, SVG chevron and states.
+   Native details/summary markup and disclosure behavior are untouched. */
+html body #mainView details.settings-card.disclosure > summary{display:flex!important;align-items:center!important;gap:12px!important;min-height:64px!important;padding:14px 16px 14px 20px!important;-webkit-tap-highlight-color:transparent!important}
+html body #mainView details.settings-card.disclosure > summary .disclosure-title-wrap{flex:1!important;min-width:0!important}
+html body #mainView details.settings-card.disclosure > summary .disclosure-title-wrap b{font-size:16px!important;font-weight:800!important;line-height:1.2!important;color:#2b3340!important}
+html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#e8ebf0!important;color:#6b4f88!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;font-size:0!important;line-height:0!important;transform:none!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
+html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron::before{content:""!important;display:block!important;width:18px!important;height:18px!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9.5l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px 18px no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9.5l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px 18px no-repeat!important}
+html body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron{transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important}
+html body #mainView details.settings-card.disclosure > summary:active > .disclosure-chevron{transform:scale(.94)!important}
+html body #mainView details.settings-card.disclosure[open] > summary:active > .disclosure-chevron{transform:rotate(180deg) scale(.94)!important}
+html.dark-theme body #mainView details.settings-card.disclosure > summary .disclosure-title-wrap b{color:#eef1f6!important}
+html.dark-theme body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
 html.dark-theme body #mainView details.settings-card.disclosure[open] > summary > .disclosure-chevron{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
-@media(prefers-reduced-motion:reduce){html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron::before{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html body #mainView details.settings-card.disclosure > summary > .disclosure-chevron{transition:none!important}}
