@@ -3034,7 +3034,7 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 }
 
 
-/* 2.10.24 — independent volume control inside the fairy-tale player. */
+
 html body #mainView .story-player .story-volume-control{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) 44px!important;
