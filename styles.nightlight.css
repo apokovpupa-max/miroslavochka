@@ -102,3 +102,11 @@
 #nightLightOverlay #nrStage .nr-title,#nightLightOverlay #nrStage .nr-title strong,#nightLightOverlay #nrStage .nr-title span{color:#a8825a!important}
 #nlTimerProgress,#nlVolumeFill{stroke:#a8825a!important}
 #nightLightOverlay #nrStage .nr-count{font-size:6.6cqw!important;color:#a8825a!important;-webkit-text-fill-color:#a8825a!important;background:none!important;opacity:.92!important;letter-spacing:.08em!important}
+
+/* Labels, icons and fills in the one gold-brown; higher specificity than the older rules. */
+html body #nightLightOverlay #nrScreen #nrStage .nr-back svg,html body #nightLightOverlay #nrScreen #nrStage .nr-back svg path{stroke:#a8825a!important;color:#a8825a!important}
+html body #nightLightOverlay #nrScreen #nrStage details.nr-menu>summary{color:#a8825a!important}
+html body #nightLightOverlay #nrScreen #nrStage details.nr-menu>summary svg{color:#a8825a!important;fill:#a8825a!important}
+html body #nightLightOverlay #nrScreen #nrStage details.nr-menu>summary svg path[stroke]{stroke:#a8825a!important}
+html body #nightLightOverlay #nrScreen #nrStage #nlTimerProgress,html body #nightLightOverlay #nrScreen #nrStage #nlVolumeFill{stroke:#a8825a!important}
+html body #nightLightOverlay #nrScreen #nrStage .nr-count{color:#a8825a!important;-webkit-text-fill-color:#a8825a!important;font-size:9cqw!important;font-weight:700!important;letter-spacing:.05em!important;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif!important}
