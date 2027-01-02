@@ -212,3 +212,16 @@ html.dark-theme body #mainView .sound-mode-switch{background:#1c2029!important;b
 html.dark-theme body #mainView .sound-mode-switch .sound-mode-thumb{background:linear-gradient(145deg,#3b4354,#2a303d)!important;box-shadow:6px 6px 12px #12151c,-5px -5px 10px #313849,inset 0 1px 0 rgba(255,255,255,.06)!important}
 html.dark-theme body #mainView .sound-mode-switch button .sm-ic{stroke:#7d8699!important;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35))!important}
 html.dark-theme body #mainView .sound-mode-switch button[aria-pressed="true"] .sm-ic{stroke:#a9b2c4!important}
+
+/* Sleep switch (reference concept): one engraved track, one raised plate on one half.
+   Shared geometry for both themes; only the colour variables change. */
+html body #mainView .sm-key{--k-track:#e9edf2;--k-rim:#cfd5de;--k-plate-hi:#ffffff;--k-plate-lo:#e4e9f0;--k-sh1:rgba(163,177,198,.55);--k-sh2:rgba(255,255,255,.95);--k-ico:#9aa3b3;--k-ico-sh:#ffffff;
+  position:relative!important;display:block!important;width:100%!important;height:76px!important;box-sizing:border-box!important;margin:0 0 20px!important;padding:0!important;border:0!important;border-radius:22px!important;
+  background:var(--k-track)!important;box-shadow:inset 0 0 0 2px var(--k-rim),inset 3px 3px 8px var(--k-sh1),inset -3px -3px 8px var(--k-sh2),0 1px 0 var(--k-sh2)!important;overflow:visible!important}
+html.dark-theme body #mainView .sm-key{--k-track:#1c2029;--k-rim:#0f1217;--k-plate-hi:#3b4354;--k-plate-lo:#262c38;--k-sh1:#10131a;--k-sh2:#2f3647;--k-ico:#7a8396;--k-ico-sh:rgba(0,0,0,.4)}
+html body #mainView .sm-key .sm-plate{position:absolute!important;top:8px!important;bottom:8px!important;left:8px!important;right:auto!important;width:calc(50% - 8px)!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:18px!important;
+  background:linear-gradient(180deg,var(--k-plate-hi),var(--k-plate-lo))!important;box-shadow:0 8px 14px -4px var(--k-sh1),inset 0 2px 0 var(--k-sh2),inset 0 -2px 0 rgba(0,0,0,.05)!important;
+  transition:left .38s cubic-bezier(.3,.7,.2,1)!important;transform:none!important;z-index:1!important;pointer-events:none!important}
+html body #mainView .sm-key .sm-plate.is-noise{left:50%!important}
+html body #mainView .sm-key .sm-ic{fill:none!important;stroke:var(--k-ico)!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(1px 1px 0 var(--k-ico-sh))!important}
+html body #mainView .sm-key .sm-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
