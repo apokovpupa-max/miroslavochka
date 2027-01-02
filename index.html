@@ -527,7 +527,7 @@ function updateBrightnessIconAnchors(){
 function updateNightLightDial(){
  const pct=Math.max(0,Math.min(1,nightLightLevel)),path=document.getElementById('nlBrightnessPath'),fill=document.getElementById('nlBrightnessFill'),dial=document.getElementById('nightLightDial');
  if(path&&fill){fill.style.strokeDasharray='100 100';fill.style.strokeDashoffset=String(100*(1-pct));}
- const hueMatch=String(nightLightColor).match(/hsl\\(\\s*([\\d.]+)/i),hue=hueMatch?((Number(hueMatch[1])%360)+360)%360:34;
+ const hueMatch=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i),hue=hueMatch?((Number(hueMatch[1])%360)+360)%360:34;
  const cells=document.querySelectorAll('#nlBrightnessDots .nl-bright-dot'),progress=pct*cells.length,leadingCell=Math.ceil(progress)-1;
  const activeColor='hsl('+hue+' 82% 54%)',idleColor='hsl('+hue+' 12% 66%)';
  cells.forEach((cell,index)=>{
@@ -566,7 +566,7 @@ function setNightTimer(minutes){
 }
 function applyNightLight(){
  const overlay=document.getElementById('nightLightOverlay');if(!overlay)return;
- const hueMatch=String(nightLightColor).match(/hsl\\(\\s*([\\d.]+)/i);
+ const hueMatch=String(nightLightColor).match(/hsl\(\s*([\d.]+)/i);
  const hue=hueMatch?((Number(hueMatch[1])%360)+360)%360:34;
  const level=Math.max(0,Math.min(1,Number(nightLightLevel)||0));
  // Perceptual control curve: useful output starts early, remains monotonic,
