@@ -119,3 +119,21 @@ html body #nightLightOverlay #nrScreen #nrStage .nr-count{color:#a8825a!importan
 .quick-choice .chooser-label *{background:none!important}
 html body #modalRoot .quick-choice .chooser-label,html body #modalRoot .quick-choice span.chooser-label.chooser-label{background:transparent!important;background-image:none!important;box-shadow:none!important;padding:0!important;border:0!important;color:var(--tile-ink,#2b3340)!important}
 html.dark-theme body #modalRoot .quick-choice .chooser-label,html.dark-theme body #modalRoot .quick-choice span.chooser-label.chooser-label{color:var(--tile-ink,#eee9f1)!important}
+
+/* Completion sheets: segmented choice (breast, sleep) and a vertical wheel in steps of 5 (pumping) */
+.seg{display:flex!important;gap:6px!important;padding:6px!important;border-radius:22px!important;background:var(--tile-bg,#e8ebf0)!important;box-shadow:inset 3px 3px 6px rgba(120,130,150,.22),inset -3px -3px 6px rgba(255,255,255,.9)!important;margin:8px 0 4px!important}
+html.dark-theme .seg{box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.03)!important}
+.seg-opt{flex:1 1 0!important;min-height:46px!important;border:0!important;border-radius:16px!important;background:var(--tile-bg,#e8ebf0)!important;color:var(--tile-ink,#2b3340)!important;font:inherit!important;font-weight:750!important;font-size:15px!important;box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;cursor:pointer!important}
+html.dark-theme .seg-opt{box-shadow:0 8px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35)!important}
+.seg-opt.is-on{box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;color:var(--tile-accent,#6b4f88)!important}
+html.dark-theme .seg-opt.is-on{box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.04)!important;color:var(--tile-accent,#d6c3f0)!important}
+.wheel-wrap{position:relative!important;height:224px!important;border-radius:26px!important;background:var(--tile-bg,#e8ebf0)!important;box-shadow:inset 3px 3px 6px rgba(120,130,150,.22),inset -3px -3px 6px rgba(255,255,255,.9)!important;overflow:hidden!important;margin:8px 0!important}
+html.dark-theme .wheel-wrap{box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.03)!important}
+.wheel-hl{position:absolute!important;left:12px!important;right:12px!important;top:84px!important;height:56px!important;border-radius:18px!important;background:var(--tile-bg,#e8ebf0)!important;box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;pointer-events:none!important;z-index:1!important}
+html.dark-theme .wheel-hl{box-shadow:0 8px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.35)!important}
+.wheel-list{position:absolute!important;inset:0!important;overflow-y:auto!important;scroll-snap-type:y mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;padding:84px 0!important;box-sizing:border-box!important;z-index:2!important}
+.wheel-list::-webkit-scrollbar{display:none!important}
+.wheel-item{height:56px!important;display:flex!important;align-items:center!important;justify-content:center!important;scroll-snap-align:center!important;font-size:30px!important;font-weight:800!important;color:var(--tile-muted,#8d94a3)!important;font-variant-numeric:tabular-nums!important}
+.wheel-item.is-on{color:var(--tile-accent,#6b4f88)!important}
+html.dark-theme .wheel-item.is-on{color:var(--tile-accent,#d6c3f0)!important}
+.wheel-unit{text-align:center!important;font-weight:750!important;color:var(--tile-muted,#8d94a3)!important;margin-top:-2px!important}
