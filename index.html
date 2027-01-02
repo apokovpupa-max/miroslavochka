@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.29">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.30">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -229,13 +229,14 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.29';
+const APP_VERSION='2.10.30';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
 try{const saved=JSON.parse(localStorage.getItem(SLEEP_PANELS_KEY)||'[]');if(Array.isArray(saved))sleepOpenPanels=new Set(saved.filter(x=>['stories','sleep-sounds','animals'].includes(x)));}catch(e){}
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);d.classList.toggle('is-open',d.open);d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));try{localStorage.setItem(SLEEP_PANELS_KEY,JSON.stringify([...sleepOpenPanels]));}catch(e){} }},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(Number.isFinite(n)){if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));}},true);
+document.addEventListener('click',e=>{const summary=e.target.closest?.('#mainView details.dev-stage[data-stage] > summary');if(!summary)return;e.preventDefault();const card=summary.parentElement;if(!card||!card.matches('details.dev-stage[data-stage]'))return;const stage=Number(card.dataset.stage);if(!Number.isFinite(stage))return;const nextOpen=!card.open;card.open=nextOpen;if(nextOpen)developmentOpenStages.add(stage);else developmentOpenStages.delete(stage);summary.setAttribute('aria-expanded',String(nextOpen));});
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -1033,8 +1034,6 @@ function achievementsHtml(){
 }
 function renderDevelopment(){
  const age=ageMonthsNow(),done=state.profile.completedMilestones||[];
- const currentlyOpenStages=new Set([...document.querySelectorAll('#mainView .dev-stage[open][data-stage]')].map(el=>Number(el.dataset.stage)).filter(Number.isFinite));
- developmentOpenStages=currentlyOpenStages;
  const checkpoints=[...new Set(DEVELOPMENT_MILESTONES.map(x=>x[2]))].sort((a,b)=>a-b);
  const birth=state.profile.birthDate?new Date(state.profile.birthDate+'T12:00:00'):null;
  const ageDays=birth?Math.max(0,Math.floor((startOfDay(now())-startOfDay(birth))/86400000)):null;
