@@ -1,0 +1,77 @@
+/* Малыш рядом — unified typography system (Manrope, Cyrillic) */
+:root{
+  --app-font: "Manrope", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+html,html body,body{
+  font-family:var(--app-font)!important;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+button,input,select,textarea,optgroup{
+  font-family:var(--app-font)!important;
+  font-synthesis:none;
+  letter-spacing:normal;
+}
+button,[role="button"],.quick-choice,.choice,.calm-sound,.calm-melody,
+.action-btn,.pill-btn,.filter,.nav-btn,.wide-btn,.sheet-actions button,
+.disclosure summary,.dev-stage>summary,.dev-milestones-toggle{
+  min-width:0;
+  max-width:100%;
+  text-wrap:balance;
+}
+.quick-choice,.choice,.calm-sound,.calm-melody,.action-btn,
+.sheet-actions button,.wide-btn,.disclosure summary,
+.dev-stage>summary,.dev-milestones-toggle{
+  overflow-wrap:break-word;
+  hyphens:auto;
+  line-height:1.25;
+}
+.quick-choice,.choice,.calm-sound,.calm-melody,
+.disclosure-title-wrap,.disclosure-title-wrap b,
+.disclosure-title-wrap small,.dev-stage .ms-title,
+.dev-stage .ms-meta,.dev-milestones-title{
+  min-width:0;
+  max-width:100%;
+}
+.quick-choice,.choice,.calm-sound,.calm-melody{
+  white-space:normal;
+}
+.nav-btn{
+  white-space:normal!important;
+  line-height:1.15!important;
+  overflow-wrap:normal;
+}
+.pill-btn,.filter,.text-link,.stop-btn,.timer,.event-time,
+.cal-arrow,.day-cell,.toast{
+  white-space:nowrap;
+}
+.settings-title,.settings-desc,.event-title,.event-detail,
+.view-title,.view-sub,.section-title,.section-note,
+.sheet-title,.field label,.profile-info b,.profile-info span{
+  overflow-wrap:break-word;
+  hyphens:auto;
+}
+.event-detail{
+  min-width:0;
+}
+.clock,.timer,.event-time,.day-cell,.month-name,
+.week-col b,.week-col small,.profile-info b{
+  font-variant-numeric:tabular-nums;
+}
+#nightLightOverlay #nrStage .nr-title{
+  font-family:var(--app-font)!important;
+  letter-spacing:-.02em;
+}
+@media(max-width:380px){
+  .quick-choice,.choice,.calm-sound,.calm-melody{
+    padding-inline:10px;
+  }
+  .dev-stage>summary.milestone-stage-head .ms-title{
+    font-size:clamp(12px,3.5vw,15px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *{text-rendering:auto}
+}
