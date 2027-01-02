@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.26">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.27">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="styles.buttons.css?v=2.6.49">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
-<link rel="stylesheet" href="styles.sound-library.css?v=2.10.24">
+<link rel="stylesheet" href="styles.sound-library.css?v=2.10.25">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
 
 
@@ -229,10 +229,12 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.24';
+const APP_VERSION='2.10.27';
 let developmentOpenStages=new Set();
+const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
-document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);}},true);
+try{const saved=JSON.parse(localStorage.getItem(SLEEP_PANELS_KEY)||'[]');if(Array.isArray(saved))sleepOpenPanels=new Set(saved.filter(x=>['stories','sleep-sounds','animals'].includes(x)));}catch(e){}
+document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);d.classList.toggle('is-open',d.open);try{localStorage.setItem(SLEEP_PANELS_KEY,JSON.stringify([...sleepOpenPanels]));}catch(e){} }},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}},true);
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
@@ -409,6 +411,29 @@ function renderMore(){
  if(ydStatus&&ydConfig()?.token){ydStatus.textContent=ydLastSync?'Последняя синхронизация: '+new Date(ydLastSync).toLocaleTimeString('ru-RU'):'Подключение к общей базе baby-data.json…';}
 }
 
+function enhanceSleepDisclosures(){
+ const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+ document.querySelectorAll('#mainView details.sleep-disclosure[data-sleep-panel]').forEach(card=>{
+  if(card.dataset.accordionEnhanced==='1')return;
+  const summary=card.querySelector(':scope > summary');
+  const body=card.querySelector(':scope > .sleep-disclosure-body');
+  if(!summary||!body)return;
+  const title=summary.querySelector('b')?.textContent?.trim()||'Раздел';
+  const metaNode=summary.querySelector(':scope > span');
+  const meta=metaNode?Array.from(metaNode.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim():'';
+  summary.className='ms-head sleep-accordion-head';
+  summary.replaceChildren();
+  const titleEl=document.createElement('span');titleEl.className='ms-title';titleEl.textContent=title;
+  const metaEl=document.createElement('span');metaEl.className='ms-meta';metaEl.textContent=meta;
+  const chev=document.createElement('span');chev.className='ms-chev';chev.innerHTML=CHEV;
+  summary.append(titleEl,metaEl,chev);
+  summary.setAttribute('aria-expanded',String(card.open));
+  const wrap=document.createElement('div');wrap.className='ms-body';
+  const inner=document.createElement('div');inner.className='ms-inner';
+  body.parentNode.insertBefore(wrap,body);wrap.appendChild(inner);inner.appendChild(body);
+  card.dataset.accordionEnhanced='1';card.classList.toggle('is-open',card.open);
+ });
+}
 function renderSleep(){
  const mode=calmSoundMode==='noise'?'noise':'lullabies';
  const storyBlock="<details class=\"calm-panel story-panel sleep-disclosure\" data-sleep-panel=\"stories\" "+(sleepOpenPanels.has('stories')?'open':'')+"><summary class=\"dev-stage-head sleep-disclosure-head\"><b>Аудиосказки</b><span>Библиотека <i class=\"dev-stage-chevron\" aria-hidden=\"true\">⌄</i></span></summary><div class=\"sleep-disclosure-body\"><div class=\"story-shelf\" id=\"storyShelf\" aria-label=\"Карусель аудиосказок\">\n <button type=\"button\" class=\"story-card story-cover emerald\" id=\"storyCover\" data-story-audio data-story-index=\"0\" aria-label=\"Воспроизвести сказку\">\n  <span class=\"story-cover-art\" id=\"storyCoverArt\" aria-hidden=\"true\">🏰</span>\n  <span class=\"story-cover-copy\"><b id=\"storyCoverTitle\">Волшебник Изумрудного города</b></span>\n </button>\n</div>\n<div class=\"story-shelf-tools\"><b id=\"storyShelfCount\">1 / 26</b><div class=\"story-shelf-arrows\"><button type=\"button\" class=\"story-shelf-arrow\" data-story-library-open aria-label=\"Открыть библиотеку сказок\" title=\"Библиотека сказок\">▤</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"-1\" aria-label=\"Предыдущая сказка\">‹</button><button type=\"button\" class=\"story-shelf-arrow\" data-story-shelf-scroll=\"1\" aria-label=\"Следующая сказка\">›</button></div></div><div class=\"story-library-backdrop\" id=\"storyLibraryModal\" hidden aria-hidden=\"true\"><section class=\"story-library-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"storyLibraryTitle\"><header class=\"story-library-head\"><h3 id=\"storyLibraryTitle\">Библиотека сказок</h3><button type=\"button\" class=\"story-library-close\" data-story-library-close aria-label=\"Закрыть библиотеку\">×</button></header><div class=\"story-library-list\" id=\"storyLibraryList\"></div></section></div><div class=\"story-player\" id=\"storyPlayer\" hidden><div class=\"story-player-head\"><div class=\"story-player-heading\"><b id=\"storyPlayerTitle\">Аудиосказка</b></div><button type=\"button\" class=\"story-player-close\" data-story-close aria-label=\"Закрыть плеер\">×</button></div><div class=\"story-player-controls\"><button type=\"button\" class=\"story-transport\" data-story-prev aria-label=\"Предыдущая сказка\">⏮</button><div class=\"story-main-control\"><button type=\"button\" class=\"story-transport main\" data-story-toggle aria-label=\"Воспроизвести или поставить на паузу\">▶</button></div><button type=\"button\" class=\"story-transport\" data-story-next aria-label=\"Следующая сказка\">⏭</button></div><div class=\"story-seek-wrap\"><input class=\"story-seek\" id=\"storySeek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\" aria-label=\"Позиция воспроизведения\"><div class=\"story-time-row\"><span id=\"storyCurrentTime\">0:00</span><span id=\"storyDuration\">0:00</span></div></div><div class=\"calm-control story-volume-control\"><label for=\"storyVolume\">Громкость</label><input id=\"storyVolume\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\"'+Math.round(storyVolume*100)+'\" aria-label=\"Громкость аудиосказок\"></div><audio id=\"storyAudio\" preload=\"none\" playsinline></audio><div class=\"story-player-status\" id=\"storyPlayerNote\" aria-live=\"polite\"></div></div></div></details>\n ";
@@ -438,7 +463,7 @@ function renderSleep(){
    '</div></details>'+
    '<details class="calm-panel animal-panel sleep-disclosure" data-sleep-panel="animals" '+(sleepOpenPanels.has('animals')?'open':'')+'><summary class="dev-stage-head sleep-disclosure-head"><b>Звуки животных</b><span>9 звуков <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="sleep-disclosure-body"><div class="animal-grid" data-no-swipe>'+animalSoundCards()+'</div><div class="calm-control animal-volume"><label for="animalSoundVolume">Громкость</label><input id="animalSoundVolume" type="range" min="0" max="40" value="18" aria-label="Громкость звуков животных"></div></div></details>'+
    storyBlock;
- updateSoundTimerUI();updateLullabyPlayer();
+ updateSoundTimerUI();updateLullabyPlayer();enhanceSleepDisclosures();
 }
 const ANIMAL_SOUNDS=[
 {id:'cat',name:'Кошка',emoji:'🐈',file:'Meow.ogg'},
