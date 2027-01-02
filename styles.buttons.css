@@ -331,7 +331,7 @@ html.dark-theme body #mainView details.sleep-disclosure .dev-milestones-chevron{
 }
 
 
-/* 2.10.50 — remove the legacy calm-panel card surface; let the summary shadow render outside the wrapper. */
+/* 2.10.51 — remove the legacy calm-panel card surface; let the summary shadow render outside the wrapper. */
 html:not(.dark-theme) body #mainView details.calm-panel.sleep-disclosure,
 html.dark-theme body #mainView details.calm-panel.sleep-disclosure{
   background:transparent!important;
