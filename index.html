@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.61">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.62">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.10.61">
-<link rel="stylesheet" href="styles.buttons.css?v=2.10.61">
+<link rel="stylesheet" href="styles.css?v=2.10.62">
+<link rel="stylesheet" href="styles.buttons.css?v=2.10.62">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.61">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.62">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.61';
+const APP_VERSION='2.10.62';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -486,7 +486,7 @@ function renderSleep(){
  document.getElementById('mainView').innerHTML=
   '<div class="view-title">Сон и развлечения</div>'+
   '<details class="calm-panel calm-unified-panel sleep-disclosure" data-sleep-panel="sleep-sounds" '+(sleepOpenPanels.has('sleep-sounds')?'open':'')+'><summary class="dev-stage-head sleep-disclosure-head"><b>Звуки для сна</b><span>Колыбельные и шум <i class="dev-stage-chevron" aria-hidden="true">⌄</i></span></summary><div class="sleep-disclosure-body">'+
-   '<button type="button" class="night-toggle night-toggle-inline" data-nightlight-toggle><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg><span>Открыть ночник</span></button>'+
+   '<button type="button" class="qp-btn night-toggle-inline" data-nightlight-toggle><span class="qp-ic">'+qpIcon('sleep')+'</span><span class="qp-lb">Открыть ночник</span></button>'+
    '<div class="sound-mode-switch" role="group" aria-label="Выбор типа звука"><span class="sound-mode-thumb '+(mode==='noise'?'is-noise':'')+'" aria-hidden="true"></span><button type="button" data-sound-mode="lullabies" aria-pressed="'+String(mode==='lullabies')+'"><svg class="sm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5"/><ellipse cx="6.3" cy="17.5" rx="3" ry="2.4"/><ellipse cx="16.3" cy="15.5" rx="3" ry="2.4"/></svg><span class="sm-label">Колыбельные</span></button><button type="button" data-sound-mode="noise" aria-pressed="'+String(mode==='noise')+'"><svg class="sm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2.5-6 3.5 12 3.5-15 3 11 2-2h3"/></svg><span class="sm-label">Шум</span></button></div>'+
    '<div class="calm-current-status" id="lullabyPlayer" aria-live="polite"></div>'+
    '<div class="calm-mode-content" data-calm-mode-content="noise" '+(mode==='noise'?'':'hidden')+'><div class="calm-sound-grid" data-no-swipe>'+noiseCards+'</div></div>'+
@@ -2340,6 +2340,32 @@ html.nightlight-open,html.nightlight-open body{background:var(--night-screen-edg
 /* More tab: remove duplicate/sharp shadows from the emoji icon glyphs only. */
 html body #mainView .dev-stage>summary .disclosure-icon{box-shadow:none!important;text-shadow:none!important;filter:none!important;-webkit-filter:none!important}
 </style>
-</body>
+<script>(function soundSwipe(){
+ var drag=null;
+ document.addEventListener('pointerdown',function(e){
+  var sw=e.target.closest&&e.target.closest('.sound-mode-switch'); if(!sw) return;
+  var r=sw.getBoundingClientRect(), th=sw.querySelector('.sound-mode-thumb'), tr=th?th.getBoundingClientRect():null;
+  drag={sw:sw,thumb:th,x0:e.clientX,w:r.width,start:tr?tr.left-r.left:0,id:e.pointerId,moved:false};
+ },{passive:true});
+ document.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.id) return;
+  var dx=e.clientX-drag.x0; if(Math.abs(dx)>6) drag.moved=true;
+  if(!drag.moved||!drag.thumb) return;
+  var min=8, max=drag.w-8-52, x=Math.max(min,Math.min(max,drag.start+dx));
+  drag.thumb.style.transition='none'; drag.thumb.style.left=x+'px';
+ },{passive:true});
+ function end(e){
+  if(!drag||e.pointerId!==drag.id) return;
+  var d=drag; drag=null;
+  if(d.thumb){d.thumb.style.transition=''; d.thumb.style.left='';}
+  if(!d.moved) return;
+  var centre=d.start+(e.clientX-d.x0)+26;
+  var toNoise=centre>d.w/2;
+  var btn=d.sw.querySelector(toNoise?'button[data-sound-mode="noise"]':'button[data-sound-mode="lullabies"]');
+  if(btn&&btn.getAttribute('aria-pressed')!=='true') btn.click();
+ }
+ document.addEventListener('pointerup',end,{passive:true});
+ document.addEventListener('pointercancel',end,{passive:true});
+})();</script></body>
 </html>
 
