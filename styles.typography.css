@@ -351,3 +351,8 @@ html body #mainView .filter-row.jr-row{padding:16px 12px 22px!important;margin:0
 /* Round tiles fade softly at the card edge instead of a hard cut. */
 html body #mainView .ps-card .ps-tiles,html body #mainView .filter-row.jr-row{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)!important}
 
+/* Today: space between active sessions and the quick-add block, so the heading never sits under a card shadow. */
+html body #mainView .qp-wrap{margin-top:26px!important;margin-bottom:22px!important;position:relative!important;z-index:1!important}
+html body #mainView .active-card{margin-bottom:0!important}
+html body #mainView .active-card + .active-card{margin-top:14px!important}
+
