@@ -91,3 +91,7 @@
 #nightLightOverlay #nrScreen .nr-power::after{content:none!important}
 #nightLightOverlay #nrScreen .nr-power svg{width:52%;height:52%;fill:none;stroke:#8a6238;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #nightLightOverlay #nrScreen .nr-power[aria-pressed="false"] svg{stroke:#7d776f}
+
+/* Time: transparent gradient digits, light and airy. */
+#nightLightOverlay #nrStage .nr-count{font-size:4.2cqw!important;font-weight:600!important;letter-spacing:.12em!important;font-variant-numeric:tabular-nums!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(180deg,rgba(168,126,78,.22),rgba(138,98,56,.72))!important;-webkit-background-clip:text!important;background-clip:text!important;text-shadow:none!important;opacity:1!important}
+#nightLightOverlay #nrScreen .nr-power svg{stroke:#a8825a!important;stroke-width:2.2!important}
