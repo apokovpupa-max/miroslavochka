@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.75">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.76">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.10.75">
-<link rel="stylesheet" href="styles.buttons.css?v=2.10.75">
+<link rel="stylesheet" href="styles.css?v=2.10.76">
+<link rel="stylesheet" href="styles.buttons.css?v=2.10.76">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.75">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.76">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.75';
+const APP_VERSION='2.10.76';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -1120,7 +1120,7 @@ function psChartSvg(s,sel){
  return '<svg class="ps-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="График за период">'+out+'</svg>';
 }
 function psTilesHtml(){
- return Object.keys(PS_METRICS).map(k=>'<button type="button" class="ps-tile'+(developmentMetric===k?' is-on':'')+'" data-dev-metric="'+k+'"><span class="ps-tile-ic">'+qpIcon(PS_METRICS[k].icon)+'</span><span class="ps-tile-lb">'+PS_METRICS[k].label+'</span></button>').join('');
+ return Object.keys(PS_METRICS).map(k=>'<button type="button" class="ps-tile'+(developmentMetric===k?' is-on':'')+'" data-dev-metric="'+k+'" style="background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important"><span class="ps-tile-ic">'+qpIcon(PS_METRICS[k].icon)+'</span><span class="ps-tile-lb">'+PS_METRICS[k].label+'</span></button>').join('');
 }
 function psWheelHtml(){
  let items='';
@@ -1148,13 +1148,14 @@ function personalStatsHtml(){
   '<div class="ps-kpis"><div><small>всего за период</small><b>'+psTotal(s.total,s.m.kind)+'</b></div><div><small>кормлений</small><b>'+feeds.length+'</b></div><div><small>сон за период</small><b>'+dur(sleepTotal)+'</b></div></div>'+
   '</section>';
 }
+function psHighlight(v){document.querySelectorAll('.ps-wheel-item.is-on').forEach(el=>el.classList.remove('is-on'));const it=document.querySelector('.ps-wheel-item[data-v="'+v+'"]');if(it)it.classList.add('is-on');}
 function psAfterRender(){
  const w=document.querySelector('.ps-wheel'); if(!w)return;
- w.scrollLeft=(developmentRange-1)*PS_ITEM_W;
+ w.scrollLeft=(developmentRange-1)*PS_ITEM_W; psHighlight(developmentRange);
  if(w.dataset.bound)return; w.dataset.bound='1';
  w.addEventListener('scroll',function(){
   const v=Math.min(PS_WHEEL_MAX,Math.max(1,Math.round(w.scrollLeft/PS_ITEM_W)+1));
-  const lab=document.querySelector('.ps-wheel-val'); if(lab)lab.textContent=v+' '+daysWord(v);
+  const lab=document.querySelector('.ps-wheel-val'); if(lab)lab.textContent=v+' '+daysWord(v); psHighlight(v);
   clearTimeout(psWheelTimer);
   psWheelTimer=setTimeout(function(){
    if(v!==developmentRange){const y=window.scrollY;developmentRange=v;psSelected=null;renderDevelopment();window.scrollTo(0,y);}

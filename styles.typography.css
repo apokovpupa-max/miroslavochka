@@ -301,3 +301,9 @@ html body .measurements-card .profile-info{padding:16px 18px!important;border-ra
 html body .measurements-card .profile-info span{font-size:14px!important;font-weight:600!important;opacity:.7!important}
 html body .measurements-card .profile-info b{font-size:26px!important;font-weight:800!important;line-height:1.15!important;margin-top:6px!important;letter-spacing:-.01em!important}
 
+/* Personal statistics: no square backing under the round tiles; wheel numbers sit above the frame. */
+html body #mainView .ps-card .ps-tile{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html body #mainView .ps-card .ps-wheel::after{z-index:0!important}
+html body #mainView .ps-card .ps-wheel-item{position:relative!important;z-index:1!important}
+html body #mainView .ps-card .ps-wheel-item.is-on{opacity:1!important;color:var(--p-acc)!important;font-weight:800!important}
+
