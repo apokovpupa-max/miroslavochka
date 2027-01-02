@@ -3032,3 +3032,36 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
  #nightLightOverlay .nl-player{top:67vh!important;height:10vh!important;min-height:70px!important}
  #nightLightOverlay .nl-play{top:82vh!important;min-width:54px!important}
 }
+
+
+/* 2.10.24 — independent volume control inside the fairy-tale player. */
+html body #mainView .story-player .story-volume-control{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 44px!important;
+  align-items:center!important;
+  gap:5px 12px!important;
+  margin:12px 0 4px!important;
+}
+html body #mainView .story-player .story-volume-control label{
+  grid-column:1/-1!important;
+  display:block!important;
+  margin:0!important;
+  color:var(--muted,#827d86)!important;
+  font-size:11px!important;
+  font-weight:750!important;
+}
+html body #mainView .story-player .story-volume-control input{
+  grid-column:1!important;
+  grid-row:2!important;
+  width:100%!important;
+  margin:8px 0!important;
+}
+html body #mainView .story-player .story-volume-control span{
+  grid-column:2!important;
+  grid-row:2!important;
+  text-align:right!important;
+  color:var(--muted,#827d86)!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  font-variant-numeric:tabular-nums!important;
+}
