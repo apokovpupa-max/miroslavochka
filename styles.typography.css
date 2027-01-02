@@ -348,3 +348,6 @@ html body #mainView .ps-card .ps-kpis{margin:18px 0 0!important;padding:0!import
 html body #mainView .ps-card .ps-tiles{padding:16px 12px 22px!important;margin:0 -12px 8px!important}
 html body #mainView .filter-row.jr-row{padding:16px 12px 22px!important;margin:0 -12px 8px!important}
 
+/* Round tiles fade softly at the card edge instead of a hard cut. */
+html body #mainView .ps-card .ps-tiles,html body #mainView .filter-row.jr-row{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)!important}
+
