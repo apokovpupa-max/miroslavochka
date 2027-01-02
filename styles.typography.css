@@ -225,3 +225,14 @@ html body #mainView .sm-key .sm-plate{position:absolute!important;top:8px!import
 html body #mainView .sm-key .sm-plate.is-noise{left:50%!important}
 html body #mainView .sm-key .sm-ic{fill:none!important;stroke:var(--k-ico)!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(1px 1px 0 var(--k-ico-sh))!important}
 html body #mainView .sm-key .sm-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+
+/* Personal statistics: period and metric chips, bar chart. */
+html body #mainView .ps-card .ps-periods,html body #mainView .ps-card .ps-metrics{flex-wrap:wrap!important;margin-bottom:8px!important}
+html body #mainView .ps-card .ps-chart-wrap{margin:6px 0 2px}
+html body #mainView .ps-card .ps-chart{width:100%!important;height:auto!important;display:block!important}
+html body #mainView .ps-card .ps-bar{fill:#8a6fb0!important;opacity:.85!important}
+html.dark-theme body #mainView .ps-card .ps-bar{fill:#b79ad8!important}
+html body #mainView .ps-card .ps-axis{font-size:11px!important;fill:currentColor!important;opacity:.6!important}
+html body #mainView .ps-card .ps-base{stroke:currentColor!important;opacity:.18!important;stroke-width:1!important}
+html body #mainView .ps-card .ps-summary{margin:6px 2px 10px!important;font-size:13px!important;opacity:.85!important}
+

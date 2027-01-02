@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.70">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.71">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.10.70">
-<link rel="stylesheet" href="styles.buttons.css?v=2.10.70">
+<link rel="stylesheet" href="styles.css?v=2.10.71">
+<link rel="stylesheet" href="styles.buttons.css?v=2.10.71">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.70">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.71">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.70';
+const APP_VERSION='2.10.71';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -1042,6 +1042,67 @@ function achievementsHtml(){
   }).join('');
   return '<section class="settings-card dev-achv"><div class="dev-achv-head"><div><div class="settings-title">Достижения</div></div><div class="dev-achv-score"><b>'+earned+'</b><small>из '+items.length+'</small></div></div><div class="ach-grid">'+cards+'</div></section>';
 }
+let developmentMetric='sleep';
+const PS_METRICS={sleep:{label:'Сон',kind:'sleep'},feeding:{label:'Кормление',type:'feeding'},pumping:{label:'Сцеживание',type:'pumping'},diaper:{label:'Подгузник',type:'diaper'},activity:{label:'Активность',type:'activity'}};
+const PS_PERIODS=[[7,'7 дн.'],[30,'1 мес.'],[90,'3 мес.'],[180,'6 мес.'],[365,'1 год']];
+function psBucket(days){return days<=30?1:days<=180?7:30;}
+function psSeries(days,key){
+ const m=PS_METRICS[key]||PS_METRICS.sleep, bucket=psBucket(days), n=Math.ceil(days/bucket);
+ const start=new Date(now()); start.setDate(start.getDate()-days+1); start.setHours(0,0,0,0);
+ const vals=[];
+ for(let i=0;i<n;i++){
+  const a=new Date(start); a.setDate(a.getDate()+i*bucket);
+  const b=new Date(a); b.setDate(b.getDate()+bucket);
+  let v;
+  if(m.kind==='sleep'){
+   v=state.events.filter(e=>e.type==='sleep'&&e.endAt).reduce((s,e)=>s+sleepMinutesBetween(e.startAt,e.endAt,a,b),0)+(state.active.sleep?sleepMinutesBetween(state.active.sleep.startAt,now(),a,b):0);
+   v=v/60/bucket;
+  }else{
+   v=state.events.filter(e=>e.type===m.type&&new Date(e.startAt)>=a&&new Date(e.startAt)<b).length/bucket;
+  }
+  vals.push({a:a,v:v});
+ }
+ const total=vals.reduce((s,x)=>s+x.v,0), max=Math.max(0,...vals.map(x=>x.v));
+ return {m:m,vals:vals,avg:total/n,max:max};
+}
+function psChartSvg(s){
+ const W=320,H=170,top=14,bottom=34,left=6,right=6,n=s.vals.length;
+ const plotH=H-top-bottom, plotW=W-left-right, slot=plotW/n, bw=Math.max(3,slot*0.62);
+ const max=s.max>0?s.max:1;
+ let bars='';
+ s.vals.forEach((x,i)=>{
+  const h=x.v>0?Math.max(2,(x.v/max)*plotH):0;
+  const bx=left+i*slot+(slot-bw)/2, by=top+plotH-h;
+  bars+='<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+Math.min(4,bw/2).toFixed(1)+'" class="ps-bar"/>';
+ });
+ const fmt=d=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(d);
+ const base='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+(top+plotH)+'" y2="'+(top+plotH)+'" class="ps-base"/>';
+ const axis='<text x="'+left+'" y="'+(H-8)+'" class="ps-axis">'+fmt(s.vals[0].a)+'</text><text x="'+(W-right)+'" y="'+(H-8)+'" text-anchor="end" class="ps-axis">'+fmt(now())+'</text>';
+ return '<svg class="ps-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="График за выбранный период">'+base+bars+axis+'</svg>';
+}
+function personalStatsHtml(){
+ const since=new Date(now()); since.setDate(since.getDate()-developmentRange); since.setHours(0,0,0,0);
+ const ev=state.events.filter(e=>new Date(e.startAt)>=since), feeds=ev.filter(e=>e.type==='feeding'), sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt), sleepTotal=sleeps.reduce((n,e)=>n+mins(e.startAt,e.endAt),0);
+ const s=psSeries(developmentRange,developmentMetric), isSleep=s.m.kind==='sleep';
+ const avgText=isSleep?dur(s.avg*60):(s.avg.toFixed(1).replace('.',',')+' в день');
+ const maxText=isSleep?dur(s.max*60):(s.max.toFixed(1).replace('.',',')+' в день');
+ const hasData=s.vals.some(x=>x.v>0);
+ const periods=PS_PERIODS.map(p=>'<button type="button" data-dev-range="'+p[0]+'" class="'+(developmentRange===p[0]?'active':'')+'">'+p[1]+'</button>').join('');
+ const metrics=Object.keys(PS_METRICS).map(k=>'<button type="button" data-dev-metric="'+k+'" class="'+(developmentMetric===k?'active':'')+'">'+PS_METRICS[k].label+'</button>').join('');
+ return '<section class="settings-card ps-card"><div class="settings-title">Личная статистика</div>'+
+  '<div class="dev-range ps-periods">'+periods+'</div>'+
+  '<div class="dev-range ps-metrics">'+metrics+'</div>'+
+  (hasData?'<div class="ps-chart-wrap">'+psChartSvg(s)+'</div><p class="ps-summary">В среднем: <b>'+avgText+'</b> · максимум: <b>'+maxText+'</b></p>':'<p class="dev-insight">За выбранный период по этому показателю записей пока нет.</p>')+
+  '<div class="dev-stats"><div><b>'+feeds.length+'</b><small>кормлений</small></div><div><b>'+sleeps.length+'</b><small>сеансов сна</small></div><div><b>'+dur(sleepTotal)+'</b><small>учтённый сон</small></div></div></section>';
+}
+document.addEventListener('click',function(e){
+ const b=e.target.closest&&e.target.closest('[data-dev-range],[data-dev-metric]');
+ if(!b) return;
+ if(b.dataset.devMetric!==undefined){developmentMetric=b.dataset.devMetric;}
+ else{developmentRange=Number(b.dataset.devRange);}
+ renderDevelopment();
+});
+
 function renderDevelopment(){
  const age=ageMonthsNow(),done=state.profile.completedMilestones||[];
  const checkpoints=[...new Set(DEVELOPMENT_MILESTONES.map(x=>x[2]))].sort((a,b)=>a-b);
@@ -1074,13 +1135,11 @@ function renderDevelopment(){
  let bars='';growth.forEach(e=>{const w=Number(e.weight),h=max===min?55:Math.round(22+(w-min)/(max-min)*54);bars+='<div class="dev-growth-col"><div class="dev-growth-bar" style="height:'+h+'px"></div><b>'+w.toLocaleString('ru-RU')+' кг</b><small>'+new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short'}).format(new Date(e.startAt))+'</small></div>';});
  let html='<div class="view-title">Развитие и прогнозы</div>';
  html+='<section class="dev-age-card"><div class="dev-age-kicker">ТЕКУЩИЙ ВОЗРАСТ</div><div class="dev-age-number">'+esc(ageDisplay(state.profile.birthDate))+'</div></section>'+developmentFactHtml();
+ html+=personalStatsHtml();
  html+=achievementsHtml();
  html+='<section class="settings-card"><div class="settings-title">Возрастные ориентиры</div><div class="dev-milestones">'+mh+'</div></section>';
  html+=`<div class="settings-card week-card"><div class="settings-title">Недельная статистика</div><p class="settings-desc">Последние 7 дней · текущий сон учитывается до настоящего момента.</p><div class="week-bars" role="img" aria-label="Количество кормлений по дням за последние семь дней">${week.map(x=>`<div class="week-col" aria-label="${fmtFull(x.d)}: ${x.feeds} кормлений, сон ${dur(x.sleep)}"><div class="week-bar-wrap"><i style="height:${x.feeds?Math.max(6,Math.round(x.feeds/maxFeeds*100)):0}%"></i></div><b>${x.feeds}</b><small>${new Intl.DateTimeFormat('ru-RU',{weekday:'short'}).format(x.d)}</small><small class="week-sleep">${x.sleep?dur(x.sleep):'—'}</small></div>`).join('')}</div><div class="week-caption">Столбцы — кормления (масштаб по максимуму недели); под днями — учтённый сон.</div><div class="week-totals"><span>Кормлений: <b>${week.reduce((n,x)=>n+x.feeds,0)}</b></span><span>Сон: <b>${dur(week.reduce((n,x)=>n+x.sleep,0))}</b></span></div></div>`;
  html+='<section class="settings-card"><div class="settings-title">Прогноз режима</div><div class="dev-forecasts">'+fc('Следующее кормление','🍼',f)+fc('Следующий сон','🌙',s)+'</div>'+(sleeps.length?'<div class="dev-average">Средняя длительность отмеченного сна: <b>'+dur(sleepTotal/sleeps.length)+'</b></div>':'')+'</section>';
- html+='<section class="settings-card"><div class="dev-range-head"><div><div class="settings-title">Личная статистика</div></div><div class="dev-range"><button data-dev-range="7" class="'+(developmentRange===7?'active':'')+'">7 дн.</button><button data-dev-range="30" class="'+(developmentRange===30?'active':'')+'">30 дн.</button></div></div><div class="dev-stats"><div><b>'+feeds.length+'</b><small>кормлений</small></div><div><b>'+sleeps.length+'</b><small>сеансов сна</small></div><div><b>'+dur(sleepTotal)+'</b><small>учтённый сон</small></div></div><p class="dev-insight">'+(ev.length?'За '+developmentRange+' дней добавлено '+ev.length+' записей. '+(feeds.length>=4?'В среднем '+(feeds.length/developmentRange).toFixed(1).replace('.',',')+' кормления в день.':'Для устойчивых выводов продолжайте вести дневник.'):'Пока нет записей за этот период. Добавляйте события — здесь появится статистика.')+'</p></section>';
- html+='';
- html+='';
  document.getElementById('mainView').innerHTML=html;
  enhanceDevelopmentStages();
 }
