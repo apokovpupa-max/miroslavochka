@@ -820,3 +820,20 @@ html body #modalRoot .quick-choices .quick-choice:active{transform:translateY(3p
 /* stronger selectors: two tiles side by side, label centred on both axes */
 html body #modalRoot .quick-choices.quick-choices{display:grid!important;grid-template-columns:1fr 1fr!important;flex-direction:row!important;gap:14px!important}
 html body #modalRoot .quick-choices .quick-choice.quick-choice.quick-choice .chooser-label.chooser-label{text-align:center!important;justify-self:center!important;align-self:center!important;margin:0 auto!important;padding:0!important}
+
+/* Breast choice: three buttons, wide top one, two below; matte raised keys with embossed labels (render 1000057549) */
+.breast-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;margin-top:18px!important}
+html body #modalRoot .breast-grid .breast-btn{
+  min-height:118px!important;border:0!important;border-radius:26px!important;background:var(--tile-bg,#e8ebf0)!important;
+  color:#9aa2b1!important;font:inherit!important;font-size:22px!important;font-weight:700!important;letter-spacing:.2px!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(104,114,134,.55)!important;
+  box-shadow:0 10px 18px rgba(120,130,150,.20),0 2px 4px rgba(120,130,150,.14),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  cursor:pointer!important;transition:transform .08s ease!important;
+}
+html body #modalRoot .breast-grid .breast-btn.breast-both{grid-column:1 / span 2!important;min-height:104px!important}
+html body #modalRoot .breast-grid .breast-btn:active{transform:translateY(3px)!important;box-shadow:inset 3px 4px 8px rgba(120,130,150,.32),inset -2px -2px 4px rgba(255,255,255,.9)!important}
+html.dark-theme body #modalRoot .breast-grid .breast-btn{color:#7e8697!important;text-shadow:0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(255,255,255,.05)!important;box-shadow:0 10px 18px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)!important}
+/* breast keys: stronger selectors so the render's shape and type win over the generic button rules */
+html body #modalRoot .breast-grid.breast-grid .breast-btn.breast-btn.breast-btn{border-radius:26px!important;font-size:22px!important;font-weight:700!important;line-height:1.2!important;min-height:118px!important;padding:12px 16px!important;height:auto!important;letter-spacing:.2px!important;color:#9aa2b1!important;background:var(--tile-bg,#e8ebf0)!important;white-space:normal!important}
+html body #modalRoot .breast-grid.breast-grid .breast-btn.breast-btn.breast-btn.breast-both{min-height:104px!important;grid-column:1 / span 2!important}
+html.dark-theme body #modalRoot .breast-grid.breast-grid .breast-btn.breast-btn.breast-btn{color:#7e8697!important}
