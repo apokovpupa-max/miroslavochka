@@ -253,3 +253,45 @@ html body #mainView .ps-card .ps-kpis{display:grid!important;grid-template-colum
 html body #mainView .ps-card .ps-kpis small{display:block!important;font-size:11px!important;opacity:.65!important}
 html body #mainView .ps-card .ps-kpis b{font-size:16px!important}
 
+/* Personal statistics v3: no background plate, neumorphic tiles, scroll wheel for the period, readable hero chart. */
+html body #mainView .ps-card{--p-bg:#e9edf3;--p-sh1:rgba(163,177,198,.55);--p-sh2:rgba(255,255,255,.95);--p-ink:#4f5869;--p-acc:#5b4a73;--p-bar:#8a6fb0;
+  background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0 0 16px!important;display:block!important}
+html.dark-theme body #mainView .ps-card{--p-bg:#262c38;--p-sh1:#0f1218;--p-sh2:#323a4c;--p-ink:#a9b2c4;--p-acc:#d6c6ee;--p-bar:#b79ad8}
+html body #mainView .ps-card .ps-title{font-size:18px!important;font-weight:800!important;color:var(--p-ink)!important;margin:4px 2px 12px!important}
+html body #mainView .ps-card .ps-tiles{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:8px!important;margin:0 0 18px!important}
+html body #mainView .ps-card .ps-tile{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;border:0!important;background:transparent!important;padding:0!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+html body #mainView .ps-card .ps-tile-ic{width:50px!important;height:50px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:var(--p-bg)!important;box-shadow:5px 5px 10px var(--p-sh1),-5px -5px 10px var(--p-sh2)!important;transition:box-shadow .18s ease!important}
+html body #mainView .ps-card .ps-tile-ic svg{width:22px!important;height:22px!important;fill:none!important;stroke:var(--p-ink)!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #mainView .ps-card .ps-tile-lb{font-size:11px!important;font-weight:600!important;color:var(--p-ink)!important;opacity:.7!important;text-align:center!important;line-height:1.2!important}
+html body #mainView .ps-card .ps-tile.is-on .ps-tile-ic{box-shadow:inset 3px 3px 7px var(--p-sh1),inset -3px -3px 7px var(--p-sh2)!important}
+html body #mainView .ps-card .ps-tile.is-on .ps-tile-ic svg{stroke:var(--p-acc)!important}
+html body #mainView .ps-card .ps-tile.is-on .ps-tile-lb{opacity:1!important;color:var(--p-acc)!important}
+html body #mainView .ps-card .ps-hero{text-align:left!important;margin:0 2px 8px!important}
+html body #mainView .ps-card .ps-hero-val{font-size:38px!important;font-weight:800!important;letter-spacing:-.01em!important;color:var(--p-ink)!important;line-height:1.05!important}
+html body #mainView .ps-card .ps-hero-cap{font-size:13px!important;color:var(--p-ink)!important;opacity:.7!important;margin-top:4px!important}
+html body #mainView .ps-card .ps-cmp{font-size:13px!important;font-weight:700!important;margin-top:6px!important}
+html body #mainView .ps-card .ps-cmp.up{color:#4f9a6f!important}
+html body #mainView .ps-card .ps-cmp.down{color:#c0666b!important}
+html body #mainView .ps-card .ps-chart-wrap{margin:10px 0 2px!important}
+html body #mainView .ps-card .ps-chart{width:100%!important;height:auto!important;display:block!important}
+html body #mainView .ps-card .ps-bar{fill:var(--p-bar)!important;opacity:.38!important}
+html body #mainView .ps-card .ps-bar.is-sel{opacity:1!important}
+html body #mainView .ps-card .ps-bar.is-partial{opacity:.18!important}
+html body #mainView .ps-card .ps-hit{fill:transparent!important;cursor:pointer!important}
+html body #mainView .ps-card .ps-sel-val{font-size:12px!important;font-weight:800!important;fill:var(--p-ink)!important}
+html body #mainView .ps-card .ps-avg{stroke:var(--p-ink)!important;stroke-width:1!important;stroke-dasharray:3 4!important;opacity:.4!important}
+html body #mainView .ps-card .ps-xlab{font-size:10px!important;fill:var(--p-ink)!important;opacity:.6!important}
+html body #mainView .ps-card .ps-hint{font-size:12px!important;color:var(--p-ink)!important;opacity:.55!important;margin:4px 2px 16px!important}
+html body #mainView .ps-card .ps-empty{font-size:14px!important;color:var(--p-ink)!important;opacity:.7!important;margin:12px 2px 16px!important}
+html body #mainView .ps-card .ps-wheel-cap{display:flex!important;justify-content:space-between!important;align-items:baseline!important;margin:6px 4px 8px!important;color:var(--p-ink)!important}
+html body #mainView .ps-card .ps-wheel-cap span{font-size:12px!important;opacity:.65!important}
+html body #mainView .ps-card .ps-wheel-val{font-size:15px!important;font-weight:800!important;color:var(--p-acc)!important}
+html body #mainView .ps-card .ps-wheel{position:relative!important;height:58px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;border-radius:20px!important;background:var(--p-bg)!important;box-shadow:inset 4px 4px 9px var(--p-sh1),inset -4px -4px 9px var(--p-sh2)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)!important;touch-action:pan-x!important}
+html body #mainView .ps-card .ps-wheel::-webkit-scrollbar{display:none!important}
+html body #mainView .ps-card .ps-wheel-track{display:flex!important;height:100%!important;width:max-content!important;padding:0 calc(50% - 22px)!important;box-sizing:content-box!important}
+html body #mainView .ps-card .ps-wheel-item{flex:0 0 44px!important;width:44px!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;scroll-snap-align:center!important;font-size:16px!important;font-weight:700!important;color:var(--p-ink)!important;opacity:.42!important;font-variant-numeric:tabular-nums!important}
+html body #mainView .ps-card .ps-wheel::after{content:"";position:absolute!important;left:50%!important;top:7px!important;bottom:7px!important;width:44px!important;margin-left:-22px!important;border-radius:14px!important;background:var(--p-bg)!important;box-shadow:5px 5px 10px var(--p-sh1),-4px -4px 9px var(--p-sh2)!important;pointer-events:none!important;z-index:0!important}
+html body #mainView .ps-card .ps-kpis{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin:16px 0 0!important}
+html body #mainView .ps-card .ps-kpis small{display:block!important;font-size:11px!important;color:var(--p-ink)!important;opacity:.6!important}
+html body #mainView .ps-card .ps-kpis b{font-size:16px!important;color:var(--p-ink)!important}
+
