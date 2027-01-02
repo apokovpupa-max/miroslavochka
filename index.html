@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.44">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.45">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -233,7 +233,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.44';
+const APP_VERSION='2.10.45';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -426,12 +426,14 @@ function enhanceSleepDisclosures(){
   const title=summary.querySelector('b')?.textContent?.trim()||'Раздел';
   const metaNode=summary.querySelector(':scope > span');
   const meta=metaNode?Array.from(metaNode.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim():'';
-  summary.className='ms-head sleep-accordion-head';
+  summary.className='dev-milestones-toggle sleep-accordion-head';
   summary.replaceChildren();
-  const titleEl=document.createElement('span');titleEl.className='ms-title';titleEl.textContent=title;
-  const metaEl=document.createElement('span');metaEl.className='ms-meta';metaEl.textContent=meta;
-  const chev=document.createElement('span');chev.className='ms-chev';chev.innerHTML=CHEV;
-  summary.append(titleEl,metaEl,chev);
+  const titleWrap=document.createElement('div');titleWrap.className='disclosure-title-wrap';
+  const titleEl=document.createElement('b');titleEl.className='dev-milestones-title';titleEl.textContent=title;
+  const metaEl=document.createElement('small');metaEl.textContent=meta;
+  titleWrap.append(titleEl,metaEl);
+  const chev=document.createElement('span');chev.className='dev-milestones-chevron';chev.innerHTML=CHEV;
+  summary.append(titleWrap,chev);
   summary.setAttribute('aria-expanded',String(card.open));
   const wrap=document.createElement('div');wrap.className='ms-body';
   const inner=document.createElement('div');inner.className='ms-inner';
@@ -2184,6 +2186,17 @@ html.dark-theme body .dev-stage>summary.milestone-stage-head .ms-title{color:var
 html.dark-theme body .dev-stage>summary.milestone-stage-head .ms-chev{background:linear-gradient(145deg,#2b313b,#232832)!important;color:var(--nm-accent)!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
 html.dark-theme body .dev-stage[open]>summary.milestone-stage-head .ms-chev{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
 @media (prefers-reduced-motion:reduce){html body .ms-body,html body .dev-milestones-chevron,html body .dev-stage>summary.milestone-stage-head .ms-chev{transition:none!important}}
+/* Sleep & entertainment: reuse the exact round disclosure control from the More tab. */
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle{list-style:none!important}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle::-webkit-details-marker{display:none!important}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle::marker{content:""!important}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle .dev-milestones-chevron{color:var(--nm-accent,#6b4f88)!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
+html body #mainView details.sleep-disclosure[open]>summary.dev-milestones-toggle .dev-milestones-chevron{transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important}
+html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle:active .dev-milestones-chevron{transform:scale(.94)!important}
+html body #mainView details.sleep-disclosure[open]>summary.dev-milestones-toggle:active .dev-milestones-chevron{transform:rotate(180deg) scale(.94)!important}
+html.dark-theme body #mainView details.sleep-disclosure>summary.dev-milestones-toggle .dev-milestones-chevron{background:linear-gradient(145deg,#2b313b,#232832)!important;color:var(--nm-accent,#c7b3e6)!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
+html.dark-theme body #mainView details.sleep-disclosure[open]>summary.dev-milestones-toggle .dev-milestones-chevron{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
+@media(prefers-reduced-motion:reduce){html body #mainView details.sleep-disclosure>summary.dev-milestones-toggle .dev-milestones-chevron{transition:none!important}}
 </style>
 <script id="milestones-collapse">
 (function(){
