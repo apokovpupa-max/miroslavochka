@@ -137,3 +137,22 @@ html.dark-theme .wheel-hl{box-shadow:0 8px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,
 .wheel-item.is-on{color:var(--tile-accent,#6b4f88)!important}
 html.dark-theme .wheel-item.is-on{color:var(--tile-accent,#d6c3f0)!important}
 .wheel-unit{text-align:center!important;font-weight:750!important;color:var(--tile-muted,#8d94a3)!important;margin-top:-2px!important}
+
+/* Segmented choice (pumping: left / right / both): exactly one key is sunk, the others stay raised.
+   Touch screens keep :hover and :focus after a tap, so those states never sink a key here. */
+html body .seg .seg-opt.seg-opt.seg-opt{
+  background:var(--tile-bg,#e8ebf0)!important;color:var(--tile-ink,#2b3340)!important;border:0!important;
+  box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;transform:none!important;
+  transition:transform .08s ease!important;
+}
+html body .seg .seg-opt.seg-opt.seg-opt:hover:not(:active):not([aria-checked="true"]),
+html body .seg .seg-opt.seg-opt.seg-opt:focus:not(:active):not([aria-checked="true"]){
+  box-shadow:0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)!important;transform:none!important;
+}
+html body .seg .seg-opt.seg-opt.seg-opt[aria-checked="true"],
+html body .seg .seg-opt.seg-opt.seg-opt.is-on{
+  box-shadow:inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)!important;color:var(--tile-accent,#6b4f88)!important;
+}
+html.dark-theme body .seg .seg-opt.seg-opt.seg-opt[aria-checked="true"],
+html.dark-theme body .seg .seg-opt.seg-opt.seg-opt.is-on{box-shadow:inset 3px 3px 6px #111318,inset -2px -2px 5px rgba(255,255,255,.04)!important;color:var(--tile-accent,#d6c3f0)!important}
+html body .seg .seg-opt.seg-opt.seg-opt:active{transform:translateY(3px)!important;box-shadow:inset 3px 4px 8px rgba(120,130,150,.32),inset -2px -2px 4px rgba(255,255,255,.9)!important}

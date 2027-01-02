@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.10.90">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
-<link rel="stylesheet" href="styles.nightlight.css?v=2.10.84">
+<link rel="stylesheet" href="styles.nightlight.css?v=2.10.94">
 <link rel="stylesheet" href="styles.typography.css?v=2.10.82">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.93';
+const APP_VERSION='2.10.95';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -1249,9 +1249,9 @@ function openCompletion(kind,e){
   };
   const heading=kind==='pumping'?'Сколько сцедили':'Запись завершена';
   openSheet(title,`<p class="settings-desc">${heading}. Уточните детали и сохраните.</p><form id="completeForm" data-complete="${kind}"><input type="hidden" name="startAt" value="${e.startAt}"><input type="hidden" name="endAt" value="${e.endAt}">${fields[kind]||''}${kind==='pumping'?'':'<div class="field"><label>Заметка</label><textarea name="note" rows="2" placeholder="Например, аппетит, реакция…">'+(e.note||'')+'</textarea></div>'}<div class="sheet-actions"><button class="save-btn" type="submit">${kind==='pumping'?'Ок':'Сохранить'}</button></div></form>`);
-  if(kind==='pumping'){setTimeout(()=>{const l=document.querySelector('.wheel-list[data-wheel="amount"]');if(l){l.scrollTop=(startV/5)*56;}},0);}
+  if(kind==='pumping'){setTimeout(()=>{const l=document.querySelector('.wheel-list[data-wheel="amount"]');if(l){l.scrollTop=(startV/5)*56;}},0);}setTimeout(()=>{document.querySelectorAll('#completeForm .seg').forEach(paintSeg);},0);
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.seg-opt');if(!b)return;const g=b.closest('.seg');g.querySelectorAll('.seg-opt').forEach(x=>{x.classList.toggle('is-on',x===b);x.setAttribute('aria-checked',String(x===b));});const h=g.parentElement.querySelector('input[type=hidden]');if(h)h.value=b.dataset.val;},true);
+const SEG_RAISED='0 8px 16px rgba(120,130,150,.18),0 1px 3px rgba(120,130,150,.14)';const SEG_SUNK='inset 3px 3px 6px rgba(120,130,150,.28),inset -3px -3px 6px rgba(255,255,255,.9)';function paintSeg(g){g.querySelectorAll('.seg-opt').forEach(x=>{const on=x.getAttribute('aria-checked')==='true';x.classList.toggle('is-on',on);x.style.setProperty('box-shadow',on?SEG_SUNK:SEG_RAISED,'important');x.style.setProperty('transform','none','important');x.style.setProperty('color',on?'#6b4f88':'#2b3340','important');});}document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.seg-opt');if(!b)return;const g=b.closest('.seg');g.querySelectorAll('.seg-opt').forEach(x=>x.setAttribute('aria-checked',String(x===b)));paintSeg(g);const h=g.parentElement.querySelector('input[type=hidden]');if(h)h.value=b.dataset.val;},true);
 document.addEventListener('scroll',ev=>{const l=ev.target;if(!l||!l.classList||!l.classList.contains('wheel-list'))return;const i=Math.max(0,Math.min(60,Math.round(l.scrollTop/56)));const v=i*5;const h=l.closest('.wheel-wrap').parentElement.querySelector('input[name=amount]');if(h)h.value=v;l.querySelectorAll('.wheel-item').forEach((x,j)=>x.classList.toggle('is-on',j===i));},true);
 document.addEventListener('submit',ev=>{const f=ev.target;if(!f||f.id!=='completeForm')return;ev.preventDefault();const kind=f.dataset.complete;const o=Object.fromEntries(new FormData(f).entries());const rec={type:kind,startAt:o.startAt,endAt:o.endAt,note:o.note||''};if(kind==='feeding'){rec.method=o.method||'breast';rec.side=o.side||'';}if(kind==='sleep'){rec.sleepKind=o.sleepKind||'nap';}if(kind==='pumping'){rec.side=o.side||'both';if(o.amount)rec.amount=Number(o.amount);}addEvent(rec);closeModal();},true);
 function syncModalViewport(){const vv=window.visualViewport;const root=document.getElementById('modalRoot');if(!root)return;const backdrop=root.querySelector('.modal-backdrop');if(!backdrop)return;if(vv){backdrop.style.setProperty('--vv-top',`${Math.max(0,vv.offsetTop)}px`);backdrop.style.setProperty('--vv-height',`${vv.height}px`);}else{backdrop.style.setProperty('--vv-top','0px');backdrop.style.setProperty('--vv-height',`${window.innerHeight}px`);}}
