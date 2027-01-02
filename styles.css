@@ -3035,33 +3035,38 @@ html body #mainView .sleep-disclosure .story-shelf{margin-top:0!important}
 
 
 
+/* Story volume: use the same segmented control as lullabies, with no grid placement leaking onto its segments. */
 html body #mainView .story-player .story-volume-control{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) 44px!important;
-  align-items:center!important;
-  gap:5px 12px!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
   margin:12px 0 4px!important;
 }
-html body #mainView .story-player .story-volume-control label{
-  grid-column:1/-1!important;
+html body #mainView .story-player .story-volume-control > label{
   display:block!important;
-  margin:0!important;
+  margin:0 0 6px!important;
   color:var(--muted,#827d86)!important;
   font-size:11px!important;
   font-weight:750!important;
 }
-html body #mainView .story-player .story-volume-control input{
-  grid-column:1!important;
-  grid-row:2!important;
+html body #mainView .story-player .story-volume-control > .vol-steps{
+  display:flex!important;
   width:100%!important;
-  margin:8px 0!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  gap:10px!important;
+  margin:8px 0 6px!important;
 }
-html body #mainView .story-player .story-volume-control span{
-  grid-column:2!important;
-  grid-row:2!important;
-  text-align:right!important;
-  color:var(--muted,#827d86)!important;
-  font-size:11px!important;
-  font-weight:750!important;
-  font-variant-numeric:tabular-nums!important;
+html body #mainView .story-player .story-volume-control > .vol-steps > .vol-bar{
+  display:grid!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  grid-template-columns:repeat(10,minmax(0,1fr))!important;
+}
+html body #mainView .story-player .story-volume-control > .vol-steps > .vol-bar > span{
+  grid-column:auto!important;
+  grid-row:auto!important;
 }
