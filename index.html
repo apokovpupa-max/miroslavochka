@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.30">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.31">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
@@ -229,14 +229,14 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.30';
+const APP_VERSION='2.10.31';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
 try{const saved=JSON.parse(localStorage.getItem(SLEEP_PANELS_KEY)||'[]');if(Array.isArray(saved))sleepOpenPanels=new Set(saved.filter(x=>['stories','sleep-sounds','animals'].includes(x)));}catch(e){}
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.sleep-disclosure[data-sleep-panel]')){const key=d.dataset.sleepPanel;if(d.open)sleepOpenPanels.add(key);else sleepOpenPanels.delete(key);d.classList.toggle('is-open',d.open);d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));try{localStorage.setItem(SLEEP_PANELS_KEY,JSON.stringify([...sleepOpenPanels]));}catch(e){} }},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('.dev-stage[data-stage]')){const n=Number(d.dataset.stage);if(Number.isFinite(n)){if(d.open)developmentOpenStages.add(n);else developmentOpenStages.delete(n);}d.querySelector(':scope > summary')?.setAttribute('aria-expanded',String(d.open));}},true);
-document.addEventListener('click',e=>{const summary=e.target.closest?.('#mainView details.dev-stage[data-stage] > summary');if(!summary)return;e.preventDefault();const card=summary.parentElement;if(!card||!card.matches('details.dev-stage[data-stage]'))return;const stage=Number(card.dataset.stage);if(!Number.isFinite(stage))return;const nextOpen=!card.open;card.open=nextOpen;if(nextOpen)developmentOpenStages.add(stage);else developmentOpenStages.delete(stage);summary.setAttribute('aria-expanded',String(nextOpen));});
+
 // Offline-first release: local data schema and storage keys intentionally remain unchanged. Pages deployment trigger.
 // Keep page content clear of the fixed, two-row bottom navigation on phones and installed PWAs.
 function updateBottomNavClearance(){
@@ -447,7 +447,7 @@ function enhanceDevelopmentStages(){
   const titleText=Array.from(title.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const metaText=Array.from(meta.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join('').trim();
   const current=title.querySelector('.dev-current-tag');
-  summary.className='ms-head milestone-stage-head';
+  summary.className='milestone-stage-head';
   summary.replaceChildren();
   const titleEl=document.createElement('span');titleEl.className='ms-title';titleEl.textContent=titleText;
   if(current){titleEl.appendChild(document.createTextNode(' '));titleEl.appendChild(current.cloneNode(true));}
@@ -2145,21 +2145,31 @@ init().catch(err=>{console.error(err);render();updateClock();syncFullscreenButto
 
 <style id="milestones-collapse-css">
 html body .settings-card[data-collapsible="1"]{padding:0!important;overflow:hidden!important}
-html body .ms-head{width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:64px!important;padding:14px 16px 14px 20px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;text-align:left!important;cursor:pointer!important;color:inherit!important;-webkit-tap-highlight-color:transparent!important}
-html body .ms-title{font-size:16px!important;font-weight:800!important;line-height:1.2!important;color:#2b3340!important;flex:1!important;min-width:0!important}
-html body .ms-chev{flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#e8ebf0!important;color:#6b4f88!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
-html body .ms-chev svg{width:18px!important;height:18px!important;display:block!important;margin:0!important;transition:none!important}
-html body .settings-card.is-open .ms-chev{transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important}
-html body .ms-head:active .ms-chev{transform:scale(.94)!important}
-html body .settings-card.is-open .ms-chev{transform:rotate(180deg) scale(1)!important}
+html body .dev-milestones-toggle{width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:64px!important;padding:14px 16px 14px 20px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;text-align:left!important;cursor:pointer!important;color:inherit!important;-webkit-tap-highlight-color:transparent!important}
+html body .dev-milestones-title{font-size:16px!important;font-weight:800!important;line-height:1.2!important;color:#2b3340!important;flex:1!important;min-width:0!important}
+html body .dev-milestones-chevron{flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#e8ebf0!important;color:#6b4f88!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease!important}
+html body .dev-milestones-chevron svg{width:18px!important;height:18px!important;display:block!important;margin:0!important;transition:none!important}
+html body .settings-card[data-collapsible="1"].is-open>.dev-milestones-toggle .dev-milestones-chevron{transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important}
+html body .dev-milestones-toggle:active .dev-milestones-chevron{transform:scale(.94)!important}
 html body .ms-body{display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)!important}
-html body .settings-card.is-open .ms-body{grid-template-rows:1fr!important}
+html body .settings-card[data-collapsible="1"].is-open>.ms-body{grid-template-rows:1fr!important}
 html body .ms-inner{min-height:0!important;overflow:hidden!important}
 html body .ms-inner .dev-milestones{padding:0 16px 18px!important}
-html.dark-theme body .ms-title{color:#eef1f6!important}
-html.dark-theme body .ms-chev{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
-html.dark-theme body .settings-card.is-open .ms-chev{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
-@media (prefers-reduced-motion:reduce){html body .ms-body,html body .ms-chev{transition:none!important}}
+html.dark-theme body .dev-milestones-title{color:#eef1f6!important}
+html.dark-theme body .dev-milestones-chevron{background:linear-gradient(145deg,#2b313b,#232832)!important;color:#c7b3e6!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
+html.dark-theme body .settings-card[data-collapsible="1"].is-open>.dev-milestones-toggle .dev-milestones-chevron{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
+html body .dev-stage>summary.milestone-stage-head{list-style:none!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:64px!important;padding:14px 16px 14px 20px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit!important;text-align:left!important;cursor:pointer!important;color:inherit!important;-webkit-tap-highlight-color:transparent!important}
+html body .dev-stage>summary.milestone-stage-head::-webkit-details-marker{display:none!important}
+html body .dev-stage>summary.milestone-stage-head::marker{content:""!important}
+html body .dev-stage>summary.milestone-stage-head .ms-title{font-size:15px!important;font-weight:800!important;line-height:1.2!important;color:var(--nm-ink)!important;flex:1!important;min-width:0!important}
+html body .dev-stage>summary.milestone-stage-head .ms-meta{font-size:10px!important;font-weight:800!important;color:var(--nm-muted)!important;white-space:nowrap!important}
+html body .dev-stage>summary.milestone-stage-head .ms-chev{flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:#e8ebf0!important;color:var(--nm-accent)!important;box-shadow:6px 6px 12px rgba(120,130,150,.22),-4px -4px 10px rgba(255,255,255,.9)!important;transform:none!important;transition:transform .3s ease,box-shadow .2s ease!important}
+html body .dev-stage>summary.milestone-stage-head .ms-chev svg{width:18px!important;height:18px!important;display:block!important}
+html body .dev-stage[open]>summary.milestone-stage-head .ms-chev{transform:rotate(180deg)!important;box-shadow:inset 3px 3px 7px rgba(120,130,150,.28),inset -3px -3px 7px rgba(255,255,255,.9)!important}
+html.dark-theme body .dev-stage>summary.milestone-stage-head .ms-title{color:var(--nm-ink)!important}
+html.dark-theme body .dev-stage>summary.milestone-stage-head .ms-chev{background:linear-gradient(145deg,#2b313b,#232832)!important;color:var(--nm-accent)!important;box-shadow:6px 6px 12px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.04)!important}
+html.dark-theme body .dev-stage[open]>summary.milestone-stage-head .ms-chev{box-shadow:inset 4px 4px 9px rgba(0,0,0,.6)!important}
+@media (prefers-reduced-motion:reduce){html body .ms-body,html body .dev-milestones-chevron,html body .dev-stage>summary.milestone-stage-head .ms-chev{transition:none!important}}
 </style>
 <script id="milestones-collapse">
 (function(){
@@ -2176,9 +2186,9 @@ html.dark-theme body .settings-card.is-open .ms-chev{box-shadow:inset 4px 4px 9p
       card.dataset.collapsible='1';
       const open=isOpen();
       const head=document.createElement('button');
-      head.type='button';head.className='ms-head';
+      head.type='button';head.className='dev-milestones-toggle';
       head.setAttribute('aria-expanded',String(open));
-      head.innerHTML='<span class="ms-title">'+title.textContent+'</span><span class="ms-chev">'+CHEV+'</span>';
+      head.innerHTML='<span class="dev-milestones-title">'+title.textContent+'</span><span class="dev-milestones-chevron">'+CHEV+'</span>';
       const wrap=document.createElement('div');wrap.className='ms-body';
       const inner=document.createElement('div');inner.className='ms-inner';
       body.parentNode.insertBefore(wrap,body);wrap.appendChild(inner);inner.appendChild(body);
@@ -2187,9 +2197,9 @@ html.dark-theme body .settings-card.is-open .ms-chev{box-shadow:inset 4px 4px 9p
     });
   }
   document.addEventListener('click',e=>{
-    const h=e.target.closest&&e.target.closest('.ms-head');
+    const h=e.target.closest&&e.target.closest('.dev-milestones-toggle');
     if(!h)return;
-    const card=h.closest('.settings-card');const open=!card.classList.contains('is-open');
+    const card=h.closest('.settings-card[data-collapsible="1"]');if(!card)return;const open=!card.classList.contains('is-open');
     card.classList.toggle('is-open',open);h.setAttribute('aria-expanded',String(open));setOpen(open);
   });
   new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
