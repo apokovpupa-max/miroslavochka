@@ -332,3 +332,15 @@ html body #mainView .ps-card .ps-kpis > div{display:flex!important;flex-directio
 html body #mainView .ps-card .ps-kpis small{display:block!important;font-size:11px!important;line-height:1.25!important;text-align:center!important;white-space:normal!important;opacity:.6!important;min-height:28px!important}
 html body #mainView .ps-card .ps-kpis b{font-size:16px!important;text-align:center!important;margin-top:2px!important}
 
+/* Personal statistics: inner padding on all sides; tiles as one scrollable row so labels are never clipped. */
+html body #mainView .ps-card{padding:22px 20px 26px!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;overflow:hidden!important;border-radius:28px!important}
+html body #mainView .ps-card .ps-title{margin:0 0 14px!important}
+html body #mainView .ps-card .ps-tiles{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:10px!important;padding:4px 2px 12px!important;margin:0 0 18px!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x!important}
+html body #mainView .ps-card .ps-tiles::-webkit-scrollbar{display:none!important}
+html body #mainView .ps-card .ps-tile{flex:0 0 auto!important;min-width:74px!important;scroll-snap-align:center!important}
+html body #mainView .ps-card .ps-tile-lb{white-space:nowrap!important}
+html body #mainView .ps-card .ps-hero{margin:0 0 8px!important}
+html body #mainView .ps-card .ps-hero-cap{margin-top:6px!important}
+html body #mainView .ps-card .ps-wheel{margin:0!important}
+html body #mainView .ps-card .ps-kpis{margin:18px 0 0!important;padding:0!important}
+

@@ -8,18 +8,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Малыш рядом">
-<link rel="manifest" href="manifest.webmanifest?v=2.10.78">
+<link rel="manifest" href="manifest.webmanifest?v=2.10.79">
 <link rel="icon" type="image/jpeg" href="icons/app-icon.jpg?v=2.6.0">
 <link rel="apple-touch-icon" href="icons/app-icon.jpg?v=2.6.0">
 <meta name="description" content="Малыш рядом — дневник заботы и развития: сон, кормление, подгузники, здоровье и важные моменты малыша.">
 <title>Малыш рядом — дневник заботы и развития</title>
-<link rel="stylesheet" href="styles.css?v=2.10.78">
-<link rel="stylesheet" href="styles.buttons.css?v=2.10.78">
+<link rel="stylesheet" href="styles.css?v=2.10.79">
+<link rel="stylesheet" href="styles.buttons.css?v=2.10.79">
 <link rel="stylesheet" href="styles.keys.css?v=2.6.74">
 <link rel="stylesheet" href="styles.tiles.css?v=2.7.0">
 <link rel="stylesheet" href="styles.sound-library.css?v=2.10.29">
 <link rel="stylesheet" href="styles.nightlight.css?v=2.10.20">
-<link rel="stylesheet" href="styles.typography.css?v=2.10.78">
+<link rel="stylesheet" href="styles.typography.css?v=2.10.79">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.78';
+const APP_VERSION='2.10.79';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -1141,7 +1141,7 @@ function personalStatsHtml(){
  const ev=state.events.filter(e=>new Date(e.startAt)>=since), feeds=ev.filter(e=>e.type==='feeding'), sleeps=ev.filter(e=>e.type==='sleep'&&e.endAt), sleepTotal=sleeps.reduce((n,e)=>n+mins(e.startAt,e.endAt),0);
  return '<section class="ps-card">'+
   '<div class="ps-title">Личная статистика</div>'+
-  '<div class="ps-tiles">'+psTilesHtml()+'</div>'+
+  '<div class="ps-tiles" data-no-swipe>'+psTilesHtml()+'</div>'+
   '<div class="ps-hero"><div class="ps-hero-val">'+(hasData?psBig(shown,s.m.kind):'—')+'</div><div class="ps-hero-cap">'+caption+'</div>'+cmp+'</div>'+
   (hasData?'<div class="ps-chart-wrap">'+psChartSvg(s,sel)+'</div><p class="ps-hint">Нажмите на столбец, чтобы увидеть его день</p>':'<p class="ps-empty">За выбранный период записей по этому показателю пока нет.</p>')+
   psWheelHtml()+
