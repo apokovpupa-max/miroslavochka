@@ -75,3 +75,21 @@ button,[role="button"],.quick-choice,.choice,.calm-sound,.calm-melody,
 @media(prefers-reduced-motion:reduce){
   *{text-rendering:auto}
 }
+
+
+/* Explicit legacy font exceptions found during the full-app audit.
+   Keep the same Manrope family in cards, splash, story titles and night light. */
+html body #mainView .dev-fact-card h3,
+html body #appSplash .appSplash-title,
+html body #storyCover #storyCover .story-cover-copy b,
+html body #storyLibraryModal #storyLibraryModal .story-library-copy b,
+html body #nightLightOverlay #nrStage .nr-title,
+html body #nightLightOverlay #nrScreen #nrStage .nr-count,
+html body #nightLightOverlay #nrStage .nr-labels text {
+  font-family:var(--app-font)!important;
+  font-style:normal!important;
+}
+html body #mainView .dev-fact-card h3 {
+  font-weight:700;
+  letter-spacing:-.02em;
+}
