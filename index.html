@@ -243,7 +243,7 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-qp-save')){qpSave(qpDraft.length?qpDraft:QP_DEFAULT);qpDraft=null;document.getElementById('modalRoot').innerHTML='';if(typeof tab!=='undefined'&&tab==='today'&&typeof renderToday==='function')renderToday();return;}
   qpSheet();
 });
-const APP_VERSION='2.10.84';
+const APP_VERSION='2.10.85';
 let developmentOpenStages=new Set();
 const SLEEP_PANELS_KEY='malysh_ryadom_sleep_panels_v1';
 let sleepOpenPanels=new Set();
@@ -1505,9 +1505,9 @@ function openAction(action,id=null){if(action==='moreActions'){openSheet('Дру
  if(action==='sleep'){if(state.active.sleep){stopTimer('sleep');return;}openEventModeChooser('sleep');return;}
  if(action==='vaccinations'){openVaccinations();return;}if(action==='feeding'){openEventModeChooser('feeding');return;}if(action==='note'){openNote();return;}if(action==='pumping'){openEventModeChooser('pumping');return;}if(action==='activity'){openActivity();return;}if(action==='health'){openHealth();return;}if(action==='growth'){openGrowth();return;}if(action==='milestone'){openMilestone();return;}}
 function openEventModeChooser(kind){
- const config={feeding:{title:'Кормление',icon:'🍼',start:'Начать кормление сейчас',done:'Кормление уже завершилось',hint:'Если вы только начали, включите таймер. Если кормление уже было — внесите его время вручную.'},sleep:{title:'Сон',icon:'🌙',start:'Начать сон сейчас',done:'Сон уже завершился',hint:'Можно запустить таймер или записать сон, который уже был.'},pumping:{title:'Сцеживание',icon:'🤍',start:'Начать сцеживание сейчас',done:'Сцеживание уже завершилось',hint:'Таймер сам посчитает длительность. Прошедшее сцеживание можно внести вручную.'}}[kind];
+ const config={feeding:{title:'Кормление',icon:'🍼',start:'Начать',done:'Завершить',hint:''},sleep:{title:'Сон',icon:'🌙',start:'Начать',done:'Завершить',hint:''},pumping:{title:'Сцеживание',icon:'🤍',start:'Начать',done:'Завершить',hint:''}}[kind];
  if(!config)return;
- openSheet(config.title,`<p class="settings-desc">${config.hint}</p><div class="quick-choices"><button type="button" class="quick-choice" data-event-mode="${kind}:start"><span>${qpIcon(kind)}</span><span class="chooser-label">${config.start}</span></button><button type="button" class="quick-choice" data-event-mode="${kind}:completed"><span>${qpIcon('clock')}</span><span class="chooser-label">${config.done}</span></button></div>`);
+ openSheet(config.title,`${config.hint?`<p class="settings-desc">${config.hint}</p>`:""}<div class="quick-choices"><button type="button" class="quick-choice" data-event-mode="${kind}:start"><span>${qpIcon(kind)}</span><span class="chooser-label">${config.start}</span></button><button type="button" class="quick-choice" data-event-mode="${kind}:completed"><span>${qpIcon('clock')}</span><span class="chooser-label">${config.done}</span></button></div>`);
 }
 function openSleep(mode='completed'){
  openSheet('Сон',`<form id="eventForm"><input type="hidden" name="type" value="sleep"><div class="field"><label>Какой сон?</label><select name="sleepKind"><option value="nap">Дневной сон</option><option value="night">Ночной сон</option></select></div>${mode==='start'?'<p class="inline-help">Когда малыш проснётся, нажмите «Завершить сон» — длительность сохранится автоматически.</p>':completedTimeFields(new Date(Date.now()-45*60000),now())}<div class="sheet-actions">${mode==='start'?'<button class="wide-btn" type="button" data-start="sleep">Начать сон сейчас 🌙</button>':'<button class="save-btn" type="submit">Сохранить сон</button>'}</div></form>`);
