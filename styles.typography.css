@@ -115,39 +115,30 @@ html body #mainView .dev-age-card .dev-age-number {
 }
 
 
-/* 2.10.54 — unmistakable share action: saturated red → magenta → electric purple.
-   Kept last in the stylesheet cascade so legacy button skins cannot mute it. */
+/* Share app: one accent action in the neumorphic style.
+   Light theme: burgundy. Dark theme: blue. Raised face, press-in on :active. */
 html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]{
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  background:#e000ff!important;
-  background-color:#e000ff!important;
-  background-image:linear-gradient(105deg,#ff1744 0%,#f0008c 48%,#7b00ff 100%)!important;
-  color:#ffffff!important;
-  -webkit-text-fill-color:#ffffff!important;
-  border:2px solid rgba(255,255,255,.72)!important;
-  border-radius:18px!important;
-  min-height:64px!important;
-  height:64px!important;
-  padding:0 22px!important;
-  font-size:18px!important;
-  font-weight:900!important;
-  letter-spacing:.035em!important;
-  text-shadow:0 1px 2px rgba(45,0,60,.28)!important;
-  box-shadow:0 0 0 2px rgba(225,0,255,.22),0 8px 22px rgba(207,0,150,.34)!important;
-  opacity:1!important;
-  filter:none!important;
-  transform:none!important;
+  appearance:none!important;-webkit-appearance:none!important;
+  border:0!important;border-radius:18px!important;
+  min-height:60px!important;height:60px!important;padding:0 22px!important;
+  font-size:17px!important;font-weight:800!important;letter-spacing:.03em!important;
+  text-shadow:none!important;filter:none!important;transform:none!important;opacity:1!important;
+  background:linear-gradient(145deg,#a8323f,#7d1a2c)!important;
+  background-color:#7d1a2c!important;background-image:linear-gradient(145deg,#a8323f,#7d1a2c)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  box-shadow:6px 6px 14px rgba(125,26,44,.28),-5px -5px 12px rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  transition:box-shadow .18s ease,transform .18s ease!important;
+}
+html.dark-theme body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]{
+  background:linear-gradient(145deg,#2f5fb0,#1b3d7a)!important;
+  background-color:#1b3d7a!important;background-image:linear-gradient(145deg,#2f5fb0,#1b3d7a)!important;
+  color:#e8f0ff!important;-webkit-text-fill-color:#e8f0ff!important;
+  box-shadow:6px 6px 14px rgba(3,8,22,.55),-4px -4px 10px rgba(80,120,200,.16),inset 0 1px 0 rgba(255,255,255,.10)!important;
 }
 html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]:active{
-  background-image:linear-gradient(105deg,#e6003d 0%,#d00078 48%,#6500db 100%)!important;
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  box-shadow:0 0 0 2px rgba(225,0,255,.18),0 4px 12px rgba(207,0,150,.28)!important;
+  box-shadow:inset 4px 4px 9px rgba(0,0,0,.32),inset -3px -3px 7px rgba(255,255,255,.14)!important;
   transform:scale(.985)!important;
-  filter:brightness(.96)!important;
 }
 html body #mainView section.settings-card.share-app-card button.action-btn.primary.full-action[data-share-app]:focus-visible{
-  outline:3px solid #ff4de1!important;
-  outline-offset:4px!important;
+  outline:2px solid currentColor!important;outline-offset:3px!important;
 }
